@@ -193,16 +193,17 @@ def extract_pairs(payload: dict) -> list[tuple[str, float]]:
 def stage1_body(model: str, user: str) -> dict:
     body = {
         "model": model,
-        "temperature": 0,
         "messages": [
             {"role": "system", "content": STAGE1_SYSTEM},
             {"role": "user", "content": user},
         ],
     }
     if model.startswith("gpt-5"):
+        # gpt-5.4 rejects temperature=0; only the default (1) is supported.
         body["max_completion_tokens"] = STAGE1_GPT5_MAX_COMPLETION
         body["reasoning_effort"] = "low"
     else:
+        body["temperature"] = 0
         body["max_tokens"] = STAGE1_MAX_TOKENS
     return body
 
@@ -210,7 +211,6 @@ def stage1_body(model: str, user: str) -> dict:
 def stage2_body(model: str, user: str) -> dict:
     body = {
         "model": model,
-        "temperature": 0,
         "logprobs": True,
         "messages": [
             {"role": "system", "content": RUBRIC},
@@ -218,10 +218,12 @@ def stage2_body(model: str, user: str) -> dict:
         ],
     }
     if model.startswith("gpt-5"):
+        # gpt-5.4 rejects temperature=0; only the default (1) is supported.
         body["max_completion_tokens"] = STAGE2_GPT5_MAX_COMPLETION
         body["reasoning_effort"] = "none"
         body["top_logprobs"] = 5
     else:
+        body["temperature"] = 0
         body["max_tokens"] = 1
         body["top_logprobs"] = 10
     return body

@@ -1,0 +1,50 @@
+{
+  "cap_usd": 40.0,
+  "models": {
+    "api_gpt_4_1_cot": {
+      "n_items": 100,
+      "measured": 100,
+      "cost_usd": 2.919378,
+      "stage1_prompt_tokens": 736861,
+      "stage1_completion_tokens": 25000,
+      "stage1_cached_tokens": 75776,
+      "stage2_prompt_tokens": 763548,
+      "stage2_completion_tokens": 100,
+      "stage2_cached_tokens": 112384,
+      "total_prompt_tokens": 1500409,
+      "total_completion_tokens": 25100
+    },
+    "api_gpt_5_4_cot": {
+      "n_items": 100,
+      "measured": 100,
+      "cost_usd": 3.5102794999999998,
+      "stage1_prompt_tokens": 736761,
+      "stage1_completion_tokens": 34418,
+      "stage1_cached_tokens": 172032,
+      "stage2_prompt_tokens": 765566,
+      "stage2_completion_tokens": 400,
+      "stage2_cached_tokens": 169216,
+      "total_prompt_tokens": 1502327,
+      "total_completion_tokens": 34818
+    }
+  },
+  "notes": [
+    "snap_qwen3_8b_cot skipped: Qwen/Qwen3-8B weights were not available under HF_HUB_OFFLINE=1 on mercury2 (hub locks existed but the snapshot and blobs were gone; blobs dir was only 2.7M).",
+    "gpt-5.4 rejects temperature=0; Stage 1/2 used the model default temperature (1) with reasoning_effort low/none as pre-registered."
+  ],
+  "ledger": {
+    "spent_usd": 6.429657499999995,
+    "calls": 400,
+    "by_model": {
+      "gpt-4.1": {
+        "cost_usd": 2.919377999999998,
+        "calls": 200
+      },
+      "gpt-5.4": {
+        "cost_usd": 3.5102794999999993,
+        "calls": 200
+      }
+    }
+  },
+  "total_cost_usd": 6.429657499999995
+}
