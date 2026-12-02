@@ -1,0 +1,208 @@
+{
+  "panel_a": [
+    {
+      "judge": "api_gpt_4_1",
+      "model": "gpt-4.1",
+      "source": "api",
+      "rows": 100,
+      "rows_without_probs": 0,
+      "statuses": {
+        "measured": 100
+      },
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "OpenAI gpt-4.1, one-token digit-logprob read (69B scorer, OpenAI API, temperature 0)"
+    },
+    {
+      "judge": "api_gpt_4_1_mini",
+      "model": "gpt-4.1-mini",
+      "source": "api",
+      "rows": 100,
+      "rows_without_probs": 0,
+      "statuses": {
+        "measured": 100
+      },
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "OpenAI gpt-4.1-mini, one-token digit-logprob read (69B scorer, OpenAI API, temperature 0)"
+    },
+    {
+      "judge": "api_gpt_5_4",
+      "model": "gpt-5.4",
+      "source": "api",
+      "rows": 100,
+      "rows_without_probs": 0,
+      "statuses": {
+        "measured": 100
+      },
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "OpenAI gpt-5.4, one-token digit-logprob read (69B scorer, OpenAI API, temperature 0)"
+    },
+    {
+      "judge": "api_gpt_5_4_mini",
+      "model": "gpt-5.4-mini",
+      "source": "api",
+      "rows": 100,
+      "rows_without_probs": 0,
+      "statuses": {
+        "measured": 100
+      },
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "OpenAI gpt-5.4-mini, one-token digit-logprob read (69B scorer, OpenAI API, temperature 0)"
+    },
+    {
+      "judge": "snap_qwen3_8b",
+      "model": "Qwen/Qwen3-8B",
+      "source": "vllm",
+      "rows": 100,
+      "rows_without_probs": 0,
+      "statuses": {
+        "measured": 100
+      },
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "Qwen/Qwen3-8B, one-token digit-logprob read (69B scorer, vLLM on SNAP, temperature 0)"
+    },
+    {
+      "judge": "api_gpt_4_1_cot",
+      "model": "gpt-4.1",
+      "source": "api",
+      "rows": 100,
+      "rows_without_probs": 0,
+      "statuses": {
+        "measured": 100
+      },
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "OpenAI gpt-4.1, two-stage critique then digit-logprob (71B scorer, OpenAI API)"
+    },
+    {
+      "judge": "api_gpt_5_4_cot",
+      "model": "gpt-5.4",
+      "source": "api",
+      "rows": 100,
+      "rows_without_probs": 0,
+      "statuses": {
+        "measured": 100
+      },
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "OpenAI gpt-5.4, two-stage critique then digit-logprob (71B scorer, OpenAI API)"
+    }
+  ],
+  "panel_b": [
+    {
+      "judge": "H2_astra",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "GPT-6 Astra (high reasoning), Codex CLI one-turn, 3 repeats binned (alpha 0.5); Exp 25/27 H2 prompt",
+      "note": "3 repeats per file"
+    },
+    {
+      "judge": "H2_opus",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "Claude Opus 5.5 (high), Claude Code one-turn, 3 repeats binned (alpha 0.5); Exp 25/27 H2 prompt",
+      "note": "3 repeats per file"
+    },
+    {
+      "judge": "H3_astra_native_probs",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "GPT-6 Astra (high reasoning), Codex CLI one-turn, read-only, 4 rated train-task demonstrations; Exp 27 H3 verbalized 6-class probabilities",
+      "note": "demonstrations drawn from train tasks (Exp 27 H3 prompt)"
+    },
+    {
+      "judge": "h4_codex_astra",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "OpenAI gpt-6-astra (high reasoning), Codex CLI one-turn, zero-demo H4 prompt; Exp 28 verbalized 6-class probabilities",
+      "note": "final_score_0_5 used as the scalar"
+    },
+    {
+      "judge": "h4_agy_opus",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "Anthropic claude-opus-5-5-high via Antigravity agy CLI, zero-demo H4 prompt; Exp 28 verbalized 6-class probabilities",
+      "note": "final_score_0_5 used as the scalar"
+    },
+    {
+      "judge": "h4_agy_argon",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "Google gemini-4-argon-high via Antigravity agy CLI, zero-demo H4 prompt; Exp 28 verbalized 6-class probabilities",
+      "note": "final_score_0_5 used as the scalar"
+    },
+    {
+      "judge": "edit_similarity_seqmatcher",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "judge-free: difflib.SequenceMatcher ratio of gold vs candidate text, binned (no model)",
+      "note": ""
+    },
+    {
+      "judge": "edit_similarity_levenshtein",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "judge-free: Levenshtein.ratio of gold vs candidate text, binned (no model)",
+      "note": ""
+    },
+    {
+      "judge": "length_ratio_capped",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "judge-free: min(1, len(candidate)/len(gold)), binned (no model)",
+      "note": ""
+    },
+    {
+      "judge": "seeded_random_uniform",
+      "files_covered": 100,
+      "files_total": 100,
+      "complete": true,
+      "description": "judge-free: numpy default_rng(69) uniform(0,1) per item (sorted item_id order), binned (no model)",
+      "note": ""
+    }
+  ],
+  "unmeasured_or_not_recomputable": [
+    {
+      "judge": "snap_qwen3_8b_cot",
+      "status": "UNMEASURED_OFFLINE_WEIGHTS_MISSING",
+      "reason": "Qwen/Qwen3-8B weights were not loadable with HF_HUB_OFFLINE=1 on mercury2 when Experiment 71B ran; no forecast file exists; not scored here and not dropped silently."
+    },
+    {
+      "judge": "exp67_P8_STRICT_B_gpt (Codex family)",
+      "status": "NOT_RECOMPUTABLE_WITHOUT_NEW_CALLS",
+      "reason": "Experiment 67 per-item outputs out_gpt.jsonl were never committed; rescoring on the 100 files needs new judge calls."
+    },
+    {
+      "judge": "exp67_P8_STRICT_B_opus (Claude Opus family)",
+      "status": "NOT_RECOMPUTABLE_WITHOUT_NEW_CALLS",
+      "reason": "Experiment 67 per-item outputs out_opus.jsonl were never committed; rescoring on the 100 files needs new judge calls."
+    },
+    {
+      "judge": "exp67_P8_STRICT_B_qwen (Qwen3-Coder family)",
+      "status": "NOT_RECOMPUTABLE_WITHOUT_NEW_CALLS",
+      "reason": "Experiment 67 per-item outputs out_qwen.jsonl were never committed; rescoring on the 100 files needs new judge calls."
+    }
+  ],
+  "n_items": 100,
+  "n_tasks": 25
+}
