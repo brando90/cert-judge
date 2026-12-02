@@ -1,0 +1,154 @@
+{
+ "C1_pairs": [
+  {
+   "pair": "T10-T05",
+   "n_items": 53,
+   "RPS": 0.06792452830188679,
+   "RPS_laplace": 0.15666273584905654,
+   "within1": 0.9622641509433962,
+   "pass": true,
+   "pass_if_RPS_laplace": false
+  },
+  {
+   "pair": "T10-T08",
+   "n_items": 53,
+   "RPS": 0.06792452830188679,
+   "RPS_laplace": 0.1679834905660377,
+   "within1": 0.9056603773584906,
+   "pass": true,
+   "pass_if_RPS_laplace": false
+  },
+  {
+   "pair": "V04-T05",
+   "n_items": 16,
+   "RPS": 0.0625,
+   "RPS_laplace": 0.1640625,
+   "within1": 1.0,
+   "pass": true,
+   "pass_if_RPS_laplace": false
+  },
+  {
+   "pair": "V04-T08",
+   "n_items": 16,
+   "RPS": 0.037500000000000006,
+   "RPS_laplace": 0.16484374999999998,
+   "within1": 1.0,
+   "pass": true,
+   "pass_if_RPS_laplace": false
+  }
+ ],
+ "C1": true,
+ "C1_if_RPS_laplace": false,
+ "H1_pairs": [
+  {
+   "pair": "T10-T05",
+   "n_items": 53,
+   "RPS": 0.06792452830188679,
+   "within1": 0.9622641509433962,
+   "QWK": 0.7382128423888639,
+   "range_restricted_at_5": false,
+   "pass_strict": true,
+   "pass_with_range_restriction_clause": true
+  },
+  {
+   "pair": "T10-T08",
+   "n_items": 53,
+   "RPS": 0.06792452830188679,
+   "within1": 0.9056603773584906,
+   "QWK": 0.6429258902791144,
+   "range_restricted_at_5": true,
+   "pass_strict": true,
+   "pass_with_range_restriction_clause": true
+  },
+  {
+   "pair": "T10-T12",
+   "n_items": 17,
+   "RPS": 0.07058823529411766,
+   "within1": 1.0,
+   "QWK": 0.6330935251798562,
+   "range_restricted_at_5": true,
+   "pass_strict": true,
+   "pass_with_range_restriction_clause": true
+  },
+  {
+   "pair": "V04-T05",
+   "n_items": 16,
+   "RPS": 0.0625,
+   "within1": 1.0,
+   "QWK": 0.8857142857142857,
+   "range_restricted_at_5": false,
+   "pass_strict": true,
+   "pass_with_range_restriction_clause": true
+  },
+  {
+   "pair": "V04-T08",
+   "n_items": 16,
+   "RPS": 0.037500000000000006,
+   "within1": 1.0,
+   "QWK": 0.9254658385093167,
+   "range_restricted_at_5": true,
+   "pass_strict": true,
+   "pass_with_range_restriction_clause": true
+  },
+  {
+   "pair": "V04-T12",
+   "status": "NOT_EVALUABLE (<8 shared items)",
+   "n_items": null
+  }
+ ],
+ "H1_strict": true,
+ "H1": true,
+ "gap": {
+  "N250": 0.08318277777777777,
+  "N251": 0.08284666666666668,
+  "N_live": 0.06697206916099774,
+  "gap_ratio_live_over_N250": 0.8051194123369283,
+  "gap_ratio_live_over_N251": 0.808385803021619,
+  "paired_diff_vs_N250": {
+   "diff": -0.016210708616780048,
+   "ci_lo": -0.027779697774943327,
+   "ci_hi": -0.004309416312358277,
+   "ratio": 0.8051194123369282,
+   "ratio_ci_lo": 0.6875141886205983,
+   "ratio_ci_hi": 0.9366402903043737
+  }
+ },
+ "C2_gap_clause": true,
+ "C2_width_clause": false,
+ "C2": true,
+ "H2": true,
+ "H2_parts": {
+  "gap_shrinks_ge15pct_with_ci_hi_lt0": true,
+  "empirical_LORO_RPS_in_[0.045,0.080]": true,
+  "empirical_LORO_RPS_live": 0.05244444444444443
+ },
+ "C3": true,
+ "C3_values": {
+  "delta_loto_const_rps": -0.003402640156852557,
+  "delta_loro_empirical_rps": 0.014555555555555572,
+  "n_drop_blank": 231
+ },
+ "H3_se": {
+  "diff": -0.0004167095061205217,
+  "ci_lo": -0.028959407245029715,
+  "ci_hi": 0.03520880567029858,
+  "mean_live": 0.16035679318577575,
+  "mean_N250": 0.16077350269189628,
+  "verdict": "no significant shift"
+ },
+ "H3_width_ratio_empirical_LORO_RPS": 0.8957692075562791,
+ "H3_se_decreases": false,
+ "H3_width_gt_0.80": true,
+ "H3": false,
+ "H4_share5_live": 0.7310126582278481,
+ "H4_share5_ge_65": true,
+ "H4_const_delta_lt_0.015": true,
+ "H4": true,
+ "clauses": {
+  "C1": true,
+  "C2": true,
+  "C3": true
+ },
+ "overall": "SUPPORTS",
+ "overall_rule_note": "PREREG fixes SUPPORTS = C1 and C2 and C3. It does not say how to split PARTIALLY SUPPORTS from REFUTES; operationalisation used here: none of C1, C2, C3 holds -> REFUTES, otherwise PARTIALLY SUPPORTS."
+}

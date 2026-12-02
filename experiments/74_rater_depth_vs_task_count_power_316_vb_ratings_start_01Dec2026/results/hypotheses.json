@@ -1,0 +1,203 @@
+{
+ "H1": {
+  "between_task_share_dRPS": {
+   "loto": {
+    "api_gpt_4_1:ce_map": 0.976153570248741,
+    "ens_logit_avg_cemap": 0.9665245106505249,
+    "H3_astra_native_probs:native": 0.8659525421274208
+   },
+   "test": {
+    "api_gpt_4_1:ce_map": 0.9846624757689454,
+    "ens_logit_avg_cemap": 0.9919382146866857,
+    "H3_astra_native_probs:native": 0.9391485355184583
+   }
+  },
+  "pass_by_frame": {
+   "loto": true,
+   "test": true
+  },
+  "verdict": "HOLDS"
+ },
+ "H2": {
+  "predicted_width_ratio_m32_dRPS": {
+   "loto": {
+    "api_gpt_4_1:ce_map": 0.989289967649614,
+    "api_gpt_5_4:ce_map": 0.9706123193249251,
+    "snap_qwen3_8b:ce_map": 0.9848367415044222,
+    "api_gpt_4_1_cot:ce_map": 0.9118009962407737,
+    "ens_logit_avg_cemap": 0.9848401827670418,
+    "H3_astra_native_probs:native": 0.9371769716524128,
+    "h4_codex_astra:native": 0.9134093246329893
+   },
+   "test": {
+    "api_gpt_4_1:ce_map": 0.9929781469853585,
+    "api_gpt_5_4:ce_map": 0.9885367444380805,
+    "snap_qwen3_8b:ce_map": 0.9789554966598856,
+    "api_gpt_4_1_cot:ce_map": 0.9783460684988651,
+    "ens_logit_avg_cemap": 0.996357146996202,
+    "H3_astra_native_probs:native": 0.9716589692217653,
+    "h4_codex_astra:native": 0.959914956584753
+   }
+  },
+  "pass_by_frame_all_primary_arms": {
+   "loto": true,
+   "test": true
+  },
+  "median_by_frame": {
+   "loto": 0.9706123193249251,
+   "test": 0.9789554966598856
+  },
+  "verdict": "HOLDS"
+ },
+ "H3": {
+  "beta_rps": {
+   "api_gpt_4_1:ce_map": -0.21004559200101108,
+   "api_gpt_5_4:ce_map": -0.3685268259839723,
+   "snap_qwen3_8b:ce_map": -0.28211941738233126,
+   "api_gpt_4_1_cot:ce_map": -0.3569599069890679,
+   "ens_logit_avg_cemap": -0.27321248222446776,
+   "H3_astra_native_probs:native": -0.3397958593673413,
+   "h4_codex_astra:native": -0.3295886289209343
+  },
+  "beta_spearman": {
+   "api_gpt_4_1:ce_map": -0.419021038941379,
+   "api_gpt_5_4:ce_map": -0.4542530261193649,
+   "snap_qwen3_8b:ce_map": -0.8148256362101326,
+   "api_gpt_4_1_cot:ce_map": -0.278884564776098,
+   "ens_logit_avg_cemap": -0.4429420663435402,
+   "H3_astra_native_probs:native": -0.35856130971188954,
+   "h4_codex_astra:native": -0.3496035808769158
+  },
+  "n_arms_beta_in_range": {
+   "rps": 2,
+   "spearman": 4
+  },
+  "median_beta_rps": -0.3295886289209343,
+  "median_beta_spearman": -0.419021038941379,
+  "K_half_continuous_fitted_beta": {
+   "api_gpt_4_1:ce_map": 271.12216440226877,
+   "api_gpt_5_4:ce_map": 65.59140001460646,
+   "snap_qwen3_8b:ce_map": 116.68913033891283,
+   "api_gpt_4_1_cot:ce_map": 69.71335521324787,
+   "ens_logit_avg_cemap": 126.42018093297185,
+   "H3_astra_native_probs:native": 76.89786022007529,
+   "h4_codex_astra:native": 81.9125925890888
+  },
+  "n_arms_K_half_in_30_50": 0,
+  "K_power80_continuous_observed_effect": {
+   "api_gpt_4_1:ce_map": null,
+   "api_gpt_5_4:ce_map": null,
+   "snap_qwen3_8b:ce_map": null,
+   "api_gpt_4_1_cot:ce_map": 1546.6688778733642,
+   "ens_logit_avg_cemap": null,
+   "H3_astra_native_probs:native": 19.312554193680615,
+   "h4_codex_astra:native": 14.31132451810883
+  },
+  "frontier_K_power80_le_15": {
+   "H3_astra_native_probs:native": false,
+   "h4_codex_astra:native": true
+  },
+  "components": {
+   "a_beta_in_range_all_arms": false,
+   "b_K_half_in_30_50_all_arms": false,
+   "c_frontier_power80_by_15": false
+  },
+  "verdict": "PARTIAL"
+ },
+ "H4": {
+  "N250": {
+   "rps3_minus_pearson3_pooled": {
+    "diff": -0.04927956679132743,
+    "lo": -0.06094551305775946,
+    "hi": -0.03885145865418723,
+    "verdict": "first_beats"
+   },
+   "rps3_minus_rps4_pooled": {
+    "diff": -0.0004692666867735743,
+    "lo": -0.0030731254130234773,
+    "hi": 0.0019044008835320133,
+    "verdict": "tie"
+   },
+   "rps_selection_beats_pearson_under_3": true,
+   "formulations_3_and_4_tied": true,
+   "per_judge_rps3_vs_pearson3": {
+    "api_gpt_4_1": "first_beats",
+    "api_gpt_5_4": "first_beats",
+    "snap_qwen3_8b": "first_beats",
+    "api_gpt_4_1_cot": "tie",
+    "H3_astra_native_probs": "first_beats",
+    "h4_codex_astra": "tie",
+    "ens_logit_avg_cemap": "tie"
+   },
+   "per_judge_rps3_vs_rps4": {
+    "api_gpt_4_1": "tie",
+    "api_gpt_5_4": "tie",
+    "snap_qwen3_8b": "tie",
+    "api_gpt_4_1_cot": "tie",
+    "H3_astra_native_probs": "tie",
+    "h4_codex_astra": "tie",
+    "ens_logit_avg_cemap": "tie"
+   },
+   "verdict": "HOLDS"
+  },
+  "N316_live": {
+   "rps3_minus_pearson3_pooled": {
+    "diff": -0.04614044114925785,
+    "lo": -0.058890761463319403,
+    "hi": -0.03540012282586394,
+    "verdict": "first_beats"
+   },
+   "rps3_minus_rps4_pooled": {
+    "diff": -0.0001316598207615302,
+    "lo": -0.0029245665562101235,
+    "hi": 0.0023517717956604857,
+    "verdict": "tie"
+   },
+   "rps_selection_beats_pearson_under_3": true,
+   "formulations_3_and_4_tied": true,
+   "per_judge_rps3_vs_pearson3": {
+    "api_gpt_4_1": "first_beats",
+    "api_gpt_5_4": "first_beats",
+    "snap_qwen3_8b": "first_beats",
+    "api_gpt_4_1_cot": "tie",
+    "H3_astra_native_probs": "first_beats",
+    "h4_codex_astra": "tie",
+    "ens_logit_avg_cemap": "tie"
+   },
+   "per_judge_rps3_vs_rps4": {
+    "api_gpt_4_1": "tie",
+    "api_gpt_5_4": "tie",
+    "snap_qwen3_8b": "tie",
+    "api_gpt_4_1_cot": "tie",
+    "H3_astra_native_probs": "tie",
+    "h4_codex_astra": "tie",
+    "ens_logit_avg_cemap": "tie"
+   },
+   "verdict": "HOLDS"
+  }
+ },
+ "SUPPORTS_rule": {
+  "C1_median_between_task_share": {
+   "loto": 0.9365866119968654,
+   "test": 0.954864240351511
+  },
+  "C1_pass": true,
+  "C2_median_predicted_width_ratio_m32": {
+   "loto": 0.9706123193249251,
+   "test": 0.9789554966598856
+  },
+  "C2_pass": true,
+  "C3_median_beta_rps": -0.3295886289209343,
+  "C3_pass": false,
+  "within_share_median": {
+   "loto": 0.06341338800313456,
+   "test": 0.04513575964848904
+  },
+  "refutes_rule_fired": false,
+  "literal_two_stage_ratio_m32_median": {
+   "loto": 0.9723896657895887,
+   "test": 0.9798736732048073
+  },
+  "verdict": "NEITHER (mixed: SUPPORTS rule not met, REFUTES rule not met)"
+ }
+}
