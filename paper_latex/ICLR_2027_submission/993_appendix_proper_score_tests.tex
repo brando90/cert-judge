@@ -34,7 +34,8 @@ Using RPS as the statistic, 2{,}000 global permutations give $p=0.0005$ for each
 These controls support discrimination among files within a task, but do not exclude every annotation or prior-exposure effect.
 
 \paragraph{Transfer and the rater-pool confound.}
-On task-disjoint tasks no judge establishes an improvement over CONST; the intervals cross zero, which is not a demonstrated loss.
+On task-disjoint tasks no evaluated judge establishes an RPS improvement over CONST.
+The frontier judges' intervals include zero, which is not a demonstrated loss, whereas GPT-4.1's verbalized forecasts have higher RPS than CONST ($+0.149$ [$+0.057$, $+0.237$]).
 Every judge there has higher RPS than an oracle using the ratings of the other files in the same task, which shows the value of task-specific rating information but does not say how much of the judges' error is calibration.
 The two task sets also differ in raters: 73.1\% of packet ratings are the top rating (mean 4.55 on the 0--5 scale) against 11.3\% on task-disjoint tasks (mean 2.63), and frontier judges are lenient there (signed bias $+0.30$ to $+0.40$).
 Task shift and rater shift are therefore confounded.
@@ -44,8 +45,8 @@ Selecting among 53 candidate forecasters by normalized validation RPS on the 10/
 Experiment 82 used a different candidate pool and nested task-level selection and passed its own rule within the packet ($-0.037$ [$-0.061$, $-0.016$]); its split-based choice was a recalibrated Opus forecast, and it did not test the task-disjoint clause that failed in experiment 78.
 Both support rating prediction within the packet.
 Spearman correlation cannot pick the calibration: the best validation Spearman ($0.826$) is shared by the H2 Astra forecast and its fitted monotone recalibration, which have identical ranks, yet on the test tasks the raw forecast lost to CONST ($+0.030$ [$+0.003$, $+0.050$]) and the recalibrated one beat it ($-0.020$ [$-0.029$, $-0.011$]).
-Using historical missing-specification monotonicity values transferred by judge family, rather than newly measured values or $\mathrm{TI}_{\mathrm{var}}$, as a selector picked a forecaster worse than nested RPS selection by $0.009$ [$0.003$, $0.017$] RPS; with deterministic controls allowed it picked edit similarity, which did not establish an improvement over CONST (experiment 82).
-A single-token GPT-4.1 reference with a fitted ordinal map lost to CONST under 25-task leave-one-task-out ($+0.005$ [$+0.001$, $+0.011$]; experiments 75 and 83).
+Using historical gold missing-specification monotonicity values transferred by judge family, rather than newly measured values or $\mathrm{TI}_{\mathrm{var}}$, as a selector picked a forecaster worse than nested RPS selection by $0.009$ [$0.003$, $0.017$] RPS; with deterministic controls allowed it picked edit similarity, which did not establish an improvement over CONST (experiment 82).
+A single-token GPT-4.1 reference with a fitted ordinal map lost to CONST under 25-task leave-one-task-out ($+0.005$ [$+0.001$, $+0.011$], experiment 75; replicated with an independent seed in experiment 83).
 
 \paragraph{Gate stability.}
 A historical gate evaluates gold missing-specification ladder monotonicity, not $\mathrm{TI}_{\mathrm{var}}$.
@@ -62,5 +63,5 @@ GPT-4.1 shows no resolved RPS difference between formats, and GPT-5.4 favors ver
 In experiment 79, interval widths of the RPS difference fall with task count, with log--log slopes of $-0.34$ for Astra and $-0.35$ for Argon.
 At 25 tasks, moving from one rating per file to all available ratings changes median width by at most about 8\% across the five evaluated configurations.
 For Astra, median width is $0.041$ with 25 tasks and 100 ratings, against $0.060$ with 8 tasks and about 101 ratings.
-Experiment 83's joint tasks-versus-raters criterion remained inconclusive; conditional on its observed effects and variance estimates, it estimates 80\% power at 17 to 24 tasks for the evaluated frontier forecasts.
+Experiment 83's joint tasks-versus-raters criterion remained inconclusive; conditional on its observed effects and variance estimates, with four files per task and three ratings per file it estimates 80\% power at 17 to 24 tasks for the evaluated frontier forecasts.
 These results subsample existing ratings from one pool and cannot show that new raters or a new pool would not help.

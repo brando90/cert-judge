@@ -102,7 +102,7 @@ Appendix~\ref{app:index-definitions} defines all indices.}
 \subsection{Human agreement alone can miss a bad judge}\label{sec:lexical-judge}
 The lexical prompt, \texttt{BAD\_STRINGY}, instructs the model to ignore theorem meaning and grade textual overlap.
 On the Codex panel, its human agreement of $0.435$ lies among the semantic prompts' values, $0.365$--$0.466$.
-A validation protocol that stops at human rank correlation would accept it.
+A protocol that accepts any judge within the semantic prompts' range of human rank correlation would accept it.
 Yet it reverses on 20 of 24 bug ladders (Table~\ref{tab:codex_configs}).
 The scalar does not expose it either: its index value is $0.940$, below the three semantic prompts but far above the failing GPT-4o-mini configurations, and edit distance scores $0.928$.
 In the Qwen panel, the lexical configuration even has the highest index value, $0.982$.
