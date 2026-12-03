@@ -75,6 +75,7 @@ def main():
  lines+=['\n- Failed and missing predictions are not imputed. Incomplete conditions are excluded from primary all-file comparisons; failures stay in raw JSONL and coverage. This completeness rule makes model selection conditional on output validity and may induce selection bias; the separate normalization sensitivity does not remove all missingness. API top-k probabilities omit unreturned digit mass, so they are not full native six-class forecasts.\n',
  '- Frontier forecasts were originally produced through Codex/Antigravity harnesses; new API calls use a gateway. There is no new frontier native-logprob comparison: one-token gateway probes for Astra and Opus returned no logprobs. Cached frontier F2 versus local F1 combines format and model differences, as specified by H1.\n',
  '- Local initialization failed twice before a forecast: CUDA 12.4 could not compile FlashInfer sampling, then transformers 5 returned a tokenization dictionary. Both recovered without prompt or scientific-setting changes; logs retained. API top-20 probes failed HTTP 400; top-5 recovery is documented in AMENDMENTS.md.\n',
+ '- DeepSeek conditions remained incomplete after at most two attempts per item; retained responses and failures appear in the coverage and usage tables. gpt-oss-120b was downloaded by the prior setup but not run: it was supplemental, and its reasoning-channel native readout requires a separately specified format. This is an unrun arm, not a measured loading failure.\n',
  '- H4 conventions were developed from earlier human-label work. LOTO refitting does not remove this prompt-development exposure. With ten test tasks, a +0.003 margin can be unresolved even when point estimates look close. No new tasks or ratings were collected.\n',
  '- CE uses floor 1e-12; one-hot F3 can incur large CE. Zero probabilities and parser failures remain visible. Native logprobs measure next-token preference, not necessarily a calibrated random-rater distribution.\n',
  '- CE-map scalar input is expected rating / 5 for new distributions, the original scalar convention for cached forecasts (P69 expected rating on 0–5; H4 final_score / 5). Because regularization is fixed, mapped cross-model contrasts also reflect that convention; raw primary comparisons do not.\n',
@@ -82,6 +83,8 @@ def main():
  '\n## Reproduction and independent QA handoff\n',
  'Run scripts/test84.py, then scripts/score84.py --out results/scored and again --out results/reproduced; compare summary.json numerical leaves and per_task_losses.csv. Render with scripts/render84.py. See logs/, results/input_audit.json and HANDOFF.md. The independent post-Dec-7 review should attack prompt pairing, top-k mass, test reuse, CE-map scalar conventions, model-selection leakage, and the interpretation of noninferiority. No emails or outside-repository posts were sent.\n']
  lines.append('\n![Sealed-test RPS with task-clustered intervals](results/scored/rps.png)\n')
+ comparison=EXP/'results/comparison_grok77.md'
+ if comparison.exists():lines.append('\n'+comparison.read_text())
  (EXP/'results.md').write_text(''.join(lines))
  # Every complete forecast, all metrics and references, stays in a machine-generated appendix.
  appendix=[f'# {date} — E84 complete comparison tables\n\nDate: {date}. As of {now.isoformat()}.\n']

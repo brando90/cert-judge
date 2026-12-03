@@ -1,0 +1,29 @@
+%% title: Paired open-weight, frontier and API judge formats (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 23:07
+%% experiment: 84_open_vs_frontier_vs_api_judges_same_items_start_02Dec2026
+%% headline: H1 NOT SUPPORTED; H2 SUPPORTED; task-clustered comparisons on the same 100 files
+\subsection*{Bottom line}
+Date: 12-02-2026. H1: \textbf{NOT SUPPORTED}. H2: \textbf{SUPPORTED}.
+H1 paired RPS difference: 0.00728 [-0.01424, 0.03539].
+H2 paired RPS difference: -0.10912 [-0.17419, -0.04524].
+H1 requires the upper confidence bound for local native minus validation-selected frontier RPS to be below +0.003. H2 requires the upper bound for native minus verbalized RPS to be below zero. Non-significance is not equivalence.
+\subsection*{Sealed test: 40 files, 10 tasks}
+\FitWidth{\begin{tabular}{llll}\toprule
+Method & RPS [95\% CI] & CE [95\% CI] & TVD [95\% CI] \\ \midrule
+CONST & 0.05582 [0.03403, 0.08815] & 0.73407 [0.47687, 1.10877] & 0.38456 [0.35417, 0.42585] \\
+length\_ratio\_baseline & 0.05172 [0.02964, 0.08553] & 0.74188 [0.44303, 1.20908] & 0.36870 [0.33362, 0.41614] \\
+ref\_gpt41\_cemap & 0.05290 [0.02911, 0.08760] & 0.73559 [0.42978, 1.17064] & 0.36206 [0.30811, 0.41250] \\
+selected\_frontier & 0.03393 [0.02545, 0.04547] & 0.53860 [0.41952, 0.70097] & 0.32500 [0.28925, 0.36292] \\
+selected\_open\_F1 & 0.04122 [0.01318, 0.07720] & 0.60203 [0.26059, 1.04417] & 0.27051 [0.19008, 0.36528] \\
+selected\_paired\_F2 & 0.15034 [0.09456, 0.20404] & 2.94711 [1.43274, 5.33854] & 0.55292 [0.36583, 0.72667] \\
+\bottomrule\end{tabular}}
+RPS is normalized expected individual-rating ranked probability score; CE is cross-entropy in nats; TVD is total variation distance against each empirical rating histogram. Lower is better. The target has 316 ratings on 100 files from 25 tasks. Equal item weights within task, equal task weights; 10,000 task-bootstrap draws, seed 84, percentile intervals; p-val=n/a. Correlations are secondary in the linked full report.
+\subsection*{Controls and limits}
+The constant baseline uses training ratings only; the length-ratio baseline uses a training-only ordinal CE-map. Sealed maps use 10 train tasks, model selection uses 5 validation tasks. Secondary leave-one-task-out maps use the other 24 tasks and exclude the test task from model selection. Historical test reuse and earlier H4 prompt development limit generalization.
+Native local forecasts use six exact digit log probabilities; API top-five forecasts have truncated support and are diagnostic. F2 requests JSON probabilities plus rationale, so format changes also change reasoning instructions. Strict F2 parser failures are retained; normalization sensitivity does not change primary verdicts. F3 is derived from the F2 scalar, not a new scalar-only prompt. These are model readings: no Lean checks, no differential testing (no DT).
+\subsection*{Execution and reproducibility}
+Lane: personal-codex, Codex experiment agent for ub9sc. Local harness: vLLM; primary models Qwen3-8B, Qwen3-14B, Qwen3-32B, with Qwen3-Coder supplemental. Stanford gateway API: DeepSeek V4.1 Flash 1017 and Kimi K3. Existing Codex Astra and Antigravity Opus/Argon H4 forecasts are reused; all model identities, failures, tokens and costs are in the report. Numerical scoring is deterministic CPU Python.
+Conservative API budget charge, including historical-probe reserve: \$19.405639 of \$60.
+\url{https://github.com/brando90/cert-judge/tree/main/experiments/84_open_vs_frontier_vs_api_judges_same_items_start_02Dec2026}
+No Google companion or email was created: the task explicitly prohibits outside-repository posts and messages. Independent post-Dec-7 review should attack prompt pairing, parser selection, top-k truncation, test reuse, nested selection, and interpretation of noninferiority.
