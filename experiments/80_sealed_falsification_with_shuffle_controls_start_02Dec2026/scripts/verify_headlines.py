@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """12-02-2026: refit and rescore headline results from input files; no saved predictions reused."""
 import json
+import time
 import numpy as np
 import run_exp80 as R
 
 assert R.pins() == json.loads((R.EXP/'input_pins.json').read_text())
-original = json.loads((R.EXP/'results/exp80_results.json').read_text())
+deadline = time.monotonic() + 10500
 checks = []
 supplement = {}
 def check(new, old, label):
@@ -23,10 +24,15 @@ def check(new, old, label):
     print('PASS',label,flush=True)
 
 for snap in R.SNAPS:
+    path = R.EXP/'results'/f'{snap}.json'
+    print('Waiting for completed snapshot',snap,flush=True)
+    while not path.exists():
+        if time.monotonic() > deadline: raise TimeoutError('Snapshot not completed within bounded verification window')
+        time.sleep(5)
+    saved = json.loads(path.read_text())
     data = R.load_data(snap,False)
     F, const, meta = R.sealed_forecasts(data)
     S = R.Scored(data,data.idx('test')); N = R.Nulls(S)
-    saved = original['snapshots'][snap]
     assert meta == saved['selection']
     extra = {'nulls':{},'noise':{}}
     for name in [R.PRIMARY,'SEL:best_frontier_by_val_rps','SEL:strong_simple_by_val_rps','CONST']:

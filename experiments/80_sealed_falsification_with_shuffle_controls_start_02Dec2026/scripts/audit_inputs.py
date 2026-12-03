@@ -37,3 +37,13 @@ out = {'date':'12-02-2026', 'test_tasks':test, 'h3_exp27_split_overlap':overlap,
        'scope':'Previously opened test split. Exp69C/71/72 test results already public; Exp74 CV fits across these tasks. E80 fits use only designated train tasks, but never-used-to-select claim cannot be certified.'}
 (E/'results/input_audit.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps({k:out[k] for k in ('date','h3_exp27_split_overlap','historical_gate_n_models','historical_gate_task_overlap')},indent=2))
+
+counts = {}
+for snap,path in R.HIST.items():
+    rows=read(path)
+    assert len({r['item_id'] for r in rows}) == 100
+    assert all(sum(int(r['c'+str(k)]) for k in range(6))==int(r['n_ratings']) for r in rows)
+    counts[snap]={'items':len(rows),'tasks':len({r['task'] for r in rows}),
+                  'ratings':sum(int(r['n_ratings']) for r in rows),
+                  'split_rating_counts':{s:sum(int(r['n_ratings']) for r in rows if r['split']==s) for s in sorted({r['split'] for r in rows})}}
+(E/'results/rating_count_check.json').write_text(json.dumps({'date':'12-02-2026','checks':counts},indent=2)+'\n')
