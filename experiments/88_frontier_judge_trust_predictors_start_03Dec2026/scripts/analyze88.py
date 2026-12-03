@@ -115,18 +115,19 @@ def main(out):
  summary={'date':'12-03-2026','coverage':coverage,'pools':{},'hypotheses':[],'bootstrap':{'B':B,'seed':SEED,'unit':'task','conditions_on':'fitted overlapping cross-validation predictions and fixed observed labels'}}
  models=[x[1] for x in json.loads((E/'results/selected_lanes.json').read_text())]
  for ds in [L.load_native(),L.load_old()]:
-  allq={}; eligible={}; original_n=ds.n
+  allq={}; eligible={}; original_n=ds.n;original_tasks=list(ds.all_tasks);original_ratings=int(ds.counts.sum())
   for m in models:
    coverage.setdefault(m,{'ok':0,'failed':0})
    good={i for i in ds.ids if set(raw.get(m,{}).get(i,{}))==set(range(8800,8805))}
    coverage[m][ds.name+'_complete5']=len(good)
    ts={t for t in ds.all_tasks if all(ds.ids[i] in good for i in np.flatnonzero(ds.tasks==t))}
+   coverage[m][ds.name+'_complete_tasks']=len(ts)
    if len(ts)>=20:eligible[m]=ts
   common=set.intersection(*eligible.values()) if eligible else set()
   if len(common)>=20:
    ds=ds.subset(np.flatnonzero(np.isin(ds.tasks,sorted(common))))
    for m in eligible:allq[m]=np.array([[raw[m][i][s] for s in range(8800,8805)] for i in ds.ids])
-  pool={'files':ds.n,'tasks':len(ds.all_tasks),'ratings':int(ds.counts.sum()),'models':{},'baselines':{},'missing':{}}
+  pool={'original_files':original_n,'original_tasks':len(original_tasks),'original_ratings':original_ratings,'included_task_ids':list(ds.all_tasks) if allq else [],'excluded_task_ids':sorted(set(original_tasks)-set(ds.all_tasks)) if allq else original_tasks,'files':ds.n,'tasks':len(ds.all_tasks),'ratings':int(ds.counts.sum()),'models':{},'baselines':{},'missing':{}}
   for missing in set(models)-set(allq):pool['missing'][missing]='Fewer than 20 complete-five tasks or shared support gate failed'
   summary['pools'][ds.name]=pool
   # No partial task is scored; shared complete-task support fixed without outcomes.
