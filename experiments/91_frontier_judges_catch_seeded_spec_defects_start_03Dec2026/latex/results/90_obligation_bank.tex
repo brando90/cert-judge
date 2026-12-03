@@ -1,0 +1,37 @@
+%% title: Checked obligation mutations and validity limits (12-03-2026)
+%% result-date: 12-03-2026
+%% result-time: 11:45
+%% experiment: 90_seeded_spec_defect_set_lean_replay_labels_start_03Dec2026
+%% headline: 362 of 525 slots checked; native-source validity remains inconclusive
+\subsection*{Bottom line}
+362/525 items across 25 tasks: 125 gold-relative correct controls and 237 named-obligation defects. Coverage and native-source validity are incomplete. No unconditional spec-correctness claim is supported.
+
+\FitWidth{\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Meaning & Declared & Checked & Tasks \\ \midrule
+C0 & Identity & 25 & 25 & 25 \\
+C1 & Preserving rewrite & 100 & 100 & 25 \\
+D1 & Joint inconsistency & 25 & 25 & 25 \\
+D2 & Vacuity & 75 & 75 & 25 \\
+D3 & False-statement ladder & 75 & 75 & 25 \\
+D4 & Deletion ladder & 75 & 24 & 24 \\
+D5 & Over-strong & 25 & 0 & 0 \\
+D6 & Subtle false & 75 & 9 & 8 \\
+D7 & Buggy predicate & 25 & 25 & 25 \\
+D8 & Domain-motivated omission & 25 & 4 & 4 \\
+\bottomrule
+\end{tabular}}\par\medskip
+\subsection*{Validity limits}
+Executable definitions remain as context. Counting them as the specification changes omission judgments. The empty-list mean-absolute-deviation witness is valid under Lean Pre but raises ZeroDivisionError in Python. Post-freeze diagnostics do not alter labels. All 366 original Lean theorems use only standard logical axioms; this does not prove Python/Lean fidelity.
+
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Check & Kernel proof & Lean evaluation \\ \midrule
+gold\_check & 20 & 5 \\
+wrong\_check & 22 & 3 \\
+valid\_input\_check & 25 & 0 \\
+\bottomrule
+\end{tabular}}\par\medskip
+Tools: deterministic Python; Lean 4.22.0 and Mathlib v4.22.0; personal-codex coordinator; CPU only; no proposal model calls; zero paid calls and USD 0. Natural specifications and correct alternatives remain unbuilt.
+
+\href{https://github.com/brando90/cert-judge/blob/main/experiments/90_seeded_spec_defect_set_lean_replay_labels_start_03Dec2026/results.md}{Full bank record}. \href{https://github.com/brando90/cert-judge/commit/aa03758d}{Pre-call bank commit}. No external document was created.\par

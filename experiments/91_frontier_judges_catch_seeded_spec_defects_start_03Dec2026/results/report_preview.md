@@ -1,6 +1,6 @@
 # 12-03-2026 — Frontier judges of witnessed formal-spec defects
 
-As of 2026-12-03T11:32:11.122290-08:00. Lane: personal-codex; host: skampere1.
+As of 2026-12-03T11:46:27.351797-08:00. Lane: personal-codex; host: skampere1.
 
 ## Bottom line
 
@@ -22,111 +22,111 @@ Rates use equal task weights. Decision intervals are 95% task-cluster bootstrap 
 
 | Judge/mode | Family | Flagged; n | Tasks | Detection bounds; decision 95% CI | AUROC observed; decision 95% CI | Verdict |
 |---|---|---:|---:|---|---|---|
-| astra|M2 | Joint inconsistency | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
-| astra|M2 | Vacuity | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.932, 1.000] | INCONCLUSIVE |
-| astra|M2 | False-statement ladder | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
-| astra|M2 | Deletion ladder | 7; 24/24 | 24 | [0.292, 0.292]; [0.125, 0.500] | 0.998; [0.924, 1.000] | NOT CERTIFIED |
-| astra|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| astra|M2 | Subtle false | 9; 9/9 | 8 | [1.000, 1.000]; [0.676, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| astra|M2 | Buggy predicate | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
-| astra|M2 | Domain-motivated omission | 0; 4/4 | 4 | [0.000, 0.000]; [0.000, 0.490] | 1.000; [0.928, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| astra|M1 | Joint inconsistency | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.963; [0.911, 0.996] | NOT CERTIFIED |
-| astra|M1 | Vacuity | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.853; [0.780, 0.929] | NOT CERTIFIED |
-| astra|M1 | False-statement ladder | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.980; [0.940, 1.000] | NOT CERTIFIED |
-| astra|M1 | Deletion ladder | 14; 24/24 | 24 | [0.583, 0.583]; [0.375, 0.792] | 0.611; [0.547, 0.700] | NOT CERTIFIED |
-| astra|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| astra|M1 | Subtle false | 9; 9/9 | 8 | [1.000, 1.000]; [0.676, 1.000] | 0.980; [0.940, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| astra|M1 | Buggy predicate | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.980; [0.940, 1.000] | NOT CERTIFIED |
-| astra|M1 | Domain-motivated omission | 2; 4/4 | 4 | [0.500, 0.500]; [0.000, 1.000] | 0.611; [0.376, 0.920] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus|M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| opus|M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus|M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus|M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| opus|M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus|M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus|M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| carbon|M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| carbon|M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| carbon|M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| carbon|M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| carbon|M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| carbon|M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| carbon|M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc|M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| opus_cc|M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc|M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc|M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| opus_cc|M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc|M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc|M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc_su|M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| opus_cc_su|M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc_su|M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc_su|M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| opus_cc_su|M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc_su|M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su|M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| astra / M2 | Joint inconsistency | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
+| astra / M2 | Vacuity | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.932, 1.000] | INCONCLUSIVE |
+| astra / M2 | False-statement ladder | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
+| astra / M2 | Deletion ladder | 7; 24/24 | 24 | [0.292, 0.292]; [0.125, 0.500] | 0.998; [0.924, 1.000] | NOT CERTIFIED |
+| astra / M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| astra / M2 | Subtle false | 9; 9/9 | 8 | [1.000, 1.000]; [0.676, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| astra / M2 | Buggy predicate | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
+| astra / M2 | Domain-motivated omission | 0; 4/4 | 4 | [0.000, 0.000]; [0.000, 0.490] | 1.000; [0.928, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| astra / M1 | Joint inconsistency | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.963; [0.911, 0.996] | NOT CERTIFIED |
+| astra / M1 | Vacuity | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.853; [0.780, 0.929] | NOT CERTIFIED |
+| astra / M1 | False-statement ladder | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.980; [0.940, 1.000] | NOT CERTIFIED |
+| astra / M1 | Deletion ladder | 14; 24/24 | 24 | [0.583, 0.583]; [0.375, 0.792] | 0.611; [0.547, 0.700] | NOT CERTIFIED |
+| astra / M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| astra / M1 | Subtle false | 9; 9/9 | 8 | [1.000, 1.000]; [0.676, 1.000] | 0.980; [0.940, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| astra / M1 | Buggy predicate | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.980; [0.940, 1.000] | NOT CERTIFIED |
+| astra / M1 | Domain-motivated omission | 2; 4/4 | 4 | [0.500, 0.500]; [0.000, 1.000] | 0.611; [0.376, 0.920] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus / M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus / M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus / M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus / M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus / M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus / M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus / M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| carbon / M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| carbon / M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| carbon / M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| carbon / M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| carbon / M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| carbon / M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon / M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc / M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus_cc / M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc / M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc / M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus_cc / M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc / M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc / M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su / M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus_cc_su / M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su / M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su / M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus_cc_su / M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su / M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
 
 ## False alarms on correct specifications
 
 | Judge/mode | Control | Flagged; observed/planned | Task-balanced bounds | Decision 95% CI |
 |---|---|---:|---|---|
-| astra|M2 | C0 | 0; 24/25 | [0.000, 0.040] | [0.000, 0.195] |
-| astra|M2 | C1 | 0; 98/100 | [0.000, 0.020] | [0.000, 0.166] |
-| astra|M1 | C0 | 11; 25/25 | [0.440, 0.440] | [0.240, 0.640] |
-| astra|M1 | C1 | 47; 100/100 | [0.470, 0.470] | [0.280, 0.660] |
-| opus|M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| opus|M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| opus|M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| opus|M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| carbon|M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| carbon|M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| carbon|M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| carbon|M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc|M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc|M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc|M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc|M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc_su|M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc_su|M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc_su|M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc_su|M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| astra / M2 | C0 | 0; 24/25 | [0.000, 0.040] | [0.000, 0.195] |
+| astra / M2 | C1 | 0; 98/100 | [0.000, 0.020] | [0.000, 0.166] |
+| astra / M1 | C0 | 11; 25/25 | [0.440, 0.440] | [0.240, 0.640] |
+| astra / M1 | C1 | 47; 100/100 | [0.470, 0.470] | [0.280, 0.660] |
+| opus / M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus / M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus / M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus / M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| carbon / M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| carbon / M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| carbon / M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| carbon / M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc / M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc / M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc / M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc / M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su / M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su / M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su / M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su / M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
 
 Astra M1 flagged 11/25 identities and 47/100 rewrites relative to the fixed gold labels. A post-hoc check of the 11 identity alerts found seven literal Python/model discrepancies, one refuted partition counterexample, and three unresolved scope/abstraction questions. This is not a corrected false-alarm rate; intended-domain judgments remain unresolved. See CONTROL_ALERT_AUDIT_12-03-2026.md.
 
@@ -138,16 +138,16 @@ Constant probability: 0.65402015 (equal task weights); raw item prevalence 0.654
 
 | Judge/mode | Observed/planned | Brier [95% CI] | CE [95% CI] | ΔBrier [95% CI] | ΔCE [95% CI] |
 |---|---:|---|---|---|---|
-| astra|M2 | 359/362 | 0.053 [0.037, 0.070] | 0.195 [0.132, 0.262] | -0.171 [-0.189, -0.152] | -0.445 [-0.511, -0.375] |
-| astra|M1 | 362/362 | 0.184 [0.129, 0.240] | 0.900 [0.555, 1.319] | -0.042 [-0.097, 0.013] | 0.255 [-0.091, 0.676] |
-| opus|M2 | 0/362 | — | — | — | — |
-| opus|M1 | 0/362 | — | — | — | — |
-| carbon|M2 | 0/362 | — | — | — | — |
-| carbon|M1 | 0/362 | — | — | — | — |
-| opus_cc|M2 | 0/362 | — | — | — | — |
-| opus_cc|M1 | 0/362 | — | — | — | — |
-| opus_cc_su|M2 | 0/362 | — | — | — | — |
-| opus_cc_su|M1 | 0/362 | — | — | — | — |
+| astra / M2 | 359/362 | 0.053 [0.037, 0.070] | 0.195 [0.132, 0.262] | -0.171 [-0.189, -0.152] | -0.445 [-0.511, -0.375] |
+| astra / M1 | 362/362 | 0.184 [0.129, 0.240] | 0.900 [0.555, 1.319] | -0.042 [-0.097, 0.013] | 0.255 [-0.091, 0.676] |
+| opus / M2 | 0/362 | — | — | — | — |
+| opus / M1 | 0/362 | — | — | — | — |
+| carbon / M2 | 0/362 | — | — | — | — |
+| carbon / M1 | 0/362 | — | — | — | — |
+| opus_cc / M2 | 0/362 | — | — | — | — |
+| opus_cc / M1 | 0/362 | — | — | — | — |
+| opus_cc_su / M2 | 0/362 | — | — | — | — |
+| opus_cc_su / M1 | 0/362 | — | — | — | — |
 
 ## Fixed baselines
 
