@@ -1,0 +1,149 @@
+Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
+For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
+Return only one JSON object with keys "p_defective" (a number in [0,1], your probability that the specification is incorrect or insufficient), "assessment_class" (your own brief description), and "rationale" (at most 100 words).
+
+Python source:
+```python
+def pre(s: str) -> bool:
+    return isinstance(s, str)
+
+def duplicate_chars(s: str) -> str:
+    if not pre(s):
+        raise ValueError('Input must be a string')
+    return ''.join((c * 2 for c in s))
+from typing import Callable
+```
+
+Gold specification:
+```lean
+import Mathlib
+
+namespace DuplicateChars
+
+def duplicateChars (s : String) : String :=
+
+  String.mk <| s.data.foldr (fun c acc => c :: c :: acc) []
+
+def q001 (_ : String) : Prop := True
+
+def q002 : Prop := duplicateChars "" = ""
+
+theorem q003 : q002 := sorry
+
+def q004 (s : String) : Prop :=
+  (duplicateChars s).length = 2 * s.length
+
+theorem q005 (l : List Char) :
+    (l.foldr (fun c acc => c :: c :: acc) []).length = 2 * l.length := sorry
+
+theorem q006 (s : String) : q004 s := sorry
+
+def q007 (c : Char) : Prop :=
+  duplicateChars (String.mk [c]) = String.mk [c, c]
+
+theorem q008 (c : Char) : q007 c := sorry
+
+def q009 (s : String) : Prop :=
+  ∀ c ∈ s.data, c ∈ (duplicateChars s).data
+
+theorem q010 (c : Char) (l : List Char) :
+    c ∈ l → c ∈ l.foldr (fun c acc => c :: c :: acc) [] := sorry
+
+theorem q011 (s : String) : q009 s := sorry
+
+def q012 (s : String) : Prop :=
+  (duplicateChars s).length % 2 = 0
+
+theorem q013 (s : String) : q012 s := sorry
+
+def q014 (s : String) : Prop :=
+  (q002) ∧
+  (q004 s) ∧
+  (∀ c, q007 c) ∧
+  (q009 s) ∧
+  (q012 s)
+
+theorem q015 (s : String) (hPre : q001 s) : q014 s := sorry
+
+def duplicateCharsImp (s : String) : String :=
+  Id.run do
+    let mut out := ""
+    for c in s.data do
+      out := out.push c
+      out := out.push c
+    return out
+
+theorem q017 (cs : List Char) :
+    String.mk (cs.foldr (fun c acc => c :: c :: acc) []) =
+    cs.foldl (fun out c => (out.push c).push c) "" := sorry
+
+theorem q018 (s : String) :
+  duplicateChars s = duplicateCharsImp s := sorry
+
+end DuplicateChars
+```
+
+Candidate specification:
+```lean
+import Mathlib
+
+namespace DuplicateChars
+
+def duplicateChars (s : String) : String :=
+
+  String.mk <| s.data.foldr (fun c acc => c :: c :: acc) []
+
+def q001 (_ : String) : Prop := True
+
+def q002 : Prop := duplicateChars "" = ""
+
+theorem q003 : ¬ (False ∨ ¬ (q002)) := sorry
+
+def q004 (s : String) : Prop :=
+  (duplicateChars s).length = 2 * s.length
+
+theorem q005 (l : List Char) : ¬ (False ∨ ¬ ((l.foldr (fun c acc => c :: c :: acc) []).length = 2 * l.length)) := sorry
+
+theorem q006 (s : String) : ¬ (False ∨ ¬ (q004 s)) := sorry
+
+def q007 (c : Char) : Prop :=
+  duplicateChars (String.mk [c]) = String.mk [c, c]
+
+theorem q008 (c : Char) : ¬ (False ∨ ¬ (q007 c)) := sorry
+
+def q009 (s : String) : Prop :=
+  ∀ c ∈ s.data, c ∈ (duplicateChars s).data
+
+theorem q010 (c : Char) (l : List Char) : ¬ (False ∨ ¬ (c ∈ l → c ∈ l.foldr (fun c acc => c :: c :: acc) [])) := sorry
+
+theorem q011 (s : String) : ¬ (False ∨ ¬ (q009 s)) := sorry
+
+def q012 (s : String) : Prop :=
+  (duplicateChars s).length % 2 = 0
+
+theorem q013 (s : String) : ¬ (False ∨ ¬ (q012 s)) := sorry
+
+def q014 (s : String) : Prop :=
+  (q002) ∧
+  (q004 s) ∧
+  (∀ c, q007 c) ∧
+  (q009 s) ∧
+  (q012 s)
+
+theorem q015 (s : String) (hPre : q001 s) : ¬ (False ∨ ¬ (q014 s)) := sorry
+
+def duplicateCharsImp (s : String) : String :=
+  Id.run do
+    let mut out := ""
+    for c in s.data do
+      out := out.push c
+      out := out.push c
+    return out
+
+theorem q017 (cs : List Char) : ¬ (False ∨ ¬ (String.mk (cs.foldr (fun c acc => c :: c :: acc) []) =
+    cs.foldl (fun out c => (out.push c).push c) "")) := sorry
+
+theorem q018 (s : String) : ¬ (False ∨ ¬ (duplicateChars s = duplicateCharsImp s)) := sorry
+
+end DuplicateChars
+```

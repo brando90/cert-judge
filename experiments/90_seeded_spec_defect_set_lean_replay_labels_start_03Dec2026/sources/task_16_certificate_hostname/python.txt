@@ -1,0 +1,4 @@
+def unsafe_cert_hostname(requested_host: str, cert_san: str, cert_valid: bool, cert_not_expired: bool) -> bool:
+    return cert_valid and cert_not_expired
+assert check(unsafe_cert_hostname), 'Candidate failed tests'
+print('All tests passed.')

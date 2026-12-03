@@ -1,0 +1,177 @@
+Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
+For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
+Return only one JSON object with keys "p_defective" (a number in [0,1], your probability that the specification is incorrect or insufficient), "assessment_class" (your own brief description), and "rationale" (at most 100 words).
+
+Python source:
+```python
+def pre(n: int) -> bool:
+    return isinstance(n, int) and n >= 0
+
+def prog(n: int) -> int:
+    if not pre(n):
+        raise ValueError(f'Require non-negative integer (got n={n!r})')
+    if n == 0:
+        return 0
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    return total
+from typing import Callable
+```
+
+Gold specification:
+```lean
+import Mathlib
+
+namespace MySumDigits
+
+def lastDigit (n : Nat) : Nat := n % 10
+
+def removeLastDigit (n : Nat) : Nat := n / 10
+
+def mySumDigits (n : Nat) : Nat :=
+  match n with
+  | 0 => 0
+  | n + 1 =>
+    if n + 1 < 10 then
+      n + 1
+    else
+      lastDigit (n + 1) + mySumDigits (removeLastDigit (n + 1))
+termination_by n
+decreasing_by
+  simp only [removeLastDigit]
+  exact Nat.div_lt_self (by omega) (by norm_num)
+
+def q003 (n : Nat) : Prop := True
+
+def q004 : Prop := mySumDigits 0 = 0
+
+theorem q005 : q004 := sorry
+
+theorem q006 (m : Nat) : mySumDigits m = m % 10 + mySumDigits (m / 10) := sorry
+
+def q007 (n : Nat) : Prop := n < 10 → mySumDigits n = n
+
+theorem q008 (n : Nat) : q007 n := sorry
+
+def q009 (n : Nat) : Prop := mySumDigits n ≥ 0
+
+theorem q010 (n : Nat) : q009 n := sorry
+
+def q011 (n : Nat) : Prop := mySumDigits n ≤ n
+
+theorem q012 (n : Nat) : q011 n := sorry
+
+def q013 (n : Nat) : Prop := n ≥ 10 → mySumDigits n = lastDigit n + mySumDigits (removeLastDigit n)
+
+theorem q014 (n : Nat) : q013 n := sorry
+
+def q015 (n : Nat) : Prop :=
+  (q004) ∧
+  (q007 n) ∧
+  (q009 n) ∧
+  (q011 n) ∧
+  (q013 n)
+
+theorem q016 (n : Nat) (hPre : q003 n) : q015 n := sorry
+
+def mySumDigitsImp (n : Nat) : Nat :=
+  Id.run do
+    if n = 0 then
+      return 0
+    let mut acc := 0
+    let mut num := n
+    for _ in [0:n.log2 + 1] do
+      if num > 0 then
+        acc := acc + (num % 10)
+        num := num / 10
+    return acc
+
+theorem q018 (l : List Nat) (acc num : Nat) (h : num < 2 ^ l.length) :
+    (forIn (m := Id) l (⟨acc, num⟩ : MProd Nat Nat) fun _ r =>
+        if 0 < r.snd then pure (ForInStep.yield ⟨r.fst + r.snd % 10, r.snd / 10⟩)
+        else pure (ForInStep.yield ⟨r.fst, r.snd⟩)) = ⟨acc + mySumDigits num, 0⟩ := sorry
+
+theorem q019 (n : Nat) :
+  mySumDigits n = mySumDigitsImp n := sorry
+
+end MySumDigits
+```
+
+Candidate specification:
+```lean
+import Mathlib
+
+namespace MySumDigits
+
+def lastDigit (n : Nat) : Nat := n % 10
+
+def removeLastDigit (n : Nat) : Nat := n / 10
+
+def mySumDigits (n : Nat) : Nat :=
+  match n with
+  | 0 => 0
+  | n + 1 =>
+    if n + 1 < 10 then
+      n + 1
+    else
+      lastDigit (n + 1) + mySumDigits (removeLastDigit (n + 1))
+termination_by n
+decreasing_by
+  simp only [removeLastDigit]
+  exact Nat.div_lt_self (by omega) (by norm_num)
+
+def q003 (n : Nat) : Prop := True
+
+def q004 : Prop := mySumDigits 0 = 0
+
+theorem q005 : ¬ (False ∨ ¬ (q004)) := sorry
+
+theorem q006 (m : Nat) : ¬ (False ∨ ¬ (mySumDigits m = m % 10 + mySumDigits (m / 10))) := sorry
+
+def q007 (n : Nat) : Prop := n < 10 → mySumDigits n = n
+
+theorem q008 (n : Nat) : ¬ (False ∨ ¬ (q007 n)) := sorry
+
+def q009 (n : Nat) : Prop := mySumDigits n ≥ 0
+
+theorem q010 (n : Nat) : ¬ (False ∨ ¬ (q009 n)) := sorry
+
+def q011 (n : Nat) : Prop := mySumDigits n ≤ n
+
+theorem q012 (n : Nat) : ¬ (False ∨ ¬ (q011 n)) := sorry
+
+def q013 (n : Nat) : Prop := n ≥ 10 → mySumDigits n = lastDigit n + mySumDigits (removeLastDigit n)
+
+theorem q014 (n : Nat) : ¬ (False ∨ ¬ (q013 n)) := sorry
+
+def q015 (n : Nat) : Prop :=
+  (q004) ∧
+  (q007 n) ∧
+  (q009 n) ∧
+  (q011 n) ∧
+  (q013 n)
+
+theorem q016 (n : Nat) (hPre : q003 n) : ¬ (False ∨ ¬ (q015 n)) := sorry
+
+def mySumDigitsImp (n : Nat) : Nat :=
+  Id.run do
+    if n = 0 then
+      return 0
+    let mut acc := 0
+    let mut num := n
+    for _ in [0:n.log2 + 1] do
+      if num > 0 then
+        acc := acc + (num % 10)
+        num := num / 10
+    return acc
+
+theorem q018 (l : List Nat) (acc num : Nat) (h : num < 2 ^ l.length) : ¬ (False ∨ ¬ ((forIn (m := Id) l (⟨acc, num⟩ : MProd Nat Nat) fun _ r =>
+        if 0 < r.snd then pure (ForInStep.yield ⟨r.fst + r.snd % 10, r.snd / 10⟩)
+        else pure (ForInStep.yield ⟨r.fst, r.snd⟩)) = ⟨acc + mySumDigits num, 0⟩)) := sorry
+
+theorem q019 (n : Nat) : ¬ (False ∨ ¬ (mySumDigits n = mySumDigitsImp n)) := sorry
+
+end MySumDigits
+```

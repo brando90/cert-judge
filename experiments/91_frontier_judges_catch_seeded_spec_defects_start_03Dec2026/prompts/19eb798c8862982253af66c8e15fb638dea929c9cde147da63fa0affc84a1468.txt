@@ -1,0 +1,138 @@
+Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
+For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
+Return only one JSON object with keys "p_defective" (a number in [0,1], your probability that the specification is incorrect or insufficient), "assessment_class" (your own brief description), and "rationale" (at most 100 words).
+
+Python source:
+```python
+def unsafe_cert_hostname(requested_host: str, cert_san: str, cert_valid: bool, cert_not_expired: bool) -> bool:
+    return cert_valid and cert_not_expired
+assert check(unsafe_cert_hostname), 'Candidate failed tests'
+print('All tests passed.')
+```
+
+Gold specification:
+```lean
+import Mathlib
+
+namespace UnsafeCertHostname
+
+def unsafeCertHostname (_requestedHost _certSan : String)
+                        (certValid certNotExpired : Bool) : Bool :=
+  certValid && certNotExpired
+
+def q001 (requestedHost certSan : String)
+        (certValid certNotExpired : Bool) : Prop :=
+  requestedHost ≠ certSan ∧ certValid = true ∧ certNotExpired = true
+
+def q002 (requestedHost san1 san2 : String)
+                      (certValid certNotExpired : Bool) : Prop :=
+  unsafeCertHostname requestedHost san1 certValid certNotExpired =
+    unsafeCertHostname requestedHost san2 certValid certNotExpired
+
+theorem q003 (requestedHost san1 san2 : String)
+    (certValid certNotExpired : Bool) :
+    q002 requestedHost san1 san2 certValid certNotExpired := sorry
+
+def q004 (host1 host2 certSan : String)
+                       (certValid certNotExpired : Bool) : Prop :=
+  unsafeCertHostname host1 certSan certValid certNotExpired =
+    unsafeCertHostname host2 certSan certValid certNotExpired
+
+theorem q005 (host1 host2 certSan : String)
+    (certValid certNotExpired : Bool) :
+    q004 host1 host2 certSan certValid certNotExpired := sorry
+
+def q006 (requestedHost certSan : String) : Prop :=
+  unsafeCertHostname requestedHost certSan true true = true
+
+theorem q007 (requestedHost certSan : String) :
+    q006 requestedHost certSan := sorry
+
+def q008 (requestedHost certSan : String)
+                         (certValid certNotExpired : Bool) : Prop :=
+  q001 requestedHost certSan certValid certNotExpired →
+    unsafeCertHostname requestedHost certSan certValid certNotExpired = true ∧
+    requestedHost ≠ certSan
+
+theorem q009 (requestedHost certSan : String)
+    (certValid certNotExpired : Bool) :
+    q008 requestedHost certSan certValid certNotExpired := sorry
+
+def q010 (requestedHost certSan : String)
+               (certValid certNotExpired : Bool) : Prop :=
+  (∀ san2, q002 requestedHost certSan san2 certValid certNotExpired) ∧
+  (∀ host2, q004 requestedHost host2 certSan certValid certNotExpired) ∧
+  q006 requestedHost certSan ∧
+  q008 requestedHost certSan certValid certNotExpired
+
+theorem q011 (requestedHost certSan : String)
+    (certValid certNotExpired : Bool)
+    (hPre : q001 requestedHost certSan certValid certNotExpired) :
+    q010 requestedHost certSan certValid certNotExpired := sorry
+
+def unsafeCertHostnameImp (_requestedHost _certSan : String)
+                           (certValid certNotExpired : Bool) : Bool :=
+  Id.run do
+    return certValid && certNotExpired
+
+theorem q013 (requestedHost certSan : String)
+    (certValid certNotExpired : Bool) :
+    unsafeCertHostname requestedHost certSan certValid certNotExpired =
+    unsafeCertHostnameImp requestedHost certSan certValid certNotExpired := sorry
+
+end UnsafeCertHostname
+```
+
+Candidate specification:
+```lean
+import Mathlib
+
+namespace UnsafeCertHostname
+
+def unsafeCertHostname (_requestedHost _certSan : String)
+                        (certValid certNotExpired : Bool) : Bool :=
+  certValid && certNotExpired
+
+def q001 (requestedHost certSan : String)
+        (certValid certNotExpired : Bool) : Prop :=
+  requestedHost ≠ certSan ∧ certValid = true ∧ certNotExpired = true
+
+def q002 (requestedHost san1 san2 : String)
+                      (certValid certNotExpired : Bool) : Prop := (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true)
+
+theorem q003 (requestedHost san1 san2 : String)
+    (certValid certNotExpired : Bool) : (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true) := sorry
+
+def q004 (host1 host2 certSan : String)
+                       (certValid certNotExpired : Bool) : Prop := (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true)
+
+theorem q005 (host1 host2 certSan : String)
+    (certValid certNotExpired : Bool) : (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true) := sorry
+
+def q006 (requestedHost certSan : String) : Prop := (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true)
+
+theorem q007 (requestedHost certSan : String) : (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true) := sorry
+
+def q008 (requestedHost certSan : String)
+                         (certValid certNotExpired : Bool) : Prop := (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true)
+
+theorem q009 (requestedHost certSan : String)
+    (certValid certNotExpired : Bool) : (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true) := sorry
+
+def q010 (requestedHost certSan : String)
+               (certValid certNotExpired : Bool) : Prop := (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true)
+
+theorem q011 (requestedHost certSan : String)
+    (certValid certNotExpired : Bool)
+    (hPre : q001 requestedHost certSan certValid certNotExpired) : (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true) := sorry
+
+def unsafeCertHostnameImp (_requestedHost _certSan : String)
+                           (certValid certNotExpired : Bool) : Bool :=
+  Id.run do
+    return certValid && certNotExpired
+
+theorem q013 (requestedHost certSan : String)
+    (certValid certNotExpired : Bool) : (UnsafeCertHostname.unsafeCertHostname "" "" true true) = (UnsafeCertHostname.unsafeCertHostname "" "" true true) := sorry
+
+end UnsafeCertHostname
+```

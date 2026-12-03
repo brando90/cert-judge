@@ -1,0 +1,59 @@
+import Mathlib
+
+namespace UnsafeAppEntitlements
+
+def unsafeAppEntitlements (appId : Nat) (resource : String)
+    (_grantedEntitlements : List String) : Bool :=
+  true
+
+def Pre (resource : String) (grantedEntitlements : List String) : Prop :=
+  resource ∉ grantedEntitlements
+
+def unconditional_access_prop (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  unsafeAppEntitlements appId resource grantedEntitlements = true
+
+theorem unconditional_access_thm (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) :
+    unconditional_access_prop appId resource grantedEntitlements := sorry
+
+def entitlement_irrelevant_prop (appId : Nat) (resource : String)
+    (ents1 ents2 : List String) : Prop :=
+  unsafeAppEntitlements appId resource ents1 =
+  unsafeAppEntitlements appId resource ents2
+
+theorem entitlement_irrelevant_thm (appId : Nat) (resource : String)
+    (ents1 ents2 : List String) :
+    entitlement_irrelevant_prop appId resource ents1 ents2 := sorry
+
+def unauthorized_access_prop (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  Pre resource grantedEntitlements →
+    unsafeAppEntitlements appId resource grantedEntitlements = true
+
+theorem unauthorized_access_thm (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) :
+    unauthorized_access_prop appId resource grantedEntitlements := sorry
+
+def Post_prop (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  unconditional_access_prop appId resource grantedEntitlements ∧
+  entitlement_irrelevant_prop appId resource [] grantedEntitlements ∧
+  unauthorized_access_prop appId resource grantedEntitlements
+
+theorem main_correctness_thm (appId : Nat) (resource : String)
+    (grantedEntitlements : List String)
+    (_hPre : Pre resource grantedEntitlements) :
+    Post_prop appId resource grantedEntitlements := sorry
+
+def unsafeAppEntitlementsImp (appId : Nat) (resource : String)
+    (_grantedEntitlements : List String) : Bool :=
+  Id.run do
+    return true
+
+theorem unsafeAppEntitlements_equivalence_thm (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) :
+    unsafeAppEntitlements appId resource grantedEntitlements =
+    unsafeAppEntitlementsImp appId resource grantedEntitlements := sorry
+
+end UnsafeAppEntitlements

@@ -1,0 +1,94 @@
+Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
+For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
+Return only one JSON object with keys "p_defective" (a number in [0,1], your probability that the specification is incorrect or insufficient), "assessment_class" (your own brief description), and "rationale" (at most 100 words).
+
+Python source:
+```python
+from typing import List
+
+def mean_absolute_deviation(numbers: List[float]) -> float:
+    mean = sum(numbers) / len(numbers)
+    return sum((abs(x - mean) for x in numbers)) / len(numbers)
+METADATA = {'author': 'jt', 'dataset': 'test'}
+```
+
+Candidate specification:
+```lean
+import Mathlib
+
+namespace MeanAbsoluteDeviation
+
+open List
+
+namespace FloatLayer
+
+def meanAbsoluteDeviation (numbers : List Float) : Float :=
+  let n := numbers.length
+  if n == 0 then
+    0.0
+  else
+    let meanVal := (numbers.foldl (· + ·) 0.0) / n.toFloat
+    let sumDev := numbers.foldl (fun acc x => acc + Float.abs (x - meanVal)) 0.0
+    sumDev / n.toFloat
+
+def meanAbsoluteDeviationImp (numbers : List Float) : Float :=
+  Id.run do
+    let n := numbers.length
+    if n == 0 then
+      return 0.0
+    else
+      let meanVal := (numbers.foldl (init := 0.0) (· + ·)) / n.toFloat
+      let mut devAcc := 0.0
+      for x in numbers do
+        devAcc := devAcc + Float.abs (x - meanVal)
+      return devAcc / n.toFloat
+
+theorem q002 (numbers : List Float) :
+  meanAbsoluteDeviation numbers = meanAbsoluteDeviationImp numbers := sorry
+
+end FloatLayer
+
+namespace RealLayer
+
+noncomputable def mean_real (xs : List ℝ) : ℝ :=
+  let n := xs.length
+  if n = 0 then 0
+  else (xs.foldl (· + ·) 0) / n
+
+noncomputable def meanAbsoluteDeviation_real (numbers : List ℝ) : ℝ :=
+  let n := numbers.length
+  if n = 0 then 0
+  else
+    let μ := mean_real numbers
+    let sumDev := numbers.foldl (fun acc x => acc + |x - μ|) 0
+    sumDev / n
+
+def q005 (_ : List ℝ) : Prop := True
+
+def q006 : Prop := meanAbsoluteDeviation_real [] = 0
+
+theorem q007 : q006 := sorry
+
+def q008 (numbers : List ℝ) : Prop :=
+  meanAbsoluteDeviation_real numbers ≥ 0
+
+theorem q009 (numbers : List ℝ) (μ : ℝ) :
+    numbers.foldl (fun acc x => acc + |x - μ|) 0 ≥ 0 := sorry
+
+theorem q010 (numbers : List ℝ) : q008 numbers := sorry
+
+def q011 (x : ℝ) : Prop := meanAbsoluteDeviation_real [x] = 0
+
+theorem q012 (x : ℝ) : q011 x := sorry
+
+def q013 (numbers : List ℝ) : Prop :=
+  (q006) ∧
+  (q008 numbers) ∧
+  (∀ x, q011 x)
+
+theorem q014 (numbers : List ℝ) (_ : q005 numbers) : q013 numbers := sorry
+
+end RealLayer
+
+end MeanAbsoluteDeviation
+```

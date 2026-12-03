@@ -1,0 +1,27 @@
+from typing import Callable, Any, List
+import numbers
+
+def pre(data: Any) -> bool:
+    if not isinstance(data, (list, tuple)):
+        return False
+    if not data:
+        return False
+    return all((isinstance(x, numbers.Number) for x in data))
+
+class StatisticsError(ValueError):
+    pass
+
+def median_low(data: List[numbers.Number]) -> numbers.Number:
+    data = sorted(data)
+    n = len(data)
+    if n == 0:
+        raise StatisticsError('no median for empty data')
+    if n % 2 == 1:
+        return data[n // 2]
+    else:
+        return data[n // 2 - 1]
+
+def benchmark_median_low(data: List[numbers.Number]) -> numbers.Number:
+    if not pre(data):
+        raise StatisticsError('benchmark_median_low requires a non-empty list/tuple of numbers')
+    return median_low(data)

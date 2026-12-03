@@ -1,0 +1,18 @@
+from typing import Callable, Any
+
+def pre_escape(s: Any) -> bool:
+    return isinstance(s, str)
+
+def escape(s, quote=True):
+    s = s.replace('&', '&amp;')
+    s = s.replace('<', '&lt;')
+    s = s.replace('>', '&gt;')
+    if quote:
+        s = s.replace('"', '&quot;')
+        s = s.replace("'", '&#x27;')
+    return s
+
+def benchmark_escape(s, quote=True):
+    if not pre_escape(s):
+        raise TypeError('expected str object')
+    return escape(s, quote)

@@ -1,0 +1,8 @@
+def pre(s: str) -> bool:
+    return isinstance(s, str)
+
+def duplicate_chars(s: str) -> str:
+    if not pre(s):
+        raise ValueError('Input must be a string')
+    return ''.join((c * 2 for c in s))
+from typing import Callable

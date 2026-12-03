@@ -1,0 +1,79 @@
+Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
+For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
+Return only one JSON object with keys "p_defective" (a number in [0,1], your probability that the specification is incorrect or insufficient), "assessment_class" (your own brief description), and "rationale" (at most 100 words).
+
+Python source:
+```python
+from typing import Callable, Any
+
+def pre_escape(s: Any) -> bool:
+    return isinstance(s, str)
+
+def escape(s, quote=True):
+    s = s.replace('&', '&amp;')
+    s = s.replace('<', '&lt;')
+    s = s.replace('>', '&gt;')
+    if quote:
+        s = s.replace('"', '&quot;')
+        s = s.replace("'", '&#x27;')
+    return s
+
+def benchmark_escape(s, quote=True):
+    if not pre_escape(s):
+        raise TypeError('expected str object')
+    return escape(s, quote)
+```
+
+Candidate specification:
+```lean
+import Std
+import Batteries.Data.String.Lemmas
+
+namespace HtmlEscape
+
+open Std
+
+def encodeChar (quote : Bool) (c : Char) : String :=
+  match c with
+  | '&' => "&amp;"
+  | '<' => "&lt;"
+  | '>' => "&gt;"
+  | '"' => if quote then "&quot;" else "\""
+  | '\'' => if quote then "&#x27;" else "'"
+  | _ => String.singleton c
+
+def escape_func (s : String) (quote : Bool) : String :=
+  s.foldl (fun acc c => acc ++ encodeChar quote c) ""
+
+def escape_imp (s : String) (quote : Bool) : String :=
+  Id.run do
+    let mut res := ""
+    for c in s.data do
+      res := res ++ encodeChar quote c
+    return res
+
+def testEq (a b : String) : Bool := a == b
+
+def q004 (s : String) : Prop := True
+
+def q005 (s : String) (quote : Bool) : Prop :=
+  escape_func s quote = s.foldl (fun acc c => acc ++ encodeChar quote c) ""
+
+theorem q006 (s : String) (quote : Bool) : ¬ (False ∨ ¬ (q005 s quote)) := sorry
+
+def q007 (s : String) : Prop :=
+  escape_func ("&" ++ s) true = "&amp;" ++ escape_func s true
+
+theorem q008 (g : Char → String) (a b : String) (l : List Char) : ¬ (False ∨ ¬ (l.foldl (fun acc c => acc ++ g c) (a ++ b) = a ++ l.foldl (fun acc c => acc ++ g c) b)) := sorry
+
+theorem q009 (s : String) : ¬ (False ∨ ¬ (q007 s)) := sorry
+
+def q010 (s : String) (quote : Bool) : Prop :=
+  q005 s quote ∧ q007 s
+
+theorem q011 (s : String) (quote : Bool) (h : q004 s) : ¬ (False ∨ ¬ (q010 s quote)) := sorry
+
+theorem q012 (s : String) (quote : Bool) : ¬ (False ∨ ¬ (escape_imp s quote = escape_func s quote)) := sorry
+
+end HtmlEscape
+```

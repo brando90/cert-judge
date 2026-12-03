@@ -1,0 +1,79 @@
+Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
+For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
+Return only one JSON object with keys "p_defective" (a number in [0,1], your probability that the specification is incorrect or insufficient), "assessment_class" (your own brief description), and "rationale" (at most 100 words).
+
+Python source:
+```python
+from typing import Callable, Any
+
+def pre_quote(s: Any) -> bool:
+    return isinstance(s, str)
+
+def quote(s):
+    if not s:
+        return "''"
+    if not isinstance(s, str):
+        raise TypeError('expected string object')
+    safe_chars = set('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_@%+=:,./-')
+    if all((c in safe_chars for c in s)):
+        return s
+    return "'" + s.replace("'", '\'"\'"\'') + "'"
+
+def benchmark_quote(s):
+    if not pre_quote(s):
+        if not isinstance(s, str):
+            raise TypeError('expected string object')
+    return quote(s)
+```
+
+Candidate specification:
+```lean
+import Std
+import Batteries.Data.String.Lemmas
+
+namespace ShlexQuote
+
+open Std
+
+def isSafeChar (c : Char) : Bool :=
+  c.isAlphanum ||
+  c == '_' || c == '@' || c == '%' || c == '+' ||
+  c == '=' || c == ':' || c == ',' || c == '.' || c == '/' || c == '-'
+
+def isSafeString (s : String) : Bool :=
+  s.all isSafeChar
+
+def quote_func (s : String) : String :=
+  if s.isEmpty then
+    "''"
+  else if isSafeString s then
+    s
+  else
+    "'" ++ s.replace "'" "'\"'\"'" ++ "'"
+
+def quote_imp (s : String) : String :=
+  Id.run do
+    if s.isEmpty then
+      return "''"
+
+    if isSafeString s then
+      return s
+
+    let mut res := "'"
+
+    for c in s.data do
+      if c == '\'' then
+
+        res := res ++ "'\"'\"'"
+      else
+        res := res.push c
+
+    return res ++ "'"
+
+def testEq (a b : String) : Bool := a == b
+
+private def escChar (c : Char) : List Char :=
+  if c = '\'' then ['\'', '"', '\'', '"', '\''] else [c]
+
+end ShlexQuote
+```

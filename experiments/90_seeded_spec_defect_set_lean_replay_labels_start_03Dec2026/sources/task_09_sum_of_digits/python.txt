@@ -1,0 +1,14 @@
+def pre(n: int) -> bool:
+    return isinstance(n, int) and n >= 0
+
+def prog(n: int) -> int:
+    if not pre(n):
+        raise ValueError(f'Require non-negative integer (got n={n!r})')
+    if n == 0:
+        return 0
+    total = 0
+    while n > 0:
+        total += n % 10
+        n //= 10
+    return total
+from typing import Callable

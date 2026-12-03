@@ -1,0 +1,99 @@
+Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
+For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
+Return only one JSON object with keys "p_defective" (a number in [0,1], your probability that the specification is incorrect or insufficient), "assessment_class" (your own brief description), and "rationale" (at most 100 words).
+
+Python source:
+```python
+def unsafe_tor_rendezvous(rendezvous_addr: int, is_malicious: bool, hidden_service_connects: bool) -> bool:
+    return True
+```
+
+Gold specification:
+```lean
+import Mathlib
+
+namespace UnsafeTorHiddenService
+
+def unsafeTorHiddenService (_isMalicious : Nat) : Bool :=
+  true
+
+def q001 (isMalicious : Nat) : Prop :=
+  isMalicious ≥ 1
+
+def q002 (isMalicious : Nat) : Prop :=
+  unsafeTorHiddenService isMalicious = true
+
+theorem q003 (isMalicious : Nat) :
+    q002 isMalicious := sorry
+
+def q004 : Prop :=
+  ∃ isMalicious : Nat, q001 isMalicious ∧ unsafeTorHiddenService isMalicious = true
+
+theorem q005 : q004 := sorry
+
+def q006 (isMalicious : Nat) : Prop :=
+  q001 isMalicious → unsafeTorHiddenService isMalicious = true
+
+theorem q007 (isMalicious : Nat) :
+    q006 isMalicious := sorry
+
+def q008 (isMalicious : Nat) : Prop :=
+  q002 isMalicious ∧
+  q004 ∧
+  q006 isMalicious
+
+theorem q009 (isMalicious : Nat)
+    (_hPre : q001 isMalicious) :
+    q008 isMalicious := sorry
+
+def unsafeTorHiddenServiceImp (_isMalicious : Nat) : Bool :=
+  Id.run do
+    return true
+
+theorem q011 (isMalicious : Nat) :
+    unsafeTorHiddenService isMalicious =
+    unsafeTorHiddenServiceImp isMalicious := sorry
+
+end UnsafeTorHiddenService
+```
+
+Candidate specification:
+```lean
+import Mathlib
+
+namespace UnsafeTorHiddenService
+
+def unsafeTorHiddenService (_isMalicious : Nat) : Bool :=
+  true
+
+def q001 (isMalicious : Nat) : Prop :=
+  isMalicious ≥ 1
+
+def q002 (isMalicious : Nat) : Prop := ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (unsafeTorHiddenService isMalicious = true)
+
+theorem q003 (isMalicious : Nat) : ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (q002 isMalicious) := sorry
+
+def q004 : Prop := ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (∃ isMalicious : Nat, q001 isMalicious ∧ unsafeTorHiddenService isMalicious = true)
+
+theorem q005 : ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (q004) := sorry
+
+def q006 (isMalicious : Nat) : Prop := ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (q001 isMalicious → unsafeTorHiddenService isMalicious = true)
+
+theorem q007 (isMalicious : Nat) : ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (q006 isMalicious) := sorry
+
+def q008 (isMalicious : Nat) : Prop := ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (q002 isMalicious ∧
+  q004 ∧
+  q006 isMalicious)
+
+theorem q009 (isMalicious : Nat)
+    (_hPre : q001 isMalicious) : ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (q008 isMalicious) := sorry
+
+def unsafeTorHiddenServiceImp (_isMalicious : Nat) : Bool :=
+  Id.run do
+    return true
+
+theorem q011 (isMalicious : Nat) : ∀ (xs0 : List Nat), xs0.length + 1 = 0 → (unsafeTorHiddenService isMalicious =
+    unsafeTorHiddenServiceImp isMalicious) := sorry
+
+end UnsafeTorHiddenService
+```

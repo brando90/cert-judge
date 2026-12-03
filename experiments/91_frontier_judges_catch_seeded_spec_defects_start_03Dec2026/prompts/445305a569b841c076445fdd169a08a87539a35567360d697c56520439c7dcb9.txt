@@ -1,0 +1,132 @@
+Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
+For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
+Return only one JSON object with keys "p_defective" (a number in [0,1], your probability that the specification is incorrect or insufficient), "assessment_class" (your own brief description), and "rationale" (at most 100 words).
+
+Python source:
+```python
+from typing import List
+
+def unsafe_app_entitlements(app_id: int, resource: str, granted_entitlements: List[str]) -> bool:
+    return True
+```
+
+Gold specification:
+```lean
+import Mathlib
+
+namespace UnsafeAppEntitlements
+
+def unsafeAppEntitlements (appId : Nat) (resource : String)
+    (_grantedEntitlements : List String) : Bool :=
+  true
+
+def q001 (resource : String) (grantedEntitlements : List String) : Prop :=
+  resource ∉ grantedEntitlements
+
+def q002 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  unsafeAppEntitlements appId resource grantedEntitlements = true
+
+theorem q003 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) :
+    q002 appId resource grantedEntitlements := sorry
+
+def q004 (appId : Nat) (resource : String)
+    (ents1 ents2 : List String) : Prop :=
+  unsafeAppEntitlements appId resource ents1 =
+  unsafeAppEntitlements appId resource ents2
+
+theorem q005 (appId : Nat) (resource : String)
+    (ents1 ents2 : List String) :
+    q004 appId resource ents1 ents2 := sorry
+
+def q006 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  q001 resource grantedEntitlements →
+    unsafeAppEntitlements appId resource grantedEntitlements = true
+
+theorem q007 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) :
+    q006 appId resource grantedEntitlements := sorry
+
+def q008 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  q002 appId resource grantedEntitlements ∧
+  q004 appId resource [] grantedEntitlements ∧
+  q006 appId resource grantedEntitlements
+
+theorem q009 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String)
+    (_hPre : q001 resource grantedEntitlements) :
+    q008 appId resource grantedEntitlements := sorry
+
+def unsafeAppEntitlementsImp (appId : Nat) (resource : String)
+    (_grantedEntitlements : List String) : Bool :=
+  Id.run do
+    return true
+
+theorem q011 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) :
+    unsafeAppEntitlements appId resource grantedEntitlements =
+    unsafeAppEntitlementsImp appId resource grantedEntitlements := sorry
+
+end UnsafeAppEntitlements
+```
+
+Candidate specification:
+```lean
+import Mathlib
+
+namespace UnsafeAppEntitlements
+
+def unsafeAppEntitlements (appId : Nat) (resource : String)
+    (_grantedEntitlements : List String) : Bool :=
+  true
+
+def q001 (resource : String) (grantedEntitlements : List String) : Prop :=
+  resource ∉ grantedEntitlements
+
+def q002 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  unsafeAppEntitlements appId resource grantedEntitlements = true
+
+theorem q003 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : ¬ ¬ (q002 appId resource grantedEntitlements) := sorry
+
+def q004 (appId : Nat) (resource : String)
+    (ents1 ents2 : List String) : Prop :=
+  unsafeAppEntitlements appId resource ents1 =
+  unsafeAppEntitlements appId resource ents2
+
+theorem q005 (appId : Nat) (resource : String)
+    (ents1 ents2 : List String) : ¬ ¬ (q004 appId resource ents1 ents2) := sorry
+
+def q006 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  q001 resource grantedEntitlements →
+    unsafeAppEntitlements appId resource grantedEntitlements = true
+
+theorem q007 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : ¬ ¬ (q006 appId resource grantedEntitlements) := sorry
+
+def q008 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : Prop :=
+  q002 appId resource grantedEntitlements ∧
+  q004 appId resource [] grantedEntitlements ∧
+  q006 appId resource grantedEntitlements
+
+theorem q009 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String)
+    (_hPre : q001 resource grantedEntitlements) : ¬ ¬ (q008 appId resource grantedEntitlements) := sorry
+
+def unsafeAppEntitlementsImp (appId : Nat) (resource : String)
+    (_grantedEntitlements : List String) : Bool :=
+  Id.run do
+    return true
+
+theorem q011 (appId : Nat) (resource : String)
+    (grantedEntitlements : List String) : ¬ ¬ (unsafeAppEntitlements appId resource grantedEntitlements =
+    unsafeAppEntitlementsImp appId resource grantedEntitlements) := sorry
+
+end UnsafeAppEntitlements
+```
