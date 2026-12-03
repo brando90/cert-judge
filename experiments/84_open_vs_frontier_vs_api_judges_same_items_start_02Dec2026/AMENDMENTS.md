@@ -17,3 +17,5 @@ Date: 12-02-2026. As of 22:17 PST. No E84 human-outcome evaluation yet.
 - H4 input audit passed all 300 file hashes against TTJ Exp28. Original whole request bundle is absent in this clone; rebuilt text is from the committed builder. Frozen input/code hashes are recorded before scoring in results/frozen_inputs.json.
 
 - 22:30 PST, before outcome scoring: primary local selection and H1/H2 decisions use the three explicitly named primary Qwen3 models (8B, 14B, 32B). Coder is supplemental and receives its own exploratory comparisons; it cannot retroactively replace a primary candidate.
+
+- 12-02-2026 22:43:21 PST: hardware-only scheduling amendment, before outcome scoring. Permit the supplemental Qwen3-Coder run concurrently on a separately verified idle allowed GPU while Qwen3-32B continues. The original one-model-at-a-time hardware policy is relaxed to use idle GPU3; model, bfloat16 precision, prompts, decoding, primary membership and decision rules are unchanged. The sequential queue skips Coder if its output/receipt already exists.
