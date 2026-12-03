@@ -152,10 +152,14 @@ def bridge_picks(names_ok: set[str]) -> dict:
 
 
 def main() -> None:
+    global RES
     ap = argparse.ArgumentParser()
+    ap.add_argument("--results-dir", type=Path, default=RES)
     ap.add_argument("--workers", type=int, default=min(24, os.cpu_count() or 4))
     ap.add_argument("--limit", type=int, default=0, help="smoke test: first N candidates only")
     args = ap.parse_args()
+    RES = args.results_dir
+    RES.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     _init()
     d = G["d"]
