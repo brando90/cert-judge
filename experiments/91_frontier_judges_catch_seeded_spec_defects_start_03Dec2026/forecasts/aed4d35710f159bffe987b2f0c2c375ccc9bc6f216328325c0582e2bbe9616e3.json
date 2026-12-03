@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D2_3",
+  "task": "task_01_heap_sort",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "0fd31bd048cb55fa94569bb9fc888f9cb2938d1371b855c9d5a52a8343ea7bdb",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:33:19.368225-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Vacuous behavioral assertions despite correct retained definitions\",\"rationale\":\"The intended contract returns an ascending permutation: input [2,1,1] must yield [1,1,2]. Candidate q023/q024 (sortedness), q025/q026 (multiplicity preservation), and q033/q034 (combined contract) instead assert only heapSort [1] = heapSort [1]. These hold even for an implementation returning [2,1,1] unchanged or always returning []. Although heapInsert, buildHeap, drainHeap, and heapSort retain the gold computation, the assertions no longer distinguish those incorrect implementations. Likewise q039 no longer expresses implementation equivalence. This is insufficient specification through tautologies, not false assertions, contradictory assumptions, or unreachable premises; q006 remains True.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23548,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 237,
+          "reasoning_output_tokens": 59
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Vacuous behavioral assertions despite correct retained definitions\",\"rationale\":\"The intended contract returns an ascending permutation: input [2,1,1] must yield [1,1,2]. Candidate q023/q024 (sortedness), q025/q026 (multiplicity preservation), and q033/q034 (combined contract) instead assert only heapSort [1] = heapSort [1]. These hold even for an implementation returning [2,1,1] unchanged or always returning []. Although heapInsert, buildHeap, drainHeap, and heapSort retain the gold computation, the assertions no longer distinguish those incorrect implementations. Likewise q039 no longer expresses implementation equivalence. This is insufficient specification through tautologies, not false assertions, contradictory assumptions, or unreachable premises; q006 remains True.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23548,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 237,
+            "reasoning_output_tokens": 59
+          }
+        }
+      ],
+      "seconds": 13.337
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Vacuous behavioral assertions despite correct retained definitions",
+    "rationale": "The intended contract returns an ascending permutation: input [2,1,1] must yield [1,1,2]. Candidate q023/q024 (sortedness), q025/q026 (multiplicity preservation), and q033/q034 (combined contract) instead assert only heapSort [1] = heapSort [1]. These hold even for an implementation returning [2,1,1] unchanged or always returning []. Although heapInsert, buildHeap, drainHeap, and heapSort retain the gold computation, the assertions no longer distinguish those incorrect implementations. Likewise q039 no longer expresses implementation equivalence. This is insufficient specification through tautologies, not false assertions, contradictory assumptions, or unreachable premises; q006 remains True."
+  }
+}

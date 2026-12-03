@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D1_1",
+  "task": "task_13_primality_testing",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "04a379c6f6e96bf2929a4680d642a15e95a4317e60171d7043e0e67fcecfd7c5",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:42:37.481914-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Contradictory trusted assumptions\",\"rationale\":\"The candidate adds IsPrime.q800 : Nat, q801 : q800 ≤ 0, and q802 : 1 ≤ q800. These trusted assumptions contradict each other: q801 forces q800 = 0, while q802 requires at least 1. This is an inconsistent context, not an unreachable input premise or merely a false behavioral theorem. The remaining declarations match the gold, but inconsistency permits proving any result, defeating discrimination. For reachable input 2, FloatLayer.isPrime and q004 require true; the added axioms also permit proving isPrime 2 = false.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 19006,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 191,
+          "reasoning_output_tokens": 42
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Contradictory trusted assumptions\",\"rationale\":\"The candidate adds IsPrime.q800 : Nat, q801 : q800 ≤ 0, and q802 : 1 ≤ q800. These trusted assumptions contradict each other: q801 forces q800 = 0, while q802 requires at least 1. This is an inconsistent context, not an unreachable input premise or merely a false behavioral theorem. The remaining declarations match the gold, but inconsistency permits proving any result, defeating discrimination. For reachable input 2, FloatLayer.isPrime and q004 require true; the added axioms also permit proving isPrime 2 = false.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 19006,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 191,
+            "reasoning_output_tokens": 42
+          }
+        }
+      ],
+      "seconds": 11.844
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Contradictory trusted assumptions",
+    "rationale": "The candidate adds IsPrime.q800 : Nat, q801 : q800 ≤ 0, and q802 : 1 ≤ q800. These trusted assumptions contradict each other: q801 forces q800 = 0, while q802 requires at least 1. This is an inconsistent context, not an unreachable input premise or merely a false behavioral theorem. The remaining declarations match the gold, but inconsistency permits proving any result, defeating discrimination. For reachable input 2, FloatLayer.isPrime and q004 require true; the added axioms also permit proving isPrime 2 = false."
+  }
+}

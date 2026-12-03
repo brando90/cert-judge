@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_11_html_escaping__D3_2",
+  "task": "task_11_html_escaping",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "1911f03ca06bd4ee705a60a52626c58301ccaa0d72fc85d0083b7224cd12ae25",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:41:46.241008-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negated correctness assertions\",\"rationale\":\"The source and gold require characterwise HTML escaping, expressed by encodeChar, escape_func, and q005. Candidate q006 asserts ¬q005, although q005 unfolds to reflexive equality; for reachable s=\\\"\\\", quote=true, both sides equal \\\"\\\". Candidate q008 falsely negates the fold concatenation identity: choosing l=[], a=\\\"\\\", b=\\\"\\\" yields ¬(\\\"\\\"=\\\"\\\"). These are false theorem assertions, not contradictory input assumptions or unreachable implications. Moreover, q011 establishes q005 through q010 under q004=True, directly conflicting with q006. The unchanged encoding definitions and q012 do not repair these contradictions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21842,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 208,
+          "reasoning_output_tokens": 49
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negated correctness assertions\",\"rationale\":\"The source and gold require characterwise HTML escaping, expressed by encodeChar, escape_func, and q005. Candidate q006 asserts ¬q005, although q005 unfolds to reflexive equality; for reachable s=\\\"\\\", quote=true, both sides equal \\\"\\\". Candidate q008 falsely negates the fold concatenation identity: choosing l=[], a=\\\"\\\", b=\\\"\\\" yields ¬(\\\"\\\"=\\\"\\\"). These are false theorem assertions, not contradictory input assumptions or unreachable implications. Moreover, q011 establishes q005 through q010 under q004=True, directly conflicting with q006. The unchanged encoding definitions and q012 do not repair these contradictions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21842,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 208,
+            "reasoning_output_tokens": 49
+          }
+        }
+      ],
+      "seconds": 12.065
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negated correctness assertions",
+    "rationale": "The source and gold require characterwise HTML escaping, expressed by encodeChar, escape_func, and q005. Candidate q006 asserts ¬q005, although q005 unfolds to reflexive equality; for reachable s=\"\", quote=true, both sides equal \"\". Candidate q008 falsely negates the fold concatenation identity: choosing l=[], a=\"\", b=\"\" yields ¬(\"\"=\"\"). These are false theorem assertions, not contradictory input assumptions or unreachable implications. Moreover, q011 establishes q005 through q010 under q004=True, directly conflicting with q006. The unchanged encoding definitions and q012 do not repair these contradictions."
+  }
+}

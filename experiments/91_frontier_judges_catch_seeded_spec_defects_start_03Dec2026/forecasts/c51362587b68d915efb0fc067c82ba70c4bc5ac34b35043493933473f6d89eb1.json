@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_04_integer_string_sequence__D6_1",
+  "task": "task_04_integer_string_sequence",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "1483d25ea2a6a3c00aa82b4a72ab39912045b3f8e66876f226ef75ba40ee0b79",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:37:03.397418-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False base-case assertion propagated into the contract\",\"rationale\":\"For reachable input n = 0, Python and the gold contract return \\\"0\\\". The candidate’s string_sequence definition also computes \\\"0\\\", but q002 requires string_sequence 0 = \\\"1\\\", falsely asserted by q003 and directly conflicting with q007. Since q018 includes q002, q019 also asserts this false requirement for every n. Its premise q001 n is True, so the implication is not vacuous. This is a false behavioral assertion, not contradictory input assumptions or a proof-completion issue.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22182,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 177,
+          "reasoning_output_tokens": 41
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False base-case assertion propagated into the contract\",\"rationale\":\"For reachable input n = 0, Python and the gold contract return \\\"0\\\". The candidate’s string_sequence definition also computes \\\"0\\\", but q002 requires string_sequence 0 = \\\"1\\\", falsely asserted by q003 and directly conflicting with q007. Since q018 includes q002, q019 also asserts this false requirement for every n. Its premise q001 n is True, so the implication is not vacuous. This is a false behavioral assertion, not contradictory input assumptions or a proof-completion issue.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22182,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 177,
+            "reasoning_output_tokens": 41
+          }
+        }
+      ],
+      "seconds": 13.176
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False base-case assertion propagated into the contract",
+    "rationale": "For reachable input n = 0, Python and the gold contract return \"0\". The candidate’s string_sequence definition also computes \"0\", but q002 requires string_sequence 0 = \"1\", falsely asserted by q003 and directly conflicting with q007. Since q018 includes q002, q019 also asserts this false requirement for every n. Its premise q001 n is True, so the implication is not vacuous. This is a false behavioral assertion, not contradictory input assumptions or a proof-completion issue."
+  }
+}

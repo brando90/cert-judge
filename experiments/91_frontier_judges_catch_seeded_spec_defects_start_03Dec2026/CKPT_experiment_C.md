@@ -8,3 +8,5 @@ As of 2026-12-03T10:28:40.221450-08:00.
 - Read raw transcripts/caches before reporting; missing remain denominators; no item changes after scores.
 - Root STATUS_C.txt records milestones. Final results.md/HANDOFF and exact reproduction still required; no results.md committed yet.
 - Shared DFS full; local LFS work and CLI session dirs have space. Preserve others' work. Hourly agents-config refresh attempted, ENOSPC; local rules used.
+
+As of 2026-12-03T10:36:22.564792-08:00: smoke M2 26/29 accepted, 3 exhausted transport-rejected calls remain missing. Warning-type parser fix committed b15dbfef (AMENDMENT_03). Full Astra M2/M1 running four workers. Opus reset job scheduled 12:54 PST, Carbon 12:03 PST, at most three combined agy workers; quota errors stop each lane. No paid calls.

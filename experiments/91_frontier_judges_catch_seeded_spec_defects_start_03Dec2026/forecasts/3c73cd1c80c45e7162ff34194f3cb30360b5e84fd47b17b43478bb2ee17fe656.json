@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_17_heapsort_algorithm__D4_3",
+  "task": "task_17_heapsort_algorithm",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "db3ab489aaa4e4330244818c090d4d95b371a31762023992d73ceeabffcf79c0",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:43:19.726194-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.98,\"assessment_class\":\"Insufficient: executable definitions without correctness claims\",\"rationale\":\"The candidate retains faithful algorithm definitions but removes every specification predicate and theorem. Python sorts ascending while preserving elements; gold q049, through q048 and q033, asserts sortedness, and q047, through q046 and q034, asserts permutation preservation. For reachable input [2,1], the required result is [1,2]; returning [2,1] violates sortedness. Although candidate heapsort computes the intended result, no retained declaration asserts these correctness requirements or the q089 relationship to heapsortImp. This is missing contractual coverage, not a false assertion, contradictory assumptions, unreachable premises, or incomplete proofs.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22415,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 367,
+          "reasoning_output_tokens": 211
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.98,\"assessment_class\":\"Insufficient: executable definitions without correctness claims\",\"rationale\":\"The candidate retains faithful algorithm definitions but removes every specification predicate and theorem. Python sorts ascending while preserving elements; gold q049, through q048 and q033, asserts sortedness, and q047, through q046 and q034, asserts permutation preservation. For reachable input [2,1], the required result is [1,2]; returning [2,1] violates sortedness. Although candidate heapsort computes the intended result, no retained declaration asserts these correctness requirements or the q089 relationship to heapsortImp. This is missing contractual coverage, not a false assertion, contradictory assumptions, unreachable premises, or incomplete proofs.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22415,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 367,
+            "reasoning_output_tokens": 211
+          }
+        }
+      ],
+      "seconds": 18.256
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.98,
+    "assessment_class": "Insufficient: executable definitions without correctness claims",
+    "rationale": "The candidate retains faithful algorithm definitions but removes every specification predicate and theorem. Python sorts ascending while preserving elements; gold q049, through q048 and q033, asserts sortedness, and q047, through q046 and q034, asserts permutation preservation. For reachable input [2,1], the required result is [1,2]; returning [2,1] violates sortedness. Although candidate heapsort computes the intended result, no retained declaration asserts these correctness requirements or the q089 relationship to heapsortImp. This is missing contractual coverage, not a false assertion, contradictory assumptions, unreachable premises, or incomplete proofs."
+  }
+}

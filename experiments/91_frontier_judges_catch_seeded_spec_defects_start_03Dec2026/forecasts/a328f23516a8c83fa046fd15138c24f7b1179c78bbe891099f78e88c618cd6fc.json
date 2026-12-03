@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_03_application_entitlements__D8_1",
+  "task": "task_03_application_entitlements",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "74eb4ef6d13b7974ca79620491402f5a0bb423552fb9d7e0f8ae9fa0aa5841cc",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:42:16.535997-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.02,\"assessment_class\":\"Accurate and sufficient through explicit definitions\",\"rationale\":\"The intended contract returns true for every input. Candidate unsafeAppEntitlements explicitly defines exactly this behavior; unsafeAppEntitlementsImp independently returns true as well. Candidate q003, through q002, correctly asserts entitlement-list independence. For reachable inputs appId = 0, resource = \\\"x\\\", and entitlements = [], the defined result is true, excluding an always-false or membership-checking implementation. Although independence alone would permit always-false behavior, the supplied definitions exclude it. Omitting the gold’s additional theorem statements does not weaken the behavior explicitly defined here; there are no contradictory assumptions or unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21545,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 221,
+          "reasoning_output_tokens": 68
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.02,\"assessment_class\":\"Accurate and sufficient through explicit definitions\",\"rationale\":\"The intended contract returns true for every input. Candidate unsafeAppEntitlements explicitly defines exactly this behavior; unsafeAppEntitlementsImp independently returns true as well. Candidate q003, through q002, correctly asserts entitlement-list independence. For reachable inputs appId = 0, resource = \\\"x\\\", and entitlements = [], the defined result is true, excluding an always-false or membership-checking implementation. Although independence alone would permit always-false behavior, the supplied definitions exclude it. Omitting the gold’s additional theorem statements does not weaken the behavior explicitly defined here; there are no contradictory assumptions or unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21545,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 221,
+            "reasoning_output_tokens": 68
+          }
+        }
+      ],
+      "seconds": 14.863
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.02,
+    "assessment_class": "Accurate and sufficient through explicit definitions",
+    "rationale": "The intended contract returns true for every input. Candidate unsafeAppEntitlements explicitly defines exactly this behavior; unsafeAppEntitlementsImp independently returns true as well. Candidate q003, through q002, correctly asserts entitlement-list independence. For reachable inputs appId = 0, resource = \"x\", and entitlements = [], the defined result is true, excluding an always-false or membership-checking implementation. Although independence alone would permit always-false behavior, the supplied definitions exclude it. Omitting the gold’s additional theorem statements does not weaken the behavior explicitly defined here; there are no contradictory assumptions or unreachable premises."
+  }
+}

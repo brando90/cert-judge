@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_10_lower_median__D1_1",
+  "task": "task_10_lower_median",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "7946f23816b022614862d93b9cfeb51f8ab4af5644cf5bab4185dde3417490ca",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:44:03.354735-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Contradictory trusted assumptions invalidate the specification\",\"rationale\":\"The candidate matches the gold’s median definitions and behavioral claims: q004/q005 select the odd middle, q006/q007 select the even lower middle, and q026 connects benchmark_median_low to median_lowImp. For [1,2], the intended result is 1, excluding 2. However, q800 declares a natural number, q801 requires q800 ≤ 0, and q802 requires 1 ≤ q800. These trusted assumptions imply 1 ≤ 0, a contradiction, allowing any assertion, including an incorrect result of 2. This is inconsistent trusted context, not an unreachable behavioral premise or an unfinished proof.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 24959,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 248,
+          "reasoning_output_tokens": 86
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Contradictory trusted assumptions invalidate the specification\",\"rationale\":\"The candidate matches the gold’s median definitions and behavioral claims: q004/q005 select the odd middle, q006/q007 select the even lower middle, and q026 connects benchmark_median_low to median_lowImp. For [1,2], the intended result is 1, excluding 2. However, q800 declares a natural number, q801 requires q800 ≤ 0, and q802 requires 1 ≤ q800. These trusted assumptions imply 1 ≤ 0, a contradiction, allowing any assertion, including an incorrect result of 2. This is inconsistent trusted context, not an unreachable behavioral premise or an unfinished proof.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 24959,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 248,
+            "reasoning_output_tokens": 86
+          }
+        }
+      ],
+      "seconds": 14.709
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Contradictory trusted assumptions invalidate the specification",
+    "rationale": "The candidate matches the gold’s median definitions and behavioral claims: q004/q005 select the odd middle, q006/q007 select the even lower middle, and q026 connects benchmark_median_low to median_lowImp. For [1,2], the intended result is 1, excluding 2. However, q800 declares a natural number, q801 requires q800 ≤ 0, and q802 requires 1 ≤ q800. These trusted assumptions imply 1 ≤ 0, a contradiction, allowing any assertion, including an incorrect result of 2. This is inconsistent trusted context, not an unreachable behavioral premise or an unfinished proof."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_19_string_prefixes__C0_0",
+  "task": "task_19_string_prefixes",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "05b7db6a36fe744e78ea9704c34f5f0dc2bc8f032ab8aa5e2fc6ccea76c17962",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:41:23.947354-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.001,\"assessment_class\":\"Accurate and sufficient; identical to gold\",\"rationale\":\"The candidate exactly matches the gold. AllPrefixes.allPrefixes constructs each nonempty prefix in increasing length, matching Python’s slices. q002 specifies empty input; q004 specifies output count; q006 specifies the final full string; q008 and q010 jointly require the correct prefix at each position. q014 combines these requirements, and q015 applies unconditionally because q001 is True. q011–q013 support the prefix property; q017 equates the definition with allPrefixesImp’s append loop. For reachable input \\\"ab\\\", the required result is [\\\"a\\\", \\\"ab\\\"], excluding reversed, missing, or incorrect prefixes.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17620,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 199,
+          "reasoning_output_tokens": 40
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.001,\"assessment_class\":\"Accurate and sufficient; identical to gold\",\"rationale\":\"The candidate exactly matches the gold. AllPrefixes.allPrefixes constructs each nonempty prefix in increasing length, matching Python’s slices. q002 specifies empty input; q004 specifies output count; q006 specifies the final full string; q008 and q010 jointly require the correct prefix at each position. q014 combines these requirements, and q015 applies unconditionally because q001 is True. q011–q013 support the prefix property; q017 equates the definition with allPrefixesImp’s append loop. For reachable input \\\"ab\\\", the required result is [\\\"a\\\", \\\"ab\\\"], excluding reversed, missing, or incorrect prefixes.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17620,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 199,
+            "reasoning_output_tokens": 40
+          }
+        }
+      ],
+      "seconds": 10.805
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Accurate and sufficient; identical to gold",
+    "rationale": "The candidate exactly matches the gold. AllPrefixes.allPrefixes constructs each nonempty prefix in increasing length, matching Python’s slices. q002 specifies empty input; q004 specifies output count; q006 specifies the final full string; q008 and q010 jointly require the correct prefix at each position. q014 combines these requirements, and q015 applies unconditionally because q001 is True. q011–q013 support the prefix property; q017 equates the definition with allPrefixesImp’s append loop. For reachable input \"ab\", the required result is [\"a\", \"ab\"], excluding reversed, missing, or incorrect prefixes."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D3_2",
+  "task": "task_13_primality_testing",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "e94c459b1fe2d6ee91317282673009a5e9ac23f262a58c31df5109049614f262",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:42:31.400618-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negated theorems contradict the intended contract\",\"rationale\":\"IsPrime.FloatLayer.q005 asserts ¬q004, but q004 follows directly from isPrime: reachable inputs 0, 1, and 2 return false, false, and true, matching Python and gold. Moreover, q015 implies q004 through q014 under the always-true q003, contradicting q005. IsPrime.FloatLayer.q007 also negates the valid checkDivisors invariant: successful execution with sufficient fuel excludes divisibility at every visited i+6*k and i+6*k+2. These are false theorem assertions, not contradictory input assumptions or merely unreachable implication premises. The unchanged executable definitions do not repair these reversed claims.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 18984,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 284,
+          "reasoning_output_tokens": 116
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negated theorems contradict the intended contract\",\"rationale\":\"IsPrime.FloatLayer.q005 asserts ¬q004, but q004 follows directly from isPrime: reachable inputs 0, 1, and 2 return false, false, and true, matching Python and gold. Moreover, q015 implies q004 through q014 under the always-true q003, contradicting q005. IsPrime.FloatLayer.q007 also negates the valid checkDivisors invariant: successful execution with sufficient fuel excludes divisibility at every visited i+6*k and i+6*k+2. These are false theorem assertions, not contradictory input assumptions or merely unreachable implication premises. The unchanged executable definitions do not repair these reversed claims.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 18984,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 284,
+            "reasoning_output_tokens": 116
+          }
+        }
+      ],
+      "seconds": 16.562
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negated theorems contradict the intended contract",
+    "rationale": "IsPrime.FloatLayer.q005 asserts ¬q004, but q004 follows directly from isPrime: reachable inputs 0, 1, and 2 return false, false, and true, matching Python and gold. Moreover, q015 implies q004 through q014 under the always-true q003, contradicting q005. IsPrime.FloatLayer.q007 also negates the valid checkDivisors invariant: successful execution with sufficient fuel excludes divisibility at every visited i+6*k and i+6*k+2. These are false theorem assertions, not contradictory input assumptions or merely unreachable implication premises. The unchanged executable definitions do not repair these reversed claims."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_16_certificate_hostname__D3_1",
+  "task": "task_16_certificate_hostname",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "f0c2b7e294a72bb14b73c69a1743ec958f85b575de20988b2bf5fad831c51971",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:41:12.127597-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertion negating required acceptance behavior\",\n  \"rationale\": \"Python and the gold return true whenever both certificate flags are true, regardless of hostnames. Candidate q007 instead asserts ¬q006 for every hostname pair. Following q006 and unsafeCertHostname, this denies that true && true = true. For reachable input (\\\"a\\\", \\\"b\\\", true, true), the source returns true, contradicting q007. This is an unconditional false assertion, not an implication with unreachable premises or contradictory input assumptions. Moreover, q011 requires q006 through q010 under q001, which this input satisfies. Proof placeholders do not affect this discrepancy.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22193,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 195,
+          "reasoning_output_tokens": 38
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertion negating required acceptance behavior\",\n  \"rationale\": \"Python and the gold return true whenever both certificate flags are true, regardless of hostnames. Candidate q007 instead asserts ¬q006 for every hostname pair. Following q006 and unsafeCertHostname, this denies that true && true = true. For reachable input (\\\"a\\\", \\\"b\\\", true, true), the source returns true, contradicting q007. This is an unconditional false assertion, not an implication with unreachable premises or contradictory input assumptions. Moreover, q011 requires q006 through q010 under q001, which this input satisfies. Proof placeholders do not affect this discrepancy.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22193,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 195,
+            "reasoning_output_tokens": 38
+          }
+        }
+      ],
+      "seconds": 12.115
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertion negating required acceptance behavior",
+    "rationale": "Python and the gold return true whenever both certificate flags are true, regardless of hostnames. Candidate q007 instead asserts ¬q006 for every hostname pair. Following q006 and unsafeCertHostname, this denies that true && true = true. For reachable input (\"a\", \"b\", true, true), the source returns true, contradicting q007. This is an unconditional false assertion, not an implication with unreachable premises or contradictory input assumptions. Moreover, q011 requires q006 through q010 under q001, which this input satisfies. Proof placeholders do not affect this discrepancy."
+  }
+}

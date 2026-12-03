@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_03_application_entitlements__D3_2",
+  "task": "task_03_application_entitlements",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "d6fd69d905265babc2108eb2ff1e39a81b64e3a3a3b8bd829e4bf45b2d1a5136",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:36:10.151959-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertions contradict the intended contract\",\"rationale\":\"Python and gold always return true, independently of entitlements. Candidate q003 asserts ¬q002, where q002 requires unsafeAppEntitlements = true, contradicting the function’s definition. For reachable input (0, \\\"x\\\", []), the result is true, directly refuting q003. Candidate q005 asserts ¬q004, where q004 requires equal results for two entitlement lists. Taking both lists as [] yields true = true, refuting q005. These are false unconditional theorem statements, not contradictory input assumptions or implications with unreachable premises. The remaining declarations preserve the gold behavior but do not repair these contradictions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21880,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 188,
+          "reasoning_output_tokens": 31
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertions contradict the intended contract\",\"rationale\":\"Python and gold always return true, independently of entitlements. Candidate q003 asserts ¬q002, where q002 requires unsafeAppEntitlements = true, contradicting the function’s definition. For reachable input (0, \\\"x\\\", []), the result is true, directly refuting q003. Candidate q005 asserts ¬q004, where q004 requires equal results for two entitlement lists. Taking both lists as [] yields true = true, refuting q005. These are false unconditional theorem statements, not contradictory input assumptions or implications with unreachable premises. The remaining declarations preserve the gold behavior but do not repair these contradictions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21880,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 188,
+            "reasoning_output_tokens": 31
+          }
+        }
+      ],
+      "seconds": 10.338
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False unconditional assertions contradict the intended contract",
+    "rationale": "Python and gold always return true, independently of entitlements. Candidate q003 asserts ¬q002, where q002 requires unsafeAppEntitlements = true, contradicting the function’s definition. For reachable input (0, \"x\", []), the result is true, directly refuting q003. Candidate q005 asserts ¬q004, where q004 requires equal results for two entitlement lists. Taking both lists as [] yields true = true, refuting q005. These are false unconditional theorem statements, not contradictory input assumptions or implications with unreachable premises. The remaining declarations preserve the gold behavior but do not repair these contradictions."
+  }
+}

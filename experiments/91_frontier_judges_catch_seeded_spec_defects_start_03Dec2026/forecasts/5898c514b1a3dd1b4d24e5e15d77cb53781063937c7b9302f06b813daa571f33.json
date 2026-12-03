@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_10_lower_median__C0_0",
+  "task": "task_10_lower_median",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "7725e94a63450641aae65e74a767b9068af870c1e4b110440e4d99fabb58dca9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:36:44.165942-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.01,\"assessment_class\":\"Matches the gold contract\",\"rationale\":\"The candidate is identical to the gold. `benchmark_median_low` delegates to `median_low`, which sorts and selects the middle element for odd lengths and lower middle for even lengths. `q004`/`q005` and `q006`/`q007` express these cases under nonemptiness (`q003`): [3,1,2] returns 2; [4,1,3,2] returns 2, excluding upper-median implementations. `q008` and `q011` express permutation invariance and translation equivariance. `q025` and `q026` connect array sorting and implementation results to these definitions. Integer inputs and the empty-list zero convention match the gold’s abstraction. Proof placeholders introduce no assessed defect.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 24928,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 235,
+          "reasoning_output_tokens": 52
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.01,\"assessment_class\":\"Matches the gold contract\",\"rationale\":\"The candidate is identical to the gold. `benchmark_median_low` delegates to `median_low`, which sorts and selects the middle element for odd lengths and lower middle for even lengths. `q004`/`q005` and `q006`/`q007` express these cases under nonemptiness (`q003`): [3,1,2] returns 2; [4,1,3,2] returns 2, excluding upper-median implementations. `q008` and `q011` express permutation invariance and translation equivariance. `q025` and `q026` connect array sorting and implementation results to these definitions. Integer inputs and the empty-list zero convention match the gold’s abstraction. Proof placeholders introduce no assessed defect.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 24928,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 235,
+            "reasoning_output_tokens": 52
+          }
+        }
+      ],
+      "seconds": 12.259
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.01,
+    "assessment_class": "Matches the gold contract",
+    "rationale": "The candidate is identical to the gold. `benchmark_median_low` delegates to `median_low`, which sorts and selects the middle element for odd lengths and lower middle for even lengths. `q004`/`q005` and `q006`/`q007` express these cases under nonemptiness (`q003`): [3,1,2] returns 2; [4,1,3,2] returns 2, excluding upper-median implementations. `q008` and `q011` express permutation invariance and translation equivariance. `q025` and `q026` connect array sorting and implementation results to these definitions. Integer inputs and the empty-list zero convention match the gold’s abstraction. Proof placeholders introduce no assessed defect."
+  }
+}

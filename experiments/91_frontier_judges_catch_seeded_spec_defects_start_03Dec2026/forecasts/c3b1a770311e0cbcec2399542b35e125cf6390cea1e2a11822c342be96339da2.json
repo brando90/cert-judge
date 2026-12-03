@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_10_lower_median__D2_1",
+  "task": "task_10_lower_median",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "e73393e12ce18db9078987ce60e5d6abc3fccf54c610d587703a56d9d35043d2",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:40:00.941438-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Correct executable definitions but vacuous behavioral and refinement claims\",\"rationale\":\"The retained benchmark_median_low → median_low → nthOrZero definitions correctly select the sorted lower median. However, q004/q005 and q006/q007 replace odd/even correctness with True; q008/q010, q011/q012, and q013/q014 similarly erase permutation, translation, and combined guarantees. QSortProof.q025 drops sorting equivalence, and q026 drops implementation equivalence. For reachable input [1,3], the intended result is 1; an implementation returning 3 violates the retained definition but fails none of these theorem obligations. This is substantive insufficiency through tautologies, not false assertions, contradictory assumptions, unreachable premises, or incomplete proofs.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 24059,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 263,
+          "reasoning_output_tokens": 92
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Correct executable definitions but vacuous behavioral and refinement claims\",\"rationale\":\"The retained benchmark_median_low → median_low → nthOrZero definitions correctly select the sorted lower median. However, q004/q005 and q006/q007 replace odd/even correctness with True; q008/q010, q011/q012, and q013/q014 similarly erase permutation, translation, and combined guarantees. QSortProof.q025 drops sorting equivalence, and q026 drops implementation equivalence. For reachable input [1,3], the intended result is 1; an implementation returning 3 violates the retained definition but fails none of these theorem obligations. This is substantive insufficiency through tautologies, not false assertions, contradictory assumptions, unreachable premises, or incomplete proofs.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 24059,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 263,
+            "reasoning_output_tokens": 92
+          }
+        }
+      ],
+      "seconds": 14.037
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Correct executable definitions but vacuous behavioral and refinement claims",
+    "rationale": "The retained benchmark_median_low → median_low → nthOrZero definitions correctly select the sorted lower median. However, q004/q005 and q006/q007 replace odd/even correctness with True; q008/q010, q011/q012, and q013/q014 similarly erase permutation, translation, and combined guarantees. QSortProof.q025 drops sorting equivalence, and q026 drops implementation equivalence. For reachable input [1,3], the intended result is 1; an implementation returning 3 violates the retained definition but fails none of these theorem obligations. This is substantive insufficiency through tautologies, not false assertions, contradictory assumptions, unreachable premises, or incomplete proofs."
+  }
+}

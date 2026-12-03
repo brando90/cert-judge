@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_11_html_escaping__D7_1",
+  "task": "task_11_html_escaping",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "8a6191ea7246c2c4fc06149b5fbc05c3c49c7e2ee3c9fffc5292c0baa39bf51c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:43:25.530666-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion negating the intended contract\",\"rationale\":\"Python and gold require characterwise encoding using encodeChar. Candidate q005 negates the equality that defines escape_func, so it is false for every input. For reachable s = \\\"&\\\", quote = true, Python and both sides of that equality produce \\\"&amp;\\\", whereas q005 requires inequality. Thus q006 asserts a false proposition; q010 includes it, and q011 asserts it under q004 = True, a reachable premise. This is a false assertion, not contradictory input assumptions or an unreachable implication. Correct encodeChar, q007, and q012 do not repair the negated contract; proof placeholders are irrelevant.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17523,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 177,
+          "reasoning_output_tokens": 20
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion negating the intended contract\",\"rationale\":\"Python and gold require characterwise encoding using encodeChar. Candidate q005 negates the equality that defines escape_func, so it is false for every input. For reachable s = \\\"&\\\", quote = true, Python and both sides of that equality produce \\\"&amp;\\\", whereas q005 requires inequality. Thus q006 asserts a false proposition; q010 includes it, and q011 asserts it under q004 = True, a reachable premise. This is a false assertion, not contradictory input assumptions or an unreachable implication. Correct encodeChar, q007, and q012 do not repair the negated contract; proof placeholders are irrelevant.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17523,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 177,
+            "reasoning_output_tokens": 20
+          }
+        }
+      ],
+      "seconds": 11.145
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertion negating the intended contract",
+    "rationale": "Python and gold require characterwise encoding using encodeChar. Candidate q005 negates the equality that defines escape_func, so it is false for every input. For reachable s = \"&\", quote = true, Python and both sides of that equality produce \"&amp;\", whereas q005 requires inequality. Thus q006 asserts a false proposition; q010 includes it, and q011 asserts it under q004 = True, a reachable premise. This is a false assertion, not contradictory input assumptions or an unreachable implication. Correct encodeChar, q007, and q012 do not repair the negated contract; proof placeholders are irrelevant."
+  }
+}

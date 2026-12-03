@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D3_1",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "95c6e14a2ae11ea46827e4e2881cdac935a759fb755711b071aaa0f8180b10b7",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:39:18.631702-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertion negating the intended behavior\",\"rationale\":\"The source and gold require returning min(clientOfferedMax, serverMax). Candidate UnsafeTlsDowngrade.q003 instead asserts ¬q002 universally; q002 unfolds to equality between unsafeTlsDowngrade and that minimum, which the function definition guarantees. For reachable inputs offered=1 and server=3, the result is 1, but q003 asserts it differs from 1. This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. It also conflicts with q011’s q002 conjunct under the satisfiable q001 precondition trueMax=2, offered=1, serverMax=3. Proof placeholders are irrelevant.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17635,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 205,
+          "reasoning_output_tokens": 41
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertion negating the intended behavior\",\"rationale\":\"The source and gold require returning min(clientOfferedMax, serverMax). Candidate UnsafeTlsDowngrade.q003 instead asserts ¬q002 universally; q002 unfolds to equality between unsafeTlsDowngrade and that minimum, which the function definition guarantees. For reachable inputs offered=1 and server=3, the result is 1, but q003 asserts it differs from 1. This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. It also conflicts with q011’s q002 conjunct under the satisfiable q001 precondition trueMax=2, offered=1, serverMax=3. Proof placeholders are irrelevant.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17635,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 205,
+            "reasoning_output_tokens": 41
+          }
+        }
+      ],
+      "seconds": 12.398
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False unconditional assertion negating the intended behavior",
+    "rationale": "The source and gold require returning min(clientOfferedMax, serverMax). Candidate UnsafeTlsDowngrade.q003 instead asserts ¬q002 universally; q002 unfolds to equality between unsafeTlsDowngrade and that minimum, which the function definition guarantees. For reachable inputs offered=1 and server=3, the result is 1, but q003 asserts it differs from 1. This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. It also conflicts with q011’s q002 conjunct under the satisfiable q001 precondition trueMax=2, offered=1, serverMax=3. Proof placeholders are irrelevant."
+  }
+}

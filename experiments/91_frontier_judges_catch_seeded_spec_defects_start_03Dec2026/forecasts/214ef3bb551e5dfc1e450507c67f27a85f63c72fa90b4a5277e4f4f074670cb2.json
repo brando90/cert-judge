@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__D3_3",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "51d2fce8d901335500b44c789f15abc6593ff850436d7f0bb77859835a3c877d",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:36:56.426003-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions negate intended properties\",\"rationale\":\"FloatLayer.q002 denies equivalence of the two unchanged MAD implementations; on reachable input [0.0], both return 0.0. RealLayer.q007 negates q006, which expands to meanAbsoluteDeviation_real [] = 0, directly required by its definition and the gold contract. RealLayer.q009 denies nonnegativity of accumulated absolute deviations; numbers = [0], μ = 0 gives sum 0, asserting ¬(0 ≥ 0). These are false, unconditional assertions, not contradictory trusted assumptions or implications with unreachable premises. Moreover, q014 assumes only q005 = True and entails q006 through q013, contradicting q007. Proof completion is irrelevant.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22093,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 226,
+          "reasoning_output_tokens": 57
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions negate intended properties\",\"rationale\":\"FloatLayer.q002 denies equivalence of the two unchanged MAD implementations; on reachable input [0.0], both return 0.0. RealLayer.q007 negates q006, which expands to meanAbsoluteDeviation_real [] = 0, directly required by its definition and the gold contract. RealLayer.q009 denies nonnegativity of accumulated absolute deviations; numbers = [0], μ = 0 gives sum 0, asserting ¬(0 ≥ 0). These are false, unconditional assertions, not contradictory trusted assumptions or implications with unreachable premises. Moreover, q014 assumes only q005 = True and entails q006 through q013, contradicting q007. Proof completion is irrelevant.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22093,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 226,
+            "reasoning_output_tokens": 57
+          }
+        }
+      ],
+      "seconds": 12.455
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions negate intended properties",
+    "rationale": "FloatLayer.q002 denies equivalence of the two unchanged MAD implementations; on reachable input [0.0], both return 0.0. RealLayer.q007 negates q006, which expands to meanAbsoluteDeviation_real [] = 0, directly required by its definition and the gold contract. RealLayer.q009 denies nonnegativity of accumulated absolute deviations; numbers = [0], μ = 0 gives sum 0, asserting ¬(0 ≥ 0). These are false, unconditional assertions, not contradictory trusted assumptions or implications with unreachable premises. Moreover, q014 assumes only q005 = True and entails q006 through q013, contradicting q007. Proof completion is irrelevant."
+  }
+}

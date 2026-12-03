@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_22_shell_quoting__C0_0",
+  "task": "task_22_shell_quoting",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "7665ec3a93c41c9d8952420851f3560950106951a62366b86547f751776ff527",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:42:04.239074-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.001,\"assessment_class\":\"Matches the gold contract\",\"rationale\":\"The candidate is identical to the gold specification. Through isSafeString and quote_func, q006 preserves nonempty safe strings, q008 maps empty strings to \\\"''\\\", and q010 wraps unsafe strings and escapes apostrophes. For reachable input \\\"a b\\\", q010 requires \\\"'a b'\\\", excluding an implementation returning the input unchanged. q012–q013 combine all cases under the unrestricted q005. escChar and q017–q018 characterize escaping, while q019 requires quote_imp to equal quote_func for every string. No added assumptions or unreachable premises weaken the gold contract.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22658,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 203,
+          "reasoning_output_tokens": 56
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.001,\"assessment_class\":\"Matches the gold contract\",\"rationale\":\"The candidate is identical to the gold specification. Through isSafeString and quote_func, q006 preserves nonempty safe strings, q008 maps empty strings to \\\"''\\\", and q010 wraps unsafe strings and escapes apostrophes. For reachable input \\\"a b\\\", q010 requires \\\"'a b'\\\", excluding an implementation returning the input unchanged. q012–q013 combine all cases under the unrestricted q005. escChar and q017–q018 characterize escaping, while q019 requires quote_imp to equal quote_func for every string. No added assumptions or unreachable premises weaken the gold contract.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22658,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 203,
+            "reasoning_output_tokens": 56
+          }
+        }
+      ],
+      "seconds": 12.876
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Matches the gold contract",
+    "rationale": "The candidate is identical to the gold specification. Through isSafeString and quote_func, q006 preserves nonempty safe strings, q008 maps empty strings to \"''\", and q010 wraps unsafe strings and escapes apostrophes. For reachable input \"a b\", q010 requires \"'a b'\", excluding an implementation returning the input unchanged. q012–q013 combine all cases under the unrestricted q005. escChar and q017–q018 characterize escaping, while q019 requires quote_imp to equal quote_func for every string. No added assumptions or unreachable premises weaken the gold contract."
+  }
+}

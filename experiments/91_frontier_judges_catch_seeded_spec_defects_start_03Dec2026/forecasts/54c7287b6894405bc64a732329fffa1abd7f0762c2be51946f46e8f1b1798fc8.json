@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_02_edit_distance__D6_1",
+  "task": "task_02_edit_distance",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "ca5561a368a233a57ff4f03a13345d34711d77aa73f89b6e1bd9afc52e48737c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:35:12.870314-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False self-distance assertion contradicting the intended contract\",\"rationale\":\"The source and gold require self-distance zero. Candidate EditDistance.q004 instead requires editDistance s s = 1; q005 asserts this universally, and q051 includes it in the contract asserted by q052. For reachable Python inputs ([], []), the result is 0. Likewise, unfolding editDistance and editDistanceAux on empty Nat lists yields 0, making q004 demand 0 = 1. This is a false assertion, not contradictory input assumptions or an unreachable implication: q003 is True. It also conflicts with q011’s zero-distance characterization. Proof placeholders are irrelevant to this defect.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 28524,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 185,
+          "reasoning_output_tokens": 30
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False self-distance assertion contradicting the intended contract\",\"rationale\":\"The source and gold require self-distance zero. Candidate EditDistance.q004 instead requires editDistance s s = 1; q005 asserts this universally, and q051 includes it in the contract asserted by q052. For reachable Python inputs ([], []), the result is 0. Likewise, unfolding editDistance and editDistanceAux on empty Nat lists yields 0, making q004 demand 0 = 1. This is a false assertion, not contradictory input assumptions or an unreachable implication: q003 is True. It also conflicts with q011’s zero-distance characterization. Proof placeholders are irrelevant to this defect.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 28524,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 185,
+            "reasoning_output_tokens": 30
+          }
+        }
+      ],
+      "seconds": 11.352
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False self-distance assertion contradicting the intended contract",
+    "rationale": "The source and gold require self-distance zero. Candidate EditDistance.q004 instead requires editDistance s s = 1; q005 asserts this universally, and q051 includes it in the contract asserted by q052. For reachable Python inputs ([], []), the result is 0. Likewise, unfolding editDistance and editDistanceAux on empty Nat lists yields 0, making q004 demand 0 = 1. This is a false assertion, not contradictory input assumptions or an unreachable implication: q003 is True. It also conflicts with q011’s zero-distance characterization. Proof placeholders are irrelevant to this defect."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_11_html_escaping__D2_1",
+  "task": "task_11_html_escaping",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "f3361fdb37822c46f7898a41610558d7bccf3eb856ffa23dec91b959e51e961d",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:41:48.243137-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Correct encoding definitions but vacuous behavioral contracts\",\"rationale\":\"Python escapes &, <, > and conditionally quotes; encodeChar, escape_func, and escape_imp correctly retain this behavior. However, q005, q007, q010 and theorems q006–q012 now assert only True, removing the gold’s fold contract, ampersand-prefix property, and implementation-equivalence guarantee. For reachable input s=\\\"&\\\", quote=true, the required result is \\\"&amp;\\\"; an implementation returning \\\"&\\\" would satisfy these replacement propositions. In particular, q012 no longer connects escape_imp to escape_func. These are insufficient, vacuous assertions, not false assertions, contradictory assumptions, or implications with unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21735,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 218,
+          "reasoning_output_tokens": 52
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Correct encoding definitions but vacuous behavioral contracts\",\"rationale\":\"Python escapes &, <, > and conditionally quotes; encodeChar, escape_func, and escape_imp correctly retain this behavior. However, q005, q007, q010 and theorems q006–q012 now assert only True, removing the gold’s fold contract, ampersand-prefix property, and implementation-equivalence guarantee. For reachable input s=\\\"&\\\", quote=true, the required result is \\\"&amp;\\\"; an implementation returning \\\"&\\\" would satisfy these replacement propositions. In particular, q012 no longer connects escape_imp to escape_func. These are insufficient, vacuous assertions, not false assertions, contradictory assumptions, or implications with unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21735,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 218,
+            "reasoning_output_tokens": 52
+          }
+        }
+      ],
+      "seconds": 14.915
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Correct encoding definitions but vacuous behavioral contracts",
+    "rationale": "Python escapes &, <, > and conditionally quotes; encodeChar, escape_func, and escape_imp correctly retain this behavior. However, q005, q007, q010 and theorems q006–q012 now assert only True, removing the gold’s fold contract, ampersand-prefix property, and implementation-equivalence guarantee. For reachable input s=\"&\", quote=true, the required result is \"&amp;\"; an implementation returning \"&\" would satisfy these replacement propositions. In particular, q012 no longer connects escape_imp to escape_func. These are insufficient, vacuous assertions, not false assertions, contradictory assumptions, or implications with unreachable premises."
+  }
+}

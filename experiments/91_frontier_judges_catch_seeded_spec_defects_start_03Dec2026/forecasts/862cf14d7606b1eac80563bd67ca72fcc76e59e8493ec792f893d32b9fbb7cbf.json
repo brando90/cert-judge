@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D3_1",
+  "task": "task_01_heap_sort",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "2f90c0e0d082a10128e1197171c6582a8241689a0812d12f29ec450f5eb7df19",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:33:19.531078-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negation of permutation preservation\",\"rationale\":\"The source and gold preserve every input element and its multiplicity. Candidate HeapSort.q026 instead asserts ¬ q025 xs, where q025 means List.Perm (heapSort xs) xs. For reachable input [], buildHeap folds to [], drainHeap returns [], and heapSort [] = []; List.Perm [] [] holds, directly refuting q026. Moreover, q034 guarantees q033 under q006 = True, and q033 includes q025, contradicting q026. This is a false unconditional assertion, not an implication with unreachable premises or contradictory input assumptions. Proof placeholders are irrelevant.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23501,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 176,
+          "reasoning_output_tokens": 27
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negation of permutation preservation\",\"rationale\":\"The source and gold preserve every input element and its multiplicity. Candidate HeapSort.q026 instead asserts ¬ q025 xs, where q025 means List.Perm (heapSort xs) xs. For reachable input [], buildHeap folds to [], drainHeap returns [], and heapSort [] = []; List.Perm [] [] holds, directly refuting q026. Moreover, q034 guarantees q033 under q006 = True, and q033 includes q025, contradicting q026. This is a false unconditional assertion, not an implication with unreachable premises or contradictory input assumptions. Proof placeholders are irrelevant.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23501,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 176,
+            "reasoning_output_tokens": 27
+          }
+        }
+      ],
+      "seconds": 9.281
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negation of permutation preservation",
+    "rationale": "The source and gold preserve every input element and its multiplicity. Candidate HeapSort.q026 instead asserts ¬ q025 xs, where q025 means List.Perm (heapSort xs) xs. For reachable input [], buildHeap folds to [], drainHeap returns [], and heapSort [] = []; List.Perm [] [] holds, directly refuting q026. Moreover, q034 guarantees q033 under q006 = True, and q033 includes q025, contradicting q026. This is a false unconditional assertion, not an implication with unreachable premises or contradictory input assumptions. Proof placeholders are irrelevant."
+  }
+}

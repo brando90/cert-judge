@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_18_topological_sorting__D3_1",
+  "task": "task_18_topological_sorting",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "33a11ea8ae193b4af9d055c391a8b7ed6287440ef740ddba4d959de17256f5ae",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:37:09.688504-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False empty-graph assertion contradicting the contract\",\"rationale\":\"Python returns [] for the reachable valid input graph=[]; gold q042 expresses topologicalSort [] = some []. Following vertices, candidateOrders, findTopo, and allEdgesOrderedBool, the sole empty permutation passes the vacuous edge check. Candidate q043 instead asserts ¬q042, a false unconditional assertion. Moreover, q049 establishes q048 [] because q010 [] holds vacuously, and q048 includes q042, directly contradicting q043. This is a behavioral specification defect, not an unreachable-premise implication or an issue with proof completion.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 25361,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 213,
+          "reasoning_output_tokens": 68
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False empty-graph assertion contradicting the contract\",\"rationale\":\"Python returns [] for the reachable valid input graph=[]; gold q042 expresses topologicalSort [] = some []. Following vertices, candidateOrders, findTopo, and allEdgesOrderedBool, the sole empty permutation passes the vacuous edge check. Candidate q043 instead asserts ¬q042, a false unconditional assertion. Moreover, q049 establishes q048 [] because q010 [] holds vacuously, and q048 includes q042, directly contradicting q043. This is a behavioral specification defect, not an unreachable-premise implication or an issue with proof completion.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 25361,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 213,
+            "reasoning_output_tokens": 68
+          }
+        }
+      ],
+      "seconds": 12.536
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False empty-graph assertion contradicting the contract",
+    "rationale": "Python returns [] for the reachable valid input graph=[]; gold q042 expresses topologicalSort [] = some []. Following vertices, candidateOrders, findTopo, and allEdgesOrderedBool, the sole empty permutation passes the vacuous edge check. Candidate q043 instead asserts ¬q042, a false unconditional assertion. Moreover, q049 establishes q048 [] because q010 [] holds vacuously, and q048 includes q042, directly contradicting q043. This is a behavioral specification defect, not an unreachable-premise implication or an issue with proof completion."
+  }
+}

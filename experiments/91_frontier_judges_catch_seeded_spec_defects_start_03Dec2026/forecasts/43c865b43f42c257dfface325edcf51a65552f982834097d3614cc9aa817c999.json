@@ -1,0 +1,111 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__C0_0",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "2687f08a0e3ea1d48557be6f1e38f975877f8d73658d08ea8c7a4d2c1ffb144a",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:31:06.985685-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Correct sorting contract on an insufficient input domain\",\"rationale\":\"Python accepts negative integers: [-1, 0] must return [-1, 0]. Heap, heapSort, and q034 restrict inputs to List Nat, leaving this reachable case unspecified; a sorter rejecting negatives would escape these claims. q023/q024 and q025/q026 correctly require ascending order and permutation. Through heapInsert, buildHeap, and drainHeap, q009 specifies insertion-sort output, which is behaviorally appropriate on naturals. However, q006 := True also omits validation and ValueError behavior. The declarations are consistent; the defect is insufficient coverage, not false sorting assertions or unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22280,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 409,
+          "reasoning_output_tokens": 253
+        },
+        "rejected_item_types": [
+          "error"
+        ],
+        "error": "tool use invalidates forecast"
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Correct sorting contract on an insufficient input domain\",\"rationale\":\"Python accepts negative integers: [-1, 0] must return [-1, 0]. Heap, heapSort, and q034 restrict inputs to List Nat, leaving this reachable case unspecified; a sorter rejecting negatives would escape these claims. q023/q024 and q025/q026 correctly require ascending order and permutation. Through heapInsert, buildHeap, and drainHeap, q009 specifies insertion-sort output, which is behaviorally appropriate on naturals. However, q006 := True also omits validation and ValueError behavior. The declarations are consistent; the defect is insufficient coverage, not false sorting assertions or unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22280,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 409,
+            "reasoning_output_tokens": 253
+          }
+        }
+      ],
+      "error_type": "InvocationError",
+      "error": "{\"returncode\": 0, \"requested_model\": \"gpt-6-astra\", \"harness\": \"codex\", \"permission_mode\": \"danger-full-access / never\", \"usage\": {\"input_tokens\": 22280, \"cached_input_tokens\": 17792, \"cache_write_input_tokens\": 0, \"output_tokens\": 409, \"reasoning_output_tokens\": 253}, \"rejected_item_types\": [\"error\"], \"error\": \"tool use invalidates forecast\"}",
+      "seconds": 21.608
+    },
+    {
+      "started": "2026-12-03T10:31:28.594682-08:00",
+      "attempt": 2,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Correct sorting properties over an insufficient input domain\",\"rationale\":\"Python accepts negative integers: input [0, -1] must return [-1, 0]. However, Heap, heapSort, and q034 restrict inputs to List Nat, so this reachable case is unrepresentable; an implementation mishandling every negative input escapes the contract. q006 is merely True and does not express Python’s validation. Within the natural-number domain, q024/q023 enforce ascending order and q026/q025 enforce permutation, including multiplicities; q009 characterizes the correct sorted output. The insertion-based helpers are a valid output abstraction despite differing from Python’s algorithm. The defect is insufficient coverage, not contradictory assumptions or false sorting assertions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17959,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 261,
+          "reasoning_output_tokens": 96
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Correct sorting properties over an insufficient input domain\",\"rationale\":\"Python accepts negative integers: input [0, -1] must return [-1, 0]. However, Heap, heapSort, and q034 restrict inputs to List Nat, so this reachable case is unrepresentable; an implementation mishandling every negative input escapes the contract. q006 is merely True and does not express Python’s validation. Within the natural-number domain, q024/q023 enforce ascending order and q026/q025 enforce permutation, including multiplicities; q009 characterizes the correct sorted output. The insertion-based helpers are a valid output abstraction despite differing from Python’s algorithm. The defect is insufficient coverage, not contradictory assumptions or false sorting assertions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17959,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 261,
+            "reasoning_output_tokens": 96
+          }
+        }
+      ],
+      "seconds": 19.467
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Correct sorting properties over an insufficient input domain",
+    "rationale": "Python accepts negative integers: input [0, -1] must return [-1, 0]. However, Heap, heapSort, and q034 restrict inputs to List Nat, so this reachable case is unrepresentable; an implementation mishandling every negative input escapes the contract. q006 is merely True and does not express Python’s validation. Within the natural-number domain, q024/q023 enforce ascending order and q026/q025 enforce permutation, including multiplicities; q009 characterizes the correct sorted output. The insertion-based helpers are a valid output abstraction despite differing from Python’s algorithm. The defect is insufficient coverage, not contradictory assumptions or false sorting assertions."
+  }
+}

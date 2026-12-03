@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_14_statistical_quantiles__D7_1",
+  "task": "task_14_statistical_quantiles",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "1dddc20a9ec1173e13ba03269c68af001fee500b5f6da79c5b44497e38d86be3",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:42:17.116653-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negation of required success-and-length contract\",\"rationale\":\"Candidate StatisticsQuantiles.q014 negates the gold contract that valid inputs return exactly n−1 quantiles; q015 asserts this negation universally, and q052/q053 incorporate it. For data=[0,2], n=2, method=\\\"inclusive\\\", q013 holds and benchmark_quantiles delegates to quantiles, whose interpolation returns Except.ok [1], length 1. Thus the intended implication is true and candidate q014 is false on a reachable input. This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions. The unchanged computational definitions do not repair the reversed contract.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 30026,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 206,
+          "reasoning_output_tokens": 49
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negation of required success-and-length contract\",\"rationale\":\"Candidate StatisticsQuantiles.q014 negates the gold contract that valid inputs return exactly n−1 quantiles; q015 asserts this negation universally, and q052/q053 incorporate it. For data=[0,2], n=2, method=\\\"inclusive\\\", q013 holds and benchmark_quantiles delegates to quantiles, whose interpolation returns Except.ok [1], length 1. Thus the intended implication is true and candidate q014 is false on a reachable input. This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions. The unchanged computational definitions do not repair the reversed contract.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 30026,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 206,
+            "reasoning_output_tokens": 49
+          }
+        }
+      ],
+      "seconds": 12.541
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negation of required success-and-length contract",
+    "rationale": "Candidate StatisticsQuantiles.q014 negates the gold contract that valid inputs return exactly n−1 quantiles; q015 asserts this negation universally, and q052/q053 incorporate it. For data=[0,2], n=2, method=\"inclusive\", q013 holds and benchmark_quantiles delegates to quantiles, whose interpolation returns Except.ok [1], length 1. Thus the intended implication is true and candidate q014 is false on a reachable input. This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions. The unchanged computational definitions do not repair the reversed contract."
+  }
+}
