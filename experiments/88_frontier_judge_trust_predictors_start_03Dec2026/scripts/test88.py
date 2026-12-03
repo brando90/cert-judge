@@ -1,7 +1,7 @@
 """12-03-2026 Synthetic-only E88 correctness checks."""
 import unittest,json
 import numpy as np
-from analyze88 import L,folds,ridge,taskavg,risk,corr,nested
+from analyze88 import L,folds,ridge,taskavg,risk,corr,nested,ranking_error
 from run88 import parse
 class Tests(unittest.TestCase):
  def test_parser(self):
@@ -30,6 +30,11 @@ class Tests(unittest.TestCase):
   a,am,_=nested(x,y,t,ids,repeats=1);te=np.isin(t,folds(t,88)[0]);changed=y.copy();changed[te]+=100
   b,bm,_=nested(x,changed,t,ids,repeats=1)
   np.testing.assert_array_equal(a[:,te],b[:,te]);np.testing.assert_array_equal(am[:,:,te],bm[:,:,te])
+ def test_pairwise_ranking_target(self):
+  tasks=np.array(['a','a','b','b']);q=np.eye(6)[[0,5,0,5]];h=np.array([0.,5.,5.,0.])
+  np.testing.assert_array_equal(ranking_error(q,h,tasks),[0,0,1,1])
+  np.testing.assert_array_equal(ranking_error(np.ones((4,6))/6,h,tasks),[.5,.5,.5,.5])
+  np.testing.assert_array_equal(ranking_error(np.ones((4,6))/6,np.zeros(4),tasks),[0,0,0,0])
  def test_nested_signal(self):
   t=np.repeat(np.arange(25),4);x=np.random.default_rng(1).uniform(size=(100,1));y=x[:,0];ids=list(map(str,range(100)))
   p,m,_=nested(x,y,t,ids,repeats=1);self.assertGreater(float(corr(p[0],y)),.99);self.assertLess((m[4,0]*y).sum()/m[4,0].sum(),y.mean());np.testing.assert_array_equal(m[9],np.ones((1,100)))

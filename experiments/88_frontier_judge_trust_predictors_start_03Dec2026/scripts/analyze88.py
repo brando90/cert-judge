@@ -135,11 +135,16 @@ def main(out):
    pool['missing']['all']='Fewer than 20 shared complete-five tasks among eligible judges';continue
   ix=np.random.default_rng(SEED).integers(len(ds.all_tasks),size=(B,len(ds.all_tasks)));one=np.ones((NREP,ds.n));ed=np.array([float(struct[i]['edit_similarity']) for i in ds.ids])
   bq=baselines(ds,ed);bl={name:{key:np.array([L.item_losses(q,ds.counts)[key] for q in qs]) for key in ['rps','ce','tvd']} for name,qs in bq.items()}
-  for name,ll in bl.items():pool['baselines'][name]=metrics(ll,one,ds.tasks,ix)[0]
+  for name,ll in bl.items():
+   pool['baselines'][name]=metrics(ll,one,ds.tasks,ix)[0]
+   er=taskavg(np.array([ranking_error(q,ds.h05,ds.tasks) for q in bq[name]]),ds.tasks).mean(0)
+   pool['baselines'][name]['within_task_pair_error']=stat(er.mean(),er[ix].mean(1))
+   pool['baselines'][name].update(assoc(bq[name].mean(0)@np.arange(6),ds.h05,ds.tasks,ix)[0])
   for m,qrep in allq.items():
    q=qrep.mean(1);ll=L.item_losses(q,ds.counts);base,base_draw=metrics(ll,one,ds.tasks,ix);base.update(assoc(q@np.arange(6),ds.h05,ds.tasks,ix)[0]);base.update(bias=float((q@np.arange(6)-ds.h05).mean()),mae=float(np.abs(q@np.arange(6)-ds.h05).mean()),judge_mean=float((q@np.arange(6)).mean()),human_mean=float(ds.h05.mean()))
    noise=L.item_losses(ds.p,ds.counts)['rps'];pool['models'][m]={'all_answer':base,'predictors':{},'repeat_sd_mean':float(np.std(qrep@np.arange(6),axis=1,ddof=1).mean()),'mean_excess_rps':float(taskavg(ll['rps']-noise,ds.tasks).mean())}
    mr=pool['models'][m];feat=feature(ds,m,allq,struct,cr);rankerr=ranking_error(q,ds.h05,ds.tasks)
+   er=taskavg(rankerr,ds.tasks);base['within_task_pair_error']=stat(er.mean(),er[ix].mean(1))
    for name in FAMILIES:
     if name not in feat:
      mr['predictors'][name]={'verdict':'INCONCLUSIVE','reason':'file-aligned feature unavailable','p_joint':1.};continue
@@ -159,6 +164,11 @@ def main(out):
     rng=np.random.default_rng(880089);gg=groups(ds.tasks);perm=rng.permutation(len(gg));ys=np.zeros(ds.n)
     for a,b in enumerate(perm):ys[gg[a]]=ll['rps'][gg[b]]
     sp,sm,_=nested(X,ys,ds.tasks,ds.ids,repeats=1);r['shuffled_control']={'shuffled_target':assoc(sp.mean(0),ys,ds.tasks,ix)[0],'true_target':assoc(sp.mean(0),ll['rps'],ds.tasks,ix)[0]}
+    # Additional pre-outcome diagnostic breaks shared file-position patterns too.
+    rng2=np.random.default_rng(880091);perm2=rng2.permutation(len(gg));ys2=np.zeros(ds.n)
+    for a,b in enumerate(perm2):ys2[gg[a]]=ll['rps'][rng2.permutation(gg[b])]
+    sp2,_,_=nested(X,ys2,ds.tasks,ds.ids,repeats=1)
+    r['shuffled_task_and_file_control']={'shuffled_target':assoc(sp2.mean(0),ys2,ds.tasks,ix)[0],'true_target':assoc(sp2.mean(0),ll['rps'],ds.tasks,ix)[0],'seed':880091}
     # Historical native sealed supplement.
     if ds.split is not None and all(len(set(ds.tasks[ds.split==sp]))==nt for sp,nt in [('train',10),('val',5),('test',10)]):
      tr=np.flatnonzero(ds.split=='train');va=np.flatnonzero(ds.split=='val');te=np.flatnonzero(ds.split=='test');choices=[]

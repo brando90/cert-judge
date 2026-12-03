@@ -13,7 +13,7 @@ Recovery scheduler PID 3770749, scripts/resume88.py, logs/resume_scheduler.log. 
 
 ## Next steps
 [10/10] Monitor scheduled recovery. Do not score while forecasts are mutable. If an eligible route fails, inspect receipts and recover within deadline/budget without changing scientific pins. No subagents or messages.
-[10/10] After writers stop, rerun scripts/audit_forecasts88.py, verify completed-arm hashes, then scripts/freeze88.py exactly once. All analysis implementations must be committed before scoring. Run analyze88.py --out results/scored and again --out results/reproduced, with OPENBLAS_NUM_THREADS=1. Then report88.py, verify88.py, inspect plots, and handoff88.py. Seven synthetic tests already pass, including full nested outer-label perturbation invariance.
+[10/10] After writers stop, rerun scripts/audit_forecasts88.py, verify completed-arm hashes, then scripts/freeze88.py exactly once. All analysis implementations must be committed before scoring. Run analyze88.py --out results/scored and again --out results/reproduced, with OPENBLAS_NUM_THREADS=1. Then report88.py, verify88.py, inspect plots, and handoff88.py. Eight synthetic tests now pass, including full nested outer-label perturbation invariance.
 [10/10] Check report numbers and credential/rater privacy; force-add new sanitized logs (root gitignore excludes them). Register only own README/layout rows. Pull --rebase before every push and retry rejection. Commit results.md only in final commit, then finish required push and DONE status. No new experiments after that commit.
 
 ## Scientific details to preserve
@@ -26,3 +26,6 @@ Only own experiment folder plus own registry rows. No email, external message, G
 
 ## Brando to-do
 None.
+
+## 12-03-2026 — final analysis preparation before outcomes
+The registered task-block shuffled control remains unchanged. A documented supplemental control also permutes within-block file positions, seed 880091, reported alongside it without changing H1. Aggregate within-task pair error and baseline secondary correlations are now reported, preserving the registered tie convention. Eight synthetic checks pass, including ordering/tie behavior and full nested outer-label isolation. Completed forecast/transcript checkpoint pushed 54f844cd. No scoring yet.

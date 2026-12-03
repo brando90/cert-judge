@@ -31,3 +31,9 @@ The supplemental historical sealed analysis is computed only when shared complet
 
 ## 2026-12-03T09:13:44.392335-08:00 — bounded Sol tail recovery
 The eight-worker Sol batch stopped at its conservative in-flight budget guard with 859/875 valid samples. All calls then settled; paid calls plus probes total $24.2737005. Resume only missing samples with one worker under unchanged prompt, high effort, 4,096-token cap, per-call reservations and $25 experiment cap. This reduces concurrency solely because little budget remains; no labels or outcomes inform the recovery.
+
+## 2026-12-03T09:30:57.997247-08:00 — supplemental shuffled control
+Preserve the registered whole-task-block shuffled-target control, seed 880089, unchanged. Add a descriptive second control, seed 880091, that also randomly permutes file positions within each reassigned block before a one-repeat nested refit. A task-only shuffle can retain common file-position patterns, so it is not a complete null for every per-file association. This addition preserves task outcome multisets, changes no predictor family, gate, Holm correction or primary verdict, and is specified before any human-outcome scoring. Both controls will be reported, not selected by result.
+
+## 12-03-2026 — ranking-target presentation (before outcome scoring)
+Report aggregate within-task pairwise ordering error, with the same task-bootstrap intervals, for each frontier judge, CONST and the strong simple baseline, alongside the registered predictor–ranking-error associations. The pairwise target and tie convention are unchanged from PREREG; this is descriptive and cannot alter H1.
