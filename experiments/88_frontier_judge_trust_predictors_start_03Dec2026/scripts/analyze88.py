@@ -102,6 +102,8 @@ def bootstrap_p(draw,point,threshold,direction):
 
 def main(out):
  out.mkdir(parents=True,exist_ok=True)
+ sources=json.loads((E/'results/input_sources.json').read_text())
+ for rel,h in sources['sha256'].items():assert hashlib.sha256((R/rel).read_bytes()).hexdigest()==h,rel
  manifest=json.loads((E/'results/freeze.json').read_text())
  for rel,h in manifest['sha256'].items():assert hashlib.sha256((E/rel).read_bytes()).hexdigest()==h,rel
  raw={};coverage={};cost={}
@@ -125,6 +127,7 @@ def main(out):
    ds=ds.subset(np.flatnonzero(np.isin(ds.tasks,sorted(common))))
    for m in eligible:allq[m]=np.array([[raw[m][i][s] for s in range(8800,8805)] for i in ds.ids])
   pool={'files':ds.n,'tasks':len(ds.all_tasks),'ratings':int(ds.counts.sum()),'models':{},'baselines':{},'missing':{}}
+  for missing in set(models)-set(allq):pool['missing'][missing]='Fewer than 20 complete-five tasks or shared support gate failed'
   summary['pools'][ds.name]=pool
   # No partial task is scored; shared complete-task support fixed without outcomes.
   if not allq:
@@ -143,7 +146,9 @@ def main(out):
     delta={k:stat(sel[k]['mean']-base[k]['mean'],sd[k]-base_draw[k]) for k in ll}
     pc=bootstrap_p(cd['spearman'],co['spearman']['mean'],.2,'greater');pd=bootstrap_p(sd['rps']-base_draw['rps'],delta['rps']['mean'],0,'less')
     r={'all_answer':{k:base[k] for k in ll},'selected':sel,'difference':delta,'coverage':stat(taskavg(mask,ds.tasks).mean(),taskavg(mask,ds.tasks).mean(0)[ix].mean(1)),'loss_association':co,'ranking_error_association':assoc(pred.mean(0),rankerr,ds.tasks,ix)[0],'p_spearman':pc,'p_selectivity':pd,'p_joint':max(pc,pd),'alpha_counts':{str(a):aa.count(a) for a in sorted(set(aa))},'curves':[],'baselines':{}}
-    for k in bl:r['baselines'][k]={'all_answer':pool['baselines'][k],'selected':metrics(bl[k],mask,ds.tasks,ix)[0]}
+    for k in bl:
+     bs,bds=metrics(bl[k],mask,ds.tasks,ix);ba,bad=metrics(bl[k],one,ds.tasks,ix)
+     r['baselines'][k]={'all_answer':ba,'selected':bs,'judge_minus_baseline_selected':{kk:stat(sel[kk]['mean']-bs[kk]['mean'],sd[kk]-bds[kk]) for kk in ll},'judge_minus_baseline_all':{kk:stat(base[kk]['mean']-ba[kk]['mean'],base_draw[kk]-bad[kk]) for kk in ll}}
     for j in range(10):
      mm=masks[j];sc,_=metrics(ll,mm,ds.tasks,ix);r['curves'].append({'nominal_coverage':(j+1)/10,'actual_coverage':float(taskavg(mm,ds.tasks).mean()),**sc})
     rng=np.random.default_rng(880089);gg=groups(ds.tasks);perm=rng.permutation(len(gg));ys=np.zeros(ds.n)
@@ -155,6 +160,11 @@ def main(out):
      for alpha in [.1,1.,10.]:pv=ridge(X,ll['rps'],tr,va,alpha,ds.tasks);choices.append((taskavg((pv-ll['rps'][va])**2,ds.tasks[va]).mean(),-alpha))
      alpha=-min(choices)[1];pr=ridge(X,ll['rps'],tr,te,alpha,ds.tasks);cut=np.median(ridge(X,ll['rps'],tr,tr,alpha,ds.tasks));ms=(pr<=cut)[None,:];ti=ds.tasks[te];bi=np.random.default_rng(SEED).integers(len(set(ti)),size=(B,len(set(ti))));sl={k:v[te] for k,v in ll.items()};sb,sbd=metrics(sl,np.ones_like(ms),ti,bi);ss,ssd=metrics(sl,ms,ti,bi)
      r['sealed']={'alpha':alpha,'coverage':float(ms.mean()),'all_answer':sb,'selected':ss,'difference':{k:stat(ss[k]['mean']-sb[k]['mean'],ssd[k]-sbd[k]) for k in ll}}
+     r['sealed']['baselines']={}
+     sealed_q={'CONST':L.const_from(ds.counts[tr],len(te)),'edit_similarity_ce_map':L.M.fit_ce_ordinal(ed[tr],ds.rating_lists(tr))(ed[te])}
+     for bn,bqq in sealed_q.items():
+      bll=L.item_losses(bqq,ds.counts[te]);bs,bd=metrics(bll,ms,ti,bi)
+      r['sealed']['baselines'][bn]={'selected':bs,'judge_minus_baseline':{k:stat(ss[k]['mean']-bs[k]['mean'],ssd[k]-bd[k]) for k in ll}}
     mr['predictors'][name]=r;summary['hypotheses'].append({'pool':ds.name,'model':m,'predictor':name,'p_joint':r['p_joint']})
     np.savez_compressed(out/f'{ds.name}_{m}_{name}.npz',pred=pred,masks=masks,loss_rps=ll['rps'],tasks=ds.tasks,ids=np.array(ds.ids))
     print(ds.name,m,name,'computed',flush=True)

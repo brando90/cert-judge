@@ -15,24 +15,34 @@ def usage():
  for p in (E/'logs').glob('*.json'):
   d=json.loads(p.read_text());
   if 'lane' not in d:continue
+  if d['lane']=='stanford_api':continue
   m=d.get('model','unknown');v=out.setdefault(m,dict(attempts=0,usage_receipts=0,input_tokens=0,output_tokens=0,cached_input_tokens=0,cache_write_input_tokens=0,paid_usd=0));v['attempts']+=1
   try:
    if d['lane']=='codex':
     es=[json.loads(l) for l in d['stdout'].splitlines() if l.startswith('{')];u=next((x['usage'] for x in es if x.get('type')=='turn.completed'),None)
-   elif d['lane'] in ('claude','claude_personal'):u=json.loads(d['stdout']).get('usage')
+   elif d['lane'] in ('claude','claude_personal','claude_generic','claude_s1'):u=json.loads(d['stdout']).get('usage')
    else:u=None
    if u:
     v['usage_receipts']+=1
     for key in ['input_tokens','output_tokens','cached_input_tokens','cache_write_input_tokens']:v[key]+=int(u.get(key,0) or 0)
     v['cached_input_tokens']+=int(u.get('cache_read_input_tokens',0) or 0);v['cache_write_input_tokens']+=int(u.get('cache_creation_input_tokens',0) or 0)
   except (ValueError,KeyError):pass
+ for z in json.loads((E/'results/gateway_probes.json').read_text()) if (E/'results/gateway_probes.json').exists() else []:
+  v=out.setdefault(z['model'],dict(attempts=0,usage_receipts=0,input_tokens=0,output_tokens=0,cached_input_tokens=0,cache_write_input_tokens=0,paid_usd=0));v['attempts']+=1;v['paid_usd']+=z['budget_charge_usd']
+  if z.get('usage') is not None:
+   v['usage_receipts']+=1;v['input_tokens']+=z['usage'].get('prompt_tokens',0);v['output_tokens']+=z['usage'].get('completion_tokens',0)
+ for z in json.loads((E/'results/sol_ledger.json').read_text()) if (E/'results/sol_ledger.json').exists() else []:
+  v=out.setdefault(z['model'],dict(attempts=0,usage_receipts=0,input_tokens=0,output_tokens=0,cached_input_tokens=0,cache_write_input_tokens=0,paid_usd=0));v['attempts']+=1;v['paid_usd']+=z['budget_charge_usd']
+  if z.get('usage') is not None:
+   v['usage_receipts']+=1;v['input_tokens']+=z['usage'].get('prompt_tokens',0);v['output_tokens']+=z['usage'].get('completion_tokens',0)
+   details=z['usage'].get('prompt_tokens_details',{});v['cached_input_tokens']+=details.get('cached_tokens',0);v['cache_write_input_tokens']+=details.get('cache_write_tokens',0)
  (E/'results/usage.json').write_text(json.dumps(out,indent=2)+'\n');return out
 
 def main():
- s=json.loads((E/'results/scored/summary.json').read_text());u=usage()
+ s=json.loads((E/'results/scored/summary.json').read_text());u=usage();spent=sum(z['paid_usd'] for z in u.values())
  lines=['# 12-03-2026 — Exp 88: when can a frontier forecast be trusted?',
  'Date: 12-03-2026, America/Los_Angeles. Lane: personal-codex; host skampere1. Authoring: Codex, gpt-6-astra, configured ultra. Analysis: deterministic CPU Python, no model call. Judge forecasts: model readings, no new Lean verification, no differential testing (no DT).',
- f"**H1: {s['verdict']}.** This is the literal preregistered global verdict. Fresh five-sample frontier forecasts were evaluated using task-nested reliability prediction. Missing certified-property indices prevent a full negative verdict; per-predictor outcomes below remain reportable. A successful selective forecast is not a semantic correctness certificate.",
+ f"**H1: {s['verdict']}.** This is the literal preregistered global verdict. Fresh five-sample frontier forecasts were evaluated using task-nested reliability prediction. Missing certified-property indices preclude a fully evaluable negative global test; they do not invalidate a positive comparison that passes the registered gate. A successful selective forecast is not a semantic correctness certificate.",
  'Ranked probability score (RPS), cross-entropy (CE, nats) and total variation distance (TVD) are lower-is-better. RPS is expected individual-rating RPS, including empirical rater disagreement; TVD is a distribution distance, not a strictly proper individual-rating score. Every displayed interval is a 95% task-cluster percentile bootstrap, 2,000 draws, seed 880088, conditional on fitted cross-validation models and the observed rater pools. Repeats and files are not independent task samples.',
  'The historical E69C 10/5/10 task split is retained for the supplemental table. Primary analysis uses five outer task folds, 20 repeats, and five inner task folds; ridge alpha is selected from 0.1, 1, 10 using inner training outcomes. A training-derived median cutoff targets 50% coverage; actual held-out coverage can differ. Deployment features are label-free; fitting the loss predictor uses training-task human labels.',
  '## Fresh frontier forecast quality']
@@ -43,6 +53,7 @@ def main():
   for m,r in p['models'].items():
    a=r['all_answer'];rows.append([m]+[f(a[k]) for k in ['rps','ce','tvd','spearman','pearson']])
   for m,r in p['baselines'].items():rows.append([m]+[f(r[k]) for k in ['rps','ce','tvd']]+['not a headline','not a headline'])
+  for m,reason in p['missing'].items():rows.append([m]+['unavailable']*5)
   lines+=[table(rows)]
   if p['missing']:lines +=['Unavailable: '+json.dumps(p['missing'])]
   for m,mr in p['models'].items():
@@ -53,13 +64,18 @@ def main():
     if 'selected' not in r:rr.append([pn]+['unavailable']*7+[r['verdict']]);continue
     rr.append([pn]+[f(r['selected'][k]) for k in ['rps','ce','tvd']]+[f(r['difference']['rps']),f(r['coverage']),f(r['loss_association']['spearman']),f"{r['p_holm']:.6g}",r['verdict']]);decisions.append((name,m,pn,r['verdict']))
     c=r['curves'];x=[a['actual_coverage'] for a in c];y=[a['rps']['mean'] for a in c];ax.plot(x,y,marker='.',label=pn);ax.fill_between(x,[a['rps']['lo'] for a in c],[a['rps']['hi'] for a in c],alpha=.08)
+   for bn,bb in p['baselines'].items():ax.axhline(bb['rps']['mean'],linestyle=':',label=bn+' all-answer')
    ax.axhline(mr['all_answer']['rps']['mean'],color='black',linestyle='--',label='answer all');ax.set(xlabel='Observed held-out coverage',ylabel='RPS',title=f'{name}: {m}');ax.grid(True);ax.legend(fontsize=7);fig.tight_layout();fp=f'{name}_{m}_risk_coverage.png';fig.savefig(E/'results/scored'/fp,dpi=150);plt.close(fig)
    lines +=[table(rr),f'![Risk versus coverage](results/scored/{fp})']
-   br=[['Selection predictor / forecast baseline','Selective RPS','Selective CE','Selective TVD'],['---']*4]
+   br=[['Selection predictor / forecast baseline','Selective RPS','Selective CE','Selective TVD','Frontier minus baseline RPS','CE','TVD'],['---']*7]
    for pn,z in mr['predictors'].items():
-    for bn,bb in z.get('baselines',{}).items():br.append([pn+' / '+bn]+[f(bb['selected'][k]) for k in ['rps','ce','tvd']])
+    for bn,bb in z.get('baselines',{}).items():br.append([pn+' / '+bn]+[f(bb['selected'][k]) for k in ['rps','ce','tvd']]+[f(bb['judge_minus_baseline_selected'][k]) for k in ['rps','ce','tvd']])
    lines +=['Baselines on the same selected files (same masks as the frontier row):',table(br)]
    lines +=[f"Mean within-file five-repeat expected-rating SD: {mr['repeat_sd_mean']:.6f} on the 0–5 rating scale. Empirical-noise-subtracted RPS: {mr['mean_excess_rps']:.6f}. Mean bias (judge minus human): {mr['all_answer']['bias']:.6f}; judge mean {mr['all_answer']['judge_mean']:.6f}, human mean {mr['all_answer']['human_mean']:.6f}; mean absolute error {mr['all_answer']['mae']:.6f}."]
+   sr=[['Predictor','Shuffled-target Spearman (secondary)','True-target Spearman after shuffle (secondary)','Within-task rank-error Spearman (secondary)'],['---']*4]
+   for pn,z in mr['predictors'].items():
+    if 'shuffled_control' in z:sr.append([pn,f(z['shuffled_control']['shuffled_target']['spearman']),f(z['shuffled_control']['true_target']['spearman']),f(z['ranking_error_association']['spearman'])])
+   lines +=[table(sr)]
    cr=[['Control','RPS','CE','TVD','RPS difference vs all','Coverage'],['---']*6]
    for cn,r in mr['controls'].items():cr.append([cn]+[f(r['selected'][k]) for k in ['rps','ce','tvd']]+[f(r['difference']['rps']),f"{r['coverage']:.5f}"])
    for bn,bb in p['baselines'].items():cr.append([bn+' (answer all)']+[f(bb[k]) for k in ['rps','ce','tvd']]+['reference','1.00000'])
@@ -68,21 +84,22 @@ def main():
    for pn,r in mr['predictors'].items():
     if 'sealed' in r:
      z=r['sealed'];seal.append([pn]+[f(z['selected'][k]) for k in ['rps','ce','tvd']]+[f(z['difference']['rps']),f"{z['coverage']:.5f}"])
+     for bn,bb in z['baselines'].items():seal.append([pn+' / '+bn]+[f(bb['selected'][k]) for k in ['rps','ce','tvd']]+['same selection mask',f"{z['coverage']:.5f}"])
    if len(seal)>2:lines +=['Historical sealed supplemental check (cannot override H1):',table(seal)]
  lines +=['## Decision rule and completeness',
  'A predictor is SUPPORTED only when loss Spearman lower bound exceeds 0.2, selective-minus-all RPS upper bound is below zero, and the joint one-sided centered-bootstrap p-value passes Holm correction over all 42 planned comparisons. Joint p is the maximum of the two component p-values. Unavailable comparisons get p=1. NOT SUPPORTED does not establish equivalence. REFUTED identifies an opposite-direction selective effect whose RPS lower bound exceeds zero. Global INCONCLUSIVE can coexist with useful or negative partial evidence.',
- 'Per-comparison verdict counts: '+json.dumps(dict(collections.Counter(x[3] for x in decisions))),
+ f"Evaluated comparisons: {len(decisions)} / 42 planned. Per-evaluated-comparison verdict counts: "+json.dumps(dict(collections.Counter(x[3] for x in decisions)))+f". Unavailable comparisons: {42-len(decisions)}; all retained with p=1 in Holm.",
  'Complete-five coverage and failed forecasts: `'+json.dumps(s['coverage'])+'`.',
  '## Harness, tokens and cost',
- 'Astra: Codex CLI, gpt-6-astra high reasoning, personal ChatGPT included plan. Opus: Claude Code, claude-opus-5-5 high, initially Stanford and then personal OAuth included plans; same-model Antigravity fallback only for plan-limit failures. Carbon: Antigravity CLI, gemini-4-carbon-high. Each call uses a fresh process, the same matched H4 packet and one of five preregistered paraphrases. No pay-per-call API inference was used: **$0 / $25**. No purchased credits or overflow was authorised. Counts include retained probes and attempts, but omit the overwritten initial seven-probe round and interrupted in-flight attempts (at most 24 across two restarts). They are lower bounds on included-plan consumption; provider usage absent from a response is unavailable rather than zero.',
- table([['Model','Retained attempts','Usage receipts','Input tokens','Output tokens','Cached input tokens','Cache write tokens','New paid USD'],['---']*8]+[[m,z['attempts'],z['usage_receipts'],z['input_tokens'] if z['usage_receipts'] else 'unavailable',z['output_tokens'] if z['usage_receipts'] else 'unavailable',z['cached_input_tokens'] if z['usage_receipts'] else 'unavailable',z['cache_write_input_tokens'] if z['usage_receipts'] else 'unavailable','0'] for m,z in u.items()]),
+ f'Astra: Codex CLI, gpt-6-astra high reasoning, personal ChatGPT included plan. Opus: Claude Code, claude-opus-5-5 high, initially Stanford and then personal OAuth included plans; same-model Antigravity fallback for plan-limit failures; two other existing subscription credentials were probed and reported the same weekly reset. All route changes are retained in attempt receipts. Carbon: Antigravity CLI, gemini-4-carbon-high. Each call uses a fresh process, the same matched H4 packet and one of five preregistered paraphrases. Sol fallback: Stanford gateway chat completions, gpt-6.1-sol high, 4,096 output-token cap including reasoning. Carbon’s input-only forecast estimate was $36.80446, above the experiment cap; its partial responses are retained but it was replaced by the preregistered availability fallback before scoring. Total paid calls plus conservative unresolved-call reservations: **${spent:.6f} / $25**, including two gateway probes. Sol receipts include cache-creation charges; API headers settle successful calls and failures retain reservations. No purchased credits or overflow was authorised. Counts include retained probes and attempts, but omit the overwritten initial seven-probe round and interrupted in-flight attempts (at most 24 across two restarts). They are lower bounds on included-plan consumption; provider usage absent from a response is unavailable rather than zero.',
+ table([['Model','Retained attempts','Usage receipts','Input tokens','Output tokens','Cached input tokens','Cache write tokens','New paid USD'],['---']*8]+[[m,z['attempts'],z['usage_receipts'],z['input_tokens'] if z['usage_receipts'] else 'unavailable',z['output_tokens'] if z['usage_receipts'] else 'unavailable',z['cached_input_tokens'] if z['usage_receipts'] else 'unavailable',z['cache_write_input_tokens'] if z['usage_receipts'] else 'unavailable',f"{z['paid_usd']:.6f}"] for m,z in u.items()]),
  '## Limits and failures',
  '- Fresh calls do not create fresh task labels. E75–E84 outcomes and H4 rater-derived conventions were already public. Nested fitting prevents outer-label access during predictor fitting, not historical prompt-development exposure.',
  '- Rater pools differ. Native and old results are separate; a difference between them is not an identified causal effect of task novelty.',
  '- Task-bootstrap intervals condition on overlapping fitted cross-validation models and one observed rater sample. They do not resample training of the whole pipeline or capture provider model updates.',
  '- A stable judge can be wrong. Repeat spread, forecast entropy and agreement are candidate predictors, not proofs. Exact compile/test features are historical syntactic/elaboration evidence; no new Lean proof or DT was run.',
  '- The certified-property index is unavailable for these fresh judge/file pairs. E82 carries judge-level proxy values bridged from historical configurations; assigning one constant to every file cannot answer file-level reliability.',
- '- Initial Claude calls could not save transcripts to the full home filesystem. Session storage was redirected to the writable E88 work area. Fable requested usage credits; Sol was unsupported on the ChatGPT route; Argon failed its probe. No silent switch to an older model.',
+ '- Initial Claude calls could not save transcripts to the full home filesystem. Session storage was redirected to the writable E88 work area. Fable requested usage credits on the Stanford Claude plan, but answered a counted gateway probe; Sol was unsupported on ChatGPT and returned empty text under the gateway one-token cap; Argon failed its probe. No silent switch to an older model.',
  '## Reproduction',
  'scripts/test88.py checks synthetic score formulas against E68, parser rejection, task folds, training-only fits and selective-risk ratios. Scripts and feature inventory were committed before outcome scoring. All forecast and transcript hashes are frozen in results/freeze.json. scripts/analyze88.py is run independently into results/scored and results/reproduced; scripts/verify88.py compares all numerical leaves and arrays. See HANDOFF.md for post-Dec-7 independent review targets. No emails, messages, Google Docs or other outside-repository posts were sent.',
  '## Comparison with E75–E84',

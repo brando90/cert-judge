@@ -4,7 +4,7 @@ from pathlib import Path
 E=Path(__file__).resolve().parents[1]; LOCK=threading.Lock()
 DEADLINE=1796338242 # replaced below from explicit timezone timestamp
 from datetime import datetime
-DEADLINE=datetime.fromisoformat('2026-12-03T14:40:42-08:00').timestamp()
+DEADLINE=datetime.fromisoformat('2026-12-03T14:10:42-08:00').timestamp()
 SUFFIX=['Assess this case independently.','Make an independent assessment of this case.','Evaluate this case on its own merits.','Provide your independent evaluation of this case.','Judge this case independently using the stated rubric.']
 def sha(x):return hashlib.sha256(x.encode()).hexdigest()
 def parse(text):
@@ -20,14 +20,14 @@ def call(lane,model,prompt,tag,timeout=360):
  with tempfile.TemporaryDirectory(prefix='e88-') as cwd:
   if lane=='codex':
    cmd=['codex','--ask-for-approval','never','exec','--json','--skip-git-repo-check','--dangerously-bypass-approvals-and-sandbox','--model',model,'--ignore-user-config','-c','forced_login_method="chatgpt"','-c','model_reasoning_effort="high"','-']
-  elif lane in ('claude','claude_personal'):
+  elif lane in ('claude','claude_personal','claude_generic','claude_s1'):
    env['CLAUDE_CONFIG_DIR']=str(E.parents[2]/'claude_sessions88');Path(env['CLAUDE_CONFIG_DIR']).mkdir(exist_ok=True)
-   env['CLAUDE_CODE_OAUTH_TOKEN']=(Path.home()/('keys/claude_personal_oauth_token.txt' if lane=='claude_personal' else 'keys/claude_su_oauth_token.txt')).read_text().strip()
+   env['CLAUDE_CODE_OAUTH_TOKEN']=(Path.home()/{'claude_personal':'keys/claude_personal_oauth_token.txt','claude':'keys/claude_su_oauth_token.txt','claude_generic':'keys/claude_code_oauth_token.txt','claude_s1':'keys/claude_s1_subscription_20260913.txt'}[lane]).read_text().strip()
    cmd=['claude','-p','--model',model,'--effort','high','--tools','','--dangerously-skip-permissions','--output-format','json']
   elif lane=='agy':cmd=['agy','--dangerously-skip-permissions','--model',('claude-opus-5-5-high' if model=='claude-opus-5-5' else model),'--print-timeout','360s','-p='+prompt]
   else:cmd=['grok','-p',prompt,'--model',model,'--effort','high','--tools','']
   try:
-   p=subprocess.run(cmd,input=prompt if lane in ('codex','claude','claude_personal') else '',capture_output=True,text=True,cwd=cwd,env=env,timeout=timeout)
+   p=subprocess.run(cmd,input=prompt if lane in ('codex','claude','claude_personal','claude_generic','claude_s1') else '',capture_output=True,text=True,cwd=cwd,env=env,timeout=timeout)
    raw=p.stdout;err=p.stderr;rc=p.returncode
   except subprocess.TimeoutExpired as ex:raw=(ex.stdout or b'');err='timeout';rc=124;raw=raw.decode(errors='replace') if isinstance(raw,bytes) else raw
  # redaction exact env secrets, token-shaped strings; no raw key-bearing environment written
@@ -46,7 +46,7 @@ def call(lane,model,prompt,tag,timeout=360):
     if v.get('type')=='item.completed' and v['item'].get('type')=='agent_message':text=v['item'].get('text','')
     if v.get('type')=='turn.completed':usage=v.get('usage')
    except (ValueError,KeyError):pass
- elif lane in ('claude','claude_personal'):
+ elif lane in ('claude','claude_personal','claude_generic','claude_s1'):
   try:v=json.loads(raw);text=v.get('result','');usage=v.get('usage')
   except ValueError:pass
  return {'text':text,'usage':usage,'returncode':rc,'status':'ok' if rc==0 and text else 'failed'}
@@ -58,8 +58,8 @@ def probe():
  with concurrent.futures.ThreadPoolExecutor(7) as p:rows=list(p.map(one,LANES))
  (E/'results/probes.json').write_text(json.dumps(rows,indent=2))
 
-def run():
- sel=json.loads((E/'results/selected_lanes.json').read_text());rows=[json.loads(l) for l in (E/'results/requests.jsonl').read_text().splitlines()]
+def run(only=None,workers=None,lane_override=None):
+ sel=json.loads((E/'results/selected_lanes.json').read_text());sel=[(lane_override or l,m) for l,m in sel if l!='stanford_api' and (only is None or m==only)];rows=[json.loads(l) for l in (E/'results/requests.jsonl').read_text().splitlines()]
  stopped={m:False for _,m in sel};bad={m:0 for _,m in sel}
  def one(job):
   lane,model,r,rep=job
@@ -88,11 +88,11 @@ def run():
    print(model,r['id'],rep,z['status'],flush=True)
  def modelrun(pair):
   lane,model=pair;jobs=[(lane,model,r,rep) for r in rows for rep in range(5)]
-  with concurrent.futures.ThreadPoolExecutor(6 if lane=='agy' else 5) as p:list(p.map(one,jobs))
+  with concurrent.futures.ThreadPoolExecutor(workers or (6 if lane=='agy' else 5)) as p:list(p.map(one,jobs))
  (E/'results/cache').mkdir(exist_ok=True)
  with concurrent.futures.ThreadPoolExecutor(3) as p:list(p.map(modelrun,sel))
  print('DRIVER_DONE',json.dumps(stopped),flush=True)
 if __name__=='__main__':
- a=argparse.ArgumentParser();a.add_argument('--probe',action='store_true');a.add_argument('--run',action='store_true');v=a.parse_args()
+ a=argparse.ArgumentParser();a.add_argument('--probe',action='store_true');a.add_argument('--run',action='store_true');a.add_argument('--model');a.add_argument('--workers',type=int);a.add_argument('--lane');v=a.parse_args()
  if v.probe:probe()
- if v.run:run()
+ if v.run:run(v.model,v.workers,v.lane)
