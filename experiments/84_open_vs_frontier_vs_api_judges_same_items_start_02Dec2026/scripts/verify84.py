@@ -15,6 +15,8 @@ def equal(a,b,path=''):
   assert (math.isnan(a) and math.isnan(b)) or a==b,(path,a,b)
  else:assert a==b,(path,a,b)
 a=json.loads((EXP/'results/scored/summary.json').read_text());b=json.loads((EXP/'results/reproduced/summary.json').read_text());equal(a,b)
+pa=np.load(EXP/'results/scored/predictions.npz');pb=np.load(EXP/'results/reproduced/predictions.npz');assert set(pa.files)==set(pb.files)
+for k in pa.files:assert np.array_equal(pa[k],pb[k]),k
 assert (EXP/'results/scored/per_task_losses.csv').read_bytes()==(EXP/'results/reproduced/per_task_losses.csv').read_bytes()
 for frame in a['frames'].values():
  for row in frame['methods'].values():

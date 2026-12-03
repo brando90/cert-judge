@@ -110,6 +110,7 @@ def main():
  paired=[k for k in local if k[:-2]+'F2' in panel]
  def select(names,idx):return min(names,key=lambda k:(float(losses(panel[k]['probs'][idx],[data.rl[i] for i in idx])['rps'].mean()),k)) if names else None
  selection={'frontier':select(frontier,data.idx('val')),'local_F1':select(local,data.idx('val')),'paired_local':select(paired,data.idx('val')),'primary_complete':len(local),'primary_expected':len(PRIMARY),'all_local_F1':local,'paired_local_F1':paired}
+ selection['validation_rps']={k:float(losses(panel[k]['probs'][data.idx('val')],[data.rl[i] for i in data.idx('val')])['rps'].mean()) for k in frontier+local}
  write(outdir/'selection.json',selection)
  # Nested raw selection: each held-out task gets selectors trained on other 24 tasks.
  for label,names in [('selected_frontier',frontier),('selected_open_F1',local),('selected_paired_F1',paired)]:

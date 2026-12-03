@@ -1,6 +1,6 @@
 # 12-02-2026 — E84 continuation checkpoint
 
-Date: 12-02-2026. As of 22:44 PST.
+Date: 12-02-2026. As of 23:01 PST.
 
 - Owner: Codex, personal-codex, for ub9sc; one writer. Repo fresh clone work_E84/cert-judge, main.
 - PREREG pushed a433dbc before any E84 scoring. Never edit PREREG.md.
@@ -19,3 +19,4 @@ Date: 12-02-2026. As of 22:44 PST.
 12-02-2026 22:22 PST | Native inference started after two launch failures; API batch active; checkpoints preserved.
 12-02-2026 22:35 PST | 8B/14B and API finished; 32B active; no human-outcome scoring yet; scripts and protocol pushed.
 12-02-2026 22:44 PST | Hardware-only amendment 1ffc3f4 pushed; supplemental Coder launched on empty GPU3 alongside 32B.
+12-02-2026 23:01 PST | All inference finished, GPU2/3 released. Qwen32B 300/300 valid; Coder 292/300 strict-valid. Preparing first scoring run; no outcomes read yet.
