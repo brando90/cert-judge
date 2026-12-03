@@ -15,3 +15,5 @@ Date: 12-02-2026. As of 22:17 PST. No E84 human-outcome evaluation yet.
 
 - 22:27 PST: API recovery ended at conservative charge $19.405639, below $60. The explicit thinking field was rejected by the gateway on most retries; no third attempts. Incomplete DeepSeek conditions remain unmeasured in primary all-file comparisons.
 - H4 input audit passed all 300 file hashes against TTJ Exp28. Original whole request bundle is absent in this clone; rebuilt text is from the committed builder. Frozen input/code hashes are recorded before scoring in results/frozen_inputs.json.
+
+- 22:30 PST, before outcome scoring: primary local selection and H1/H2 decisions use the three explicitly named primary Qwen3 models (8B, 14B, 32B). Coder is supplemental and receives its own exploratory comparisons; it cannot retroactively replace a primary candidate.
