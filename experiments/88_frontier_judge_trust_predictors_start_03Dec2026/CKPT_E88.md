@@ -35,3 +35,6 @@ Current idle scheduler PID805970; prior3770749 terminated after verifying no chi
 
 ## 2026-12-03T11:46:27.584106-08:00 — final recovery schedule
 Current scheduler PID 1480306 replaces idle PID 805970, with eight workers for remaining Opus calls. Both included-plan routes are checked before every launch. Access probes remain 12:42, 13:05, 13:30 and 14:00; inference cutoff remains 14:10:42. Astra and Sol remain complete; Opus remains 453 valid samples. No freeze or human scoring yet. The outcome report now explicitly distinguishes within-old-pool cross-validation from native-to-old transfer.
+
+## 2026-12-03T12:50:44.962427-08:00 — Stanford recovery exhausted, Antigravity next
+Opus now has 688 valid forecasts; Stanford added 235 before its shared short-window limit stopped calls, with overage rejected. Its next reset is 17:40. Current idle scheduler PID 2768854 will probe the existing Antigravity same-model route at 12:55, 13:05, 13:30 and 14:00; eight workers, per-call weekly quota guard, inference cutoff 14:10:42. Antigravity reports 50% weekly remaining and reset 12:53:45. Both GPT arms remain complete, all 1,750 original cache hashes unchanged. No outcomes scored and no freeze/results.md yet.

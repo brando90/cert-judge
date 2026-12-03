@@ -22,14 +22,14 @@ if time.time()<deadline and sum(json.loads(f.read_text()).get('model')=='gpt-6-a
   try:p.wait(timeout=max(1,deadline-time.time()))
   except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGTERM);p.wait()
 # Probe availability before consuming remaining sample retry attempts.
-for hhmm in ['12:42','13:05','13:30','14:00']:
+for hhmm in ['12:55','13:05','13:30','14:00']:
  target=datetime.datetime.fromisoformat('2026-12-03T'+hhmm+':00-08:00').timestamp()
  for _ in range(340):
   if time.time()>=target or time.time()>deadline:break
   time.sleep(min(60,target-time.time()))
  if time.time()>deadline:break
  chosen=None
- for lane in (['claude'] if hhmm=='12:42' else ['claude','agy']):
+ for lane in ['agy']: # Stanford is exhausted until 17:40, beyond this experiment.
   r=call(lane,'claude-opus-5-5','Reply with only OK. Do not use tools.','reset_probe_'+hhmm.replace(':','')+'_'+lane,120)
   log('Opus availability probe '+hhmm+' '+lane+' '+r['status'])
   if r['status']=='ok' and r['text'].strip().upper().startswith('OK'):chosen=lane;break
