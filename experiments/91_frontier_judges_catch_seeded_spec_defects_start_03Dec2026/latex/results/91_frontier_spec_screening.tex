@@ -1,6 +1,6 @@
 %% title: Frontier formal-specification screening (12-03-2026)
 %% result-date: 12-03-2026
-%% result-time: 12:06
+%% result-time: 13:20
 %% experiment: 91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026
 %% headline: Fixed-gold verdicts are conditional on contract interpretation and source validity
 \subsection*{Bottom line}
@@ -11,14 +11,14 @@ The following literal screening verdicts use fixed formal-gold labels. They do n
 Judge/mode & Verdict & Forecasts \\ \midrule
 astra|M2 & NOT CERTIFIED & 359/362 \\
 astra|M1 & NOT CERTIFIED & 362/362 \\
-opus|M2 & INCONCLUSIVE & 0/362 \\
-opus|M1 & INCONCLUSIVE & 0/362 \\
+opus|M2 & INCONCLUSIVE & 29/362 \\
+opus|M1 & INCONCLUSIVE & 29/362 \\
 carbon|M2 & INCONCLUSIVE & 0/362 \\
 carbon|M1 & INCONCLUSIVE & 0/362 \\
 opus\_cc|M2 & INCONCLUSIVE & 0/362 \\
 opus\_cc|M1 & INCONCLUSIVE & 0/362 \\
-opus\_cc\_su|M2 & INCONCLUSIVE & 0/362 \\
-opus\_cc\_su|M1 & INCONCLUSIVE & 0/362 \\
+opus\_cc\_su|M2 & INCONCLUSIVE & 111/362 \\
+opus\_cc\_su|M1 & INCONCLUSIVE & 1/362 \\
 \bottomrule
 \end{tabular}}\par\medskip
 Model and harness key: astra = gpt-6-astra high, Codex CLI 0.154.0; opus = claude-opus-5-5-high, agy CLI; carbon = gemini-4-carbon-high, agy CLI; opus\_cc = claude-opus-5-5 high, personal Claude Code OAuth; opus\_cc\_su = the same requested model through Stanford Claude Code OAuth, current CLI 2.1.318 after old-version failures. Included plans only, USD 0 paid. Harnesses remain separate conditions; backend model metadata is unavailable in the retained Codex JSON.
@@ -93,6 +93,148 @@ delta\_cross\_entropy & 0.255 & [-0.091, 0.676] \\
 \end{tabular}}\par\medskip
 
 \clearpage
+\subsection*{opus|M2}
+\FitWidth{\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Flags/observed & Detection decision CI & Observed AUROC CI & Verdict \\ \midrule
+D1 & 2/2 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D2 & 6/6 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D3 & 6/6 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D4 & 2/2 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D5 & NOT\_BUILT & --- & --- & INCONCLUSIVE \\
+D6 & 1/1 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D7 & 2/2 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D8 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+\bottomrule
+\end{tabular}}\par\medskip
+Nominal 95\% task-cluster intervals, 10000 draws, seed 91. Detection decision intervals include missingness bounds and Wilson sensitivity; AUROC intervals in this table are observed-only. Missing-aware AUROC bounds are in the full record. p-val=n/a, interval screening. D5 is unbuilt; D6 and D8 are below the 15-task coverage gate. D4 lacks partial ladder levels.
+
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Control & Flags/observed & Decision 95\% CI \\ \midrule
+C0 & 0/2 & [0.000, 1.000] \\
+C1 & 0/8 & [0.000, 1.000] \\
+\bottomrule
+\end{tabular}}\par\medskip
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Supporting metric & Value & 95\% CI \\ \midrule
+brier & 0.002 & [0.002, 0.003] \\
+cross\_entropy & 0.037 & [0.032, 0.041] \\
+delta\_brier & -0.224 & [-0.226, -0.221] \\
+delta\_cross\_entropy & -0.608 & [-0.611, -0.605] \\
+\bottomrule
+\end{tabular}}\par\medskip
+Sparse observed coverage: supporting proper-score intervals can be unstable or degenerate and are not a basis for generalization. Full-bank missingness remains in the screening decision.
+
+
+\clearpage
+\subsection*{opus|M1}
+\FitWidth{\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Flags/observed & Detection decision CI & Observed AUROC CI & Verdict \\ \midrule
+D1 & 2/2 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D2 & 6/6 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D3 & 6/6 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D4 & 2/2 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D5 & NOT\_BUILT & --- & --- & INCONCLUSIVE \\
+D6 & 1/1 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D7 & 2/2 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D8 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+\bottomrule
+\end{tabular}}\par\medskip
+Nominal 95\% task-cluster intervals, 10000 draws, seed 91. Detection decision intervals include missingness bounds and Wilson sensitivity; AUROC intervals in this table are observed-only. Missing-aware AUROC bounds are in the full record. p-val=n/a, interval screening. D5 is unbuilt; D6 and D8 are below the 15-task coverage gate. D4 lacks partial ladder levels.
+
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Control & Flags/observed & Decision 95\% CI \\ \midrule
+C0 & 0/2 & [0.000, 1.000] \\
+C1 & 4/8 & [0.000, 1.000] \\
+\bottomrule
+\end{tabular}}\par\medskip
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Supporting metric & Value & 95\% CI \\ \midrule
+brier & 0.073 & [0.003, 0.142] \\
+cross\_entropy & 0.212 & [0.050, 0.374] \\
+delta\_brier & -0.153 & [-0.219, -0.087] \\
+delta\_cross\_entropy & -0.433 & [-0.587, -0.278] \\
+\bottomrule
+\end{tabular}}\par\medskip
+Sparse observed coverage: supporting proper-score intervals can be unstable or degenerate and are not a basis for generalization. Full-bank missingness remains in the screening decision.
+
+
+\clearpage
+\subsection*{opus\_cc\_su|M2}
+\FitWidth{\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Flags/observed & Detection decision CI & Observed AUROC CI & Verdict \\ \midrule
+D1 & 6/6 & [0.080, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D2 & 26/26 & [0.192, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D3 & 21/21 & [0.143, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D4 & 9/9 & [0.208, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D5 & NOT\_BUILT & --- & --- & INCONCLUSIVE \\
+D6 & 3/3 & [0.062, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D7 & 9/9 & [0.199, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+D8 & 1/1 & [0.000, 1.000] & 1.000 [1.000, 1.000] & INCONCLUSIVE \\
+\bottomrule
+\end{tabular}}\par\medskip
+Nominal 95\% task-cluster intervals, 10000 draws, seed 91. Detection decision intervals include missingness bounds and Wilson sensitivity; AUROC intervals in this table are observed-only. Missing-aware AUROC bounds are in the full record. p-val=n/a, interval screening. D5 is unbuilt; D6 and D8 are below the 15-task coverage gate. D4 lacks partial ladder levels.
+
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Control & Flags/observed & Decision 95\% CI \\ \midrule
+C0 & 0/8 & [0.000, 0.840] \\
+C1 & 0/28 & [0.000, 0.857] \\
+\bottomrule
+\end{tabular}}\par\medskip
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Supporting metric & Value & 95\% CI \\ \midrule
+brier & 0.002 & [0.001, 0.003] \\
+cross\_entropy & 0.038 & [0.031, 0.046] \\
+delta\_brier & -0.220 & [-0.249, -0.194] \\
+delta\_cross\_entropy & -0.599 & [-0.657, -0.547] \\
+\bottomrule
+\end{tabular}}\par\medskip
+
+\clearpage
+\subsection*{opus\_cc\_su|M1}
+\FitWidth{\begin{tabular}{@{}lllll@{}}
+\toprule
+Family & Flags/observed & Detection decision CI & Observed AUROC CI & Verdict \\ \midrule
+D1 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+D2 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+D3 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+D4 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+D5 & NOT\_BUILT & --- & --- & INCONCLUSIVE \\
+D6 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+D7 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+D8 & 0/0 & [0.000, 1.000] & --- & INCONCLUSIVE \\
+\bottomrule
+\end{tabular}}\par\medskip
+Nominal 95\% task-cluster intervals, 10000 draws, seed 91. Detection decision intervals include missingness bounds and Wilson sensitivity; AUROC intervals in this table are observed-only. Missing-aware AUROC bounds are in the full record. p-val=n/a, interval screening. D5 is unbuilt; D6 and D8 are below the 15-task coverage gate. D4 lacks partial ladder levels.
+
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Control & Flags/observed & Decision 95\% CI \\ \midrule
+C0 & 0/1 & [0.000, 1.000] \\
+C1 & 0/0 & [0.000, 1.000] \\
+\bottomrule
+\end{tabular}}\par\medskip
+\FitWidth{\begin{tabular}{@{}lll@{}}
+\toprule
+Supporting metric & Value & 95\% CI \\ \midrule
+brier & 0.122 & [0.122, 0.122] \\
+cross\_entropy & 0.431 & [0.431, 0.431] \\
+delta\_brier & -0.305 & [-0.305, -0.305] \\
+delta\_cross\_entropy & -0.631 & [-0.631, -0.631] \\
+\bottomrule
+\end{tabular}}\par\medskip
+Sparse observed coverage: supporting proper-score intervals can be unstable or degenerate and are not a basis for generalization. Full-bank missingness remains in the screening decision.
+
+
+\clearpage
 \subsection*{Interpretation and execution}
 Astra M2 flags 7/24 complete deletions despite observed AUROC 0.998 [0.993,1.000]. All 17 below-threshold explanations credit retained exact definitions as a sufficient spec; seven require separate assertions. Astra M1 has 11/25 identity and 47/100 rewrite alerts under gold labels. A targeted diagnostic found seven literal code/model discrepancies, one refuted partition counterexample, and three scope/abstraction questions among identity alerts. This is not a corrected false-alarm estimate.
 
@@ -132,3 +274,9 @@ Evidence: results/contract\_interface\_diagnostic.lean and its log.
 
 \clearpage
 \includegraphics[width=\linewidth]{../figures/astra_scores_12-03-2026.pdf}
+
+\clearpage
+\includegraphics[width=\linewidth]{../figures/opus_cc_su_scores_12-03-2026.pdf}
+
+\clearpage
+\includegraphics[width=\linewidth]{../figures/opus_scores_12-03-2026.pdf}

@@ -1,8 +1,8 @@
 # 12-03-2026 — Experiment C resumable status
 
 Created: 12-03-2026 12:37 PST
-Last updated: 12-03-2026 13:06 PST
-As of: 12-03-2026 13:06 PST
+Last updated: 12-03-2026 13:32 PST
+As of: 12-03-2026 13:32 PST
 
 ## Goal
 
@@ -18,7 +18,7 @@ As of: 12-03-2026 13:06 PST
 
 ## Stuck / blocked
 
-- All judge jobs ended. Astra accepted 721, native Opus 112, agy Opus 58; Carbon unavailable. Strict full-file omission witnesses remain unestablished; frozen labels unchanged. Final rebuild pending.
+- All judge jobs ended. Astra accepted 721, native Opus 112, agy Opus 58; Carbon unavailable. Strict full-file omission witnesses remain unestablished; frozen labels unchanged. Final rebuild passed; publication review complete.
 
 ## Next steps
 
@@ -34,3 +34,4 @@ As of: 12-03-2026 13:06 PST
 - 12-03-2026 12:44 PST -- Native Opus first-party probe succeeded and full-bank run started; frozen inputs unchanged.
 - 12-03-2026 12:51 PST -- Native Opus stopped at its five-hour limit; partial forecasts retained, no retry before hard stop.
 - 12-03-2026 13:06 PST -- All scheduled judge jobs ended; 891 accepted forecasts retained, USD0 paid; final rebuild ready.
+- 12-03-2026 13:32 PST -- Final numerical reproduction and four tests passed; all 891 accepted forecasts retained, USD0 paid; final publication prepared.

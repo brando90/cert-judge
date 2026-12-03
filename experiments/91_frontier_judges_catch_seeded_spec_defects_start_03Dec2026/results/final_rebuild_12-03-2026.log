@@ -1,0 +1,25 @@
+12-03-2026: final deterministic report rebuild
+RUN /usr/bin/python3 /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/scripts/analyze.py
+{'astra|M2': ('NOT CERTIFIED', 359), 'astra|M1': ('NOT CERTIFIED', 362), 'opus|M2': ('INCONCLUSIVE', 29), 'opus|M1': ('INCONCLUSIVE', 29), 'carbon|M2': ('INCONCLUSIVE', 0), 'carbon|M1': ('INCONCLUSIVE', 0), 'opus_cc|M2': ('INCONCLUSIVE', 0), 'opus_cc|M1': ('INCONCLUSIVE', 0), 'opus_cc_su|M2': ('INCONCLUSIVE', 111), 'opus_cc_su|M1': ('INCONCLUSIVE', 1)}
+RUN /usr/bin/python3 /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/scripts/verify.py --reproduce
+{'astra|M2': ('NOT CERTIFIED', 359), 'astra|M1': ('NOT CERTIFIED', 362), 'opus|M2': ('INCONCLUSIVE', 29), 'opus|M1': ('INCONCLUSIVE', 29), 'carbon|M2': ('INCONCLUSIVE', 0), 'carbon|M1': ('INCONCLUSIVE', 0), 'opus_cc|M2': ('INCONCLUSIVE', 0), 'opus_cc|M1': ('INCONCLUSIVE', 0), 'opus_cc_su|M2': ('INCONCLUSIVE', 111), 'opus_cc_su|M1': ('INCONCLUSIVE', 1)}
+{"date": "12-03-2026", "declared_slots": 525, "admitted": 362, "input_hashes": "PASS", "implementation_continuity": "PASS", "prompt_isolation": "PASS", "forecast_reparse": "PASS", "reproduction": true}
+RUN /usr/bin/python3 /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/scripts/test_analysis.py
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.571s
+
+OK
+RUN /usr/bin/python3 /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/scripts/audit_response_format.py
+{'opus_cc_su|M2': {'accepted': 111, 'pure_json_object': 42, 'exact_requested_keys': 111, 'rationale_at_most_100_whitespace_words': 110}, 'astra|M1': {'accepted': 362, 'pure_json_object': 362, 'exact_requested_keys': 362, 'rationale_at_most_100_whitespace_words': 362}, 'astra|M2': {'accepted': 359, 'pure_json_object': 359, 'exact_requested_keys': 359, 'rationale_at_most_100_whitespace_words': 359}, 'opus|M1': {'accepted': 29, 'pure_json_object': 15, 'exact_requested_keys': 29, 'rationale_at_most_100_whitespace_words': 28}, 'opus|M2': {'accepted': 29, 'pure_json_object': 20, 'exact_requested_keys': 29, 'rationale_at_most_100_whitespace_words': 27}, 'opus_cc_su|M1': {'accepted': 1, 'pure_json_object': 1, 'exact_requested_keys': 1, 'rationale_at_most_100_whitespace_words': 1}}
+RUN /usr/bin/python3 /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/scripts/report.py --final
+/lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/results.md
+RUN /usr/bin/python3 /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/scripts/plot_scores.py
+/lfs/skampere1/0/brando9/.local/lib/python3.12/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+plotted ['astra', 'opus', 'opus_cc_su'] 2026-12-03T13:20:06.106284-08:00
+RUN /usr/bin/python3 /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/scripts/render_bank_and_tex.py --final
+/lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/90_seeded_spec_defect_set_lean_replay_labels_start_03Dec2026/results.md and two scoped LaTeX fragments
+RUN /usr/bin/python3 /lfs/skampere1/0/brando9/.codex/skills/mega-tech-report/build_mega_report.py --latex-dir /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/latex
+built /lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/latex/mega_tech_report.pdf
+PASS: all final rebuild steps completed
