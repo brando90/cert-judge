@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """12-03-2026 included-CLI spec judging, frozen inputs, one retry, finite deadline."""
-import argparse,concurrent.futures,datetime,hashlib,json,math,os,subprocess,tempfile,threading,time,signal
+import argparse,concurrent.futures,datetime,hashlib,json,math,os,subprocess,tempfile,threading,time,signal,shlex,shutil
 from pathlib import Path
 from zoneinfo import ZoneInfo
 E=Path(__file__).resolve().parents[1]; E90=next(E.parent.glob('90_*'));TZ=ZoneInfo('America/Los_Angeles')
@@ -33,14 +33,23 @@ def invoke(lane,model,txt):
   cmd=['agy','--model',model,'--dangerously-skip-permissions','--disable-slash-commands','--output-format','json','--print-timeout','300s','-p='+txt]
  else:
   cmd=['clauded-stanford' if lane=='claude_code_su' else 'clauded','--model',model,'--effort','high','--safe-mode','--tools','','--dangerously-skip-permissions','--no-session-persistence','--output-format','json','-p',txt]
+ wrapper_input=None
+ if lane=='claude_code_su':
+  wrapper_input=(Path.home()/'.local/bin/clauded-su').read_text()
+  assert 'set -x' not in wrapper_input and 'set -o xtrace' not in wrapper_input
+  lines=wrapper_input.splitlines();targets=[i for i,line in enumerate(lines) if line.startswith('exec ')]
+  assert len(targets)==1
+  lines[targets[0]]='exec '+shlex.quote(shutil.which('claude'))+' "$@"'
+  wrapper_input='\n'.join(lines)+'\n'
+  cmd=['bash','-s','--',*cmd[1:]]
  (E/'runtime').mkdir(exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='call_',dir=E/'runtime') as d:
   child=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,cwd=d,start_new_session=True)
-  try:stdout,stderr=child.communicate(txt if lane=='codex' else '',timeout=330)
+  try:stdout,stderr=child.communicate(wrapper_input if wrapper_input is not None else (txt if lane=='codex' else ''),timeout=330)
   except subprocess.TimeoutExpired:
    os.killpg(child.pid,signal.SIGKILL);child.communicate();raise
   proc=subprocess.CompletedProcess(cmd,child.returncode,stdout,stderr)
- meta={'returncode':proc.returncode,'requested_model':model,'harness':lane,'cli_command':cmd[0],'permission_mode':'danger-full-access / never' if lane=='codex' else 'dangerously-skip-permissions','usage':{}};raw='';events=[];tools=False
+ meta={'returncode':proc.returncode,'requested_model':model,'harness':lane,'cli_command':('Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin' if lane=='claude_code_su' else cmd[0]),'permission_mode':'danger-full-access / never' if lane=='codex' else 'dangerously-skip-permissions','usage':{}};raw='';events=[];tools=False
  if lane=='codex':
   for line in proc.stdout.splitlines():
    try:o=json.loads(line)
