@@ -47,3 +47,17 @@ for snap,path in R.HIST.items():
                   'ratings':sum(int(r['n_ratings']) for r in rows),
                   'split_rating_counts':{s:sum(int(r['n_ratings']) for r in rows if r['split']==s) for s in sorted({r['split'] for r in rows})}}
 (E/'results/rating_count_check.json').write_text(json.dumps({'date':'12-02-2026','checks':counts},indent=2)+'\n')
+
+# Post hoc descriptive support size, added after observing control non-rejections.
+from fractions import Fraction
+from collections import Counter, defaultdict
+import math
+support={}
+for snap,path in R.HIST.items():
+    groups=defaultdict(list)
+    for r in read(path):
+        if r['split']=='test':
+            groups[r['task']].append(tuple(Fraction(int(r['c'+str(k)]),int(r['n_ratings'])) for k in range(6)))
+    sizes={t:math.factorial(len(g))//math.prod(math.factorial(n) for n in Counter(g).values()) for t,g in groups.items()}
+    support[snap]={'informative_tasks':sum(n>1 for n in sizes.values()),'distinct_joint_label_assignments':math.prod(sizes.values()),'distinct_assignments_per_task':sizes}
+(E/'results/c1_support_posthoc.json').write_text(json.dumps({'date':'12-02-2026','status':'post hoc descriptive; does not alter verdict','snapshots':support},indent=2)+'\n')
