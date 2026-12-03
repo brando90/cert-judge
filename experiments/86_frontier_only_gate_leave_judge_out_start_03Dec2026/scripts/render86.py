@@ -14,7 +14,7 @@ RES = Path(sys.argv[1]) if len(sys.argv) > 1 else EXP / "results"
 R = json.loads((RES / "summary86.json").read_text())
 f = lambda b, d=4: f"{b['mean']:.{d}f} [{b['lo']:.{d}f}, {b['hi']:.{d}f}]"  # noqa: E731
 sg = lambda b, d=4: f"{b['mean']:+.{d}f} [{b['lo']:+.{d}f}, {b['hi']:+.{d}f}]"  # noqa: E731
-L = []
+L = ["# 12-03-2026 — Exp 86 generated result tables\n"]
 D = R["decision"]
 L.append(f"Decision: **{D['verdict']}**. G86 full panel pass: {D['G86_full_pass']} (sealed {D['sealed_pass']}, LOTO {D['loto_pass']}). "
          f"Single drops keeping the pass in both frames: {D['single_drops_keeping_pass']}; model drops: {D['model_drops_keeping_pass']}; "
@@ -55,6 +55,14 @@ rows = [("none (full panel)", S["full_gate"], Lo["full_gate"])] + [(k, S["drops"
 for name, a, b in rows:
     L.append(f"| {name} | {sg(a['d']['rps'])} | {a['d']['ce']['mean']:+.3f} | {a['d']['tvd']['mean']:+.4f} | {a['pass']} | {sg(b['d']['rps'])} | {b['d']['ce']['mean']:+.3f} | "
              f"{b['d']['tvd']['mean']:+.4f} | {b['pass']} | {a['pass'] and b['pass']} | {a['spearman']['mean']:.3f} [{a['spearman']['lo']:.3f}, {a['spearman']['hi']:.3f}] |")
+L.append("\n### Removal influence (positive change means the removed judge helped the pool)\n")
+L.append("| Removed configuration/model | Change in sealed dRPS vs full | Change in LOTO dRPS vs full | Both-frame gate retained |\n|---|---|---|---|")
+for key in S["drops"]:
+    a, b = S["drops"][key], Lo["drops"][key]
+    da = a['d']['rps']['mean'] - S['full_gate']['d']['rps']['mean']
+    db = b['d']['rps']['mean'] - Lo['full_gate']['d']['rps']['mean']
+    L.append(f"| {key} | {da:+.6f} | {db:+.6f} | {a['pass'] and b['pass']} |")
+L.append("The preceding removal table gives paired task intervals versus CONST; influence changes here are descriptive points, not separate significance tests.")
 pairs = list(csv.DictReader((RES / "pairs.csv").open()))
 L.append("\n### Leave-two-out (all complete-configuration pairs) and random subsets\n")
 for fr in ("sealed", "loto"):

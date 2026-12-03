@@ -121,4 +121,4 @@ Completed on 10-09-2026: [47_simulated_panel_v5_label_free_judge_screening](arch
 
 - [85_frontier_reference_judge_sealed_falsification_start_03Dec2026](85_frontier_reference_judge_sealed_falsification_start_03Dec2026/README.md): 12-03-2026 — fresh Astra/Opus/Sol primary H1 NOT SUPPORTED: RPS wins, C1 shuffle condition fails. Exact CPU reproduction; independent QA after Dec 7. [Results](85_frontier_reference_judge_sealed_falsification_start_03Dec2026/results.md).
 
-- [86_frontier_only_gate_leave_judge_out_start_03Dec2026](86_frontier_only_gate_leave_judge_out_start_03Dec2026/README.md): 12-03-2026 — E86 frontier-only gate with leave-one-configuration/model-out; recovery in progress, no outcome scored.
+- [86_frontier_only_gate_leave_judge_out_start_03Dec2026](86_frontier_only_gate_leave_judge_out_start_03Dec2026/results.md): 12-03-2026 — E86 **SUPPORTED on 11 configurations / five frontier models**; all single/model/pair removals pass. Full 13-configuration result and historical proxy remain unmeasured. Exact rerun; conservative paid USD 19.167625; [handoff](86_frontier_only_gate_leave_judge_out_start_03Dec2026/HANDOFF.md).
