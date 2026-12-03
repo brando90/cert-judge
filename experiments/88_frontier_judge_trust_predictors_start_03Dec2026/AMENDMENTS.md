@@ -28,3 +28,6 @@ Extend the preregistered descriptive excess-RPS output to the selective comparis
 
 ## 12-03-2026 — complete-support safeguard (before any outcome scoring)
 The supplemental historical sealed analysis is computed only when shared complete-five support retains the original 10 training, 5 validation and 10 test tasks. Otherwise it is explicitly unavailable; do not silently substitute a reduced historical split. Primary task-nested evaluation retains its previously declared >=20 complete-task gate.
+
+## 2026-12-03T09:13:44.392335-08:00 — bounded Sol tail recovery
+The eight-worker Sol batch stopped at its conservative in-flight budget guard with 859/875 valid samples. All calls then settled; paid calls plus probes total $24.2737005. Resume only missing samples with one worker under unchanged prompt, high effort, 4,096-token cap, per-call reservations and $25 experiment cap. This reduces concurrency solely because little budget remains; no labels or outcomes inform the recovery.
