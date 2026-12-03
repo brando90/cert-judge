@@ -29,6 +29,7 @@ class Runner:
    self.reserved+=reserve
   row={k:r[k] for k in ('item_id','task','prompt_sha256')}; row.update(model=model,condition=condition,harness='Stanford gateway OpenAI-compatible API',date=datetime.now(ZoneInfo('America/Los_Angeles')).isoformat())
   body={'model':model,'messages':[{'role':'system','content':r['system']},{'role':'user','content':r['user']}],'temperature':0,'max_tokens':cap,'reasoning_effort':'none'}
+  if model.startswith('DeepSeek'):body['thinking']={'type':'disabled'}
   if f1:body.update(logprobs=True,top_logprobs=5)
   start=time.time(); charge=reserve
   try:

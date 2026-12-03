@@ -38,7 +38,17 @@ def collect(data):
   for line in path.read_text().splitlines():
    r=json.loads(line);name=r['model'].split('/')[-1]+'__'+r['condition'];logs.append(r)
    if r['status']=='ok' and 'probs' in r:rows.setdefault(name,{})[r['item_id']]=r
- allnames=sorted(set(r['model'].split('/')[-1]+'__'+r['condition'] for r in logs))
+   # Prospective sensitivity: normalize finite nonnegative verbalized vectors of any positive sum.
+   # Never changes strict F2 coverage or either primary verdict.
+   if r['condition']=='PH4_F2' and r.get('text'):
+    try:
+     text=r['text'].strip()
+     if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0].strip()
+     obj=json.loads(text);pp=np.array([obj['score_distribution'][str(i)] for i in range(6)],float);sc=obj['final_score_0_5']
+     if np.isfinite(pp).all() and min(pp)>=0 and pp.sum()>0 and isinstance(sc,(int,float)) and int(sc)==sc and 0<=sc<=5:
+      rows.setdefault(name+'_renorm',{})[r['item_id']]=r|{'probs':(pp/pp.sum()).tolist(),'score':int(sc)}
+    except (ValueError,KeyError,TypeError):pass
+ allnames=sorted(set(r['model'].split('/')[-1]+'__'+r['condition'] for r in logs)|set(rows))
  for name in allnames:
   have=rows.get(name,{});complete=all(i in have for i in data.ids)
   coverage.append({'judge':name,'files_covered':len(have),'files_total':data.n,'complete':complete})
@@ -46,6 +56,7 @@ def collect(data):
   rr=[have[i] for i in data.ids];p=np.array([r['probs'] for r in rr]);assert p.shape==(100,6) and np.allclose(p.sum(1),1) and np.min(p)>=0
   panel[name]={'probs':p,'judge05':p@np.arange(6),'scalar_fit':p@np.arange(6)/5}
   meta[name]={'harness_model':rr[0]['harness']+', '+rr[0]['model'],'origin':'local' if rr[0]['harness']=='vLLM' else 'API','family':rr[0]['condition'].split('_')[0],'format':rr[0]['condition'].split('_')[1],'full_support':all(r.get('digit_support',6)==6 for r in rr)}
+  if name.endswith('_renorm'):meta[name]['format']='F2_renorm_sensitivity'
   if name.endswith('F2'):
    scores=np.array([r['score'] for r in rr]);one=np.eye(6)[scores];gauss=np.exp(-.5*((np.arange(6)[None,:]-scores[:,None])/.75)**2);gauss/=gauss.sum(1,keepdims=True)
    for suffix,pr in [('F3_onehot',one),('F3_gauss075',gauss)]:
@@ -110,6 +121,8 @@ def main():
   formats={}
   for name in panel:
    if name.endswith('__PH4_F1') and name[:-2]+'F2' in panel:formats[name]=diff(name+'::raw',name[:-2]+'F2::raw')
+  for name in panel:
+   if name.endswith('__PH4_F1') and name[:-2]+'F2_renorm' in panel:formats[name+' [renormalized sensitivity]']=diff(name+'::raw',name[:-2]+'F2_renorm::raw')
   h1=diff('selected_open_F1','selected_frontier') if local else None
   h2=diff('selected_paired_F1','selected_paired_F2') if paired else None
   hi_all=[diff(k+'::raw','selected_frontier')['rps'] for k in local]
