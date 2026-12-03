@@ -53,7 +53,7 @@ def identities(ds):
 def poolaudit(ds):
  ids=identities(ds);out={}
  with (E/'results/data_inventory.csv').open('w') as f:
-  fields=['pool','item','task','split','ratings','verified_rater_ids','missing_identity_count'];w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+  fields=['pool','item','task','split','ratings','verified_rater_ids','missing_identity_count'];w=csv.DictWriter(f,fieldnames=fields,lineterminator="\n");w.writeheader()
   for pool,d in ds.items():
    for i,item in enumerate(d.ids):w.writerow(dict(pool=pool,item=item,task=d.tasks[i],split=d.split[i],ratings=int(d.nr[i]),verified_rater_ids=','.join(sorted(ids[pool].get(item,{}))),missing_identity_count=int(d.nr[i])-len(ids[pool].get(item,{}))))
  for pool,d in ds.items():
@@ -273,7 +273,7 @@ def analyze():
    k=int(np.ceil((1.96+.8416)**2*sd**2/effect**2)) if effect>0 else None
    out['power'][label]={'benefit':effect,'task_sd':sd,'K80':k,'extra_tasks':max(0,k-25) if k else None}
  with (E/'results/per_task.csv').open('w') as f:
-  w=csv.DictWriter(f,fieldnames=list(per_task[0]));w.writeheader();w.writerows(per_task)
+  w=csv.DictWriter(f,fieldnames=list(per_task[0]),lineterminator="\n");w.writeheader();w.writerows(per_task)
  dump(E/'results/analysis.json',out)
  print('VERDICTS',out['H1'],out['H2'],flush=True)
 if __name__=='__main__':

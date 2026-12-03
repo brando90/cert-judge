@@ -1,0 +1,161 @@
+{
+  "as_of": "2026-12-03T09:00:06.325863-08:00",
+  "cap_usd": 25,
+  "date": "12-03-2026",
+  "environment": {
+    "host": "skampere1.stanford.edu",
+    "numpy": "2.2.6",
+    "python": "3.12.3",
+    "scipy": "1.17.1",
+    "sklearn": "1.9.1"
+  },
+  "native_including_probes": {
+    "claude-fable-5-1": {
+      "attempts_with_usage": 1,
+      "attempts_without_usage": 0,
+      "counters": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      "recorded_attempts": 1
+    },
+    "claude-opus-5-5": {
+      "attempts_with_usage": 31,
+      "attempts_without_usage": 0,
+      "counters": {
+        "cache_creation_input_tokens": 484348,
+        "cache_read_input_tokens": 45529,
+        "input_tokens": 46,
+        "output_tokens": 12813
+      },
+      "recorded_attempts": 31
+    },
+    "gemini-4-argon-high": {
+      "attempts_with_usage": 1,
+      "attempts_without_usage": 0,
+      "counters": {
+        "cache_read_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "total_tokens": 0
+      },
+      "recorded_attempts": 1
+    },
+    "gemini-4-carbon-high": {
+      "attempts_with_usage": 68,
+      "attempts_without_usage": 1,
+      "counters": {
+        "cache_read_tokens": 683533,
+        "input_tokens": 310905,
+        "output_tokens": 1120371,
+        "thinking_tokens": 1108121,
+        "total_tokens": 1431276
+      },
+      "recorded_attempts": 69
+    },
+    "gpt-6-astra": {
+      "attempts_with_usage": 162,
+      "attempts_without_usage": 51,
+      "counters": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 2166272,
+        "input_tokens": 5508284,
+        "output_tokens": 55579,
+        "reasoning_output_tokens": 26060
+      },
+      "recorded_attempts": 213
+    },
+    "gpt-6.1-sol": {
+      "attempts_with_usage": 0,
+      "attempts_without_usage": 1,
+      "counters": {},
+      "recorded_attempts": 1
+    },
+    "grok-4.7": {
+      "attempts_with_usage": 0,
+      "attempts_without_usage": 1,
+      "counters": {},
+      "recorded_attempts": 1
+    }
+  },
+  "native_limitations": "Original Opus and Carbon drivers were each interrupted once, with up to eight calls in flight per driver. Before immediate checkpointing, each worker could also have one earlier completed attempt not yet saved. Thus up to sixteen started attempts per interrupted driver may lack receipts. Counts above are recorded attempts, not a fabricated exact total. Gemini CLI does not expose token counters in captured responses; interrupted or usage-less attempts have unknown tokens. No paid runner was interrupted.",
+  "native_marginal_charge_usd": 0,
+  "paid_including_probes_and_errors": {
+    "claude-fable-5-1": {
+      "budget_charge_usd": 0.00012,
+      "calls_with_usage": 1,
+      "calls_without_usage": 0,
+      "counted_calls": 1,
+      "input_tokens": 19,
+      "output_tokens_including_thought_when_reported": 1,
+      "statuses": {
+        "ok": 1
+      }
+    },
+    "claude-opus-5-5": {
+      "budget_charge_usd": 5.400689000000002,
+      "calls_with_usage": 154,
+      "calls_without_usage": 0,
+      "counted_calls": 154,
+      "input_tokens": 2470787,
+      "output_tokens_including_thought_when_reported": 91823,
+      "statuses": {
+        "ok": 154
+      }
+    },
+    "gemini-4-carbon-high": {
+      "budget_charge_usd": 0.605792,
+      "calls_with_usage": 0,
+      "calls_without_usage": 2,
+      "counted_calls": 2,
+      "input_tokens": 0,
+      "output_tokens_including_thought_when_reported": 0,
+      "statuses": {
+        "http_error": 2
+      }
+    },
+    "gpt-6-astra": {
+      "budget_charge_usd": 3.0372525,
+      "calls_with_usage": 15,
+      "calls_without_usage": 0,
+      "counted_calls": 15,
+      "input_tokens": 214801,
+      "output_tokens_including_thought_when_reported": 14107,
+      "statuses": {
+        "ok": 15
+      }
+    },
+    "gpt-6.1-sol": {
+      "budget_charge_usd": 4.963805999999996,
+      "calls_with_usage": 176,
+      "calls_without_usage": 0,
+      "counted_calls": 176,
+      "input_tokens": 1719045,
+      "output_tokens_including_thought_when_reported": 133401,
+      "statuses": {
+        "ok": 176
+      }
+    }
+  },
+  "successful_forecast_harnesses": {
+    "claude-opus-5-5": {
+      "Stanford gateway OpenAI-compatible API": 153,
+      "included-plan native CLI": 22
+    },
+    "gemini-4-carbon-high": {
+      "included-plan native CLI": 43
+    },
+    "gpt-6-astra": {
+      "Stanford gateway OpenAI-compatible API": 14,
+      "included-plan native CLI": 161
+    },
+    "gpt-6.1-sol": {
+      "Stanford gateway OpenAI-compatible API": 175
+    }
+  },
+  "token_convention": "Native counter names preserved without conflating cache-read/create tokens. Paid input/output counters are provider usage; failed calls with no usage consume full conservative reservation, not an assertion of actual billing.",
+  "total_budget_charge_usd": 14.007659500000011
+}

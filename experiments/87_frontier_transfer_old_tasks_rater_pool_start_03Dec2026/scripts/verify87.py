@@ -44,6 +44,6 @@ def main():
   for metric in ['rps','ce','tvd']:
    v=vals('old','loto25',n,metric)-vals('old','loto25','STRONG_length_CE',metric)
    assert np.allclose([v.mean(),*np.quantile(v[oi].mean(1),[.025,.975])],a['selected_vs_strong'][metric],rtol=0,atol=1e-12),metric
- dump(E/'results/verification.json',{'date':'12-03-2026','as_of':stamp(),'source_commit':rev(CJ),'exact_rerun_match':True,'output_sha256':after,'independent_score_and_delta_interval_checks':checks,'absolute_tolerance':1e-12,'unit_tests':6,'selection_and_literal_decisions_verified':True,'independent_model_QA':'Not run; deferred until after 12-07-2026 by user','no_Lean_or_DT':True})
+ dump(E/'results/verification.json',{'date':'12-03-2026','as_of':stamp(),'source_commit':rev(CJ),'exact_rerun_match':True,'output_sha256':after,'independent_score_and_delta_interval_checks':checks,'absolute_tolerance':1e-12,'unit_tests':6,'selection_and_literal_decisions_verified':True,'independent_model_QA':'Not run; deferred until after 12-07-2026 by user','analysis_harness_Lean_or_DT_validation':False,'native_CLI_tool_event_streams':'not retained; no internal execution verification claimed'})
  print('Exact rerun verified;',checks,'independent score/interval checks',flush=True)
 if __name__=='__main__':main()

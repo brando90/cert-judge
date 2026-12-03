@@ -34,3 +34,7 @@ Before any judge-outcome scoring: Carbon item 0_unsafeCopy_safe__agent2 exhauste
 
 ## Collection stopping rule, 2026-12-03T08:45:46.626344-08:00
 Before any judge-outcome scoring: once Sol finishes its bounded175-request fallback, stop scheduling additional Carbon requests, let currently active calls finish under their600-second timeout, and freeze all records. Carbon already cannot qualify under the registered complete-coverage gate because one item exhausted its three attempts. Continuing its remaining requests cannot change that eligibility. Distinguish valid forecasts, attempted failures and unattempted items explicitly; retain every response. The eligible primary candidate set remains complete fresh frontier models selected only on nativeTRAIN. This stopping rule uses transport/coverage alone and avoids additional calls to an arm that cannot enter the registered test. No partial Carbon outcome will be substituted for the complete primary comparison.
+
+
+## Frozen-evidence formatting, 2026-12-03T09:01:45.469833-08:00
+After forecast SHA-256 freeze, before first judge-outcome scoring: use LF line endings for generated CSV outputs. Historical recovered reference files retain their original bytes (including two pre-existing trailing-space lines), with a path-scoped Git whitespace attribute; their TTJ audit hashes remain unchanged. The forecast freeze stays immutable. Analysis/report code hashes at the scoring commit are recorded separately in results/analysis_code_freeze.json. No numeric estimator, forecast, human label or decision rule changed.
