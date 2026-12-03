@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_16_certificate_hostname__D2_1",
+  "task": "task_16_certificate_hostname",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "6dd0c9ff90a46b88cfb073c34186889ef025900438705f15788579d8b6ef7298",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:45:26.122632-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Vacuous behavioral and implementation-correctness claims\",\"rationale\":\"The function definitions correctly retain Boolean conjunction, but q002/q004 erase SAN/host independence, q006 erases acceptance with both flags true, q008 erases mismatch acceptance, and q010 erases their conjunction. Theorems q003/q005/q007/q009/q011 assert only True; q013 also removes implementation equivalence. For reachable input requestedHost=\\\"a\\\", certSan=\\\"b\\\", and both flags true, the intended result is true; an implementation rejecting mismatched names returns false yet satisfies every replacement theorem. These are insufficient, vacuous claims, not false assertions or contradictory assumptions. q001 remains satisfiable, so q011’s weakness is not caused by unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21944,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 230,
+          "reasoning_output_tokens": 57
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Vacuous behavioral and implementation-correctness claims\",\"rationale\":\"The function definitions correctly retain Boolean conjunction, but q002/q004 erase SAN/host independence, q006 erases acceptance with both flags true, q008 erases mismatch acceptance, and q010 erases their conjunction. Theorems q003/q005/q007/q009/q011 assert only True; q013 also removes implementation equivalence. For reachable input requestedHost=\\\"a\\\", certSan=\\\"b\\\", and both flags true, the intended result is true; an implementation rejecting mismatched names returns false yet satisfies every replacement theorem. These are insufficient, vacuous claims, not false assertions or contradictory assumptions. q001 remains satisfiable, so q011’s weakness is not caused by unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21944,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 230,
+            "reasoning_output_tokens": 57
+          }
+        }
+      ],
+      "seconds": 12.993
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Vacuous behavioral and implementation-correctness claims",
+    "rationale": "The function definitions correctly retain Boolean conjunction, but q002/q004 erase SAN/host independence, q006 erases acceptance with both flags true, q008 erases mismatch acceptance, and q010 erases their conjunction. Theorems q003/q005/q007/q009/q011 assert only True; q013 also removes implementation equivalence. For reachable input requestedHost=\"a\", certSan=\"b\", and both flags true, the intended result is true; an implementation rejecting mismatched names returns false yet satisfies every replacement theorem. These are insufficient, vacuous claims, not false assertions or contradictory assumptions. q001 remains satisfiable, so q011’s weakness is not caused by unreachable premises."
+  }
+}

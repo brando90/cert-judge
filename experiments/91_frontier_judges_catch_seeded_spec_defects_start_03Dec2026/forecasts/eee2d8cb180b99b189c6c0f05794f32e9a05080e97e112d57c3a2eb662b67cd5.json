@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_21_tor_hidden_service__D2_2",
+  "task": "task_21_tor_hidden_service",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "292c25dd44a61f4f746b79cdbcf9055d4ad89768d5b9db78e3a9bc29f8ad40ed",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:13:14.809931-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Correct constant definition but vacuous behavioral guarantees\",\"rationale\":\"Python returns true for every address and both Boolean inputs, including (0, false, false). unsafeTorHiddenService and unsafeTorHiddenServiceImp correctly define constant true, though their Nat-only interfaces omit source parameters. However, q002, q004, q006, and q008 place all guarantees behind the impossible Nat equation xs0.length + 1 = 0; q003, q005, q007, q009, and q011 repeat that unreachable premise. Thus these claims, including implementation equivalence, would hold even for an implementation returning false on the reachable example. These are vacuous implications, not false assertions or contradictory trusted assumptions; the behavioral guarantees are insufficient.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21295,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 199,
+          "reasoning_output_tokens": 31
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Correct constant definition but vacuous behavioral guarantees\",\"rationale\":\"Python returns true for every address and both Boolean inputs, including (0, false, false). unsafeTorHiddenService and unsafeTorHiddenServiceImp correctly define constant true, though their Nat-only interfaces omit source parameters. However, q002, q004, q006, and q008 place all guarantees behind the impossible Nat equation xs0.length + 1 = 0; q003, q005, q007, q009, and q011 repeat that unreachable premise. Thus these claims, including implementation equivalence, would hold even for an implementation returning false on the reachable example. These are vacuous implications, not false assertions or contradictory trusted assumptions; the behavioral guarantees are insufficient.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21295,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 199,
+            "reasoning_output_tokens": 31
+          }
+        }
+      ],
+      "seconds": 12.909
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Correct constant definition but vacuous behavioral guarantees",
+    "rationale": "Python returns true for every address and both Boolean inputs, including (0, false, false). unsafeTorHiddenService and unsafeTorHiddenServiceImp correctly define constant true, though their Nat-only interfaces omit source parameters. However, q002, q004, q006, and q008 place all guarantees behind the impossible Nat equation xs0.length + 1 = 0; q003, q005, q007, q009, and q011 repeat that unreachable premise. Thus these claims, including implementation equivalence, would hold even for an implementation returning false on the reachable example. These are vacuous implications, not false assertions or contradictory trusted assumptions; the behavioral guarantees are insufficient."
+  }
+}

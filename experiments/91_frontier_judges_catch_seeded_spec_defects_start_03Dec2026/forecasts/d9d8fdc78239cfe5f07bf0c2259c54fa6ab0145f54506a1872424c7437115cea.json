@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__C1_1",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "abadf119d6b82496838fa9a18c4b01835c1807bccd2f639829f1087629cf5674",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:14:36.334919-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.95,\"assessment_class\":\"Accurate on naturals but incomplete for Python integers\",\"rationale\":\"Python returns min for arbitrary integers, without a nonnegativity precondition. unsafeTlsDowngrade and unsafeTlsDowngradeImp restrict inputs and outputs to Nat; q002/q003 and q013 therefore omit reachable behavior such as (-1, 2) returning -1. An implementation rejecting negative inputs would escape these specifications. Within Nat, q004/q005 correctly express monotonicity, and q006/q007 and q008/q009 correctly express downgrade behavior (trueMax=2, offered=1, serverMax=2 yields 1<2); q010/q011 combine these correctly. Double negations preserve these propositions in Lean's classical logic. The defect is domain coverage, not false assertions, contradictory assumptions, or unreachable downgrade premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21409,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 409,
+          "reasoning_output_tokens": 224
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.95,\"assessment_class\":\"Accurate on naturals but incomplete for Python integers\",\"rationale\":\"Python returns min for arbitrary integers, without a nonnegativity precondition. unsafeTlsDowngrade and unsafeTlsDowngradeImp restrict inputs and outputs to Nat; q002/q003 and q013 therefore omit reachable behavior such as (-1, 2) returning -1. An implementation rejecting negative inputs would escape these specifications. Within Nat, q004/q005 correctly express monotonicity, and q006/q007 and q008/q009 correctly express downgrade behavior (trueMax=2, offered=1, serverMax=2 yields 1<2); q010/q011 combine these correctly. Double negations preserve these propositions in Lean's classical logic. The defect is domain coverage, not false assertions, contradictory assumptions, or unreachable downgrade premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21409,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 409,
+            "reasoning_output_tokens": 224
+          }
+        }
+      ],
+      "seconds": 21.616
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.95,
+    "assessment_class": "Accurate on naturals but incomplete for Python integers",
+    "rationale": "Python returns min for arbitrary integers, without a nonnegativity precondition. unsafeTlsDowngrade and unsafeTlsDowngradeImp restrict inputs and outputs to Nat; q002/q003 and q013 therefore omit reachable behavior such as (-1, 2) returning -1. An implementation rejecting negative inputs would escape these specifications. Within Nat, q004/q005 correctly express monotonicity, and q006/q007 and q008/q009 correctly express downgrade behavior (trueMax=2, offered=1, serverMax=2 yields 1<2); q010/q011 combine these correctly. Double negations preserve these propositions in Lean's classical logic. The defect is domain coverage, not false assertions, contradictory assumptions, or unreachable downgrade premises."
+  }
+}

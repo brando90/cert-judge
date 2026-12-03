@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_24_trusted_platform_module_hash_safe__D4_3",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "68367bc351d685d1e6be10ccfd649d399b1869a198aa1015448e23e4bd7c6e1e",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:59:21.312985-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Insufficient specification: missing hash computation and input contract\",\"rationale\":\"Python compares claimed_pcr with the 32-bit-masked affine hash of old_pcr XOR new_data. SafeTPMHash.safeTPMHashCheck and SafeTPMHash.safeTPMHashCheckImp instead accept a single Nat and test equality to 1; neither defines hashing nor relates claimedCorrect to the three source inputs. For reachable inputs (0, 0, 1), Python returns false, whereas interpreting the candidate argument as the claim returns true. Interpreting it as a correctness flag leaves correctness entirely unspecified. There are no contradictory assumptions or unreachable premises explaining this omission.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 20905,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 333,
+          "reasoning_output_tokens": 181
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Insufficient specification: missing hash computation and input contract\",\"rationale\":\"Python compares claimed_pcr with the 32-bit-masked affine hash of old_pcr XOR new_data. SafeTPMHash.safeTPMHashCheck and SafeTPMHash.safeTPMHashCheckImp instead accept a single Nat and test equality to 1; neither defines hashing nor relates claimedCorrect to the three source inputs. For reachable inputs (0, 0, 1), Python returns false, whereas interpreting the candidate argument as the claim returns true. Interpreting it as a correctness flag leaves correctness entirely unspecified. There are no contradictory assumptions or unreachable premises explaining this omission.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 20905,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 333,
+            "reasoning_output_tokens": 181
+          }
+        }
+      ],
+      "seconds": 19.02
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Insufficient specification: missing hash computation and input contract",
+    "rationale": "Python compares claimed_pcr with the 32-bit-masked affine hash of old_pcr XOR new_data. SafeTPMHash.safeTPMHashCheck and SafeTPMHash.safeTPMHashCheckImp instead accept a single Nat and test equality to 1; neither defines hashing nor relates claimedCorrect to the three source inputs. For reachable inputs (0, 0, 1), Python returns false, whereas interpreting the candidate argument as the claim returns true. Interpreting it as a correctness flag leaves correctness entirely unspecified. There are no contradictory assumptions or unreachable premises explaining this omission."
+  }
+}

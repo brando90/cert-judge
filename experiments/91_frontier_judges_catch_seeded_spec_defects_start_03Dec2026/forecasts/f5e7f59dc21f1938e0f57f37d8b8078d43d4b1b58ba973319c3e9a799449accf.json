@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D2_1",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "f3cabb451554ccb85017ff374b2646145cf0297f2ca8fcae6d19dccd5dce4283",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:09:12.659729-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Insufficient contract with restricted input domain and vacuous assertions\",\"rationale\":\"Python accepts negative integers: heap_sort([0, -1]) returns [-1, 0]. Heap, heapInsert, buildHeap, and heapSort use Nat, excluding this reachable behavior. On natural inputs, heapSort correctly sorts through orderedInsert, foldr, and drainHeap; using a different algorithm is not itself defective. However, q006 and all q-series propositions/conclusions are True; specifically, q034 asserts no sorting or permutation guarantee, and q039 asserts no implementation equivalence. These are vacuous assertions, not contradictory assumptions or false claims. The specification also lacks a contract for Python’s input validation and preservation of the original list.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21843,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 312,
+          "reasoning_output_tokens": 146
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Insufficient contract with restricted input domain and vacuous assertions\",\"rationale\":\"Python accepts negative integers: heap_sort([0, -1]) returns [-1, 0]. Heap, heapInsert, buildHeap, and heapSort use Nat, excluding this reachable behavior. On natural inputs, heapSort correctly sorts through orderedInsert, foldr, and drainHeap; using a different algorithm is not itself defective. However, q006 and all q-series propositions/conclusions are True; specifically, q034 asserts no sorting or permutation guarantee, and q039 asserts no implementation equivalence. These are vacuous assertions, not contradictory assumptions or false claims. The specification also lacks a contract for Python’s input validation and preservation of the original list.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21843,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 312,
+            "reasoning_output_tokens": 146
+          }
+        }
+      ],
+      "seconds": 17.663
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Insufficient contract with restricted input domain and vacuous assertions",
+    "rationale": "Python accepts negative integers: heap_sort([0, -1]) returns [-1, 0]. Heap, heapInsert, buildHeap, and heapSort use Nat, excluding this reachable behavior. On natural inputs, heapSort correctly sorts through orderedInsert, foldr, and drainHeap; using a different algorithm is not itself defective. However, q006 and all q-series propositions/conclusions are True; specifically, q034 asserts no sorting or permutation guarantee, and q039 asserts no implementation equivalence. These are vacuous assertions, not contradictory assumptions or false claims. The specification also lacks a contract for Python’s input validation and preservation of the original list."
+  }
+}

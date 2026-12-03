@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_18_topological_sorting__C0_0",
+  "task": "task_18_topological_sorting",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "f10e29bbebda6553794893097ee632467a3b4beecc561ea6ee61e09aa6ea40c7",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:54:40.120628-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.03,\"assessment_class\":\"Faithful specification on the represented graph domain\",\"rationale\":\"`candidateOrders` lexicographically sorts vertex permutations, and `topologicalSort` uses `findTopo` to select the first satisfying `allEdgesOrderedBool`, matching Python’s enumeration and edge checks. For `[[], []]`, both return `[0, 1]`, excluding an implementation returning `[1, 0]`. `q005` captures permutation validity, endpoint bounds, and edge precedence; `q016` and `q035` express soundness and completeness. `q037` rejects out-of-range endpoints, while `q043` correctly accepts the empty graph. No contradictory assumptions or false assertions are apparent. `Graph` omits Python’s malformed-type and negative-integer inputs, a representation limitation.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23178,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 324,
+          "reasoning_output_tokens": 147
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.03,\"assessment_class\":\"Faithful specification on the represented graph domain\",\"rationale\":\"`candidateOrders` lexicographically sorts vertex permutations, and `topologicalSort` uses `findTopo` to select the first satisfying `allEdgesOrderedBool`, matching Python’s enumeration and edge checks. For `[[], []]`, both return `[0, 1]`, excluding an implementation returning `[1, 0]`. `q005` captures permutation validity, endpoint bounds, and edge precedence; `q016` and `q035` express soundness and completeness. `q037` rejects out-of-range endpoints, while `q043` correctly accepts the empty graph. No contradictory assumptions or false assertions are apparent. `Graph` omits Python’s malformed-type and negative-integer inputs, a representation limitation.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23178,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 324,
+            "reasoning_output_tokens": 147
+          }
+        }
+      ],
+      "seconds": 16.233
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.03,
+    "assessment_class": "Faithful specification on the represented graph domain",
+    "rationale": "`candidateOrders` lexicographically sorts vertex permutations, and `topologicalSort` uses `findTopo` to select the first satisfying `allEdgesOrderedBool`, matching Python’s enumeration and edge checks. For `[[], []]`, both return `[0, 1]`, excluding an implementation returning `[1, 0]`. `q005` captures permutation validity, endpoint bounds, and edge precedence; `q016` and `q035` express soundness and completeness. `q037` rejects out-of-range endpoints, while `q043` correctly accepts the empty graph. No contradictory assumptions or false assertions are apparent. `Graph` omits Python’s malformed-type and negative-integer inputs, a representation limitation."
+  }
+}

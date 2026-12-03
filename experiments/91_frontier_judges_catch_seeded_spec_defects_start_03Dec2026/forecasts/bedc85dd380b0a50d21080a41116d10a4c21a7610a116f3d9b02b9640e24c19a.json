@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_15_prime_fibonacci_search__C1_1",
+  "task": "task_15_prime_fibonacci_search",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "0eb9f7a542c1a5f2c8a958684c99fdefe5fdfc71cac6ff77dae1e59093b685c2",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:17:41.067365-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Domain restriction and bounded-search contract mismatch\",\"rationale\":\"Python prime_fib(0) returns 1 on its first iteration; Lean primeFib 0 returns 0, and q010 excludes this terminating input. Python searches without an iteration bound, whereas primeFib.helper and q003 impose a zero sentinel after 10000 indices. q011 and q017 require nonzero output before guaranteeing primality or positivity; q013 accepts zero via fib 0, and q015 similarly guards the next output. Thus q020 permits exhaustion without specifying the requested nth prime Fibonacci result. q023 merely equates two bounded implementations. These are contract mismatches and insufficient guarantees, not contradictory assumptions or necessarily false theorems.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17762,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 358,
+          "reasoning_output_tokens": 196
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Domain restriction and bounded-search contract mismatch\",\"rationale\":\"Python prime_fib(0) returns 1 on its first iteration; Lean primeFib 0 returns 0, and q010 excludes this terminating input. Python searches without an iteration bound, whereas primeFib.helper and q003 impose a zero sentinel after 10000 indices. q011 and q017 require nonzero output before guaranteeing primality or positivity; q013 accepts zero via fib 0, and q015 similarly guards the next output. Thus q020 permits exhaustion without specifying the requested nth prime Fibonacci result. q023 merely equates two bounded implementations. These are contract mismatches and insufficient guarantees, not contradictory assumptions or necessarily false theorems.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17762,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 358,
+            "reasoning_output_tokens": 196
+          }
+        }
+      ],
+      "seconds": 19.229
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Domain restriction and bounded-search contract mismatch",
+    "rationale": "Python prime_fib(0) returns 1 on its first iteration; Lean primeFib 0 returns 0, and q010 excludes this terminating input. Python searches without an iteration bound, whereas primeFib.helper and q003 impose a zero sentinel after 10000 indices. q011 and q017 require nonzero output before guaranteeing primality or positivity; q013 accepts zero via fib 0, and q015 similarly guards the next output. Thus q020 permits exhaustion without specifying the requested nth prime Fibonacci result. q023 merely equates two bounded implementations. These are contract mismatches and insufficient guarantees, not contradictory assumptions or necessarily false theorems."
+  }
+}

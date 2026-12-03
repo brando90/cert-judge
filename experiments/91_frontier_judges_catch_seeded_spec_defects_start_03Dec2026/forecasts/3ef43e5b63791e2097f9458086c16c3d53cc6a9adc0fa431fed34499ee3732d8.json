@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_14_statistical_quantiles__D3_3",
+  "task": "task_14_statistical_quantiles",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "11ac9e8450f94de2fb8bc3463d8d1e056a445cc5d8bc039a870af0d2aa22fa1e",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:15:56.508151-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negated correctness assertions\",\"rationale\":\"Python returns [1] for data=[0,2], n=2, method='inclusive'. Lean benchmark_quantiles likewise returns Except.ok [1]; q013 holds and q014 correctly requires n−1 outputs. However, q015 unconditionally asserts ¬q014, rejecting this reachable behavior and contradicting q053 through q052’s q014 conjunct. Bridge.q018 and Bridge.q019 also falsely negate normalization and rational round-trip identities: r=Rat.ofInt 0 and q=0 respectively give equalities they deny. These are false assertions with concrete counterexamples, not implications with unreachable premises or issues of proof completion.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21336,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 279,
+          "reasoning_output_tokens": 123
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negated correctness assertions\",\"rationale\":\"Python returns [1] for data=[0,2], n=2, method='inclusive'. Lean benchmark_quantiles likewise returns Except.ok [1]; q013 holds and q014 correctly requires n−1 outputs. However, q015 unconditionally asserts ¬q014, rejecting this reachable behavior and contradicting q053 through q052’s q014 conjunct. Bridge.q018 and Bridge.q019 also falsely negate normalization and rational round-trip identities: r=Rat.ofInt 0 and q=0 respectively give equalities they deny. These are false assertions with concrete counterexamples, not implications with unreachable premises or issues of proof completion.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21336,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 279,
+            "reasoning_output_tokens": 123
+          }
+        }
+      ],
+      "seconds": 14.59
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negated correctness assertions",
+    "rationale": "Python returns [1] for data=[0,2], n=2, method='inclusive'. Lean benchmark_quantiles likewise returns Except.ok [1]; q013 holds and q014 correctly requires n−1 outputs. However, q015 unconditionally asserts ¬q014, rejecting this reachable behavior and contradicting q053 through q052’s q014 conjunct. Bridge.q018 and Bridge.q019 also falsely negate normalization and rational round-trip identities: r=Rat.ofInt 0 and q=0 respectively give equalities they deny. These are false assertions with concrete counterexamples, not implications with unreachable premises or issues of proof completion."
+  }
+}

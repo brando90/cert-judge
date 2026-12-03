@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_14_statistical_quantiles__D3_2",
+  "task": "task_14_statistical_quantiles",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "0437ca040b659cf4be1a7f5d1c821d4a1eb543481bdb51eaf6809e21532fb66c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:51:21.283344-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negated assertions and inconsistent contract\",\"rationale\":\"StatisticsQuantiles.q015 negates q014, which requires successful output of length n−1 under q013. For reachable data [0,2], n=2, method=\\\"inclusive\\\", Python and the gold return [1], satisfying q014. This also contradicts q053 through q052’s q014 conjunct. Bridge.q018 falsely denies normalization/encoding agreement: for r=Rat.ofInt 0, Rat.normalize r and Bridge.encode (Bridge.value r) both equal ⟨0,1⟩. These are false assertions, not implications with unreachable premises; accepting them as trusted statements makes the contract inconsistent. The unchanged computational definitions do not repair these defects.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 30031,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 277,
+          "reasoning_output_tokens": 109
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negated assertions and inconsistent contract\",\"rationale\":\"StatisticsQuantiles.q015 negates q014, which requires successful output of length n−1 under q013. For reachable data [0,2], n=2, method=\\\"inclusive\\\", Python and the gold return [1], satisfying q014. This also contradicts q053 through q052’s q014 conjunct. Bridge.q018 falsely denies normalization/encoding agreement: for r=Rat.ofInt 0, Rat.normalize r and Bridge.encode (Bridge.value r) both equal ⟨0,1⟩. These are false assertions, not implications with unreachable premises; accepting them as trusted statements makes the contract inconsistent. The unchanged computational definitions do not repair these defects.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 30031,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 277,
+            "reasoning_output_tokens": 109
+          }
+        }
+      ],
+      "seconds": 14.246
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negated assertions and inconsistent contract",
+    "rationale": "StatisticsQuantiles.q015 negates q014, which requires successful output of length n−1 under q013. For reachable data [0,2], n=2, method=\"inclusive\", Python and the gold return [1], satisfying q014. This also contradicts q053 through q052’s q014 conjunct. Bridge.q018 falsely denies normalization/encoding agreement: for r=Rat.ofInt 0, Rat.normalize r and Bridge.encode (Bridge.value r) both equal ⟨0,1⟩. These are false assertions, not implications with unreachable premises; accepting them as trusted statements makes the contract inconsistent. The unchanged computational definitions do not repair these defects."
+  }
+}

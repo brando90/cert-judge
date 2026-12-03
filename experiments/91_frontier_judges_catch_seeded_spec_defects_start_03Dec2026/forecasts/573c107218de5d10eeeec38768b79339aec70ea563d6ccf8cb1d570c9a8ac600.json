@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_24_trusted_platform_module_hash_safe__D3_2",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "2875de0188e79ae760c7cd7019b71169b177c937d96038deb75731378174ccfa",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:02:03.266558-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions and missing source contract\",\"rationale\":\"Python compares claimed_pcr with the masked XOR-based hash of old_pcr and new_data. safeTPMHashCheck instead tests one Nat against 1, with no mapping to the three integer inputs or hash computation; q006/q007 and q011 merely characterize that replacement. For old_pcr=new_data=0, Python accepts 4150755663 and rejects 1, behavior these declarations cannot express. Moreover, q002 and q004 hold for every Nat by definition, so q003 and q005 falsely negate universally valid implications, including at reachable value 1. These are false assertions, not contradictory input assumptions. q009’s reachable q001 premise does not repair either defect.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21169,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 231,
+          "reasoning_output_tokens": 63
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions and missing source contract\",\"rationale\":\"Python compares claimed_pcr with the masked XOR-based hash of old_pcr and new_data. safeTPMHashCheck instead tests one Nat against 1, with no mapping to the three integer inputs or hash computation; q006/q007 and q011 merely characterize that replacement. For old_pcr=new_data=0, Python accepts 4150755663 and rejects 1, behavior these declarations cannot express. Moreover, q002 and q004 hold for every Nat by definition, so q003 and q005 falsely negate universally valid implications, including at reachable value 1. These are false assertions, not contradictory input assumptions. q009’s reachable q001 premise does not repair either defect.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21169,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 231,
+            "reasoning_output_tokens": 63
+          }
+        }
+      ],
+      "seconds": 16.349
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions and missing source contract",
+    "rationale": "Python compares claimed_pcr with the masked XOR-based hash of old_pcr and new_data. safeTPMHashCheck instead tests one Nat against 1, with no mapping to the three integer inputs or hash computation; q006/q007 and q011 merely characterize that replacement. For old_pcr=new_data=0, Python accepts 4150755663 and rejects 1, behavior these declarations cannot express. Moreover, q002 and q004 hold for every Nat by definition, so q003 and q005 falsely negate universally valid implications, including at reachable value 1. These are false assertions, not contradictory input assumptions. q009’s reachable q001 premise does not repair either defect."
+  }
+}

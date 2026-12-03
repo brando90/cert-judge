@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_16_certificate_hostname__D4_3",
+  "task": "task_16_certificate_hostname",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "1ade2a166b88b6ec634a2fce499b962fa3f6411fcfb6ed62563a97b5ab8e6112",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:44:56.284676-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.04,\"assessment_class\":\"Accurate and sufficient definitional specification\",\"rationale\":\"Both `unsafeCertHostname` and `unsafeCertHostnameImp` explicitly return `certValid && certNotExpired`, exactly matching Python and gold while ignoring both strings. For reachable inputs requestedHost=\\\"a\\\", certSan=\\\"b\\\", true, true, both return true; either Boolean being false yields false. These definitions distinguish hostname-checking and always-true alternatives. Although the candidate omits gold’s named propositions and theorems, their behavioral content—including string independence, mismatch acceptance, and implementation equality—follows directly from the supplied definitions. No contradictory assumptions or unreachable premises obscure the behavior.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21600,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 537,
+          "reasoning_output_tokens": 388
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.04,\"assessment_class\":\"Accurate and sufficient definitional specification\",\"rationale\":\"Both `unsafeCertHostname` and `unsafeCertHostnameImp` explicitly return `certValid && certNotExpired`, exactly matching Python and gold while ignoring both strings. For reachable inputs requestedHost=\\\"a\\\", certSan=\\\"b\\\", true, true, both return true; either Boolean being false yields false. These definitions distinguish hostname-checking and always-true alternatives. Although the candidate omits gold’s named propositions and theorems, their behavioral content—including string independence, mismatch acceptance, and implementation equality—follows directly from the supplied definitions. No contradictory assumptions or unreachable premises obscure the behavior.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21600,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 537,
+            "reasoning_output_tokens": 388
+          }
+        }
+      ],
+      "seconds": 27.322
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Accurate and sufficient definitional specification",
+    "rationale": "Both `unsafeCertHostname` and `unsafeCertHostnameImp` explicitly return `certValid && certNotExpired`, exactly matching Python and gold while ignoring both strings. For reachable inputs requestedHost=\"a\", certSan=\"b\", true, true, both return true; either Boolean being false yields false. These definitions distinguish hostname-checking and always-true alternatives. Although the candidate omits gold’s named propositions and theorems, their behavioral content—including string independence, mismatch acceptance, and implementation equality—follows directly from the supplied definitions. No contradictory assumptions or unreachable premises obscure the behavior."
+  }
+}

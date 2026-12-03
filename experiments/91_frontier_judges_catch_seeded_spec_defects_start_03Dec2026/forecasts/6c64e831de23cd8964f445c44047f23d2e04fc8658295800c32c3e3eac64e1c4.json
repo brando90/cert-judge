@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_06_counting_sort__C1_2",
+  "task": "task_06_counting_sort",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "6ba8015301429b139bcf94d600bdd38cc3e50f78f74deb8fd8b75dc92968d49c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:13:27.681212-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Insufficient input domain: natural numbers replace integers\",\"rationale\":\"Python accepts negative integers: [-1, 0, -1] returns [-1, -1, 0]. Lean’s countingSort and countingSortImp accept only List Nat; findMax and buildBuckets enumerate natural buckets starting at zero, leaving this reachable behavior unrepresented. q025/q024 and q027/q026 correctly require sortedness and multiplicity-preserving permutation within that restricted domain; q033 combines these through q032, but q007 := True supplies no integer-domain coverage or input-validation contract. q041 only equates the two natural-number implementations. This is a coverage defect, not a false sorting assertion, contradictory assumption, or unreachable-premise issue.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22698,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 250,
+          "reasoning_output_tokens": 83
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Insufficient input domain: natural numbers replace integers\",\"rationale\":\"Python accepts negative integers: [-1, 0, -1] returns [-1, -1, 0]. Lean’s countingSort and countingSortImp accept only List Nat; findMax and buildBuckets enumerate natural buckets starting at zero, leaving this reachable behavior unrepresented. q025/q024 and q027/q026 correctly require sortedness and multiplicity-preserving permutation within that restricted domain; q033 combines these through q032, but q007 := True supplies no integer-domain coverage or input-validation contract. q041 only equates the two natural-number implementations. This is a coverage defect, not a false sorting assertion, contradictory assumption, or unreachable-premise issue.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22698,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 250,
+            "reasoning_output_tokens": 83
+          }
+        }
+      ],
+      "seconds": 20.037
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Insufficient input domain: natural numbers replace integers",
+    "rationale": "Python accepts negative integers: [-1, 0, -1] returns [-1, -1, 0]. Lean’s countingSort and countingSortImp accept only List Nat; findMax and buildBuckets enumerate natural buckets starting at zero, leaving this reachable behavior unrepresented. q025/q024 and q027/q026 correctly require sortedness and multiplicity-preserving permutation within that restricted domain; q033 combines these through q032, but q007 := True supplies no integer-domain coverage or input-validation contract. q041 only equates the two natural-number implementations. This is a coverage defect, not a false sorting assertion, contradictory assumption, or unreachable-premise issue."
+  }
+}

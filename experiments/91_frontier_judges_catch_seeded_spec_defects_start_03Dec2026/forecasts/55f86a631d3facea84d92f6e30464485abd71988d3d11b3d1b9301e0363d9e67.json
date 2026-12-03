@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D3_2",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "aeafff85d553c293fcf5aaf31723b1fc05ea8662276841e075fb89d77bb18ad7",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:08:15.728536-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False negated correctness claims and restricted input domain\",\n  \"rationale\": \"Python returns min and is monotone in the offered maximum. q002 expresses that equality, but q003 universally denies it: inputs (0,0) return 0, contradicting q003. q004 expresses monotonicity, but q005 denies it: o1=0, o2=1, serverMax=2 yields 0≤1 with a true premise. These are false assertions, not contradictory input assumptions or unreachable premises. q007, q009, q011 and q013 otherwise express valid properties of the defined minimum; q011’s precondition is reachable at (2,1,2). Additionally, Nat excludes Python’s negative integer inputs, such as (-1,2), which returns -1.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17061,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 279,
+          "reasoning_output_tokens": 91
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False negated correctness claims and restricted input domain\",\n  \"rationale\": \"Python returns min and is monotone in the offered maximum. q002 expresses that equality, but q003 universally denies it: inputs (0,0) return 0, contradicting q003. q004 expresses monotonicity, but q005 denies it: o1=0, o2=1, serverMax=2 yields 0≤1 with a true premise. These are false assertions, not contradictory input assumptions or unreachable premises. q007, q009, q011 and q013 otherwise express valid properties of the defined minimum; q011’s precondition is reachable at (2,1,2). Additionally, Nat excludes Python’s negative integer inputs, such as (-1,2), which returns -1.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17061,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 279,
+            "reasoning_output_tokens": 91
+          }
+        }
+      ],
+      "seconds": 14.394
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negated correctness claims and restricted input domain",
+    "rationale": "Python returns min and is monotone in the offered maximum. q002 expresses that equality, but q003 universally denies it: inputs (0,0) return 0, contradicting q003. q004 expresses monotonicity, but q005 denies it: o1=0, o2=1, serverMax=2 yields 0≤1 with a true premise. These are false assertions, not contradictory input assumptions or unreachable premises. q007, q009, q011 and q013 otherwise express valid properties of the defined minimum; q011’s precondition is reachable at (2,1,2). Additionally, Nat excludes Python’s negative integer inputs, such as (-1,2), which returns -1."
+  }
+}

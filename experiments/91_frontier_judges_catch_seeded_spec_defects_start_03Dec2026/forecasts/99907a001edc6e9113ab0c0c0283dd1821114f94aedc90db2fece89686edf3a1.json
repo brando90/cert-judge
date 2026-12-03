@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_05_factorial__D2_1",
+  "task": "task_05_factorial",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "a3b63be81903691bd38bdb1953eea34d879fd1157d90e7744db93bedceab568b",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:07:40.258550-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Correct computational definitions but vacuous correctness contract\",\"rationale\":\"For valid n, Python returns n!, including 1 at zero. myFactorial and myFactorialImp correctly encode this computation, but q013 and q016 assert only True, establishing no output requirement or equivalence between the definitions. All other q-prefixed propositions and theorems are similarly vacuous; following q001 yields True, appropriate for the Nat domain but insufficient as a postcondition. At reachable input n=3, Python returns 6; replacing myFactorialImp with a constant-1 implementation would leave every theorem statement satisfied. This is insufficient discrimination, not contradictory assumptions or unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21158,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 303,
+          "reasoning_output_tokens": 149
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Correct computational definitions but vacuous correctness contract\",\"rationale\":\"For valid n, Python returns n!, including 1 at zero. myFactorial and myFactorialImp correctly encode this computation, but q013 and q016 assert only True, establishing no output requirement or equivalence between the definitions. All other q-prefixed propositions and theorems are similarly vacuous; following q001 yields True, appropriate for the Nat domain but insufficient as a postcondition. At reachable input n=3, Python returns 6; replacing myFactorialImp with a constant-1 implementation would leave every theorem statement satisfied. This is insufficient discrimination, not contradictory assumptions or unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21158,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 303,
+            "reasoning_output_tokens": 149
+          }
+        }
+      ],
+      "seconds": 22.493
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Correct computational definitions but vacuous correctness contract",
+    "rationale": "For valid n, Python returns n!, including 1 at zero. myFactorial and myFactorialImp correctly encode this computation, but q013 and q016 assert only True, establishing no output requirement or equivalence between the definitions. All other q-prefixed propositions and theorems are similarly vacuous; following q001 yields True, appropriate for the Nat domain but insufficient as a postcondition. At reachable input n=3, Python returns 6; replacing myFactorialImp with a constant-1 implementation would leave every theorem statement satisfied. This is insufficient discrimination, not contradictory assumptions or unreachable premises."
+  }
+}

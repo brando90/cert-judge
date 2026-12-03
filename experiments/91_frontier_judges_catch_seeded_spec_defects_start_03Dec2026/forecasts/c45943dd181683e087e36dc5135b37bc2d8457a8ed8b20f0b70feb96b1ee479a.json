@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_15_prime_fibonacci_search__C0_0",
+  "task": "task_15_prime_fibonacci_search",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "edbd3db406a88215ae6cfe0e1d08dbe06ec3bae4659e2db57c6b00d9bccc36b6",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:08:29.291435-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Artificial search bound and insufficient success guarantees\",\"rationale\":\"Python searches without an iteration bound and cannot return 0 for positive n. The declaration primeFib instead calls helper with fuel 10000; q006 establishes primeFib 10001 = 0. Thus this permitted input produces a sentinel absent from the source’s behavior, without needing to assume infinitely many Fibonacci primes. In q019, q011 and q017 permit zero through conditional premises, q013 permits it as fib 0, and q015 becomes vacuous when the next result is zero. q023 only equates two bounded implementations; it does not establish correspondence with Python.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22009,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 475,
+          "reasoning_output_tokens": 328
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Artificial search bound and insufficient success guarantees\",\"rationale\":\"Python searches without an iteration bound and cannot return 0 for positive n. The declaration primeFib instead calls helper with fuel 10000; q006 establishes primeFib 10001 = 0. Thus this permitted input produces a sentinel absent from the source’s behavior, without needing to assume infinitely many Fibonacci primes. In q019, q011 and q017 permit zero through conditional premises, q013 permits it as fib 0, and q015 becomes vacuous when the next result is zero. q023 only equates two bounded implementations; it does not establish correspondence with Python.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22009,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 475,
+            "reasoning_output_tokens": 328
+          }
+        }
+      ],
+      "seconds": 27.839
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Artificial search bound and insufficient success guarantees",
+    "rationale": "Python searches without an iteration bound and cannot return 0 for positive n. The declaration primeFib instead calls helper with fuel 10000; q006 establishes primeFib 10001 = 0. Thus this permitted input produces a sentinel absent from the source’s behavior, without needing to assume infinitely many Fibonacci primes. In q019, q011 and q017 permit zero through conditional premises, q013 permits it as fib 0, and q015 becomes vacuous when the next result is zero. q023 only equates two bounded implementations; it does not establish correspondence with Python."
+  }
+}

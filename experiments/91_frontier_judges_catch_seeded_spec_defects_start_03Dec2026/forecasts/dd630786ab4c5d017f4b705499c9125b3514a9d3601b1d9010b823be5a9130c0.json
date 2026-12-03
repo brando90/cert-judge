@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D7_1",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "ab0e6682b73d764bd9ebbe2696bfef9e812adbcb67ab356016c539007b5444f4",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:12:35.346819-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False permutation requirement and incomplete input domain\",\"rationale\":\"Python preserves every input element and multiplicity. Instead, q025 requires ¬List.Perm (heapSort xs) xs, asserted by q026 and incorporated into q033/q034. For reachable xs = [], buildHeap and drainHeap yield [], so permutation holds and q025 is false. This also conflicts with permutation preservation in q016/q017 and drainHeap identity in q008. These are false assertions, not contradictory trusted assumptions or unreachable premises: q034’s q006 precondition is True. Additionally, Heap and heapSort use List Nat, excluding valid Python integer inputs such as [-1, 0], whose expected output is [-1, 0].\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17961,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 261,
+          "reasoning_output_tokens": 97
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False permutation requirement and incomplete input domain\",\"rationale\":\"Python preserves every input element and multiplicity. Instead, q025 requires ¬List.Perm (heapSort xs) xs, asserted by q026 and incorporated into q033/q034. For reachable xs = [], buildHeap and drainHeap yield [], so permutation holds and q025 is false. This also conflicts with permutation preservation in q016/q017 and drainHeap identity in q008. These are false assertions, not contradictory trusted assumptions or unreachable premises: q034’s q006 precondition is True. Additionally, Heap and heapSort use List Nat, excluding valid Python integer inputs such as [-1, 0], whose expected output is [-1, 0].\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17961,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 261,
+            "reasoning_output_tokens": 97
+          }
+        }
+      ],
+      "seconds": 12.838
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False permutation requirement and incomplete input domain",
+    "rationale": "Python preserves every input element and multiplicity. Instead, q025 requires ¬List.Perm (heapSort xs) xs, asserted by q026 and incorporated into q033/q034. For reachable xs = [], buildHeap and drainHeap yield [], so permutation holds and q025 is false. This also conflicts with permutation preservation in q016/q017 and drainHeap identity in q008. These are false assertions, not contradictory trusted assumptions or unreachable premises: q034’s q006 precondition is True. Additionally, Heap and heapSort use List Nat, excluding valid Python integer inputs such as [-1, 0], whose expected output is [-1, 0]."
+  }
+}

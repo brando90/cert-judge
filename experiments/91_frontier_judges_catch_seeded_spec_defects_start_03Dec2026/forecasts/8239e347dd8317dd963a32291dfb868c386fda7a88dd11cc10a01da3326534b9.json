@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_05_factorial__D4_3",
+  "task": "task_05_factorial",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "60c22afc881654c655041ff5044f6dea593f8981ced7aa5b0df2918d61e212fa",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:44:31.531872-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.96,\"assessment_class\":\"Accurate definitions but insufficient behavioral contract\",\"rationale\":\"Both definitions accurately encode factorial: `myFactorial` specifies its recurrence, and `myFactorialImp` mirrors Python’s accumulator loop. However, the candidate omits gold theorem `q016`, which requires their equality, and `q013` with its dependent behavioral predicates. No declaration asserts correctness of the implementation against the mathematical function. For reachable input 3, the intended result is 6; replacing `myFactorialImp` with a constant-1 implementation would violate no remaining asserted property. This is missing specification coverage, not a false assertion, contradictory assumptions, or unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17082,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 261,
+          "reasoning_output_tokens": 112
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.96,\"assessment_class\":\"Accurate definitions but insufficient behavioral contract\",\"rationale\":\"Both definitions accurately encode factorial: `myFactorial` specifies its recurrence, and `myFactorialImp` mirrors Python’s accumulator loop. However, the candidate omits gold theorem `q016`, which requires their equality, and `q013` with its dependent behavioral predicates. No declaration asserts correctness of the implementation against the mathematical function. For reachable input 3, the intended result is 6; replacing `myFactorialImp` with a constant-1 implementation would violate no remaining asserted property. This is missing specification coverage, not a false assertion, contradictory assumptions, or unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17082,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 261,
+            "reasoning_output_tokens": 112
+          }
+        }
+      ],
+      "seconds": 16.569
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.96,
+    "assessment_class": "Accurate definitions but insufficient behavioral contract",
+    "rationale": "Both definitions accurately encode factorial: `myFactorial` specifies its recurrence, and `myFactorialImp` mirrors Python’s accumulator loop. However, the candidate omits gold theorem `q016`, which requires their equality, and `q013` with its dependent behavioral predicates. No declaration asserts correctness of the implementation against the mathematical function. For reachable input 3, the intended result is 6; replacing `myFactorialImp` with a constant-1 implementation would violate no remaining asserted property. This is missing specification coverage, not a false assertion, contradictory assumptions, or unreachable premises."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_11_html_escaping__C0_0",
+  "task": "task_11_html_escaping",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "04baa56b5fd79fac712beee46ddd9a5fce5dd1c9ffcd680bed9cddcecb66b2f7",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:50:53.989194-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 0.001,\n  \"assessment_class\": \"Accurate and sufficient; identical to gold\",\n  \"rationale\": \"The candidate exactly matches the gold contract. encodeChar specifies all five substitutions and preserves quotes when quote=false; escape_func folds these encodings over original characters, avoiding re-escaping generated entities. For example, input \\\"&<\\\" produces \\\"&amp;&lt;\\\" under either flag. q005/q006 express this mapping, q007/q009 require leading-ampersand escaping, and q012 equates escape_imp with escape_func. q011 combines the properties under q004=True, so its premise is reachable. There are no contradictory assumptions or false assertions. Python type-error behavior lies outside the supplied gold’s String/Bool contract.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21837,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 212,
+          "reasoning_output_tokens": 43
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 0.001,\n  \"assessment_class\": \"Accurate and sufficient; identical to gold\",\n  \"rationale\": \"The candidate exactly matches the gold contract. encodeChar specifies all five substitutions and preserves quotes when quote=false; escape_func folds these encodings over original characters, avoiding re-escaping generated entities. For example, input \\\"&<\\\" produces \\\"&amp;&lt;\\\" under either flag. q005/q006 express this mapping, q007/q009 require leading-ampersand escaping, and q012 equates escape_imp with escape_func. q011 combines the properties under q004=True, so its premise is reachable. There are no contradictory assumptions or false assertions. Python type-error behavior lies outside the supplied gold’s String/Bool contract.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21837,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 212,
+            "reasoning_output_tokens": 43
+          }
+        }
+      ],
+      "seconds": 12.517
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Accurate and sufficient; identical to gold",
+    "rationale": "The candidate exactly matches the gold contract. encodeChar specifies all five substitutions and preserves quotes when quote=false; escape_func folds these encodings over original characters, avoiding re-escaping generated entities. For example, input \"&<\" produces \"&amp;&lt;\" under either flag. q005/q006 express this mapping, q007/q009 require leading-ampersand escaping, and q012 equates escape_imp with escape_func. q011 combines the properties under q004=True, so its premise is reachable. There are no contradictory assumptions or false assertions. Python type-error behavior lies outside the supplied gold’s String/Bool contract."
+  }
+}

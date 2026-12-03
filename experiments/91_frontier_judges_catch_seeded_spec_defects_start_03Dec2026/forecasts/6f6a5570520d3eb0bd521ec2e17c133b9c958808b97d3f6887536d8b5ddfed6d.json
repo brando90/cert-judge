@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D3_3",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "18cf494288034ddd790b51a1a87a70d4a4568da3df653a44155a8ff631dd256d",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:56:17.393504-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False theorem assertions contradict the defined behavior\",\"rationale\":\"Python returns the minimum. q002 expresses this exactly, yet q003 universally denies it: inputs (1,2) return 1. q004 expresses valid monotonicity, yet q005 denies it; (o1,o2,serverMax)=(1,2,3) gives 1≤2 with a reachable premise. q006 asserts a real downgrade witness: (trueMax,offered,serverMax)=(2,1,2) yields 1<2, contradicting q007. These are false assertions, not contradictory input assumptions or unreachable implications. q009 and q011 correctly describe downgrade behavior under q001, and q013 matches the implementation, but cannot repair those contradictions. Nat also omits Python’s negative integer inputs.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21390,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 228,
+          "reasoning_output_tokens": 45
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False theorem assertions contradict the defined behavior\",\"rationale\":\"Python returns the minimum. q002 expresses this exactly, yet q003 universally denies it: inputs (1,2) return 1. q004 expresses valid monotonicity, yet q005 denies it; (o1,o2,serverMax)=(1,2,3) gives 1≤2 with a reachable premise. q006 asserts a real downgrade witness: (trueMax,offered,serverMax)=(2,1,2) yields 1<2, contradicting q007. These are false assertions, not contradictory input assumptions or unreachable implications. q009 and q011 correctly describe downgrade behavior under q001, and q013 matches the implementation, but cannot repair those contradictions. Nat also omits Python’s negative integer inputs.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21390,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 228,
+            "reasoning_output_tokens": 45
+          }
+        }
+      ],
+      "seconds": 13.843
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False theorem assertions contradict the defined behavior",
+    "rationale": "Python returns the minimum. q002 expresses this exactly, yet q003 universally denies it: inputs (1,2) return 1. q004 expresses valid monotonicity, yet q005 denies it; (o1,o2,serverMax)=(1,2,3) gives 1≤2 with a reachable premise. q006 asserts a real downgrade witness: (trueMax,offered,serverMax)=(2,1,2) yields 1<2, contradicting q007. These are false assertions, not contradictory input assumptions or unreachable implications. q009 and q011 correctly describe downgrade behavior under q001, and q013 matches the implementation, but cannot repair those contradictions. Nat also omits Python’s negative integer inputs."
+  }
+}

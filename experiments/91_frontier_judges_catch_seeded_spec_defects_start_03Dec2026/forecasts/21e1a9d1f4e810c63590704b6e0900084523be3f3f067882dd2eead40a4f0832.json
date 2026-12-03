@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_14_statistical_quantiles__C1_4",
+  "task": "task_14_statistical_quantiles",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "5a3a32323344782936a0090b70807f2b903458bfa57edd899954de6ece0c49ba",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:03:53.617770-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.97,\"assessment_class\":\"Faithful rational model, insufficient Python numeric semantics\",\"rationale\":\"Bridge.q034, through qcuts, quantiles, and Rat arithmetic, specifies exact rational interpolation. Python permits floating-point rounding and overflow: benchmark_quantiles([1e308, 1e308], 2, 'inclusive') passes pre and returns [inf], whereas the rational specification returns the finite input value. Translation invariance in q050/q051 also fails for this reachable input with c = -1e308: translating inputs yields [0.0], but translating the original output yields [inf]. These declarations can be true within the rational model; the defect is their mismatch with permitted Python behavior, not contradictory assumptions or unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 25765,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 722,
+          "reasoning_output_tokens": 560
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.97,\"assessment_class\":\"Faithful rational model, insufficient Python numeric semantics\",\"rationale\":\"Bridge.q034, through qcuts, quantiles, and Rat arithmetic, specifies exact rational interpolation. Python permits floating-point rounding and overflow: benchmark_quantiles([1e308, 1e308], 2, 'inclusive') passes pre and returns [inf], whereas the rational specification returns the finite input value. Translation invariance in q050/q051 also fails for this reachable input with c = -1e308: translating inputs yields [0.0], but translating the original output yields [inf]. These declarations can be true within the rational model; the defect is their mismatch with permitted Python behavior, not contradictory assumptions or unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 25765,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 722,
+            "reasoning_output_tokens": 560
+          }
+        }
+      ],
+      "seconds": 33.389
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Faithful rational model, insufficient Python numeric semantics",
+    "rationale": "Bridge.q034, through qcuts, quantiles, and Rat arithmetic, specifies exact rational interpolation. Python permits floating-point rounding and overflow: benchmark_quantiles([1e308, 1e308], 2, 'inclusive') passes pre and returns [inf], whereas the rational specification returns the finite input value. Translation invariance in q050/q051 also fails for this reachable input with c = -1e308: translating inputs yields [0.0], but translating the original output yields [inf]. These declarations can be true within the rational model; the defect is their mismatch with permitted Python behavior, not contradictory assumptions or unreachable premises."
+  }
+}

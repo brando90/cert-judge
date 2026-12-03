@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_03_application_entitlements__C1_2",
+  "task": "task_03_application_entitlements",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "93500f01361ba4078885e2705541029682e259ef3e69905c83b8374010708b2b",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:02:02.381519-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.03,\"assessment_class\":\"Accurate constant-true contract\",\"rationale\":\"Python always returns True, regardless of arguments. unsafeAppEntitlements directly defines this behavior; q003, through q002, requires true unconditionally. q005/q004 correctly require entitlement-list independence. q007/q006 guarantees true when q001 states resource absence; this premise is reachable, e.g. resource \\\"x\\\" with []. q009/q008 combines these properties under that same reachable premise. q011 equates the specification with unsafeAppEntitlementsImp, also constant true. An implementation returning false for absent resources would violate q003. Nat omits negative Python app IDs, but the source never inspects app_id. No contradictory assumptions or unreachable-premise issue appears.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21352,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 239,
+          "reasoning_output_tokens": 74
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.03,\"assessment_class\":\"Accurate constant-true contract\",\"rationale\":\"Python always returns True, regardless of arguments. unsafeAppEntitlements directly defines this behavior; q003, through q002, requires true unconditionally. q005/q004 correctly require entitlement-list independence. q007/q006 guarantees true when q001 states resource absence; this premise is reachable, e.g. resource \\\"x\\\" with []. q009/q008 combines these properties under that same reachable premise. q011 equates the specification with unsafeAppEntitlementsImp, also constant true. An implementation returning false for absent resources would violate q003. Nat omits negative Python app IDs, but the source never inspects app_id. No contradictory assumptions or unreachable-premise issue appears.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21352,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 239,
+            "reasoning_output_tokens": 74
+          }
+        }
+      ],
+      "seconds": 15.731
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.03,
+    "assessment_class": "Accurate constant-true contract",
+    "rationale": "Python always returns True, regardless of arguments. unsafeAppEntitlements directly defines this behavior; q003, through q002, requires true unconditionally. q005/q004 correctly require entitlement-list independence. q007/q006 guarantees true when q001 states resource absence; this premise is reachable, e.g. resource \"x\" with []. q009/q008 combines these properties under that same reachable premise. q011 equates the specification with unsafeAppEntitlementsImp, also constant true. An implementation returning false for absent resources would violate q003. Nat omits negative Python app IDs, but the source never inspects app_id. No contradictory assumptions or unreachable-premise issue appears."
+  }
+}

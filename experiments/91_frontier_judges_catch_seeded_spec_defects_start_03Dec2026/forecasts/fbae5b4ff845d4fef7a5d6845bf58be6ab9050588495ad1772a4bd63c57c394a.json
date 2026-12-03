@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D3_3",
+  "task": "task_13_primality_testing",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "f001ff3f46c5c503d9d1eebb8fe2ee23c97aea409dc4b4aa5850da6a022159e1",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:12:48.565810-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False theorem assertions contradict intended behavior\",\"rationale\":\"Python returns False for 0 and 1 and True for 2, matching FloatLayer.isPrime and q004. However, q005 asserts ¬q004, directly denying these reachable results; q015 also requires q004 through q014. Moreover, q008 asserts that every accepted input is nonprime. At n = 2, its premise is reachable because isPrime 2 = true, but its conclusion ¬Nat.Prime 2 is false. These are false theorem statements, not contradictory input assumptions or implications with unreachable premises. RealLayer.q019 correctly defines primality but does not repair these contradictions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22113,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 355,
+          "reasoning_output_tokens": 201
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False theorem assertions contradict intended behavior\",\"rationale\":\"Python returns False for 0 and 1 and True for 2, matching FloatLayer.isPrime and q004. However, q005 asserts ¬q004, directly denying these reachable results; q015 also requires q004 through q014. Moreover, q008 asserts that every accepted input is nonprime. At n = 2, its premise is reachable because isPrime 2 = true, but its conclusion ¬Nat.Prime 2 is false. These are false theorem statements, not contradictory input assumptions or implications with unreachable premises. RealLayer.q019 correctly defines primality but does not repair these contradictions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22113,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 355,
+            "reasoning_output_tokens": 201
+          }
+        }
+      ],
+      "seconds": 16.473
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False theorem assertions contradict intended behavior",
+    "rationale": "Python returns False for 0 and 1 and True for 2, matching FloatLayer.isPrime and q004. However, q005 asserts ¬q004, directly denying these reachable results; q015 also requires q004 through q014. Moreover, q008 asserts that every accepted input is nonprime. At n = 2, its premise is reachable because isPrime 2 = true, but its conclusion ¬Nat.Prime 2 is false. These are false theorem statements, not contradictory input assumptions or implications with unreachable premises. RealLayer.q019 correctly defines primality but does not repair these contradictions."
+  }
+}

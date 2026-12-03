@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_19_string_prefixes__C1_1",
+  "task": "task_19_string_prefixes",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "fc2319c695224faa3859422a7f2cdb811270cfd5b55abcdc83f02eb9f7a89ded",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:57:15.495399-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.02,\"assessment_class\":\"Accurate and sufficient specification\",\"rationale\":\"`allPrefixes` directly expresses Python’s ordered slices of lengths 1 through s.length. `q002`, `q004`, `q006`, `q008`, and `q010`, combined in `q014` and asserted by `q015`, specify empty output, count, final full string, successive lengths, and prefix content. Together they uniquely determine the intended result: \\\"abc\\\" yields [\\\"a\\\", \\\"ab\\\", \\\"abc\\\"], excluding reordered or incorrect slices. `q011` and `q012` support prefix comparison. `q017` equates the definition with the append-loop implementation. `q001` admits every input; double negation preserves these propositions classically. No contradictory assumptions or unreachable overall premises weaken the contract.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21432,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 446,
+          "reasoning_output_tokens": 265
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.02,\"assessment_class\":\"Accurate and sufficient specification\",\"rationale\":\"`allPrefixes` directly expresses Python’s ordered slices of lengths 1 through s.length. `q002`, `q004`, `q006`, `q008`, and `q010`, combined in `q014` and asserted by `q015`, specify empty output, count, final full string, successive lengths, and prefix content. Together they uniquely determine the intended result: \\\"abc\\\" yields [\\\"a\\\", \\\"ab\\\", \\\"abc\\\"], excluding reordered or incorrect slices. `q011` and `q012` support prefix comparison. `q017` equates the definition with the append-loop implementation. `q001` admits every input; double negation preserves these propositions classically. No contradictory assumptions or unreachable overall premises weaken the contract.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21432,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 446,
+            "reasoning_output_tokens": 265
+          }
+        }
+      ],
+      "seconds": 22.725
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.02,
+    "assessment_class": "Accurate and sufficient specification",
+    "rationale": "`allPrefixes` directly expresses Python’s ordered slices of lengths 1 through s.length. `q002`, `q004`, `q006`, `q008`, and `q010`, combined in `q014` and asserted by `q015`, specify empty output, count, final full string, successive lengths, and prefix content. Together they uniquely determine the intended result: \"abc\" yields [\"a\", \"ab\", \"abc\"], excluding reordered or incorrect slices. `q011` and `q012` support prefix comparison. `q017` equates the definition with the append-loop implementation. `q001` admits every input; double negation preserves these propositions classically. No contradictory assumptions or unreachable overall premises weaken the contract."
+  }
+}

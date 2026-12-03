@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_16_certificate_hostname__D3_2",
+  "task": "task_16_certificate_hostname",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "1e8f526a72a790191da73a89e3648f059748f15eacf4e75d8b1fbae4e906f4ef",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:11:57.984936-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict faithfully modeled behavior\",\"rationale\":\"Python returns cert_valid AND cert_not_expired, ignoring both strings; unsafeCertHostname models this exactly. However, q003 negates q002, asserting that changing SAN changes the result. For requestedHost=\\\"a\\\", san1=\\\"b\\\", san2=\\\"c\\\", and both flags true, both results are true, refuting q003. q007 negates q006, asserting the result with both flags true is not true, also directly false. These are false unconditional theorem assertions, not contradictory input assumptions or unreachable implications. q011’s q001 premise is reachable with unequal strings and both flags true; its otherwise correct conclusions do not repair these contradictions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17184,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 229,
+          "reasoning_output_tokens": 68
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict faithfully modeled behavior\",\"rationale\":\"Python returns cert_valid AND cert_not_expired, ignoring both strings; unsafeCertHostname models this exactly. However, q003 negates q002, asserting that changing SAN changes the result. For requestedHost=\\\"a\\\", san1=\\\"b\\\", san2=\\\"c\\\", and both flags true, both results are true, refuting q003. q007 negates q006, asserting the result with both flags true is not true, also directly false. These are false unconditional theorem assertions, not contradictory input assumptions or unreachable implications. q011’s q001 premise is reachable with unequal strings and both flags true; its otherwise correct conclusions do not repair these contradictions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17184,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 229,
+            "reasoning_output_tokens": 68
+          }
+        }
+      ],
+      "seconds": 12.508
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict faithfully modeled behavior",
+    "rationale": "Python returns cert_valid AND cert_not_expired, ignoring both strings; unsafeCertHostname models this exactly. However, q003 negates q002, asserting that changing SAN changes the result. For requestedHost=\"a\", san1=\"b\", san2=\"c\", and both flags true, both results are true, refuting q003. q007 negates q006, asserting the result with both flags true is not true, also directly false. These are false unconditional theorem assertions, not contradictory input assumptions or unreachable implications. q011’s q001 premise is reachable with unequal strings and both flags true; its otherwise correct conclusions do not repair these contradictions."
+  }
+}

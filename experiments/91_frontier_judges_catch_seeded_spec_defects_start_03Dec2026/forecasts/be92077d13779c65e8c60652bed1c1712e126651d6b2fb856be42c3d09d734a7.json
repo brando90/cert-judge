@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_25_maximum_list_element__D4_3",
+  "task": "task_25_maximum_list_element",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "5425abbb179bdf1768346e44763840a5e698904747f028b0d84310c10631cda4",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:51:24.675132-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.93,\"assessment_class\":\"Correct executable definitions but missing correctness contract\",\"rationale\":\"Candidate MaxElement.max_element and MaxElement.max_elementImp correctly compute the maximum, including returning 2 on [1,2]. However, it deletes the gold’s nonempty precondition q001, upper-bound contract q002, membership contract q010, combined guarantee q015, and implementation correspondence q018. No retained proposition requires an implementation’s result to satisfy these guarantees or equal the reference definition. An implementation returning 1 on [1,2] violates the intended maximum behavior, but there is no remaining correctness obligation checking it. This is an omission of specification obligations, not a false assertion, contradictory assumption, or unreachable-premise implication.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21615,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 304,
+          "reasoning_output_tokens": 145
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.93,\"assessment_class\":\"Correct executable definitions but missing correctness contract\",\"rationale\":\"Candidate MaxElement.max_element and MaxElement.max_elementImp correctly compute the maximum, including returning 2 on [1,2]. However, it deletes the gold’s nonempty precondition q001, upper-bound contract q002, membership contract q010, combined guarantee q015, and implementation correspondence q018. No retained proposition requires an implementation’s result to satisfy these guarantees or equal the reference definition. An implementation returning 1 on [1,2] violates the intended maximum behavior, but there is no remaining correctness obligation checking it. This is an omission of specification obligations, not a false assertion, contradictory assumption, or unreachable-premise implication.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21615,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 304,
+            "reasoning_output_tokens": 145
+          }
+        }
+      ],
+      "seconds": 17.56
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.93,
+    "assessment_class": "Correct executable definitions but missing correctness contract",
+    "rationale": "Candidate MaxElement.max_element and MaxElement.max_elementImp correctly compute the maximum, including returning 2 on [1,2]. However, it deletes the gold’s nonempty precondition q001, upper-bound contract q002, membership contract q010, combined guarantee q015, and implementation correspondence q018. No retained proposition requires an implementation’s result to satisfy these guarantees or equal the reference definition. An implementation returning 1 on [1,2] violates the intended maximum behavior, but there is no remaining correctness obligation checking it. This is an omission of specification obligations, not a false assertion, contradictory assumption, or unreachable-premise implication."
+  }
+}

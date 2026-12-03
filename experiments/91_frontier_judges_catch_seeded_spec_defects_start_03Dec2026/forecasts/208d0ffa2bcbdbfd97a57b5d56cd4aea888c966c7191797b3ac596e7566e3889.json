@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_15_prime_fibonacci_search__D3_2",
+  "task": "task_15_prime_fibonacci_search",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "a50996ab5a6190e2941434a4509bf0b9ac83f6bd71be47c565f053d14205a240",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:50:53.602728-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertions contradict the gold contract and retained definitions\",\n  \"rationale\": \"q003 negates the required zero-fuel result: primeFib.helper 1 0 0 0 reduces to 0, directly falsifying its unconditional assertion. q012 negates q011, which requires nonzero outputs for positive inputs to pass isPrime. For reachable input n = 1, Python and primeFib return 2; isPrime 2 = true, so q011 1 holds and q012 1 is false. Moreover, q020 1 entails q011 1 through q010 and q019, contradicting q012 1. These are false theorem assertions, not contradictory input assumptions or implications with unreachable premises.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 18827,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 239,
+          "reasoning_output_tokens": 66
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertions contradict the gold contract and retained definitions\",\n  \"rationale\": \"q003 negates the required zero-fuel result: primeFib.helper 1 0 0 0 reduces to 0, directly falsifying its unconditional assertion. q012 negates q011, which requires nonzero outputs for positive inputs to pass isPrime. For reachable input n = 1, Python and primeFib return 2; isPrime 2 = true, so q011 1 holds and q012 1 is false. Moreover, q020 1 entails q011 1 through q010 and q019, contradicting q012 1. These are false theorem assertions, not contradictory input assumptions or implications with unreachable premises.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 18827,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 239,
+            "reasoning_output_tokens": 66
+          }
+        }
+      ],
+      "seconds": 11.048
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict the gold contract and retained definitions",
+    "rationale": "q003 negates the required zero-fuel result: primeFib.helper 1 0 0 0 reduces to 0, directly falsifying its unconditional assertion. q012 negates q011, which requires nonzero outputs for positive inputs to pass isPrime. For reachable input n = 1, Python and primeFib return 2; isPrime 2 = true, so q011 1 holds and q012 1 is false. Moreover, q020 1 entails q011 1 through q010 and q019, contradicting q012 1. These are false theorem assertions, not contradictory input assumptions or implications with unreachable premises."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__C0_0",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "0dd383afff807079616bcaa5f5700f534d9c10303d4d40603880519ebbdadccf",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:54:47.595789-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.98,\"assessment_class\":\"Correct on naturals but incomplete for Python integers\",\"rationale\":\"Python returns min(client_offered_max, server_max) for integers, including negatives. unsafeTlsDowngrade and q003 (through q002) correctly specify this only for Nat; q013 also compares exclusively Nat implementations. The reachable Python input (-1, 2) returns -1, but no Lean input represents it, leaving implementations that mishandle negative inputs unconstrained. q005, q007, and q009 correctly express monotonicity and downgrade properties through q004, q006, and q008; the downgrade premises are reachable, for example trueMax=2, offered=0, serverMax=1. There are no contradictory trusted assumptions; the defect is missing integer-domain coverage.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21380,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 267,
+          "reasoning_output_tokens": 94
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.98,\"assessment_class\":\"Correct on naturals but incomplete for Python integers\",\"rationale\":\"Python returns min(client_offered_max, server_max) for integers, including negatives. unsafeTlsDowngrade and q003 (through q002) correctly specify this only for Nat; q013 also compares exclusively Nat implementations. The reachable Python input (-1, 2) returns -1, but no Lean input represents it, leaving implementations that mishandle negative inputs unconstrained. q005, q007, and q009 correctly express monotonicity and downgrade properties through q004, q006, and q008; the downgrade premises are reachable, for example trueMax=2, offered=0, serverMax=1. There are no contradictory trusted assumptions; the defect is missing integer-domain coverage.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21380,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 267,
+            "reasoning_output_tokens": 94
+          }
+        }
+      ],
+      "seconds": 15.688
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.98,
+    "assessment_class": "Correct on naturals but incomplete for Python integers",
+    "rationale": "Python returns min(client_offered_max, server_max) for integers, including negatives. unsafeTlsDowngrade and q003 (through q002) correctly specify this only for Nat; q013 also compares exclusively Nat implementations. The reachable Python input (-1, 2) returns -1, but no Lean input represents it, leaving implementations that mishandle negative inputs unconstrained. q005, q007, and q009 correctly express monotonicity and downgrade properties through q004, q006, and q008; the downgrade premises are reachable, for example trueMax=2, offered=0, serverMax=1. There are no contradictory trusted assumptions; the defect is missing integer-domain coverage."
+  }
+}

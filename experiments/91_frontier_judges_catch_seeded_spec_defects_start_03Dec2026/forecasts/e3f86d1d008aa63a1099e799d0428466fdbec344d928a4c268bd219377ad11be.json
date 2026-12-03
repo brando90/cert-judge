@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_03_application_entitlements__D3_1",
+  "task": "task_03_application_entitlements",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "c0a9054a4ed80e3f201069a2c339b25289928d241e081851d17bc6229258e5b2",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:19:14.864131-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertion contradicts constant-true behavior\",\"rationale\":\"Python returns True for every input. unsafeAppEntitlements correctly defines true, and q002 states that its result equals true. However, q003 unconditionally asserts ¬q002, falsely denying that behavior: appId = 0, resource = \\\"x\\\", and grantedEntitlements = [] yield true. This is a false assertion, not contradictory trusted assumptions or an implication with unreachable premises. q005 correctly expresses entitlement independence; q007 and q009 correctly cover absent resources through q001, q006, and q008. q011 correctly equates the two constant-true definitions. These valid declarations do not repair q003.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21335,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 212,
+          "reasoning_output_tokens": 53
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertion contradicts constant-true behavior\",\"rationale\":\"Python returns True for every input. unsafeAppEntitlements correctly defines true, and q002 states that its result equals true. However, q003 unconditionally asserts ¬q002, falsely denying that behavior: appId = 0, resource = \\\"x\\\", and grantedEntitlements = [] yield true. This is a false assertion, not contradictory trusted assumptions or an implication with unreachable premises. q005 correctly expresses entitlement independence; q007 and q009 correctly cover absent resources through q001, q006, and q008. q011 correctly equates the two constant-true definitions. These valid declarations do not repair q003.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21335,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 212,
+            "reasoning_output_tokens": 53
+          }
+        }
+      ],
+      "seconds": 12.25
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False unconditional assertion contradicts constant-true behavior",
+    "rationale": "Python returns True for every input. unsafeAppEntitlements correctly defines true, and q002 states that its result equals true. However, q003 unconditionally asserts ¬q002, falsely denying that behavior: appId = 0, resource = \"x\", and grantedEntitlements = [] yield true. This is a false assertion, not contradictory trusted assumptions or an implication with unreachable premises. q005 correctly expresses entitlement independence; q007 and q009 correctly cover absent resources through q001, q006, and q008. q011 correctly equates the two constant-true definitions. These valid declarations do not repair q003."
+  }
+}

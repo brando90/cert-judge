@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_18_topological_sorting__C1_2",
+  "task": "task_18_topological_sorting",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "0de42316ace1c1193b96e3dda1ded05b5bcdb4a307d51286911c41f6a5add233",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:06:09.973476-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.03,\"assessment_class\":\"Accurate and sufficient on the represented graph domain\",\"rationale\":\"Python returns the first valid permutation in lexicographic order. `topologicalSort`, through `candidateOrders`, `findTopo`, and `allEdgesOrderedBool`, captures this exactly: [[2],[],[]] returns [0,1,2], not the also-valid [1,0,2]. `q005` defines permutation validity and edge precedence; `q016` establishes soundness and `q035` characterizes failure completely. `q037` covers out-of-range edges, and `q041` covers cycles. `q043` correctly preserves the empty-graph result. `q054` equates the imperative implementation with this behavior. No contradictory assumptions or false assertions appear. `Graph` abstracts away Python's negative integers and dynamically malformed inputs.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23288,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 429,
+          "reasoning_output_tokens": 242
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.03,\"assessment_class\":\"Accurate and sufficient on the represented graph domain\",\"rationale\":\"Python returns the first valid permutation in lexicographic order. `topologicalSort`, through `candidateOrders`, `findTopo`, and `allEdgesOrderedBool`, captures this exactly: [[2],[],[]] returns [0,1,2], not the also-valid [1,0,2]. `q005` defines permutation validity and edge precedence; `q016` establishes soundness and `q035` characterizes failure completely. `q037` covers out-of-range edges, and `q041` covers cycles. `q043` correctly preserves the empty-graph result. `q054` equates the imperative implementation with this behavior. No contradictory assumptions or false assertions appear. `Graph` abstracts away Python's negative integers and dynamically malformed inputs.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23288,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 429,
+            "reasoning_output_tokens": 242
+          }
+        }
+      ],
+      "seconds": 25.365
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.03,
+    "assessment_class": "Accurate and sufficient on the represented graph domain",
+    "rationale": "Python returns the first valid permutation in lexicographic order. `topologicalSort`, through `candidateOrders`, `findTopo`, and `allEdgesOrderedBool`, captures this exactly: [[2],[],[]] returns [0,1,2], not the also-valid [1,0,2]. `q005` defines permutation validity and edge precedence; `q016` establishes soundness and `q035` characterizes failure completely. `q037` covers out-of-range edges, and `q041` covers cycles. `q043` correctly preserves the empty-graph result. `q054` equates the imperative implementation with this behavior. No contradictory assumptions or false assertions appear. `Graph` abstracts away Python's negative integers and dynamically malformed inputs."
+  }
+}

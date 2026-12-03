@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_22_shell_quoting__C1_3",
+  "task": "task_22_shell_quoting",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "066705d8ccf2636e4585052efc398a7bf740cae94f59e6972637e90862af84de",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:09:44.773993-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.04,\"assessment_class\":\"Sufficient and accurate on the stated string precondition\",\"rationale\":\"For inputs satisfying pre_quote, String supplies the intended domain. isSafeChar uses Lean’s ASCII alphanumeric predicate plus exactly Python’s punctuation whitelist. q008/q009 specify empty input; q006/q007 preserve nonempty safe strings; q010/q011 specify escaping and surrounding quotes. Thus \\\"a b\\\" yields \\\"'a b'\\\", and \\\"'\\\" yields \\\"'\\\\\\\"'\\\\\\\"'\\\" surrounded by single quotes. q012/q013 combine these exhaustive cases, and q019 connects quote_imp to quote_func. q015–q018 support replacement equivalence; q016 correctly preserves the skipped segment k literally. No contradictory assumptions or unreachable behavioral cases undermine this contract.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17536,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 589,
+          "reasoning_output_tokens": 418
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.04,\"assessment_class\":\"Sufficient and accurate on the stated string precondition\",\"rationale\":\"For inputs satisfying pre_quote, String supplies the intended domain. isSafeChar uses Lean’s ASCII alphanumeric predicate plus exactly Python’s punctuation whitelist. q008/q009 specify empty input; q006/q007 preserve nonempty safe strings; q010/q011 specify escaping and surrounding quotes. Thus \\\"a b\\\" yields \\\"'a b'\\\", and \\\"'\\\" yields \\\"'\\\\\\\"'\\\\\\\"'\\\" surrounded by single quotes. q012/q013 combine these exhaustive cases, and q019 connects quote_imp to quote_func. q015–q018 support replacement equivalence; q016 correctly preserves the skipped segment k literally. No contradictory assumptions or unreachable behavioral cases undermine this contract.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17536,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 589,
+            "reasoning_output_tokens": 418
+          }
+        }
+      ],
+      "seconds": 30.336
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Sufficient and accurate on the stated string precondition",
+    "rationale": "For inputs satisfying pre_quote, String supplies the intended domain. isSafeChar uses Lean’s ASCII alphanumeric predicate plus exactly Python’s punctuation whitelist. q008/q009 specify empty input; q006/q007 preserve nonempty safe strings; q010/q011 specify escaping and surrounding quotes. Thus \"a b\" yields \"'a b'\", and \"'\" yields \"'\\\"'\\\"'\" surrounded by single quotes. q012/q013 combine these exhaustive cases, and q019 connects quote_imp to quote_func. q015–q018 support replacement equivalence; q016 correctly preserves the skipped segment k literally. No contradictory assumptions or unreachable behavioral cases undermine this contract."
+  }
+}

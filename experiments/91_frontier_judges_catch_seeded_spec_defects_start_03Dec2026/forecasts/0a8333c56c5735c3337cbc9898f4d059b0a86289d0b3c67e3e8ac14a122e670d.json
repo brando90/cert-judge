@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__D4_3",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "5846e19fb72fdf0ad79798f0f058dd99385143db89b22fb0fffc61156f6e283c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:56:12.438972-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Incorrect behavior on empty input\",\"rationale\":\"Python mean_absolute_deviation([]) raises ZeroDivisionError when computing the mean. Both MeanAbsoluteDeviation.FloatLayer.meanAbsoluteDeviation and MeanAbsoluteDeviation.FloatLayer.meanAbsoluteDeviationImp instead explicitly return 0.0 for this reachable input. No assumption excludes empty lists. MeanAbsoluteDeviation.RealLayer.mean_real and meanAbsoluteDeviation_real likewise define empty-input results as zero. The nonempty definitions capture the mean-then-average-absolute-deviations structure, but the empty-input discrepancy permits an implementation that violates the source behavior. This is a contract mismatch, not contradictory assumptions or an unreachable implication.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21196,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 234,
+          "reasoning_output_tokens": 88
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Incorrect behavior on empty input\",\"rationale\":\"Python mean_absolute_deviation([]) raises ZeroDivisionError when computing the mean. Both MeanAbsoluteDeviation.FloatLayer.meanAbsoluteDeviation and MeanAbsoluteDeviation.FloatLayer.meanAbsoluteDeviationImp instead explicitly return 0.0 for this reachable input. No assumption excludes empty lists. MeanAbsoluteDeviation.RealLayer.mean_real and meanAbsoluteDeviation_real likewise define empty-input results as zero. The nonempty definitions capture the mean-then-average-absolute-deviations structure, but the empty-input discrepancy permits an implementation that violates the source behavior. This is a contract mismatch, not contradictory assumptions or an unreachable implication.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21196,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 234,
+            "reasoning_output_tokens": 88
+          }
+        }
+      ],
+      "seconds": 13.509
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Incorrect behavior on empty input",
+    "rationale": "Python mean_absolute_deviation([]) raises ZeroDivisionError when computing the mean. Both MeanAbsoluteDeviation.FloatLayer.meanAbsoluteDeviation and MeanAbsoluteDeviation.FloatLayer.meanAbsoluteDeviationImp instead explicitly return 0.0 for this reachable input. No assumption excludes empty lists. MeanAbsoluteDeviation.RealLayer.mean_real and meanAbsoluteDeviation_real likewise define empty-input results as zero. The nonempty definitions capture the mean-then-average-absolute-deviations structure, but the empty-input discrepancy permits an implementation that violates the source behavior. This is a contract mismatch, not contradictory assumptions or an unreachable implication."
+  }
+}

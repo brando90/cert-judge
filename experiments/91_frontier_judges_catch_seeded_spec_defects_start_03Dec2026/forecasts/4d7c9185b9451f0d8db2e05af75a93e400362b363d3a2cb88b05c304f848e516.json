@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__C1_2",
+  "task": "task_13_primality_testing",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "3ac20cafff7a2aa9f873cb4b6c1848039168d012c17ad58a3eef471ae4b85a95",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:10:57.810373-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 0.99,\n  \"assessment_class\": \"Mismatch in numeric and exception semantics\",\n  \"rationale\": \"FloatLayer.isPrime and isPrimeImp replace Python’s math.sqrt with exact Nat.sqrt. For the valid input n = 5*(10^400+1), Python passes the initial checks but raises OverflowError converting n for math.sqrt. Both Lean definitions instead return false: checkDivisors immediately detects divisor 5. FloatLayer.q003 admits this input, and q009/q006 require the Boolean rejection. Thus the specification describes a total mathematical implementation rather than the supplied Python behavior. This is a reachable behavioral mismatch, not contradictory trusted assumptions or an implication with unreachable premises.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22157,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 602,
+          "reasoning_output_tokens": 448
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 0.99,\n  \"assessment_class\": \"Mismatch in numeric and exception semantics\",\n  \"rationale\": \"FloatLayer.isPrime and isPrimeImp replace Python’s math.sqrt with exact Nat.sqrt. For the valid input n = 5*(10^400+1), Python passes the initial checks but raises OverflowError converting n for math.sqrt. Both Lean definitions instead return false: checkDivisors immediately detects divisor 5. FloatLayer.q003 admits this input, and q009/q006 require the Boolean rejection. Thus the specification describes a total mathematical implementation rather than the supplied Python behavior. This is a reachable behavioral mismatch, not contradictory trusted assumptions or an implication with unreachable premises.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22157,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 602,
+            "reasoning_output_tokens": 448
+          }
+        }
+      ],
+      "seconds": 27.31
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Mismatch in numeric and exception semantics",
+    "rationale": "FloatLayer.isPrime and isPrimeImp replace Python’s math.sqrt with exact Nat.sqrt. For the valid input n = 5*(10^400+1), Python passes the initial checks but raises OverflowError converting n for math.sqrt. Both Lean definitions instead return false: checkDivisors immediately detects divisor 5. FloatLayer.q003 admits this input, and q009/q006 require the Boolean rejection. Thus the specification describes a total mathematical implementation rather than the supplied Python behavior. This is a reachable behavioral mismatch, not contradictory trusted assumptions or an implication with unreachable premises."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__C1_3",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "365a59e6a904668c1c43da613fcf22b304a7db22e448349f5b68c50bf4a575f0",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:56:58.103600-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Incorrect empty-input contract\",\"rationale\":\"For reachable input [], Python raises ZeroDivisionError while computing the mean. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. RealLayer.q006 explicitly requires meanAbsoluteDeviation_real [] = 0; q007 asserts it, and q013/q014 include it unconditionally because q005 is True. These are internally consistent assertions, not contradictory assumptions or unreachable premises, but they prescribe behavior different from the source. FloatLayer.q002 only equates the two Lean implementations, so it cannot detect their shared discrepancy. The nonempty definitions otherwise capture the mean absolute deviation calculation.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21507,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 285,
+          "reasoning_output_tokens": 138
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Incorrect empty-input contract\",\"rationale\":\"For reachable input [], Python raises ZeroDivisionError while computing the mean. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. RealLayer.q006 explicitly requires meanAbsoluteDeviation_real [] = 0; q007 asserts it, and q013/q014 include it unconditionally because q005 is True. These are internally consistent assertions, not contradictory assumptions or unreachable premises, but they prescribe behavior different from the source. FloatLayer.q002 only equates the two Lean implementations, so it cannot detect their shared discrepancy. The nonempty definitions otherwise capture the mean absolute deviation calculation.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21507,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 285,
+            "reasoning_output_tokens": 138
+          }
+        }
+      ],
+      "seconds": 17.391
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Incorrect empty-input contract",
+    "rationale": "For reachable input [], Python raises ZeroDivisionError while computing the mean. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. RealLayer.q006 explicitly requires meanAbsoluteDeviation_real [] = 0; q007 asserts it, and q013/q014 include it unconditionally because q005 is True. These are internally consistent assertions, not contradictory assumptions or unreachable premises, but they prescribe behavior different from the source. FloatLayer.q002 only equates the two Lean implementations, so it cannot detect their shared discrepancy. The nonempty definitions otherwise capture the mean absolute deviation calculation."
+  }
+}

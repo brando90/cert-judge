@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_10_lower_median__C1_2",
+  "task": "task_10_lower_median",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "4cfdd29f86c8fcb9c0bcbc8444e8824547bfd7570594b47f954afda2df5c67d2",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:06:35.339666-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.97,\"assessment_class\":\"Correct integer median core, incomplete Python interface contract\",\"rationale\":\"Python benchmark_median_low([]) raises StatisticsError; Lean benchmark_median_low delegates to median_low, which returns 0 on []. q026 unconditionally equates this behavior with median_lowImp, also returning 0. q003 excludes empty inputs from q004/q006, so those implications are vacuous there, not false; they do not specify rejection. Furthermore, List Int excludes accepted numeric inputs such as [1.5, 2.5], whose Python result is 1.5, and cannot express tuple acceptance or invalid-type rejection. The nonempty integer odd/even indexing in q004/q006 correctly matches the source.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23001,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 913,
+          "reasoning_output_tokens": 751
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.97,\"assessment_class\":\"Correct integer median core, incomplete Python interface contract\",\"rationale\":\"Python benchmark_median_low([]) raises StatisticsError; Lean benchmark_median_low delegates to median_low, which returns 0 on []. q026 unconditionally equates this behavior with median_lowImp, also returning 0. q003 excludes empty inputs from q004/q006, so those implications are vacuous there, not false; they do not specify rejection. Furthermore, List Int excludes accepted numeric inputs such as [1.5, 2.5], whose Python result is 1.5, and cannot express tuple acceptance or invalid-type rejection. The nonempty integer odd/even indexing in q004/q006 correctly matches the source.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23001,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 913,
+            "reasoning_output_tokens": 751
+          }
+        }
+      ],
+      "seconds": 51.292
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Correct integer median core, incomplete Python interface contract",
+    "rationale": "Python benchmark_median_low([]) raises StatisticsError; Lean benchmark_median_low delegates to median_low, which returns 0 on []. q026 unconditionally equates this behavior with median_lowImp, also returning 0. q003 excludes empty inputs from q004/q006, so those implications are vacuous there, not false; they do not specify rejection. Furthermore, List Int excludes accepted numeric inputs such as [1.5, 2.5], whose Python result is 1.5, and cannot express tuple acceptance or invalid-type rejection. The nonempty integer odd/even indexing in q004/q006 correctly matches the source."
+  }
+}

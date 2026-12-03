@@ -1,0 +1,71 @@
+{
+  "date": "12-03-2026",
+  "as_of": "2026-12-03T11:26:45.643415-08:00",
+  "selection": "post-hoc diagnostic of all 11 Astra M1 flagged identity controls; eight Python calls cover seven task discrepancies; three other alerts are scope/abstraction questions; the remaining partition alert is replayed in Lean",
+  "limitation": "literal code-level behavior; not new ground-truth labels or a corrected false-alarm rate; intended-domain/abstraction choices may differ",
+  "python_replays": [
+    {
+      "task": "task_01_heap_sort",
+      "call": "heap_sort([0, -1])",
+      "pre": true,
+      "outcome": "normal_return",
+      "result": "[-1, 0]"
+    },
+    {
+      "task": "task_04_integer_string_sequence",
+      "call": "string_sequence(-1)",
+      "pre": null,
+      "outcome": "normal_return",
+      "result": "''"
+    },
+    {
+      "task": "task_06_counting_sort",
+      "call": "counting_sort([-2, 1, -2])",
+      "pre": true,
+      "outcome": "normal_return",
+      "result": "[-2, -2, 1]"
+    },
+    {
+      "task": "task_07_transport_layer_security_downgrade",
+      "call": "unsafe_tls_downgrade(-1, 2)",
+      "pre": null,
+      "outcome": "normal_return",
+      "result": "-1"
+    },
+    {
+      "task": "task_12_mean_absolute_deviation",
+      "call": "mean_absolute_deviation([])",
+      "pre": null,
+      "outcome": "exception",
+      "exception": "ZeroDivisionError",
+      "message": "division by zero"
+    },
+    {
+      "task": "task_13_primality_testing",
+      "call": "is_prime(5*(10**400+1))",
+      "pre": true,
+      "outcome": "exception",
+      "exception": "OverflowError",
+      "message": "int too large to convert to float"
+    },
+    {
+      "task": "task_14_statistical_quantiles",
+      "call": "benchmark_quantiles([1e16,1e16+2], n=2, method='inclusive')",
+      "pre": true,
+      "outcome": "normal_return",
+      "result": "[1e+16]"
+    },
+    {
+      "task": "task_14_statistical_quantiles",
+      "call": "benchmark_quantiles([0.0,2.0], n=2, method='inclusive')",
+      "pre": true,
+      "outcome": "normal_return",
+      "result": "[1.0]"
+    }
+  ],
+  "partition_replay": {
+    "returncode": 0,
+    "log": "results/qpartition_control_audit.log",
+    "stdout": "3\n4\n42\n10\n1\n3\n3\n4\n0\n-5\n3\n13\n/lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/results/qpartition_control_audit.lean:223:43: warning: This simp argument is unused:\n  hlen\n\nHint: Omit it from the simp argument list.\n  simp only [hsort, List.length_mergeSort,\u0335 \u0335h\u0335l\u0335e\u0335n\u0335]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n/lfs/skampere1/0/brando9/at3871/work_C/cert-judge/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/results/qpartition_control_audit.lean:290:43: warning: unused variable `hPre`\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n3\n42\n10\n3\n(0, #[1, 2])\n"
+  }
+}

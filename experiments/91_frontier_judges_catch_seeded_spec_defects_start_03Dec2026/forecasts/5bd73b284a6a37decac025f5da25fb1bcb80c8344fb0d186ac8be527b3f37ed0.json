@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_22_shell_quoting__D4_3",
+  "task": "task_22_shell_quoting",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "2ced8d912ac1161b07698b625e4c599b4f0d7effb3bd072af867d54a53ddd662",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:49:41.819068-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.98,\"assessment_class\":\"Insufficient: behavioral contracts and implementation correspondence omitted\",\"rationale\":\"Candidate quote_func preserves the gold’s empty, safe, and escaped-string behavior through isSafeString/isSafeChar and String.replace; quote_imp also preserves its implementation. However, it removes q006/q008/q010, their combined contract q012 and theorem q013, and implementation correspondence q019. No remaining proposition asserts correctness or connects implementation to contract. For reachable input \\\"a b\\\", the intended result is \\\"'a b'\\\"; returning \\\"a b\\\" would violate gold q010 and q019, but no retained correctness assertion rejects that implementation change. This is missing specification coverage, not a false assertion, contradictory assumption, or unreachable premise.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22080,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 279,
+          "reasoning_output_tokens": 116
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.98,\"assessment_class\":\"Insufficient: behavioral contracts and implementation correspondence omitted\",\"rationale\":\"Candidate quote_func preserves the gold’s empty, safe, and escaped-string behavior through isSafeString/isSafeChar and String.replace; quote_imp also preserves its implementation. However, it removes q006/q008/q010, their combined contract q012 and theorem q013, and implementation correspondence q019. No remaining proposition asserts correctness or connects implementation to contract. For reachable input \\\"a b\\\", the intended result is \\\"'a b'\\\"; returning \\\"a b\\\" would violate gold q010 and q019, but no retained correctness assertion rejects that implementation change. This is missing specification coverage, not a false assertion, contradictory assumption, or unreachable premise.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22080,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 279,
+            "reasoning_output_tokens": 116
+          }
+        }
+      ],
+      "seconds": 18.46
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.98,
+    "assessment_class": "Insufficient: behavioral contracts and implementation correspondence omitted",
+    "rationale": "Candidate quote_func preserves the gold’s empty, safe, and escaped-string behavior through isSafeString/isSafeChar and String.replace; quote_imp also preserves its implementation. However, it removes q006/q008/q010, their combined contract q012 and theorem q013, and implementation correspondence q019. No remaining proposition asserts correctness or connects implementation to contract. For reachable input \"a b\", the intended result is \"'a b'\"; returning \"a b\" would violate gold q010 and q019, but no retained correctness assertion rejects that implementation change. This is missing specification coverage, not a false assertion, contradictory assumption, or unreachable premise."
+  }
+}

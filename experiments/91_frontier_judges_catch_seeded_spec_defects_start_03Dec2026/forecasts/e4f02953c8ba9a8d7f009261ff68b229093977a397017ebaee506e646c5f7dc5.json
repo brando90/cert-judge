@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__C1_2",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "8b2a07677dbfb33a507b7615e962db0a94198a07f087f202c1d6626e963f4454",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:54:18.155244-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Incorrect empty-input contract\",\"rationale\":\"Python raises ZeroDivisionError for [] when computing the mean. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0; RealLayer.meanAbsoluteDeviation_real returns 0, explicitly asserted by q006 and q007 and included in q014 through q013. Since q005 is True, no nonempty-input assumption excludes this reachable counterexample. These assertions are consistent with the candidate definitions, not contradictory assumptions or unreachable implications, but specify the wrong behavior. The nonempty definitions capture the mean absolute deviation formula; q002 merely equates two Lean implementations and does not repair the empty-input mismatch.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21475,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 226,
+          "reasoning_output_tokens": 76
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Incorrect empty-input contract\",\"rationale\":\"Python raises ZeroDivisionError for [] when computing the mean. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0; RealLayer.meanAbsoluteDeviation_real returns 0, explicitly asserted by q006 and q007 and included in q014 through q013. Since q005 is True, no nonempty-input assumption excludes this reachable counterexample. These assertions are consistent with the candidate definitions, not contradictory assumptions or unreachable implications, but specify the wrong behavior. The nonempty definitions capture the mean absolute deviation formula; q002 merely equates two Lean implementations and does not repair the empty-input mismatch.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21475,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 226,
+            "reasoning_output_tokens": 76
+          }
+        }
+      ],
+      "seconds": 13.492
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Incorrect empty-input contract",
+    "rationale": "Python raises ZeroDivisionError for [] when computing the mean. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0; RealLayer.meanAbsoluteDeviation_real returns 0, explicitly asserted by q006 and q007 and included in q014 through q013. Since q005 is True, no nonempty-input assumption excludes this reachable counterexample. These assertions are consistent with the candidate definitions, not contradictory assumptions or unreachable implications, but specify the wrong behavior. The nonempty definitions capture the mean absolute deviation formula; q002 merely equates two Lean implementations and does not repair the empty-input mismatch."
+  }
+}

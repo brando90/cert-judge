@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_15_prime_fibonacci_search__C1_4",
+  "task": "task_15_prime_fibonacci_search",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "b37cd91ab69cb3751551bdfc322692b54598aff505fd80825b15d6d536aba320",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:56:45.681036-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Artificial termination bound and insufficient postconditions\",\"rationale\":\"For positive n, Python searches without a bound and never returns 0. `primeFib` instead calls `primeFib.helper` with fuel 10000; at n=10001 it returns 0, as q006 establishes. Python would continue searching or return a prime Fibonacci number, never this sentinel. q019/q020 permit the discrepancy: q011, q015, and q017 guard against zero outputs, while q013 accepts 0 as fib 0. q023 merely equates two bounded implementations. These are insufficient guarantees and a behavioral mismatch, not contradictory assumptions or false helper assertions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22071,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 388,
+          "reasoning_output_tokens": 237
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Artificial termination bound and insufficient postconditions\",\"rationale\":\"For positive n, Python searches without a bound and never returns 0. `primeFib` instead calls `primeFib.helper` with fuel 10000; at n=10001 it returns 0, as q006 establishes. Python would continue searching or return a prime Fibonacci number, never this sentinel. q019/q020 permit the discrepancy: q011, q015, and q017 guard against zero outputs, while q013 accepts 0 as fib 0. q023 merely equates two bounded implementations. These are insufficient guarantees and a behavioral mismatch, not contradictory assumptions or false helper assertions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22071,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 388,
+            "reasoning_output_tokens": 237
+          }
+        }
+      ],
+      "seconds": 22.751
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Artificial termination bound and insufficient postconditions",
+    "rationale": "For positive n, Python searches without a bound and never returns 0. `primeFib` instead calls `primeFib.helper` with fuel 10000; at n=10001 it returns 0, as q006 establishes. Python would continue searching or return a prime Fibonacci number, never this sentinel. q019/q020 permit the discrepancy: q011, q015, and q017 guard against zero outputs, while q013 accepts 0 as fib 0. q023 merely equates two bounded implementations. These are insufficient guarantees and a behavioral mismatch, not contradictory assumptions or false helper assertions."
+  }
+}

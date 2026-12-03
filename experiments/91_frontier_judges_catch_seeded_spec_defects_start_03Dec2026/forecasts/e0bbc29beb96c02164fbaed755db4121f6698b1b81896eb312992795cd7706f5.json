@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D3_2",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "d388d533a5237102f08ae95dcef35a6c4d2740ff44ec6d64eb2b0d08c4f7721c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:45:39.117157-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negations of required behavior\",\"rationale\":\"The source and gold return min(offered, server). Candidate q003 asserts ¬q002, denying this defining equality: offered=1, server=3 returns 1=min(1,3). Candidate q005 asserts ¬q004, denying monotonicity: o1=1, o2=2, server=3 satisfies 1≤2 and produces 1≤2. These are false unconditional assertions, not implications with unreachable premises or contradictory input assumptions. Moreover, q011 requires both positive properties through q010 under reachable q001 premises (trueMax=2, offered=1, serverMax=3), contradicting q003 and q005. The remaining unchanged declarations do not repair these errors.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21957,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 226,
+          "reasoning_output_tokens": 52
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negations of required behavior\",\"rationale\":\"The source and gold return min(offered, server). Candidate q003 asserts ¬q002, denying this defining equality: offered=1, server=3 returns 1=min(1,3). Candidate q005 asserts ¬q004, denying monotonicity: o1=1, o2=2, server=3 satisfies 1≤2 and produces 1≤2. These are false unconditional assertions, not implications with unreachable premises or contradictory input assumptions. Moreover, q011 requires both positive properties through q010 under reachable q001 premises (trueMax=2, offered=1, serverMax=3), contradicting q003 and q005. The remaining unchanged declarations do not repair these errors.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21957,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 226,
+            "reasoning_output_tokens": 52
+          }
+        }
+      ],
+      "seconds": 13.278
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negations of required behavior",
+    "rationale": "The source and gold return min(offered, server). Candidate q003 asserts ¬q002, denying this defining equality: offered=1, server=3 returns 1=min(1,3). Candidate q005 asserts ¬q004, denying monotonicity: o1=1, o2=2, server=3 satisfies 1≤2 and produces 1≤2. These are false unconditional assertions, not implications with unreachable premises or contradictory input assumptions. Moreover, q011 requires both positive properties through q010 under reachable q001 premises (trueMax=2, offered=1, serverMax=3), contradicting q003 and q005. The remaining unchanged declarations do not repair these errors."
+  }
+}

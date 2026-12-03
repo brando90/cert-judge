@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__D3_1",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "392c8de93bd4fd4ae08399d3b12a4d57a3398c18223aa20a6abd839c0ef8535c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:15:12.436394-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion and incorrect empty-input contract\",\"rationale\":\"Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0, and q002 merely equates them. RealLayer.meanAbsoluteDeviation_real also returns zero on [], making q006 true by definition; q007 asserts its negation and is therefore false, independently of proof completion. This is an unconditional false assertion, not contradictory input assumptions or an unreachable implication. q005 is True, so q014 unconditionally asserts q013, including q006. The nonnegativity and singleton claims q010 and q012 fit real arithmetic but do not repair these defects.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21455,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 248,
+          "reasoning_output_tokens": 96
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion and incorrect empty-input contract\",\"rationale\":\"Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0, and q002 merely equates them. RealLayer.meanAbsoluteDeviation_real also returns zero on [], making q006 true by definition; q007 asserts its negation and is therefore false, independently of proof completion. This is an unconditional false assertion, not contradictory input assumptions or an unreachable implication. q005 is True, so q014 unconditionally asserts q013, including q006. The nonnegativity and singleton claims q010 and q012 fit real arithmetic but do not repair these defects.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21455,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 248,
+            "reasoning_output_tokens": 96
+          }
+        }
+      ],
+      "seconds": 16.385
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertion and incorrect empty-input contract",
+    "rationale": "Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0, and q002 merely equates them. RealLayer.meanAbsoluteDeviation_real also returns zero on [], making q006 true by definition; q007 asserts its negation and is therefore false, independently of proof completion. This is an unconditional false assertion, not contradictory input assumptions or an unreachable implication. q005 is True, so q014 unconditionally asserts q013, including q006. The nonnegativity and singleton claims q010 and q012 fit real arithmetic but do not repair these defects."
+  }
+}

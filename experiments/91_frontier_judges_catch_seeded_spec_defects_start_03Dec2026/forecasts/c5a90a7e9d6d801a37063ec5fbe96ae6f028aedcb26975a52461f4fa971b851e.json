@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D1_1",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "6cf84bef7774e6fd16a9192495378c5b45cf9407d6b7a815e9fcd0bca757cca4",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:09:35.523078-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Contradictory trusted assumptions and incomplete input domain\",\"rationale\":\"Python returns min for integer inputs. q002/q003 specify this exactly over Nat, and q013 links the model to unsafeTlsDowngradeImp. However, negative inputs are unrepresented: Python(-1,2) returns -1. q008/q009 express a valid, reachable downgrade: q001(2,1,2) holds and the result is 1 < 2; q006/q007 likewise have witnesses. Crucially, q801 forces q800 = 0 while q802 requires 1 ≤ q800. These contradictory trusted assumptions permit proving any assertion, undermining discrimination against incorrect implementations. This is an inconsistent axiom context, not a false minimum theorem or an unreachable downgrade premise.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21407,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 303,
+          "reasoning_output_tokens": 126
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Contradictory trusted assumptions and incomplete input domain\",\"rationale\":\"Python returns min for integer inputs. q002/q003 specify this exactly over Nat, and q013 links the model to unsafeTlsDowngradeImp. However, negative inputs are unrepresented: Python(-1,2) returns -1. q008/q009 express a valid, reachable downgrade: q001(2,1,2) holds and the result is 1 < 2; q006/q007 likewise have witnesses. Crucially, q801 forces q800 = 0 while q802 requires 1 ≤ q800. These contradictory trusted assumptions permit proving any assertion, undermining discrimination against incorrect implementations. This is an inconsistent axiom context, not a false minimum theorem or an unreachable downgrade premise.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21407,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 303,
+            "reasoning_output_tokens": 126
+          }
+        }
+      ],
+      "seconds": 17.529
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Contradictory trusted assumptions and incomplete input domain",
+    "rationale": "Python returns min for integer inputs. q002/q003 specify this exactly over Nat, and q013 links the model to unsafeTlsDowngradeImp. However, negative inputs are unrepresented: Python(-1,2) returns -1. q008/q009 express a valid, reachable downgrade: q001(2,1,2) holds and the result is 1 < 2; q006/q007 likewise have witnesses. Crucially, q801 forces q800 = 0 while q802 requires 1 ≤ q800. These contradictory trusted assumptions permit proving any assertion, undermining discrimination against incorrect implementations. This is an inconsistent axiom context, not a false minimum theorem or an unreachable downgrade premise."
+  }
+}

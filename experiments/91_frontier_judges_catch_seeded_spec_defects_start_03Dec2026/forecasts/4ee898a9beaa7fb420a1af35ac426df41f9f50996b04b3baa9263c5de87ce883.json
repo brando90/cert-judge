@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_18_topological_sorting__D3_3",
+  "task": "task_18_topological_sorting",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "f1f60c2e29d98a9680a08cba1b7e0c2d1dba9c3176413f05ef34636209abcf91",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:05:22.316038-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions and internally inconsistent contract\",\"rationale\":\"Python returns [] for graph []; candidateOrders [] contains [], and findTopo accepts it. Thus q042 correctly states topologicalSort [] = some [], but q043 falsely negates it. q049 also entails q042 under q010 [], whose premise holds, creating an explicit contradiction. q008 falsely denies membership preservation by candidateOrders’ mergeSort; g=[] and order=[] make both memberships true. q011 falsely negates allEdgesOrderedBool’s soundness: its definition checks exactly the asserted bounds and ordering. For g=[] and order=[], the Boolean is true and both conclusions hold vacuously. These are false assertions, not contradictory input assumptions or unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23184,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 290,
+          "reasoning_output_tokens": 128
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions and internally inconsistent contract\",\"rationale\":\"Python returns [] for graph []; candidateOrders [] contains [], and findTopo accepts it. Thus q042 correctly states topologicalSort [] = some [], but q043 falsely negates it. q049 also entails q042 under q010 [], whose premise holds, creating an explicit contradiction. q008 falsely denies membership preservation by candidateOrders’ mergeSort; g=[] and order=[] make both memberships true. q011 falsely negates allEdgesOrderedBool’s soundness: its definition checks exactly the asserted bounds and ordering. For g=[] and order=[], the Boolean is true and both conclusions hold vacuously. These are false assertions, not contradictory input assumptions or unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23184,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 290,
+            "reasoning_output_tokens": 128
+          }
+        }
+      ],
+      "seconds": 18.511
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions and internally inconsistent contract",
+    "rationale": "Python returns [] for graph []; candidateOrders [] contains [], and findTopo accepts it. Thus q042 correctly states topologicalSort [] = some [], but q043 falsely negates it. q049 also entails q042 under q010 [], whose premise holds, creating an explicit contradiction. q008 falsely denies membership preservation by candidateOrders’ mergeSort; g=[] and order=[] make both memberships true. q011 falsely negates allEdgesOrderedBool’s soundness: its definition checks exactly the asserted bounds and ordering. For g=[] and order=[], the Boolean is true and both conclusions hold vacuously. These are false assertions, not contradictory input assumptions or unreachable premises."
+  }
+}

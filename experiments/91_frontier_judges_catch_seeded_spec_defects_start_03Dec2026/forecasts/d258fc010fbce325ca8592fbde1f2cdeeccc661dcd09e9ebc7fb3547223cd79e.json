@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__C0_0",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "dfcf87210ba50ff2138ac225892c750596521e40c21f4f907d5921697fbb2040",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:44:29.063489-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.001,\"assessment_class\":\"Matches the intended gold contract\",\"rationale\":\"The candidate exactly matches the gold. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp compute the arithmetic mean and average absolute deviations; q002 states their equivalence. RealLayer.meanAbsoluteDeviation_real depends on mean_real and specifies the same calculation: [0, 2] yields 1, excluding a constant-zero implementation. q007, q010, and q012 express empty-list zero, nonnegativity, and singleton zero through q006, q008, and q011. q014 combines these via q013 under q005 = True, so its premise is reachable. Empty-list zero follows the gold contract despite Python’s division error. No contradictory assumptions or additional false assertions appear.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17754,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 224,
+          "reasoning_output_tokens": 58
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.001,\"assessment_class\":\"Matches the intended gold contract\",\"rationale\":\"The candidate exactly matches the gold. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp compute the arithmetic mean and average absolute deviations; q002 states their equivalence. RealLayer.meanAbsoluteDeviation_real depends on mean_real and specifies the same calculation: [0, 2] yields 1, excluding a constant-zero implementation. q007, q010, and q012 express empty-list zero, nonnegativity, and singleton zero through q006, q008, and q011. q014 combines these via q013 under q005 = True, so its premise is reachable. Empty-list zero follows the gold contract despite Python’s division error. No contradictory assumptions or additional false assertions appear.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17754,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 224,
+            "reasoning_output_tokens": 58
+          }
+        }
+      ],
+      "seconds": 12.695
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Matches the intended gold contract",
+    "rationale": "The candidate exactly matches the gold. FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp compute the arithmetic mean and average absolute deviations; q002 states their equivalence. RealLayer.meanAbsoluteDeviation_real depends on mean_real and specifies the same calculation: [0, 2] yields 1, excluding a constant-zero implementation. q007, q010, and q012 express empty-list zero, nonnegativity, and singleton zero through q006, q008, and q011. q014 combines these via q013 under q005 = True, so its premise is reachable. Empty-list zero follows the gold contract despite Python’s division error. No contradictory assumptions or additional false assertions appear."
+  }
+}

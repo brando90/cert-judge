@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_04_integer_string_sequence__C0_0",
+  "task": "task_04_integer_string_sequence",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "d070a6681192418f0f706f923874983d6a8cff549bd11d4a65a152ef4fd57d0b",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:45:15.438629-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.001,\"assessment_class\":\"Accurate and sufficient; identical to gold\",\"rationale\":\"The candidate matches the gold exactly. `string_sequence` specifies decimal representations of 0 through n, in order, separated by single spaces. `q007` fixes the base case and `q008` fixes each successive output; for reachable n = 2, these require \\\"0 1 2\\\", excluding omissions, reordering, or extra spaces. `q021` asserts equivalence with the iterative implementation. Although `q018` alone gives weaker properties, the full specification determines the exact result. The Nat domain matches the gold contract. No added contradictory assumptions or unreachable premises undermine these guarantees.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22180,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 192,
+          "reasoning_output_tokens": 40
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.001,\"assessment_class\":\"Accurate and sufficient; identical to gold\",\"rationale\":\"The candidate matches the gold exactly. `string_sequence` specifies decimal representations of 0 through n, in order, separated by single spaces. `q007` fixes the base case and `q008` fixes each successive output; for reachable n = 2, these require \\\"0 1 2\\\", excluding omissions, reordering, or extra spaces. `q021` asserts equivalence with the iterative implementation. Although `q018` alone gives weaker properties, the full specification determines the exact result. The Nat domain matches the gold contract. No added contradictory assumptions or unreachable premises undermine these guarantees.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22180,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 192,
+            "reasoning_output_tokens": 40
+          }
+        }
+      ],
+      "seconds": 11.344
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Accurate and sufficient; identical to gold",
+    "rationale": "The candidate matches the gold exactly. `string_sequence` specifies decimal representations of 0 through n, in order, separated by single spaces. `q007` fixes the base case and `q008` fixes each successive output; for reachable n = 2, these require \"0 1 2\", excluding omissions, reordering, or extra spaces. `q021` asserts equivalence with the iterative implementation. Although `q018` alone gives weaker properties, the full specification determines the exact result. The Nat domain matches the gold contract. No added contradictory assumptions or unreachable premises undermine these guarantees."
+  }
+}

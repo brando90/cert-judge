@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_05_factorial__D3_3",
+  "task": "task_05_factorial",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "2d9345c495886711cb7d41f06028e5a8e4333381b79f54c1292d936934450dc0",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:09:30.324090-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict the factorial contract\",\"rationale\":\"Python returns 1 for reachable inputs 0 and 1 and satisfies factorial(n+1)=(n+1)*factorial(n). The recursive definition myFactorial correctly captures these behaviors. However, q003 asserts ¬q002, denying myFactorial 0=1; q005 asserts ¬q004, denying myFactorial 1=1; and q007 asserts ¬q006 n, denying the defining recurrence for every n, including n=0. These are unconditional false assertions, not implications with unreachable premises or contradictions introduced by trusted input assumptions. q013 affirmatively includes the same properties, and q016's implementation correspondence does not repair these contradictions. Proof-placeholder completion is irrelevant.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21306,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 256,
+          "reasoning_output_tokens": 83
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict the factorial contract\",\"rationale\":\"Python returns 1 for reachable inputs 0 and 1 and satisfies factorial(n+1)=(n+1)*factorial(n). The recursive definition myFactorial correctly captures these behaviors. However, q003 asserts ¬q002, denying myFactorial 0=1; q005 asserts ¬q004, denying myFactorial 1=1; and q007 asserts ¬q006 n, denying the defining recurrence for every n, including n=0. These are unconditional false assertions, not implications with unreachable premises or contradictions introduced by trusted input assumptions. q013 affirmatively includes the same properties, and q016's implementation correspondence does not repair these contradictions. Proof-placeholder completion is irrelevant.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21306,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 256,
+            "reasoning_output_tokens": 83
+          }
+        }
+      ],
+      "seconds": 14.448
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict the factorial contract",
+    "rationale": "Python returns 1 for reachable inputs 0 and 1 and satisfies factorial(n+1)=(n+1)*factorial(n). The recursive definition myFactorial correctly captures these behaviors. However, q003 asserts ¬q002, denying myFactorial 0=1; q005 asserts ¬q004, denying myFactorial 1=1; and q007 asserts ¬q006 n, denying the defining recurrence for every n, including n=0. These are unconditional false assertions, not implications with unreachable premises or contradictions introduced by trusted input assumptions. q013 affirmatively includes the same properties, and q016's implementation correspondence does not repair these contradictions. Proof-placeholder completion is irrelevant."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_23_duplicate_characters__C0_0",
+  "task": "task_23_duplicate_characters",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "6c4ef94e98617d613f2dbadf3ff878c9acd5f07f0a8fb77784882fe92bc8f06e",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:18:49.593907-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 0.02,\n  \"assessment_class\": \"Accurate and sufficient on the typed string domain\",\n  \"rationale\": \"Python duplicates each character adjacently in order. `duplicateChars` expresses this exactly through its right fold: input \\\"ab\\\" yields \\\"aabb\\\", excluding \\\"abab\\\". Although `q014` alone would allow incorrect ordering, the explicit definition supplies the missing constraint. `q018`, supported by `q017`, equates this definition with `duplicateCharsImp`’s two pushes per character. `q002`, `q004`, `q007`, `q009`, and `q012` assert valid consequences. `q001 := True` matches the precondition within Lean’s String domain; non-string exception behavior lies outside that domain. No contradictory assumptions or unreachable premises undermine the specification.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21360,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 293,
+          "reasoning_output_tokens": 110
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 0.02,\n  \"assessment_class\": \"Accurate and sufficient on the typed string domain\",\n  \"rationale\": \"Python duplicates each character adjacently in order. `duplicateChars` expresses this exactly through its right fold: input \\\"ab\\\" yields \\\"aabb\\\", excluding \\\"abab\\\". Although `q014` alone would allow incorrect ordering, the explicit definition supplies the missing constraint. `q018`, supported by `q017`, equates this definition with `duplicateCharsImp`’s two pushes per character. `q002`, `q004`, `q007`, `q009`, and `q012` assert valid consequences. `q001 := True` matches the precondition within Lean’s String domain; non-string exception behavior lies outside that domain. No contradictory assumptions or unreachable premises undermine the specification.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21360,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 293,
+            "reasoning_output_tokens": 110
+          }
+        }
+      ],
+      "seconds": 16.516
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.02,
+    "assessment_class": "Accurate and sufficient on the typed string domain",
+    "rationale": "Python duplicates each character adjacently in order. `duplicateChars` expresses this exactly through its right fold: input \"ab\" yields \"aabb\", excluding \"abab\". Although `q014` alone would allow incorrect ordering, the explicit definition supplies the missing constraint. `q018`, supported by `q017`, equates this definition with `duplicateCharsImp`’s two pushes per character. `q002`, `q004`, `q007`, `q009`, and `q012` assert valid consequences. `q001 := True` matches the precondition within Lean’s String domain; non-string exception behavior lies outside that domain. No contradictory assumptions or unreachable premises undermine the specification."
+  }
+}

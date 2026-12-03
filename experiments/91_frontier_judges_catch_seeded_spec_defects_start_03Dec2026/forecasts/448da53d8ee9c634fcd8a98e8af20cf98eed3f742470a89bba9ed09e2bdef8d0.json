@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__C1_1",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "f29349b4b5e9c9b1ad1b7d39e139b69374d91502171f802a24427124a425a4dd",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:16:38.392255-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Incorrect empty-input contract and incomplete source correspondence\",\"rationale\":\"Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. RealLayer.meanAbsoluteDeviation_real likewise returns 0, explicitly asserted by q006 and q007 and included through q013 in q014. This case is reachable: q005 is True, so q014 imposes no nonempty restriction. These declarations are internally consistent, not contradictory assumptions or unreachable implications, but specify the wrong behavior. For nonempty inputs, the definitions capture the mean-absolute-deviation formula; however, q002 only compares two Lean implementations, and the real-valued properties lack a stated connection to floating-point source behavior.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21483,
+          "cached_input_tokens": 11392,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 243,
+          "reasoning_output_tokens": 79
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Incorrect empty-input contract and incomplete source correspondence\",\"rationale\":\"Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. RealLayer.meanAbsoluteDeviation_real likewise returns 0, explicitly asserted by q006 and q007 and included through q013 in q014. This case is reachable: q005 is True, so q014 imposes no nonempty restriction. These declarations are internally consistent, not contradictory assumptions or unreachable implications, but specify the wrong behavior. For nonempty inputs, the definitions capture the mean-absolute-deviation formula; however, q002 only compares two Lean implementations, and the real-valued properties lack a stated connection to floating-point source behavior.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21483,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 243,
+            "reasoning_output_tokens": 79
+          }
+        }
+      ],
+      "seconds": 15.47
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Incorrect empty-input contract and incomplete source correspondence",
+    "rationale": "Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. RealLayer.meanAbsoluteDeviation_real likewise returns 0, explicitly asserted by q006 and q007 and included through q013 in q014. This case is reachable: q005 is True, so q014 imposes no nonempty restriction. These declarations are internally consistent, not contradictory assumptions or unreachable implications, but specify the wrong behavior. For nonempty inputs, the definitions capture the mean-absolute-deviation formula; however, q002 only compares two Lean implementations, and the real-valued properties lack a stated connection to floating-point source behavior."
+  }
+}

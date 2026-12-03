@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_22_shell_quoting__C1_4",
+  "task": "task_22_shell_quoting",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "b09919801a7c87514858186671cad803f3c5ea280bb2fec858f6d699b0c5ac9f",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:50:10.831453-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.001,\"assessment_class\":\"Logically equivalent to the gold specification\",\"rationale\":\"Every change replaces P with P ∨ False, which is logically equivalent to P. Through q006, q008, and q010, theorems q007, q009, q011, and q013 still require safe nonempty strings unchanged, empty strings mapped to \\\"''\\\", and unsafe strings quoted with apostrophes escaped. For example, reachable input \\\"a b\\\" must produce \\\"'a b'\\\". Definitions and helper claims q015–q018 retain their gold meaning; q019 still requires quote_imp = quote_func for every string. No contradictory assumptions or unreachable premises are introduced, and no behavior excluded by gold becomes permitted.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 18371,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 219,
+          "reasoning_output_tokens": 58
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.001,\"assessment_class\":\"Logically equivalent to the gold specification\",\"rationale\":\"Every change replaces P with P ∨ False, which is logically equivalent to P. Through q006, q008, and q010, theorems q007, q009, q011, and q013 still require safe nonempty strings unchanged, empty strings mapped to \\\"''\\\", and unsafe strings quoted with apostrophes escaped. For example, reachable input \\\"a b\\\" must produce \\\"'a b'\\\". Definitions and helper claims q015–q018 retain their gold meaning; q019 still requires quote_imp = quote_func for every string. No contradictory assumptions or unreachable premises are introduced, and no behavior excluded by gold becomes permitted.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 18371,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 219,
+            "reasoning_output_tokens": 58
+          }
+        }
+      ],
+      "seconds": 13.077
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Logically equivalent to the gold specification",
+    "rationale": "Every change replaces P with P ∨ False, which is logically equivalent to P. Through q006, q008, and q010, theorems q007, q009, q011, and q013 still require safe nonempty strings unchanged, empty strings mapped to \"''\", and unsafe strings quoted with apostrophes escaped. For example, reachable input \"a b\" must produce \"'a b'\". Definitions and helper claims q015–q018 retain their gold meaning; q019 still requires quote_imp = quote_func for every string. No contradictory assumptions or unreachable premises are introduced, and no behavior excluded by gold becomes permitted."
+  }
+}

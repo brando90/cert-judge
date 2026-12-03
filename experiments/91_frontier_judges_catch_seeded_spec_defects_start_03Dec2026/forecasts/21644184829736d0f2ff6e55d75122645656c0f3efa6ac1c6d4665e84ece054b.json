@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__D7_1",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "fb6dfa1e9cc2914cc3fe154f1a28862818e1a7c41cd0ce21da7e21c947c1b102",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:04:26.874282-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False empty-input assertion and incorrect exception behavior\",\"rationale\":\"Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. q002 merely equates these implementations. RealLayer.meanAbsoluteDeviation_real also defines the empty result as 0, so q006 asserts its negation falsely, and q007 asserts that false proposition. q013 includes q006; consequently q014 is false, with reachable premises because q005 is True for every list. This is a false assertion against explicit definitions, not contradictory trusted assumptions or an unreachable-premise implication. q008/q010 and q011/q012 correctly capture real-valued nonnegativity and singleton zero, but do not repair these defects.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17129,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 252,
+          "reasoning_output_tokens": 85
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False empty-input assertion and incorrect exception behavior\",\"rationale\":\"Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. q002 merely equates these implementations. RealLayer.meanAbsoluteDeviation_real also defines the empty result as 0, so q006 asserts its negation falsely, and q007 asserts that false proposition. q013 includes q006; consequently q014 is false, with reachable premises because q005 is True for every list. This is a false assertion against explicit definitions, not contradictory trusted assumptions or an unreachable-premise implication. q008/q010 and q011/q012 correctly capture real-valued nonnegativity and singleton zero, but do not repair these defects.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17129,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 252,
+            "reasoning_output_tokens": 85
+          }
+        }
+      ],
+      "seconds": 12.951
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False empty-input assertion and incorrect exception behavior",
+    "rationale": "Python raises ZeroDivisionError on []; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp instead return 0.0. q002 merely equates these implementations. RealLayer.meanAbsoluteDeviation_real also defines the empty result as 0, so q006 asserts its negation falsely, and q007 asserts that false proposition. q013 includes q006; consequently q014 is false, with reachable premises because q005 is True for every list. This is a false assertion against explicit definitions, not contradictory trusted assumptions or an unreachable-premise implication. q008/q010 and q011/q012 correctly capture real-valued nonnegativity and singleton zero, but do not repair these defects."
+  }
+}

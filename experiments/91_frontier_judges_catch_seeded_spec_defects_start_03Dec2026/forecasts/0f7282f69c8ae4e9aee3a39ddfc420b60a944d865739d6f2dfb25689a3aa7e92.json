@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_15_prime_fibonacci_search__C1_2",
+  "task": "task_15_prime_fibonacci_search",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "9baad5f9230973d312e538c460c3486dace8db7a089705fda72e3bb4fb4a6efe",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:12:50.585657-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Unsupported search bound and permissive failure contract\",\"rationale\":\"For positive n, Python searches for the nth prime Fibonacci number and has no zero-return fallback. `primeFib` and `primeFibImp` instead stop after 10000 indices. At n = 10001, `q006` establishes `primeFib n = 0`, a result Python cannot return for that input, regardless of whether its search terminates. `q023` equates two bounded implementations without establishing source equivalence. `q019` permits this discrepancy: `q011`, `q015`, and `q017` guard on nonzero results, while `q013` accepts zero through `fib 0`. This is an insufficient contract, not contradictory assumptions or necessarily false theorems.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22075,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 481,
+          "reasoning_output_tokens": 305
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Unsupported search bound and permissive failure contract\",\"rationale\":\"For positive n, Python searches for the nth prime Fibonacci number and has no zero-return fallback. `primeFib` and `primeFibImp` instead stop after 10000 indices. At n = 10001, `q006` establishes `primeFib n = 0`, a result Python cannot return for that input, regardless of whether its search terminates. `q023` equates two bounded implementations without establishing source equivalence. `q019` permits this discrepancy: `q011`, `q015`, and `q017` guard on nonzero results, while `q013` accepts zero through `fib 0`. This is an insufficient contract, not contradictory assumptions or necessarily false theorems.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22075,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 481,
+            "reasoning_output_tokens": 305
+          }
+        }
+      ],
+      "seconds": 24.223
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Unsupported search bound and permissive failure contract",
+    "rationale": "For positive n, Python searches for the nth prime Fibonacci number and has no zero-return fallback. `primeFib` and `primeFibImp` instead stop after 10000 indices. At n = 10001, `q006` establishes `primeFib n = 0`, a result Python cannot return for that input, regardless of whether its search terminates. `q023` equates two bounded implementations without establishing source equivalence. `q019` permits this discrepancy: `q011`, `q015`, and `q017` guard on nonzero results, while `q013` accepts zero through `fib 0`. This is an insufficient contract, not contradictory assumptions or necessarily false theorems."
+  }
+}

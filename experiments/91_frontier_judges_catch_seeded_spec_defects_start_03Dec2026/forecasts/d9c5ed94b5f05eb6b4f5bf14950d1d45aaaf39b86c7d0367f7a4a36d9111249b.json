@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D3_2",
+  "task": "task_13_primality_testing",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "88a4018c455ad1adc2bb11d01e7d673148ad0bff2b9753ad09335fbb7a51b9cc",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:03:22.457365-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertions\",\"rationale\":\"Python returns False, False, and True for reachable inputs 0, 1, and 2. FloatLayer.isPrime computes these same results, making q004 true; q005 unconditionally asserts its negation. This is a false assertion, not contradictory input assumptions or an unreachable implication. Additionally, q007 negates a valid checkDivisors invariant: sufficient fuel and a true return imply all visited divisors fail to divide n. For n=0, s=0, its universal statement holds: i>0 leaves no tested indices, while i=0 either fails the fuel bound or returns false. Thus q007 is also false.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22109,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 403,
+          "reasoning_output_tokens": 246
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertions\",\"rationale\":\"Python returns False, False, and True for reachable inputs 0, 1, and 2. FloatLayer.isPrime computes these same results, making q004 true; q005 unconditionally asserts its negation. This is a false assertion, not contradictory input assumptions or an unreachable implication. Additionally, q007 negates a valid checkDivisors invariant: sufficient fuel and a true return imply all visited divisors fail to divide n. For n=0, s=0, its universal statement holds: i>0 leaves no tested indices, while i=0 either fails the fuel bound or returns false. Thus q007 is also false.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22109,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 403,
+            "reasoning_output_tokens": 246
+          }
+        }
+      ],
+      "seconds": 22.802
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False unconditional assertions",
+    "rationale": "Python returns False, False, and True for reachable inputs 0, 1, and 2. FloatLayer.isPrime computes these same results, making q004 true; q005 unconditionally asserts its negation. This is a false assertion, not contradictory input assumptions or an unreachable implication. Additionally, q007 negates a valid checkDivisors invariant: sufficient fuel and a true return imply all visited divisors fail to divide n. For n=0, s=0, its universal statement holds: i>0 leaves no tested indices, while i=0 either fails the fuel bound or returns false. Thus q007 is also false."
+  }
+}

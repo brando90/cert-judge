@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_09_sum_of_digits__D3_2",
+  "task": "task_09_sum_of_digits",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "96a3dc217a513f52e032c1e9adebcdd76c1fbf543831d5791a4408cf8a11f177",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:49:10.707267-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertions contradict the intended contract\",\n  \"rationale\": \"Python returns 0 for reachable input 0, matching mySumDigits’s zero branch and q004. Candidate q005 asserts ¬q004, directly contradicting this behavior. Python also sums decimal digits: input 12 returns 3. Through lastDigit = remainder modulo 10 and removeLastDigit = division by 10, mySumDigits 12 = 2 + mySumDigits 1 = 3; q006 falsely denies this recurrence. These are unconditional false theorem assertions, not contradictory input assumptions or unreachable implications. Retained q016, with q003 always True, also entails q004 via q015, conflicting with q005.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22309,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 223,
+          "reasoning_output_tokens": 54
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertions contradict the intended contract\",\n  \"rationale\": \"Python returns 0 for reachable input 0, matching mySumDigits’s zero branch and q004. Candidate q005 asserts ¬q004, directly contradicting this behavior. Python also sums decimal digits: input 12 returns 3. Through lastDigit = remainder modulo 10 and removeLastDigit = division by 10, mySumDigits 12 = 2 + mySumDigits 1 = 3; q006 falsely denies this recurrence. These are unconditional false theorem assertions, not contradictory input assumptions or unreachable implications. Retained q016, with q003 always True, also entails q004 via q015, conflicting with q005.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22309,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 223,
+            "reasoning_output_tokens": 54
+          }
+        }
+      ],
+      "seconds": 13.731
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict the intended contract",
+    "rationale": "Python returns 0 for reachable input 0, matching mySumDigits’s zero branch and q004. Candidate q005 asserts ¬q004, directly contradicting this behavior. Python also sums decimal digits: input 12 returns 3. Through lastDigit = remainder modulo 10 and removeLastDigit = division by 10, mySumDigits 12 = 2 + mySumDigits 1 = 3; q006 falsely denies this recurrence. These are unconditional false theorem assertions, not contradictory input assumptions or unreachable implications. Retained q016, with q003 always True, also entails q004 via q015, conflicting with q005."
+  }
+}

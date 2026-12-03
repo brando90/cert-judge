@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_10_lower_median__C1_1",
+  "task": "task_10_lower_median",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "7c90766b9ddc893bb55df2349118b1b8f9653e80deafd07d4d4ca1376b0035d1",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:59:17.309437-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.97,\"assessment_class\":\"Correct integer median core, incomplete input and exception contract\",\"rationale\":\"q004/q006, through benchmark_median_low and median_low, correctly specify sorted middle selection for nonempty integer lists. However, Python benchmark_median_low([]) raises StatisticsError; Lean benchmark_median_low [] evaluates to 0. q003 excludes this reachable Python input from the median obligations, and q026 merely equates two implementations returning 0. Thus this is a missing exception contract, not contradictory assumptions or a false median theorem. List Int also excludes supported inputs such as [1.5, 2.5], whose Python result is 1.5. Double negation and proof placeholders do not themselves establish defects.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 18698,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 588,
+          "reasoning_output_tokens": 426
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.97,\"assessment_class\":\"Correct integer median core, incomplete input and exception contract\",\"rationale\":\"q004/q006, through benchmark_median_low and median_low, correctly specify sorted middle selection for nonempty integer lists. However, Python benchmark_median_low([]) raises StatisticsError; Lean benchmark_median_low [] evaluates to 0. q003 excludes this reachable Python input from the median obligations, and q026 merely equates two implementations returning 0. Thus this is a missing exception contract, not contradictory assumptions or a false median theorem. List Int also excludes supported inputs such as [1.5, 2.5], whose Python result is 1.5. Double negation and proof placeholders do not themselves establish defects.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 18698,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 588,
+            "reasoning_output_tokens": 426
+          }
+        }
+      ],
+      "seconds": 29.989
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Correct integer median core, incomplete input and exception contract",
+    "rationale": "q004/q006, through benchmark_median_low and median_low, correctly specify sorted middle selection for nonempty integer lists. However, Python benchmark_median_low([]) raises StatisticsError; Lean benchmark_median_low [] evaluates to 0. q003 excludes this reachable Python input from the median obligations, and q026 merely equates two implementations returning 0. Thus this is a missing exception contract, not contradictory assumptions or a false median theorem. List Int also excludes supported inputs such as [1.5, 2.5], whose Python result is 1.5. Double negation and proof placeholders do not themselves establish defects."
+  }
+}

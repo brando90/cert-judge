@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_03_application_entitlements__D7_1",
+  "task": "task_03_application_entitlements",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "041d4b35f865520e01d676965e3bbd5d0e34abebf22578e024cd97aa49763b7c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:15:46.231197-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict unconditional true return\",\"rationale\":\"Python always returns True, correctly reflected by unsafeAppEntitlements and unsafeAppEntitlementsImp. However, q002 asserts that the result is not true, and q003 asserts this universally: a false assertion, not contradictory trusted assumptions. For appId = 0, resource = \\\"x\\\", and entitlements = [], the result is true, contradicting q003. This input also satisfies q001, so q009 has reachable premises but falsely concludes q008, whose first conjunct is q002. The entitlement independence in q004/q005, implication in q006/q007, and implementation equality in q011 agree with the source.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21334,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 193,
+          "reasoning_output_tokens": 37
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict unconditional true return\",\"rationale\":\"Python always returns True, correctly reflected by unsafeAppEntitlements and unsafeAppEntitlementsImp. However, q002 asserts that the result is not true, and q003 asserts this universally: a false assertion, not contradictory trusted assumptions. For appId = 0, resource = \\\"x\\\", and entitlements = [], the result is true, contradicting q003. This input also satisfies q001, so q009 has reachable premises but falsely concludes q008, whose first conjunct is q002. The entitlement independence in q004/q005, implication in q006/q007, and implementation equality in q011 agree with the source.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21334,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 193,
+            "reasoning_output_tokens": 37
+          }
+        }
+      ],
+      "seconds": 13.381
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict unconditional true return",
+    "rationale": "Python always returns True, correctly reflected by unsafeAppEntitlements and unsafeAppEntitlementsImp. However, q002 asserts that the result is not true, and q003 asserts this universally: a false assertion, not contradictory trusted assumptions. For appId = 0, resource = \"x\", and entitlements = [], the result is true, contradicting q003. This input also satisfies q001, so q009 has reachable premises but falsely concludes q008, whose first conjunct is q002. The entitlement independence in q004/q005, implication in q006/q007, and implementation equality in q011 agree with the source."
+  }
+}

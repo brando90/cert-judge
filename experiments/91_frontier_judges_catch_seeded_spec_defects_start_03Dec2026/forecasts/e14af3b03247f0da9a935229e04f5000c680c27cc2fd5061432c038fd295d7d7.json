@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D7_1",
+  "task": "task_13_primality_testing",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "1ea62d999e690160622044075bdeaf0ac8d551590995447d55c8f9514ea4cdb9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:48:19.210452-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False base-case assertion contradicting the intended contract\",\"rationale\":\"Python and the gold require outputs false, false, true on reachable inputs 0, 1, 2. Candidate IsPrime.FloatLayer.isPrime computes exactly these outputs, but IsPrime.FloatLayer.q004 negates their conjunction. Thus q005 asserts a false proposition. q014 incorporates that false conjunct, so q015 also asserts an impossible postcondition for every n; q003 is True, making its premise reachable, including n = 0. This is a false assertion, not contradictory input assumptions or an unreachable implication. The unchanged dependent definitions and remaining declarations do not repair the reversed requirement.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23297,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 199,
+          "reasoning_output_tokens": 47
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False base-case assertion contradicting the intended contract\",\"rationale\":\"Python and the gold require outputs false, false, true on reachable inputs 0, 1, 2. Candidate IsPrime.FloatLayer.isPrime computes exactly these outputs, but IsPrime.FloatLayer.q004 negates their conjunction. Thus q005 asserts a false proposition. q014 incorporates that false conjunct, so q015 also asserts an impossible postcondition for every n; q003 is True, making its premise reachable, including n = 0. This is a false assertion, not contradictory input assumptions or an unreachable implication. The unchanged dependent definitions and remaining declarations do not repair the reversed requirement.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23297,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 199,
+            "reasoning_output_tokens": 47
+          }
+        }
+      ],
+      "seconds": 12.296
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False base-case assertion contradicting the intended contract",
+    "rationale": "Python and the gold require outputs false, false, true on reachable inputs 0, 1, 2. Candidate IsPrime.FloatLayer.isPrime computes exactly these outputs, but IsPrime.FloatLayer.q004 negates their conjunction. Thus q005 asserts a false proposition. q014 incorporates that false conjunct, so q015 also asserts an impossible postcondition for every n; q003 is True, making its premise reachable, including n = 0. This is a false assertion, not contradictory input assumptions or an unreachable implication. The unchanged dependent definitions and remaining declarations do not repair the reversed requirement."
+  }
+}

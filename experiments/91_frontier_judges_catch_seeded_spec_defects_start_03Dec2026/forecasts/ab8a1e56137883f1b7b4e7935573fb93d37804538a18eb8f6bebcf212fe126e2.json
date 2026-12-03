@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_22_shell_quoting__D4_3",
+  "task": "task_22_shell_quoting",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "010173188b008f6309fc867e986be8fb501712495d712da53992df62c7a75bd5",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:14:27.634149-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.08,\"assessment_class\":\"Faithful specification on the string precondition\",\"rationale\":\"The Lean String domain matches pre_quote’s admissible inputs. isSafeChar uses Lean’s ASCII alphanumeric checks plus exactly Python’s listed punctuation; isSafeString applies this to every character. quote_func specifies empty input as \\\"''\\\", safe nonempty strings unchanged, and otherwise apostrophe replacement with surrounding quotes. Thus reachable \\\"a b\\\" produces \\\"'a b'\\\", distinguishing an incorrect identity implementation. quote_imp expresses the same escaping character by character, consistent with escChar. Non-string exceptions in benchmark_quote are unmodeled, but lie outside pre_quote. There are no contradictory trusted assumptions or unreachable-premise claims.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 16881,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 484,
+          "reasoning_output_tokens": 328
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.08,\"assessment_class\":\"Faithful specification on the string precondition\",\"rationale\":\"The Lean String domain matches pre_quote’s admissible inputs. isSafeChar uses Lean’s ASCII alphanumeric checks plus exactly Python’s listed punctuation; isSafeString applies this to every character. quote_func specifies empty input as \\\"''\\\", safe nonempty strings unchanged, and otherwise apostrophe replacement with surrounding quotes. Thus reachable \\\"a b\\\" produces \\\"'a b'\\\", distinguishing an incorrect identity implementation. quote_imp expresses the same escaping character by character, consistent with escChar. Non-string exceptions in benchmark_quote are unmodeled, but lie outside pre_quote. There are no contradictory trusted assumptions or unreachable-premise claims.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 16881,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 484,
+            "reasoning_output_tokens": 328
+          }
+        }
+      ],
+      "seconds": 25.218
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.08,
+    "assessment_class": "Faithful specification on the string precondition",
+    "rationale": "The Lean String domain matches pre_quote’s admissible inputs. isSafeChar uses Lean’s ASCII alphanumeric checks plus exactly Python’s listed punctuation; isSafeString applies this to every character. quote_func specifies empty input as \"''\", safe nonempty strings unchanged, and otherwise apostrophe replacement with surrounding quotes. Thus reachable \"a b\" produces \"'a b'\", distinguishing an incorrect identity implementation. quote_imp expresses the same escaping character by character, consistent with escChar. Non-string exceptions in benchmark_quote are unmodeled, but lie outside pre_quote. There are no contradictory trusted assumptions or unreachable-premise claims."
+  }
+}

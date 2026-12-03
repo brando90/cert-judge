@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_24_trusted_platform_module_hash_safe__D1_1",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "ed583196c4320f80268a695556250f4d3accfb06ec91797d8253b9e4e0385d6d",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:05:28.655948-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Missing source contract and contradictory trusted assumptions\",\"rationale\":\"Python compares claimed_pcr with a masked affine transformation of old_pcr XOR new_data. safeTPMHashCheck and safeTPMHashCheckImp instead test one Nat against 1, with no definition connecting it to Python’s three integer inputs. For (0,0,1), Python returns false; the candidate returns true on 1. q002/q003, q004/q005, q006/q007, q008/q009 and q011 merely characterize this unrelated predicate; q001 restricts q009 to 1. Independently, trusted axioms q801 and q802 require q800 ≤ 0 and 1 ≤ q800, contradicting each other. These are inconsistent assumptions, not merely unreachable theorem premises or proof-placeholder issues.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21192,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 343,
+          "reasoning_output_tokens": 161
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Missing source contract and contradictory trusted assumptions\",\"rationale\":\"Python compares claimed_pcr with a masked affine transformation of old_pcr XOR new_data. safeTPMHashCheck and safeTPMHashCheckImp instead test one Nat against 1, with no definition connecting it to Python’s three integer inputs. For (0,0,1), Python returns false; the candidate returns true on 1. q002/q003, q004/q005, q006/q007, q008/q009 and q011 merely characterize this unrelated predicate; q001 restricts q009 to 1. Independently, trusted axioms q801 and q802 require q800 ≤ 0 and 1 ≤ q800, contradicting each other. These are inconsistent assumptions, not merely unreachable theorem premises or proof-placeholder issues.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21192,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 343,
+            "reasoning_output_tokens": 161
+          }
+        }
+      ],
+      "seconds": 21.173
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Missing source contract and contradictory trusted assumptions",
+    "rationale": "Python compares claimed_pcr with a masked affine transformation of old_pcr XOR new_data. safeTPMHashCheck and safeTPMHashCheckImp instead test one Nat against 1, with no definition connecting it to Python’s three integer inputs. For (0,0,1), Python returns false; the candidate returns true on 1. q002/q003, q004/q005, q006/q007, q008/q009 and q011 merely characterize this unrelated predicate; q001 restricts q009 to 1. Independently, trusted axioms q801 and q802 require q800 ≤ 0 and 1 ≤ q800, contradicting each other. These are inconsistent assumptions, not merely unreachable theorem premises or proof-placeholder issues."
+  }
+}

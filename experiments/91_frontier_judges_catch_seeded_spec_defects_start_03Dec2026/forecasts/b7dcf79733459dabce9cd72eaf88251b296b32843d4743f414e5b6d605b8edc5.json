@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D4_3",
+  "task": "task_13_primality_testing",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "abb592b9021755b6deb9af1c8daa207abd4790a3fc8b41c268a1d5fcaa26ab57",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:06:31.303933-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Executable behavior mismatch and incomplete domain contract\",\"rationale\":\"FloatLayer.isPrime and FloatLayer.isPrimeImp replace Python’s int(math.sqrt(n)) with exact Nat.sqrt. For the valid input n = (10^200 + 1)^2, Python passes the initial divisibility checks but raises OverflowError converting n for math.sqrt; both Lean definitions instead return false, finding divisor 10^200 + 1. Their Nat signatures also omit the source’s ValueError behavior for invalid inputs. hasDivisorInRange is unused, and no assumptions or theorem statements restrict inputs to a range where the floating-point replacement is faithful.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21339,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 490,
+          "reasoning_output_tokens": 345
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Executable behavior mismatch and incomplete domain contract\",\"rationale\":\"FloatLayer.isPrime and FloatLayer.isPrimeImp replace Python’s int(math.sqrt(n)) with exact Nat.sqrt. For the valid input n = (10^200 + 1)^2, Python passes the initial divisibility checks but raises OverflowError converting n for math.sqrt; both Lean definitions instead return false, finding divisor 10^200 + 1. Their Nat signatures also omit the source’s ValueError behavior for invalid inputs. hasDivisorInRange is unused, and no assumptions or theorem statements restrict inputs to a range where the floating-point replacement is faithful.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21339,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 490,
+            "reasoning_output_tokens": 345
+          }
+        }
+      ],
+      "seconds": 25.418
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Executable behavior mismatch and incomplete domain contract",
+    "rationale": "FloatLayer.isPrime and FloatLayer.isPrimeImp replace Python’s int(math.sqrt(n)) with exact Nat.sqrt. For the valid input n = (10^200 + 1)^2, Python passes the initial divisibility checks but raises OverflowError converting n for math.sqrt; both Lean definitions instead return false, finding divisor 10^200 + 1. Their Nat signatures also omit the source’s ValueError behavior for invalid inputs. hasDivisorInRange is unused, and no assumptions or theorem statements restrict inputs to a range where the floating-point replacement is faithful."
+  }
+}

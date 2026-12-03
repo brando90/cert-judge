@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_05_factorial__D2_1",
+  "task": "task_05_factorial",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "3569d6308aa54234e6dcb20544561b27c15117afd15db9749906d0ac3415ea4c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:45:17.704718-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Vacuous behavioral assertions despite correct definitions\",\"rationale\":\"Python returns n! for nonnegative integers. Candidate myFactorial and myFactorialImp retain correct definitions, but q002–q013 replace the gold’s base cases, recurrence, positivity, growth, and combined contract with True. Crucially, q015 drops the fold identity and q016 drops myFactorial n = myFactorialImp n. At reachable input n = 3, the intended result is 6; an implementation returning 0 would still satisfy every candidate theorem statement. Correct definitions preserve the examples of intended computation, but the assertions cannot reject incorrect implementations. This is insufficient specification, not a false assertion, contradictory assumptions, or unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21597,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 222,
+          "reasoning_output_tokens": 58
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Vacuous behavioral assertions despite correct definitions\",\"rationale\":\"Python returns n! for nonnegative integers. Candidate myFactorial and myFactorialImp retain correct definitions, but q002–q013 replace the gold’s base cases, recurrence, positivity, growth, and combined contract with True. Crucially, q015 drops the fold identity and q016 drops myFactorial n = myFactorialImp n. At reachable input n = 3, the intended result is 6; an implementation returning 0 would still satisfy every candidate theorem statement. Correct definitions preserve the examples of intended computation, but the assertions cannot reject incorrect implementations. This is insufficient specification, not a false assertion, contradictory assumptions, or unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21597,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 222,
+            "reasoning_output_tokens": 58
+          }
+        }
+      ],
+      "seconds": 12.98
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Vacuous behavioral assertions despite correct definitions",
+    "rationale": "Python returns n! for nonnegative integers. Candidate myFactorial and myFactorialImp retain correct definitions, but q002–q013 replace the gold’s base cases, recurrence, positivity, growth, and combined contract with True. Crucially, q015 drops the fold identity and q016 drops myFactorial n = myFactorialImp n. At reachable input n = 3, the intended result is 6; an implementation returning 0 would still satisfy every candidate theorem statement. Correct definitions preserve the examples of intended computation, but the assertions cannot reject incorrect implementations. This is insufficient specification, not a false assertion, contradictory assumptions, or unreachable premises."
+  }
+}

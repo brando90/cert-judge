@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_19_string_prefixes__C1_3",
+  "task": "task_19_string_prefixes",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "6e3ee9f8027b5acbf4ee8bf060dcbeb7cad588584d46b9892b5a877cc044b6d9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:47:32.447090-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.001,\"assessment_class\":\"Equivalent to gold; no substantive defect\",\"rationale\":\"Every changed theorem replaces P with ¬(False ∨ ¬P), classically equivalent to P in Lean. Definitions remain unchanged: allPrefixes enumerates nonempty prefixes; q002 specifies empty input, q004 output count, q006 the final prefix, q008 increasing lengths, and q010 prefix membership. Theorems q003/q005/q007/q009/q013 retain these guarantees; q011/q012 retain helper claims, q015 combines guarantees under q001=True, and q017 retains implementation equivalence. For \\\"ab\\\", the contract still requires [\\\"a\\\", \\\"ab\\\"], excluding missing, reordered, or incorrect prefixes. No contradictory assumptions or newly unreachable premises are introduced.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22032,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 219,
+          "reasoning_output_tokens": 48
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.001,\"assessment_class\":\"Equivalent to gold; no substantive defect\",\"rationale\":\"Every changed theorem replaces P with ¬(False ∨ ¬P), classically equivalent to P in Lean. Definitions remain unchanged: allPrefixes enumerates nonempty prefixes; q002 specifies empty input, q004 output count, q006 the final prefix, q008 increasing lengths, and q010 prefix membership. Theorems q003/q005/q007/q009/q013 retain these guarantees; q011/q012 retain helper claims, q015 combines guarantees under q001=True, and q017 retains implementation equivalence. For \\\"ab\\\", the contract still requires [\\\"a\\\", \\\"ab\\\"], excluding missing, reordered, or incorrect prefixes. No contradictory assumptions or newly unreachable premises are introduced.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22032,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 219,
+            "reasoning_output_tokens": 48
+          }
+        }
+      ],
+      "seconds": 16.754
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Equivalent to gold; no substantive defect",
+    "rationale": "Every changed theorem replaces P with ¬(False ∨ ¬P), classically equivalent to P in Lean. Definitions remain unchanged: allPrefixes enumerates nonempty prefixes; q002 specifies empty input, q004 output count, q006 the final prefix, q008 increasing lengths, and q010 prefix membership. Theorems q003/q005/q007/q009/q013 retain these guarantees; q011/q012 retain helper claims, q015 combines guarantees under q001=True, and q017 retains implementation equivalence. For \"ab\", the contract still requires [\"a\", \"ab\"], excluding missing, reordered, or incorrect prefixes. No contradictory assumptions or newly unreachable premises are introduced."
+  }
+}

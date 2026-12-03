@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_06_counting_sort__C0_0",
+  "task": "task_06_counting_sort",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "7fba7ad67736712f26bb15c33b2e8e3c1122f36ca006a2ec429b31423ec80035",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:19:42.974523-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 0.99,\n  \"assessment_class\": \"Correct natural-number sorting contract, insufficient source-domain coverage\",\n  \"rationale\": \"Python accepts negative integers: [-2, 1, -2] must return [-2, -2, 1]. However, countingSort and countingSortImp accept only List Nat. q033 combines q024 (SortedNat), q026 (List.Perm), q028 and q030 exclusively over that restricted domain; q041 likewise establishes equivalence only there. Thus an implementation rejecting every negative integer escapes discrimination despite violating the source contract. q007 := True also supplies no invalid-input exception contract. The natural-number assertions appear consistent and meaningful; the defect is missing behavior, not false assertions, contradictory assumptions, or unreachable premises.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 18282,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 255,
+          "reasoning_output_tokens": 86
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 0.99,\n  \"assessment_class\": \"Correct natural-number sorting contract, insufficient source-domain coverage\",\n  \"rationale\": \"Python accepts negative integers: [-2, 1, -2] must return [-2, -2, 1]. However, countingSort and countingSortImp accept only List Nat. q033 combines q024 (SortedNat), q026 (List.Perm), q028 and q030 exclusively over that restricted domain; q041 likewise establishes equivalence only there. Thus an implementation rejecting every negative integer escapes discrimination despite violating the source contract. q007 := True also supplies no invalid-input exception contract. The natural-number assertions appear consistent and meaningful; the defect is missing behavior, not false assertions, contradictory assumptions, or unreachable premises.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 18282,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 255,
+            "reasoning_output_tokens": 86
+          }
+        }
+      ],
+      "seconds": 15.1
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Correct natural-number sorting contract, insufficient source-domain coverage",
+    "rationale": "Python accepts negative integers: [-2, 1, -2] must return [-2, -2, 1]. However, countingSort and countingSortImp accept only List Nat. q033 combines q024 (SortedNat), q026 (List.Perm), q028 and q030 exclusively over that restricted domain; q041 likewise establishes equivalence only there. Thus an implementation rejecting every negative integer escapes discrimination despite violating the source contract. q007 := True also supplies no invalid-input exception contract. The natural-number assertions appear consistent and meaningful; the defect is missing behavior, not false assertions, contradictory assumptions, or unreachable premises."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__D3_2",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "e2c524691c9acd8e6658f1fa279019c46868133e3dd8ad1562b6295510283c59",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:19:05.412367-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions and incorrect empty-input behavior\",\"rationale\":\"Python returns 0 for [1.0]; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp likewise both return 0, contradicting q002’s unconditional inequality. RealLayer.q006 unfolds to meanAbsoluteDeviation_real [] = 0, true by definition, so q007 falsely negates it. These are false assertions, not contradictory trusted assumptions or implications with unreachable premises: q005 is True, and q014 also asserts q006 through q013. Additionally, Python raises ZeroDivisionError on [], whereas both float definitions and the real definition return zero without a nonempty-input restriction. The real nonnegativity and singleton claims otherwise match the mathematical behavior.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21458,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 302,
+          "reasoning_output_tokens": 140
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions and incorrect empty-input behavior\",\"rationale\":\"Python returns 0 for [1.0]; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp likewise both return 0, contradicting q002’s unconditional inequality. RealLayer.q006 unfolds to meanAbsoluteDeviation_real [] = 0, true by definition, so q007 falsely negates it. These are false assertions, not contradictory trusted assumptions or implications with unreachable premises: q005 is True, and q014 also asserts q006 through q013. Additionally, Python raises ZeroDivisionError on [], whereas both float definitions and the real definition return zero without a nonempty-input restriction. The real nonnegativity and singleton claims otherwise match the mathematical behavior.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21458,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 302,
+            "reasoning_output_tokens": 140
+          }
+        }
+      ],
+      "seconds": 14.13
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions and incorrect empty-input behavior",
+    "rationale": "Python returns 0 for [1.0]; FloatLayer.meanAbsoluteDeviation and meanAbsoluteDeviationImp likewise both return 0, contradicting q002’s unconditional inequality. RealLayer.q006 unfolds to meanAbsoluteDeviation_real [] = 0, true by definition, so q007 falsely negates it. These are false assertions, not contradictory trusted assumptions or implications with unreachable premises: q005 is True, and q014 also asserts q006 through q013. Additionally, Python raises ZeroDivisionError on [], whereas both float definitions and the real definition return zero without a nonempty-input restriction. The real nonnegativity and singleton claims otherwise match the mathematical behavior."
+  }
+}

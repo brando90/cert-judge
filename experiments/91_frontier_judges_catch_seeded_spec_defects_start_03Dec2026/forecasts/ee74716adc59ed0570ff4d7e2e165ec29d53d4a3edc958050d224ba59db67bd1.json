@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_19_string_prefixes__D3_2",
+  "task": "task_19_string_prefixes",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "a36d2c18a9630150d7cd06a05f087f1b57261a930171ce6d7920642c307c3c76",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:51:53.707805-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict the intended contract\",\"rationale\":\"Python returns [] for empty input and exactly len(string) prefixes otherwise. Candidate q003 asserts ¬q002, where q002 states allPrefixes \\\"\\\" = []; the range/map definition computes [], directly falsifying q003. Candidate q005 asserts ¬q004 s, denying output length equals input length. For reachable input \\\"ab\\\", allPrefixes produces [\\\"a\\\", \\\"ab\\\"], whose length is 2, falsifying q005. These are unconditional false theorem statements, not contradictory input assumptions or unreachable implications. They also contradict q015’s q014 conjunction, which includes q002 and q004 under the universally satisfied q001 := True.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21953,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 186,
+          "reasoning_output_tokens": 26
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict the intended contract\",\"rationale\":\"Python returns [] for empty input and exactly len(string) prefixes otherwise. Candidate q003 asserts ¬q002, where q002 states allPrefixes \\\"\\\" = []; the range/map definition computes [], directly falsifying q003. Candidate q005 asserts ¬q004 s, denying output length equals input length. For reachable input \\\"ab\\\", allPrefixes produces [\\\"a\\\", \\\"ab\\\"], whose length is 2, falsifying q005. These are unconditional false theorem statements, not contradictory input assumptions or unreachable implications. They also contradict q015’s q014 conjunction, which includes q002 and q004 under the universally satisfied q001 := True.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21953,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 186,
+            "reasoning_output_tokens": 26
+          }
+        }
+      ],
+      "seconds": 13.018
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict the intended contract",
+    "rationale": "Python returns [] for empty input and exactly len(string) prefixes otherwise. Candidate q003 asserts ¬q002, where q002 states allPrefixes \"\" = []; the range/map definition computes [], directly falsifying q003. Candidate q005 asserts ¬q004 s, denying output length equals input length. For reachable input \"ab\", allPrefixes produces [\"a\", \"ab\"], whose length is 2, falsifying q005. These are unconditional false theorem statements, not contradictory input assumptions or unreachable implications. They also contradict q015’s q014 conjunction, which includes q002 and q004 under the universally satisfied q001 := True."
+  }
+}

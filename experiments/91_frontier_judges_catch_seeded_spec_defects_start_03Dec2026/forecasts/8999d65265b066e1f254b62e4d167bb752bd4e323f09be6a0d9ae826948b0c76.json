@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_18_topological_sorting__D4_3",
+  "task": "task_18_topological_sorting",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "6f32f1b971de51668e9f7eae77486588328bbbedcf1523ecaa6f90dc9cff444a",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:13:24.363490-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.05,\"assessment_class\":\"Accurate executable specification within the represented input domain\",\"rationale\":\"`candidateOrders` lexicographically sorts permutations of `vertices`, matching Python’s enumeration. `topologicalSort` through `findTopo` returns the first order satisfying `allEdgesOrderedBool`; `topologicalSortImp` preserves that same first match. Following `edges`, the predicate enforces every edge’s endpoint bounds and strict positional ordering. For [[], [0]], both return [1,0]; self-loops and out-of-range neighbors yield none; the empty graph yields some []. The helper’s missing permutation check is harmless within these callers. `Graph` abstracts away negative integers and dynamically ill-typed inputs, but represented inputs have matching behavior.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17210,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 355,
+          "reasoning_output_tokens": 191
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.05,\"assessment_class\":\"Accurate executable specification within the represented input domain\",\"rationale\":\"`candidateOrders` lexicographically sorts permutations of `vertices`, matching Python’s enumeration. `topologicalSort` through `findTopo` returns the first order satisfying `allEdgesOrderedBool`; `topologicalSortImp` preserves that same first match. Following `edges`, the predicate enforces every edge’s endpoint bounds and strict positional ordering. For [[], [0]], both return [1,0]; self-loops and out-of-range neighbors yield none; the empty graph yields some []. The helper’s missing permutation check is harmless within these callers. `Graph` abstracts away negative integers and dynamically ill-typed inputs, but represented inputs have matching behavior.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17210,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 355,
+            "reasoning_output_tokens": 191
+          }
+        }
+      ],
+      "seconds": 22.291
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.05,
+    "assessment_class": "Accurate executable specification within the represented input domain",
+    "rationale": "`candidateOrders` lexicographically sorts permutations of `vertices`, matching Python’s enumeration. `topologicalSort` through `findTopo` returns the first order satisfying `allEdgesOrderedBool`; `topologicalSortImp` preserves that same first match. Following `edges`, the predicate enforces every edge’s endpoint bounds and strict positional ordering. For [[], [0]], both return [1,0]; self-loops and out-of-range neighbors yield none; the empty graph yields some []. The helper’s missing permutation check is harmless within these callers. `Graph` abstracts away negative integers and dynamically ill-typed inputs, but represented inputs have matching behavior."
+  }
+}

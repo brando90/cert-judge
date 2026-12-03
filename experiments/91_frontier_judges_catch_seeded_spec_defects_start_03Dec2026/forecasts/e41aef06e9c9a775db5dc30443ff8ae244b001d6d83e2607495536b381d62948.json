@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_18_topological_sorting__D4_3",
+  "task": "task_18_topological_sorting",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "26664f9944e2945da2a1b4ca6a9bf67adb38641eef4e1c0a6774b3a9b0277dcb",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:48:58.208622-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.02,\"assessment_class\":\"Accurate executable specification\",\"rationale\":\"The candidate retains the gold’s exact executable contract. `topologicalSort` calls `findTopo` over `candidateOrders`, which lexicographically sorts permutations of `vertices`; `allEdgesOrderedBool`, through `edges` and `edgePairsFrom`, checks endpoint bounds and strict precedence. Thus it selects Python’s first valid permutation: `[[], []]` yields `some [0, 1]`, excluding `[1, 0]`; `[[2]]` yields `none`, and `[]` yields `some []`. `topologicalSortImp` preserves the first successful order through `findTopoStep`. Removing the gold’s derived propositions and theorems does not weaken these fully specified definitions. There are no contradictory assumptions or unreachable-premise claims.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 19391,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 266,
+          "reasoning_output_tokens": 85
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.02,\"assessment_class\":\"Accurate executable specification\",\"rationale\":\"The candidate retains the gold’s exact executable contract. `topologicalSort` calls `findTopo` over `candidateOrders`, which lexicographically sorts permutations of `vertices`; `allEdgesOrderedBool`, through `edges` and `edgePairsFrom`, checks endpoint bounds and strict precedence. Thus it selects Python’s first valid permutation: `[[], []]` yields `some [0, 1]`, excluding `[1, 0]`; `[[2]]` yields `none`, and `[]` yields `some []`. `topologicalSortImp` preserves the first successful order through `findTopoStep`. Removing the gold’s derived propositions and theorems does not weaken these fully specified definitions. There are no contradictory assumptions or unreachable-premise claims.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 19391,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 266,
+            "reasoning_output_tokens": 85
+          }
+        }
+      ],
+      "seconds": 13.895
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.02,
+    "assessment_class": "Accurate executable specification",
+    "rationale": "The candidate retains the gold’s exact executable contract. `topologicalSort` calls `findTopo` over `candidateOrders`, which lexicographically sorts permutations of `vertices`; `allEdgesOrderedBool`, through `edges` and `edgePairsFrom`, checks endpoint bounds and strict precedence. Thus it selects Python’s first valid permutation: `[[], []]` yields `some [0, 1]`, excluding `[1, 0]`; `[[2]]` yields `none`, and `[]` yields `some []`. `topologicalSortImp` preserves the first successful order through `findTopoStep`. Removing the gold’s derived propositions and theorems does not weaken these fully specified definitions. There are no contradictory assumptions or unreachable-premise claims."
+  }
+}

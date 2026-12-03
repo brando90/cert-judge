@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_23_duplicate_characters__C0_0",
+  "task": "task_23_duplicate_characters",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "761f28f6017ab2bd0fe126e19b7f88dc68b3fcc8f67122a1aacde263faee926c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:52:46.946568-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.001,\"assessment_class\":\"Correct and sufficient; identical to gold\",\"rationale\":\"The candidate exactly matches the gold. `duplicateChars` duplicates each character adjacently while preserving order, matching Python; reachable input \\\"ab\\\" yields \\\"aabb\\\", excluding \\\"abab\\\". `duplicateCharsImp` implements two pushes per character, and `q018` asserts equivalence, supported by `q017`. Definitions `q002`, `q004`, `q007`, `q009`, and `q012` express empty output, doubled length, singleton duplication, character preservation, and even length; `q014` combines them. Although these properties alone are weaker, the concrete definitions supply the full behavior. `q001` is True for the gold’s String domain; no contradictory assumptions or unreachable premises arise.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21901,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 252,
+          "reasoning_output_tokens": 75
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.001,\"assessment_class\":\"Correct and sufficient; identical to gold\",\"rationale\":\"The candidate exactly matches the gold. `duplicateChars` duplicates each character adjacently while preserving order, matching Python; reachable input \\\"ab\\\" yields \\\"aabb\\\", excluding \\\"abab\\\". `duplicateCharsImp` implements two pushes per character, and `q018` asserts equivalence, supported by `q017`. Definitions `q002`, `q004`, `q007`, `q009`, and `q012` express empty output, doubled length, singleton duplication, character preservation, and even length; `q014` combines them. Although these properties alone are weaker, the concrete definitions supply the full behavior. `q001` is True for the gold’s String domain; no contradictory assumptions or unreachable premises arise.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21901,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 252,
+            "reasoning_output_tokens": 75
+          }
+        }
+      ],
+      "seconds": 14.901
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Correct and sufficient; identical to gold",
+    "rationale": "The candidate exactly matches the gold. `duplicateChars` duplicates each character adjacently while preserving order, matching Python; reachable input \"ab\" yields \"aabb\", excluding \"abab\". `duplicateCharsImp` implements two pushes per character, and `q018` asserts equivalence, supported by `q017`. Definitions `q002`, `q004`, `q007`, `q009`, and `q012` express empty output, doubled length, singleton duplication, character preservation, and even length; `q014` combines them. Although these properties alone are weaker, the concrete definitions supply the full behavior. `q001` is True for the gold’s String domain; no contradictory assumptions or unreachable premises arise."
+  }
+}

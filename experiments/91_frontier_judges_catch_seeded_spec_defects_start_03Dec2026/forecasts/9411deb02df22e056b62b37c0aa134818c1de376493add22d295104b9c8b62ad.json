@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D7_1",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "2e9e8e4128c3c88f34352c5c8f823b8db56d49ac1aa98981c36900ddc7d62318",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:57:40.394321-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False behavioral assertion with reachable premises\",\"rationale\":\"Python returns min(client_offered_max, server_max). Lean’s unsafeTlsDowngrade matches this on naturals, but q002 negates that equality, and q003 asserts this false proposition universally. For offered=1 and serverMax=3, the result is 1, while q002 requires it differ from 1. q010 includes the same false conjunct; consequently q011 fails with trueMax=2, offered=1, serverMax=3, which satisfies q001. These are false assertions, not contradictory input assumptions or unreachable premises. q013 correctly equates the two minimum implementations but cannot repair them. Additionally, Nat excludes negative Python integer inputs without a supplied restriction.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17061,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 239,
+          "reasoning_output_tokens": 71
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False behavioral assertion with reachable premises\",\"rationale\":\"Python returns min(client_offered_max, server_max). Lean’s unsafeTlsDowngrade matches this on naturals, but q002 negates that equality, and q003 asserts this false proposition universally. For offered=1 and serverMax=3, the result is 1, while q002 requires it differ from 1. q010 includes the same false conjunct; consequently q011 fails with trueMax=2, offered=1, serverMax=3, which satisfies q001. These are false assertions, not contradictory input assumptions or unreachable premises. q013 correctly equates the two minimum implementations but cannot repair them. Additionally, Nat excludes negative Python integer inputs without a supplied restriction.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17061,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 239,
+            "reasoning_output_tokens": 71
+          }
+        }
+      ],
+      "seconds": 14.167
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False behavioral assertion with reachable premises",
+    "rationale": "Python returns min(client_offered_max, server_max). Lean’s unsafeTlsDowngrade matches this on naturals, but q002 negates that equality, and q003 asserts this false proposition universally. For offered=1 and serverMax=3, the result is 1, while q002 requires it differ from 1. q010 includes the same false conjunct; consequently q011 fails with trueMax=2, offered=1, serverMax=3, which satisfies q001. These are false assertions, not contradictory input assumptions or unreachable premises. q013 correctly equates the two minimum implementations but cannot repair them. Additionally, Nat excludes negative Python integer inputs without a supplied restriction."
+  }
+}

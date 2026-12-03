@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_10_lower_median__D3_3",
+  "task": "task_10_lower_median",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "0932bd797c0309c41ab7133aba080e5f235ea5bcaf9563d6e5a6fec39d36dea1",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:11:52.335684-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False theorem assertions and incomplete input coverage\",\"rationale\":\"Python returns the sorted lower median. Through benchmark_median_low, median_low and nthOrZero, q004 [7] correctly requires result 7, yet q005 denies it; q006 [1,2] correctly requires result 1, yet q007 denies it. These are false unconditional assertions, also conflicting with q014, not implications with unreachable premises. q009 falsely denies equality of sorted permutations: a = b = [7] satisfies h and yields identical lists. Separately, List Int excludes other accepted numeric inputs and tuples, while benchmark_median_low [] returns 0 instead of Python’s StatisticsError.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 18628,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 295,
+          "reasoning_output_tokens": 139
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False theorem assertions and incomplete input coverage\",\"rationale\":\"Python returns the sorted lower median. Through benchmark_median_low, median_low and nthOrZero, q004 [7] correctly requires result 7, yet q005 denies it; q006 [1,2] correctly requires result 1, yet q007 denies it. These are false unconditional assertions, also conflicting with q014, not implications with unreachable premises. q009 falsely denies equality of sorted permutations: a = b = [7] satisfies h and yields identical lists. Separately, List Int excludes other accepted numeric inputs and tuples, while benchmark_median_low [] returns 0 instead of Python’s StatisticsError.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 18628,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 295,
+            "reasoning_output_tokens": 139
+          }
+        }
+      ],
+      "seconds": 17.14
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False theorem assertions and incomplete input coverage",
+    "rationale": "Python returns the sorted lower median. Through benchmark_median_low, median_low and nthOrZero, q004 [7] correctly requires result 7, yet q005 denies it; q006 [1,2] correctly requires result 1, yet q007 denies it. These are false unconditional assertions, also conflicting with q014, not implications with unreachable premises. q009 falsely denies equality of sorted permutations: a = b = [7] satisfies h and yields identical lists. Separately, List Int excludes other accepted numeric inputs and tuples, while benchmark_median_low [] returns 0 instead of Python’s StatisticsError."
+  }
+}

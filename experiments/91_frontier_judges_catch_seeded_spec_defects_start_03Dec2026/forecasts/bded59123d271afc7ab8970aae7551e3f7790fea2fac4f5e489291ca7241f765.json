@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_04_integer_string_sequence__C1_3",
+  "task": "task_04_integer_string_sequence",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "c9ee83d26a40e42db46f6767914244166dcc6bcc680700ce65c3fe05fa3ca497",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:55:44.335297-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.96,\"assessment_class\":\"Incomplete input domain; accurate on nonnegative inputs\",\"rationale\":\"Python accepts negative integers: string_sequence(-1) returns \\\"\\\" because range(0) is empty. Lean’s string_sequence and string_sequenceImp accept only Nat, and q001 supplies no meaningful precondition, so negative-input behavior is unspecified. An implementation returning \\\"0\\\" for negative inputs would escape these checks. For nonnegative inputs, the definition, q007 base case, and q008 recurrence precisely determine the intended sequence; q021 asserts implementation agreement. q016/q017’s nonemptiness is valid within Nat, not a false assertion or contradictory assumption. The defect is omitted reachable Python inputs.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17288,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 336,
+          "reasoning_output_tokens": 183
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.96,\"assessment_class\":\"Incomplete input domain; accurate on nonnegative inputs\",\"rationale\":\"Python accepts negative integers: string_sequence(-1) returns \\\"\\\" because range(0) is empty. Lean’s string_sequence and string_sequenceImp accept only Nat, and q001 supplies no meaningful precondition, so negative-input behavior is unspecified. An implementation returning \\\"0\\\" for negative inputs would escape these checks. For nonnegative inputs, the definition, q007 base case, and q008 recurrence precisely determine the intended sequence; q021 asserts implementation agreement. q016/q017’s nonemptiness is valid within Nat, not a false assertion or contradictory assumption. The defect is omitted reachable Python inputs.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17288,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 336,
+            "reasoning_output_tokens": 183
+          }
+        }
+      ],
+      "seconds": 17.956
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.96,
+    "assessment_class": "Incomplete input domain; accurate on nonnegative inputs",
+    "rationale": "Python accepts negative integers: string_sequence(-1) returns \"\" because range(0) is empty. Lean’s string_sequence and string_sequenceImp accept only Nat, and q001 supplies no meaningful precondition, so negative-input behavior is unspecified. An implementation returning \"0\" for negative inputs would escape these checks. For nonnegative inputs, the definition, q007 base case, and q008 recurrence precisely determine the intended sequence; q021 asserts implementation agreement. q016/q017’s nonemptiness is valid within Nat, not a false assertion or contradictory assumption. The defect is omitted reachable Python inputs."
+  }
+}

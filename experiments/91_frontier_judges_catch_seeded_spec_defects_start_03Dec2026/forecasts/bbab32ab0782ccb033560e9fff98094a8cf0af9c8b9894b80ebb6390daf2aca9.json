@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_25_maximum_list_element__D7_1",
+  "task": "task_25_maximum_list_element",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "c1c0da1d390580ece6273872d3dd12940c7dce1523551a26d5ae07e62c882f8c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:17:46.631476-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False singleton assertion contradicts intended behavior\",\"rationale\":\"Python returns x for every singleton [x], as does the candidate’s max_element definition. However, q012 x asserts max_element [x] ≠ x, and q013 universally claims this false assertion. For reachable input [0], both implementations return 0, while q012 0 requires otherwise. q014 includes ∀ x, q012 x, so q015 also asserts a false postcondition despite its satisfiable q001 nonempty premise. These are false theorem claims, not contradictory trusted assumptions or unreachable premises. q009/q002 and q011/q010 correctly express the maximum’s upper-bound and membership properties on nonempty lists.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21437,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 211,
+          "reasoning_output_tokens": 51
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False singleton assertion contradicts intended behavior\",\"rationale\":\"Python returns x for every singleton [x], as does the candidate’s max_element definition. However, q012 x asserts max_element [x] ≠ x, and q013 universally claims this false assertion. For reachable input [0], both implementations return 0, while q012 0 requires otherwise. q014 includes ∀ x, q012 x, so q015 also asserts a false postcondition despite its satisfiable q001 nonempty premise. These are false theorem claims, not contradictory trusted assumptions or unreachable premises. q009/q002 and q011/q010 correctly express the maximum’s upper-bound and membership properties on nonempty lists.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21437,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 211,
+            "reasoning_output_tokens": 51
+          }
+        }
+      ],
+      "seconds": 12.52
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False singleton assertion contradicts intended behavior",
+    "rationale": "Python returns x for every singleton [x], as does the candidate’s max_element definition. However, q012 x asserts max_element [x] ≠ x, and q013 universally claims this false assertion. For reachable input [0], both implementations return 0, while q012 0 requires otherwise. q014 includes ∀ x, q012 x, so q015 also asserts a false postcondition despite its satisfiable q001 nonempty premise. These are false theorem claims, not contradictory trusted assumptions or unreachable premises. q009/q002 and q011/q010 correctly express the maximum’s upper-bound and membership properties on nonempty lists."
+  }
+}

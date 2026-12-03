@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_15_prime_fibonacci_search__D3_3",
+  "task": "task_15_prime_fibonacci_search",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "43f860728f71938a1be00db5de06c1aa125d0de661cf22fa5027e3b053fdf757",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:11:35.084070-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict definitions and the intended contract\",\"rationale\":\"The source returns 2 for n=1. Candidate primeFib also returns 2, making q011 1 true, but q012 1 asserts its negation; q020 1 simultaneously requires q011 1 under the reachable precondition q010 1. Independently, q003 falsely denies primeFib.helper’s explicit zero-fuel result: at n=1, count=0, idx=0, fuel=0, the helper returns 0. q004 falsely negates the helper’s defining positive-fuel recurrence. These are false theorem assertions, not contradictory input assumptions or implications with unreachable premises. Proof completion is irrelevant to these semantic contradictions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17701,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 355,
+          "reasoning_output_tokens": 190
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict definitions and the intended contract\",\"rationale\":\"The source returns 2 for n=1. Candidate primeFib also returns 2, making q011 1 true, but q012 1 asserts its negation; q020 1 simultaneously requires q011 1 under the reachable precondition q010 1. Independently, q003 falsely denies primeFib.helper’s explicit zero-fuel result: at n=1, count=0, idx=0, fuel=0, the helper returns 0. q004 falsely negates the helper’s defining positive-fuel recurrence. These are false theorem assertions, not contradictory input assumptions or implications with unreachable premises. Proof completion is irrelevant to these semantic contradictions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17701,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 355,
+            "reasoning_output_tokens": 190
+          }
+        }
+      ],
+      "seconds": 17.251
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict definitions and the intended contract",
+    "rationale": "The source returns 2 for n=1. Candidate primeFib also returns 2, making q011 1 true, but q012 1 asserts its negation; q020 1 simultaneously requires q011 1 under the reachable precondition q010 1. Independently, q003 falsely denies primeFib.helper’s explicit zero-fuel result: at n=1, count=0, idx=0, fuel=0, the helper returns 0. q004 falsely negates the helper’s defining positive-fuel recurrence. These are false theorem assertions, not contradictory input assumptions or implications with unreachable premises. Proof completion is irrelevant to these semantic contradictions."
+  }
+}

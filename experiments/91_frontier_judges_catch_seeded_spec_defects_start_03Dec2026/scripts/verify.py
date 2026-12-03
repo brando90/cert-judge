@@ -12,6 +12,7 @@ def main():
  a=argparse.ArgumentParser();a.add_argument('--reproduce',action='store_true');args=a.parse_args()
  manifest=json.loads((E90/'results/defect_manifest.json').read_text());rows=manifest['items'];admitted=[r for r in rows if r['admitted']]
  assert len(rows)==525 and len(set(r['id'] for r in rows))==525
+ expected={(r['id'],r['mode']):r['prompt_sha256'] for r in json.loads((E/'results/requests.json').read_text())}
  for r in admitted:
   s=(E90/r['path']).read_text();source=(E90/'sources'/r['task']/'statements.lean').read_text()
   assert B.sha(s)==r['sha256'];assert not B.L.comment_spans(s)
@@ -21,6 +22,7 @@ def main():
    assert not any(re.search(r'(?<![\w\x27])'+re.escape(name)+r'(?![\w\x27])',body) for name in props),'spec helper used by implementation'
   for mode in ['M1','M2']:
    p=J.prompt(r,mode)
+   assert B.sha(p)==expected[(r['id'],mode)],'prompt differs from pre-call committed request hash'
    assert r['id'] not in p and 'FSC' not in p and 'score_distribution' not in p
    assert ('Gold specification:' in p)==(mode=='M2')
   if r['family']=='D4':assert not B.L.decls(s) or not any(d.is_theorem or B.L.type_text(s,d)=='Prop' for d in B.L.decls(s))

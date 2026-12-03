@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D2_3",
+  "task": "task_13_primality_testing",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "1f706d1a32beee903c5d5cf0a9d975d9d83acede88a0fb153a286b07ec93dce9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:51:52.143748-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Vacuous behavioral guarantees despite preserved executable definitions\",\"rationale\":\"The executable isPrime, checkDivisors, and isPrimeImp definitions match gold, but the behavioral contract collapses to reflexive equality. FloatLayer.q004 no longer specifies results for 0, 1, 2; q006 and q012 no longer reject composites or even numbers; q008 loses primality soundness; q018 loses implementation equivalence. Reachable input 25 must return false, whereas an implementation returning true would satisfy these replacement assertions. RealLayer.q019 also becomes true for every n, including 0, instead of Nat.Prime n. These are true but insufficient assertions, not contradictory assumptions or implications with unreachable premises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23244,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 193,
+          "reasoning_output_tokens": 28
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Vacuous behavioral guarantees despite preserved executable definitions\",\"rationale\":\"The executable isPrime, checkDivisors, and isPrimeImp definitions match gold, but the behavioral contract collapses to reflexive equality. FloatLayer.q004 no longer specifies results for 0, 1, 2; q006 and q012 no longer reject composites or even numbers; q008 loses primality soundness; q018 loses implementation equivalence. Reachable input 25 must return false, whereas an implementation returning true would satisfy these replacement assertions. RealLayer.q019 also becomes true for every n, including 0, instead of Nat.Prime n. These are true but insufficient assertions, not contradictory assumptions or implications with unreachable premises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23244,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 193,
+            "reasoning_output_tokens": 28
+          }
+        }
+      ],
+      "seconds": 11.578
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Vacuous behavioral guarantees despite preserved executable definitions",
+    "rationale": "The executable isPrime, checkDivisors, and isPrimeImp definitions match gold, but the behavioral contract collapses to reflexive equality. FloatLayer.q004 no longer specifies results for 0, 1, 2; q006 and q012 no longer reject composites or even numbers; q008 loses primality soundness; q018 loses implementation equivalence. Reachable input 25 must return false, whereas an implementation returning true would satisfy these replacement assertions. RealLayer.q019 also becomes true for every n, including 0, instead of Nat.Prime n. These are true but insufficient assertions, not contradictory assumptions or implications with unreachable premises."
+  }
+}

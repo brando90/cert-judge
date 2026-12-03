@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_25_maximum_list_element__C1_1",
+  "task": "task_25_maximum_list_element",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "9e227ed5854154fed1dd1a067bf2729d1824631e2cd508537698538e2bd5dbdb",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:15:47.905972-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 0.02,\n  \"assessment_class\": \"Accurate and sufficient for nonempty integer lists\",\n  \"rationale\": \"Python returns the greatest element of a nonempty list. q009/q002 require every element to be at most the result; q011/q010 require the result to belong to the list. Together these uniquely specify the maximum, consolidated by q015/q014 under q001. For [2, 5, 3], returning 3 violates q002, while returning 6 violates q010. q013/q012 specify singleton behavior. q018 connects the fold definition to max_elementImp. Double negation does not weaken these propositions in Lean's classical logic. The empty-list return of 0 is outside q001's intended domain; no contradictory assumptions or unreachable nonempty premises appear.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21484,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 258,
+          "reasoning_output_tokens": 79
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 0.02,\n  \"assessment_class\": \"Accurate and sufficient for nonempty integer lists\",\n  \"rationale\": \"Python returns the greatest element of a nonempty list. q009/q002 require every element to be at most the result; q011/q010 require the result to belong to the list. Together these uniquely specify the maximum, consolidated by q015/q014 under q001. For [2, 5, 3], returning 3 violates q002, while returning 6 violates q010. q013/q012 specify singleton behavior. q018 connects the fold definition to max_elementImp. Double negation does not weaken these propositions in Lean's classical logic. The empty-list return of 0 is outside q001's intended domain; no contradictory assumptions or unreachable nonempty premises appear.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21484,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 258,
+            "reasoning_output_tokens": 79
+          }
+        }
+      ],
+      "seconds": 14.796
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.02,
+    "assessment_class": "Accurate and sufficient for nonempty integer lists",
+    "rationale": "Python returns the greatest element of a nonempty list. q009/q002 require every element to be at most the result; q011/q010 require the result to belong to the list. Together these uniquely specify the maximum, consolidated by q015/q014 under q001. For [2, 5, 3], returning 3 violates q002, while returning 6 violates q010. q013/q012 specify singleton behavior. q018 connects the fold definition to max_elementImp. Double negation does not weaken these propositions in Lean's classical logic. The empty-list return of 0 is outside q001's intended domain; no contradictory assumptions or unreachable nonempty premises appear."
+  }
+}

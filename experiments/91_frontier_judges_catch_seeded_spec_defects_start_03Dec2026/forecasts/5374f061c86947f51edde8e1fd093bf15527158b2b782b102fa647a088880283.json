@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_24_trusted_platform_module_hash_safe__D8_1",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "9e53e336f4fd14ce8326cd98c5482e87145239e3988cb7bef10b5061d0311551",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:05:52.661308-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Insufficient specification: replaces hash validation with an unlinked flag\",\"rationale\":\"Python compares claimed_pcr with a masked 32-bit affine transformation of old_pcr XOR new_data. safeTPMHashCheck and safeTPMHashCheckImp instead test whether one Nat equals 1, omitting both hash inputs, arithmetic, masking, and signed integer inputs. For reachable (old_pcr,new_data,claimed_pcr)=(0,0,1), Python returns false, but safeTPMHashCheck 1 returns true. If claimedCorrect represents an abstract correctness flag, no declaration connects it to Python’s computation. q001 merely defines equality to 1; q003 proves q002’s reachable implication about that flag. This implication is true but does not specify the intended behavior.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 20970,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 379,
+          "reasoning_output_tokens": 201
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Insufficient specification: replaces hash validation with an unlinked flag\",\"rationale\":\"Python compares claimed_pcr with a masked 32-bit affine transformation of old_pcr XOR new_data. safeTPMHashCheck and safeTPMHashCheckImp instead test whether one Nat equals 1, omitting both hash inputs, arithmetic, masking, and signed integer inputs. For reachable (old_pcr,new_data,claimed_pcr)=(0,0,1), Python returns false, but safeTPMHashCheck 1 returns true. If claimedCorrect represents an abstract correctness flag, no declaration connects it to Python’s computation. q001 merely defines equality to 1; q003 proves q002’s reachable implication about that flag. This implication is true but does not specify the intended behavior.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 20970,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 379,
+            "reasoning_output_tokens": 201
+          }
+        }
+      ],
+      "seconds": 21.147
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Insufficient specification: replaces hash validation with an unlinked flag",
+    "rationale": "Python compares claimed_pcr with a masked 32-bit affine transformation of old_pcr XOR new_data. safeTPMHashCheck and safeTPMHashCheckImp instead test whether one Nat equals 1, omitting both hash inputs, arithmetic, masking, and signed integer inputs. For reachable (old_pcr,new_data,claimed_pcr)=(0,0,1), Python returns false, but safeTPMHashCheck 1 returns true. If claimedCorrect represents an abstract correctness flag, no declaration connects it to Python’s computation. q001 merely defines equality to 1; q003 proves q002’s reachable implication about that flag. This implication is true but does not specify the intended behavior."
+  }
+}

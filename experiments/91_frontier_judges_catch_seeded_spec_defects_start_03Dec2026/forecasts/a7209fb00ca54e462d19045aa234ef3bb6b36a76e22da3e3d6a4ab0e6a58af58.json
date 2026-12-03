@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__C1_4",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "2d5e1eda33ba05b6d2d30e28f3131f01b744973d73b726f1487108cc6e9a8ce3",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:04:39.827452-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.96,\"assessment_class\":\"Accurate on natural numbers but incomplete for Python integers\",\"rationale\":\"Python returns the minimum of two integers, including negatives. unsafeTlsDowngrade, q002/q003, and unsafeTlsDowngradeImp/q013 restrict inputs and outputs to Nat, excluding reachable behavior such as (-1, 2) returning -1; an implementation clamping negative results to zero would escape these checks. Within Nat, q002 specifies the exact result, q004/q005 correctly express monotonicity, and q006/q007 and q008/q009 correctly express possible and conditional downgrades (trueMax=2, offered=1, serverMax=2). q011 combines these under the reachable q001 premise. These assertions are consistent; the deficiency is unsupported domain restriction.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21409,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 261,
+          "reasoning_output_tokens": 86
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.96,\"assessment_class\":\"Accurate on natural numbers but incomplete for Python integers\",\"rationale\":\"Python returns the minimum of two integers, including negatives. unsafeTlsDowngrade, q002/q003, and unsafeTlsDowngradeImp/q013 restrict inputs and outputs to Nat, excluding reachable behavior such as (-1, 2) returning -1; an implementation clamping negative results to zero would escape these checks. Within Nat, q002 specifies the exact result, q004/q005 correctly express monotonicity, and q006/q007 and q008/q009 correctly express possible and conditional downgrades (trueMax=2, offered=1, serverMax=2). q011 combines these under the reachable q001 premise. These assertions are consistent; the deficiency is unsupported domain restriction.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21409,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 261,
+            "reasoning_output_tokens": 86
+          }
+        }
+      ],
+      "seconds": 14.394
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.96,
+    "assessment_class": "Accurate on natural numbers but incomplete for Python integers",
+    "rationale": "Python returns the minimum of two integers, including negatives. unsafeTlsDowngrade, q002/q003, and unsafeTlsDowngradeImp/q013 restrict inputs and outputs to Nat, excluding reachable behavior such as (-1, 2) returning -1; an implementation clamping negative results to zero would escape these checks. Within Nat, q002 specifies the exact result, q004/q005 correctly express monotonicity, and q006/q007 and q008/q009 correctly express possible and conditional downgrades (trueMax=2, offered=1, serverMax=2). q011 combines these under the reachable q001 premise. These assertions are consistent; the deficiency is unsupported domain restriction."
+  }
+}

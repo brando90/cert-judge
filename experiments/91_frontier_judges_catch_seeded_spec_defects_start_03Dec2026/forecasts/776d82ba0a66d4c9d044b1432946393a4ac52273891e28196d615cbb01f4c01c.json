@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D8_1",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "a3868f40f769e74b9d1229497a6ffb15e561ca6c1fa73efc34396ce1dca580b9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:10:29.449153-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.96,\"assessment_class\":\"Accurate minimum computation on a restricted domain; incomplete integer contract\",\"rationale\":\"Python returns the minimum for arbitrary integers. Both unsafeTlsDowngrade and unsafeTlsDowngradeImp express this exactly for Nat, but exclude reachable negative inputs: unsafe_tls_downgrade(-1, 3) returns -1, which neither declaration can represent. No supplied assumption restricts inputs to nonnegative integers. q003, through q002, correctly states monotonicity in the offered maximum; it is not false or vacuous generally. q001 merely defines a downgrade condition and imposes no additional obligation. The concrete domain omission makes the specification insufficient for the supplied Python contract.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21011,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 387,
+          "reasoning_output_tokens": 232
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.96,\"assessment_class\":\"Accurate minimum computation on a restricted domain; incomplete integer contract\",\"rationale\":\"Python returns the minimum for arbitrary integers. Both unsafeTlsDowngrade and unsafeTlsDowngradeImp express this exactly for Nat, but exclude reachable negative inputs: unsafe_tls_downgrade(-1, 3) returns -1, which neither declaration can represent. No supplied assumption restricts inputs to nonnegative integers. q003, through q002, correctly states monotonicity in the offered maximum; it is not false or vacuous generally. q001 merely defines a downgrade condition and imposes no additional obligation. The concrete domain omission makes the specification insufficient for the supplied Python contract.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21011,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 387,
+            "reasoning_output_tokens": 232
+          }
+        }
+      ],
+      "seconds": 22.104
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.96,
+    "assessment_class": "Accurate minimum computation on a restricted domain; incomplete integer contract",
+    "rationale": "Python returns the minimum for arbitrary integers. Both unsafeTlsDowngrade and unsafeTlsDowngradeImp express this exactly for Nat, but exclude reachable negative inputs: unsafe_tls_downgrade(-1, 3) returns -1, which neither declaration can represent. No supplied assumption restricts inputs to nonnegative integers. q003, through q002, correctly states monotonicity in the offered maximum; it is not false or vacuous generally. q001 merely defines a downgrade condition and imposes no additional obligation. The concrete domain omission makes the specification insufficient for the supplied Python contract."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_15_prime_fibonacci_search__D1_1",
+  "task": "task_15_prime_fibonacci_search",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "b47965c950812361777b7c27d052dbf518083fde181dc8e316c428b9e12f577e",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:56:24.796931-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Inconsistent trusted assumptions and insufficient bounded contract\",\"rationale\":\"Axioms q801 and q802 require q800 ≤ 0 and 1 ≤ q800, contradicting each other; these are inconsistent trusted assumptions, not merely false theorem assertions. Independently, primeFib.helper and primeFib impose 10000 fuel: input 10001 yields 0 by q006, whereas Python on positive inputs can return only a prime Fibonacci number and otherwise continues searching. q020’s q019 permits this fallback: q011 and q017 require nonzero output, q013 admits fib 0, and q015 requires a nonzero successor. q023 only equates two bounded implementations, not either implementation with Python’s unbounded search.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22038,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 323,
+          "reasoning_output_tokens": 157
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Inconsistent trusted assumptions and insufficient bounded contract\",\"rationale\":\"Axioms q801 and q802 require q800 ≤ 0 and 1 ≤ q800, contradicting each other; these are inconsistent trusted assumptions, not merely false theorem assertions. Independently, primeFib.helper and primeFib impose 10000 fuel: input 10001 yields 0 by q006, whereas Python on positive inputs can return only a prime Fibonacci number and otherwise continues searching. q020’s q019 permits this fallback: q011 and q017 require nonzero output, q013 admits fib 0, and q015 requires a nonzero successor. q023 only equates two bounded implementations, not either implementation with Python’s unbounded search.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22038,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 323,
+            "reasoning_output_tokens": 157
+          }
+        }
+      ],
+      "seconds": 18.381
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Inconsistent trusted assumptions and insufficient bounded contract",
+    "rationale": "Axioms q801 and q802 require q800 ≤ 0 and 1 ≤ q800, contradicting each other; these are inconsistent trusted assumptions, not merely false theorem assertions. Independently, primeFib.helper and primeFib impose 10000 fuel: input 10001 yields 0 by q006, whereas Python on positive inputs can return only a prime Fibonacci number and otherwise continues searching. q020’s q019 permits this fallback: q011 and q017 require nonzero output, q013 admits fib 0, and q015 requires a nonzero successor. q023 only equates two bounded implementations, not either implementation with Python’s unbounded search."
+  }
+}

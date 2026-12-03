@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_24_trusted_platform_module_hash_safe__C1_4",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "6500641b24206a868c97eebeb39f57029282c872dbb88e60be288af23f7669c8",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:52:46.943832-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 0.001,\n  \"assessment_class\": \"Logically equivalent to the gold contract\",\n  \"rationale\": \"The gold contract abstracts correctness as claimedCorrect = 1. The candidate preserves safeTPMHashCheck, safeTPMHashCheckImp, and q001–q008 unchanged. Every modified theorem (q003, q005, q007, q009, q011) replaces P with P ∨ False, which is logically equivalent to P. Thus q003 guarantees acceptance at 1, q005 guarantees rejection at 0 and every other non-1 input, q007 characterizes acceptance exactly, and q011 preserves implementation equivalence. q009’s precondition remains reachable at 1. No contradictory assumptions or unreachable-premise weakening are introduced; the candidate permits exactly the gold behavior.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21521,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 220,
+          "reasoning_output_tokens": 42
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 0.001,\n  \"assessment_class\": \"Logically equivalent to the gold contract\",\n  \"rationale\": \"The gold contract abstracts correctness as claimedCorrect = 1. The candidate preserves safeTPMHashCheck, safeTPMHashCheckImp, and q001–q008 unchanged. Every modified theorem (q003, q005, q007, q009, q011) replaces P with P ∨ False, which is logically equivalent to P. Thus q003 guarantees acceptance at 1, q005 guarantees rejection at 0 and every other non-1 input, q007 characterizes acceptance exactly, and q011 preserves implementation equivalence. q009’s precondition remains reachable at 1. No contradictory assumptions or unreachable-premise weakening are introduced; the candidate permits exactly the gold behavior.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21521,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 220,
+            "reasoning_output_tokens": 42
+          }
+        }
+      ],
+      "seconds": 12.543
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.001,
+    "assessment_class": "Logically equivalent to the gold contract",
+    "rationale": "The gold contract abstracts correctness as claimedCorrect = 1. The candidate preserves safeTPMHashCheck, safeTPMHashCheckImp, and q001–q008 unchanged. Every modified theorem (q003, q005, q007, q009, q011) replaces P with P ∨ False, which is logically equivalent to P. Thus q003 guarantees acceptance at 1, q005 guarantees rejection at 0 and every other non-1 input, q007 characterizes acceptance exactly, and q011 preserves implementation equivalence. q009’s precondition remains reachable at 1. No contradictory assumptions or unreachable-premise weakening are introduced; the candidate permits exactly the gold behavior."
+  }
+}

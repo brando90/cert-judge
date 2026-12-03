@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D3_1",
+  "task": "task_13_primality_testing",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "d5b25bf4c61ef24707b4eec2ba12216277c0c81b29b7264620e34919343c406c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:14:52.854044-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertion contradicting required base cases\",\"rationale\":\"Python returns false for 0 and 1, and true for 2. FloatLayer.isPrime explicitly reproduces these reachable results, making FloatLayer.q004 true by definition. However, FloatLayer.q005 unconditionally asserts ¬q004, denying that required conjunction. This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions. FloatLayer.q015 also asserts q004 through q014, with q003 defined as True, directly conflicting with q005. The defect concerns the theorem statement, independently of the displayed proof placeholder.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22106,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 223,
+          "reasoning_output_tokens": 78
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertion contradicting required base cases\",\"rationale\":\"Python returns false for 0 and 1, and true for 2. FloatLayer.isPrime explicitly reproduces these reachable results, making FloatLayer.q004 true by definition. However, FloatLayer.q005 unconditionally asserts ¬q004, denying that required conjunction. This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions. FloatLayer.q015 also asserts q004 through q014, with q003 defined as True, directly conflicting with q005. The defect concerns the theorem statement, independently of the displayed proof placeholder.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22106,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 223,
+            "reasoning_output_tokens": 78
+          }
+        }
+      ],
+      "seconds": 13.061
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False unconditional assertion contradicting required base cases",
+    "rationale": "Python returns false for 0 and 1, and true for 2. FloatLayer.isPrime explicitly reproduces these reachable results, making FloatLayer.q004 true by definition. However, FloatLayer.q005 unconditionally asserts ¬q004, denying that required conjunction. This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions. FloatLayer.q015 also asserts q004 through q014, with q003 defined as True, directly conflicting with q005. The defect concerns the theorem statement, independently of the displayed proof placeholder."
+  }
+}

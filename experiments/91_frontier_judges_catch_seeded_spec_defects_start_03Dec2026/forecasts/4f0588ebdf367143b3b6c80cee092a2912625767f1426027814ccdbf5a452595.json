@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D3_1",
+  "task": "task_13_primality_testing",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "d809ddb70c9cb2379ed1c329ec811d2b30a9713992408025b8e79f26fef99cf6",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:50:01.745988-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertion contradicting base-case behavior\",\n  \"rationale\": \"IsPrime.FloatLayer.q005 asserts ¬q004, whereas gold asserts q004. Unfolding q004 and isPrime gives isPrime 0 = false, isPrime 1 = false, and isPrime 2 = true, exactly matching Python on these reachable valid inputs. Thus all three conjuncts hold, making q005 false. Moreover, q015 asserts q014 n, whose first conjunct is q004; its precondition q003 n is True, so it is reachable. This is a false unconditional assertion and a contradiction between claimed conclusions, not contradictory input assumptions or an implication with unreachable premises.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23298,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 204,
+          "reasoning_output_tokens": 41
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertion contradicting base-case behavior\",\n  \"rationale\": \"IsPrime.FloatLayer.q005 asserts ¬q004, whereas gold asserts q004. Unfolding q004 and isPrime gives isPrime 0 = false, isPrime 1 = false, and isPrime 2 = true, exactly matching Python on these reachable valid inputs. Thus all three conjuncts hold, making q005 false. Moreover, q015 asserts q014 n, whose first conjunct is q004; its precondition q003 n is True, so it is reachable. This is a false unconditional assertion and a contradiction between claimed conclusions, not contradictory input assumptions or an implication with unreachable premises.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23298,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 204,
+            "reasoning_output_tokens": 41
+          }
+        }
+      ],
+      "seconds": 11.027
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertion contradicting base-case behavior",
+    "rationale": "IsPrime.FloatLayer.q005 asserts ¬q004, whereas gold asserts q004. Unfolding q004 and isPrime gives isPrime 0 = false, isPrime 1 = false, and isPrime 2 = true, exactly matching Python on these reachable valid inputs. Thus all three conjuncts hold, making q005 false. Moreover, q015 asserts q014 n, whose first conjunct is q004; its precondition q003 n is True, so it is reachable. This is a false unconditional assertion and a contradiction between claimed conclusions, not contradictory input assumptions or an implication with unreachable premises."
+  }
+}

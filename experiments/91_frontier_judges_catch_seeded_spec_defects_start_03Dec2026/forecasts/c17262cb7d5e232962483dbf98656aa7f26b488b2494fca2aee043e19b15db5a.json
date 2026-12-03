@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_25_maximum_list_element__C1_2",
+  "task": "task_25_maximum_list_element",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "280e501eff1a20a21d627f5bec33c27cc4d6e5610b4385125a4df30679d579d0",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:05:08.763082-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.02,\"assessment_class\":\"Accurate and sufficient for nonempty integer lists\",\"rationale\":\"Python returns the maximum of a nonempty list. q001 supplies that precondition; q015 combines q002’s upper-bound requirement and q010’s membership requirement, uniquely determining the maximum. For reachable input [-3, -1], these require -1, rejecting both -3 and 0. q012/q013 correctly require singleton identity. max_element implements the corresponding fold; q005–q008 describe valid fold properties, and q017/q018 connect the imperative implementation to it. Skipping the first element’s self-comparison preserves behavior. The empty-list return of 0 lies outside q001’s contract. No contradictory assumptions or unreachable nonempty premises undermine these guarantees.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21478,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 261,
+          "reasoning_output_tokens": 93
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.02,\"assessment_class\":\"Accurate and sufficient for nonempty integer lists\",\"rationale\":\"Python returns the maximum of a nonempty list. q001 supplies that precondition; q015 combines q002’s upper-bound requirement and q010’s membership requirement, uniquely determining the maximum. For reachable input [-3, -1], these require -1, rejecting both -3 and 0. q012/q013 correctly require singleton identity. max_element implements the corresponding fold; q005–q008 describe valid fold properties, and q017/q018 connect the imperative implementation to it. Skipping the first element’s self-comparison preserves behavior. The empty-list return of 0 lies outside q001’s contract. No contradictory assumptions or unreachable nonempty premises undermine these guarantees.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21478,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 261,
+            "reasoning_output_tokens": 93
+          }
+        }
+      ],
+      "seconds": 20.742
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.02,
+    "assessment_class": "Accurate and sufficient for nonempty integer lists",
+    "rationale": "Python returns the maximum of a nonempty list. q001 supplies that precondition; q015 combines q002’s upper-bound requirement and q010’s membership requirement, uniquely determining the maximum. For reachable input [-3, -1], these require -1, rejecting both -3 and 0. q012/q013 correctly require singleton identity. max_element implements the corresponding fold; q005–q008 describe valid fold properties, and q017/q018 connect the imperative implementation to it. Skipping the first element’s self-comparison preserves behavior. The empty-list return of 0 lies outside q001’s contract. No contradictory assumptions or unreachable nonempty premises undermine these guarantees."
+  }
+}

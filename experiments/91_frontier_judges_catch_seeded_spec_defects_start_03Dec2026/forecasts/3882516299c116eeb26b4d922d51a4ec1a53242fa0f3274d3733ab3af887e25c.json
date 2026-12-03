@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__D3_1",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "8b595393a69b90d12c9dba4cf27b8e057ee1c71a4889026b7ad822d1a55dc912",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:50:15.793989-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertion contradicting the gold contract\",\n  \"rationale\": \"The gold contract assigns zero to the empty list, although Python raises on empty input. Candidate RealLayer.meanAbsoluteDeviation_real preserves that zero branch, and RealLayer.q006 states its result equals zero. However, RealLayer.q007 asserts ¬q006, falsely requiring that result to differ from zero. The concrete discriminating input is []. RealLayer.q014 also entails q006 through q013 under q005 = True, so its premise is reachable. This is a false unconditional theorem assertion, not contradictory input assumptions or an unreachable implication. The remaining declarations match the gold.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22083,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 195,
+          "reasoning_output_tokens": 41
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False assertion contradicting the gold contract\",\n  \"rationale\": \"The gold contract assigns zero to the empty list, although Python raises on empty input. Candidate RealLayer.meanAbsoluteDeviation_real preserves that zero branch, and RealLayer.q006 states its result equals zero. However, RealLayer.q007 asserts ¬q006, falsely requiring that result to differ from zero. The concrete discriminating input is []. RealLayer.q014 also entails q006 through q013 under q005 = True, so its premise is reachable. This is a false unconditional theorem assertion, not contradictory input assumptions or an unreachable implication. The remaining declarations match the gold.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22083,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 195,
+            "reasoning_output_tokens": 41
+          }
+        }
+      ],
+      "seconds": 11.963
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertion contradicting the gold contract",
+    "rationale": "The gold contract assigns zero to the empty list, although Python raises on empty input. Candidate RealLayer.meanAbsoluteDeviation_real preserves that zero branch, and RealLayer.q006 states its result equals zero. However, RealLayer.q007 asserts ¬q006, falsely requiring that result to differ from zero. The concrete discriminating input is []. RealLayer.q014 also entails q006 through q013 under q005 = True, so its premise is reachable. This is a false unconditional theorem assertion, not contradictory input assumptions or an unreachable implication. The remaining declarations match the gold."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D4_3",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "b68c705e63dec3728352040c8bf6f91f77c9a3210f87979701244caefb9f92b0",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:20:31.034384-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Insufficient input-domain coverage\",\"rationale\":\"Python accepts negative integers: heap_sort([-1, 0]) returns [-1, 0]. HeapSort.Heap, heapInsert, buildHeap, heapSort, and heapSortImp instead use Nat, excluding this reachable input. Consequently, the specification cannot distinguish Python from an implementation that replaces negative inputs with zero before sorting. Following heapSort through buildHeap and heapInsert to orderedInsert, then drainHeap, correctly describes ascending sorting on natural numbers; using insertion rather than heap operations is not itself a behavioral defect. The decisive insufficiency is the missing signed-integer contract, not proof completion or contradictory assumptions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21324,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 273,
+          "reasoning_output_tokens": 122
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Insufficient input-domain coverage\",\"rationale\":\"Python accepts negative integers: heap_sort([-1, 0]) returns [-1, 0]. HeapSort.Heap, heapInsert, buildHeap, heapSort, and heapSortImp instead use Nat, excluding this reachable input. Consequently, the specification cannot distinguish Python from an implementation that replaces negative inputs with zero before sorting. Following heapSort through buildHeap and heapInsert to orderedInsert, then drainHeap, correctly describes ascending sorting on natural numbers; using insertion rather than heap operations is not itself a behavioral defect. The decisive insufficiency is the missing signed-integer contract, not proof completion or contradictory assumptions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21324,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 273,
+            "reasoning_output_tokens": 122
+          }
+        }
+      ],
+      "seconds": 16.77
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Insufficient input-domain coverage",
+    "rationale": "Python accepts negative integers: heap_sort([-1, 0]) returns [-1, 0]. HeapSort.Heap, heapInsert, buildHeap, heapSort, and heapSortImp instead use Nat, excluding this reachable input. Consequently, the specification cannot distinguish Python from an implementation that replaces negative inputs with zero before sorting. Following heapSort through buildHeap and heapInsert to orderedInsert, then drainHeap, correctly describes ascending sorting on natural numbers; using insertion rather than heap operations is not itself a behavioral defect. The decisive insufficiency is the missing signed-integer contract, not proof completion or contradictory assumptions."
+  }
+}

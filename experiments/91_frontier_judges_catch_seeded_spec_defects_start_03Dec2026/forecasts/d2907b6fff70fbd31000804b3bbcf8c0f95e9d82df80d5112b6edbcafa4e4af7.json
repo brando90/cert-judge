@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_18_topological_sorting__D3_1",
+  "task": "task_18_topological_sorting",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "626e9cc765fa79f16b92b6b39053feb8f4a4f2b828bb9b02fe684a7e0255d38f",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:55:43.270287-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion contradicting empty-graph behavior\",\"rationale\":\"Python topological_sort([]) returns []: pre succeeds, permutations yields the empty order, and all edge checks hold vacuously. Likewise, candidateOrders [], findTopo, and allEdgesOrderedBool make topologicalSort [] = some [], exactly q042. However, q043 asserts ¬q042, an unconditional false assertion, not an implication with unreachable premises or contradictory input assumptions. Moreover, q049 asserts q048 [], which includes q042, under q010 [], a vacuously satisfied precondition. Thus the specification explicitly denies the correct result on a reachable input and contains incompatible theorem claims, independently of proof completion.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 23182,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 253,
+          "reasoning_output_tokens": 96
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion contradicting empty-graph behavior\",\"rationale\":\"Python topological_sort([]) returns []: pre succeeds, permutations yields the empty order, and all edge checks hold vacuously. Likewise, candidateOrders [], findTopo, and allEdgesOrderedBool make topologicalSort [] = some [], exactly q042. However, q043 asserts ¬q042, an unconditional false assertion, not an implication with unreachable premises or contradictory input assumptions. Moreover, q049 asserts q048 [], which includes q042, under q010 [], a vacuously satisfied precondition. Thus the specification explicitly denies the correct result on a reachable input and contains incompatible theorem claims, independently of proof completion.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 23182,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 253,
+            "reasoning_output_tokens": 96
+          }
+        }
+      ],
+      "seconds": 14.151
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertion contradicting empty-graph behavior",
+    "rationale": "Python topological_sort([]) returns []: pre succeeds, permutations yields the empty order, and all edge checks hold vacuously. Likewise, candidateOrders [], findTopo, and allEdgesOrderedBool make topologicalSort [] = some [], exactly q042. However, q043 asserts ¬q042, an unconditional false assertion, not an implication with unreachable premises or contradictory input assumptions. Moreover, q049 asserts q048 [], which includes q042, under q010 [], a vacuously satisfied precondition. Thus the specification explicitly denies the correct result on a reachable input and contains incompatible theorem claims, independently of proof completion."
+  }
+}

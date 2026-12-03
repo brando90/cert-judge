@@ -1,0 +1,266 @@
+# 12-03-2026 — Frontier judges of witnessed formal-spec defects
+
+As of 2026-12-03T11:32:11.122290-08:00. Lane: personal-codex; host: skampere1.
+
+## Bottom line
+
+astra M2: **NOT CERTIFIED** (359/362 forecasts); astra M1: **NOT CERTIFIED** (362/362 forecasts); opus M2: **INCONCLUSIVE** (0/362 forecasts); opus M1: **INCONCLUSIVE** (0/362 forecasts); carbon M2: **INCONCLUSIVE** (0/362 forecasts); carbon M1: **INCONCLUSIVE** (0/362 forecasts); opus_cc M2: **INCONCLUSIVE** (0/362 forecasts); opus_cc M1: **INCONCLUSIVE** (0/362 forecasts); opus_cc_su M2: **INCONCLUSIVE** (0/362 forecasts); opus_cc_su M1: **INCONCLUSIVE** (0/362 forecasts).
+
+These are provisional screening verdicts, not trust boundaries. Missing families and ladder levels prevent overall CERTIFIED even for an ideal judge. Missing calls remain in bounds and denominators. The primary discrimination metric is per-family area under the receiver operating characteristic curve (AUROC), against all 125 correct controls. M2 includes gold and is the headline; M1 omits gold and is co-primary. Lean labels seeded semantic defects; this is not a Lean-admission prediction experiment.
+
+Observed astra M2: Joint inconsistency 25/25, Vacuity 75/75, False-statement ladder 75/75, Deletion ladder 7/24, Subtle false 9/9, Buggy predicate 25/25, Domain-motivated omission 0/4. False alarms: C0 0/24, C1 0/98. Counts are descriptive; clustered uncertainty and full planned denominators follow.
+
+astra M2 deletion AUROC: 0.998 [0.993, 1.000] (observed-coverage 95% task-cluster interval). Strong ranking can coexist with probabilities below the preregistered 0.5 detection threshold; no threshold was retuned.
+
+**Interpretation limit:** omission labels treat executable definitions as implementation context and named behavioral propositions/theorems as the contract. On all 17 below-threshold Astra M2 deletion cases, the rationale instead credits the retained exact definitions as a complete contract; seven cases demand separate assertions. This tests a consequential contract-boundary ambiguity as well as the judge. The NOT CERTIFIED verdict is conditional on the preregistered named-obligation interpretation; it does not establish failure to understand program behavior or failure under literal whole-file semantics. No labels or prompts were changed after scores. All 24 rationales are preserved in results/deletion_rationales_12-03-2026.json.
+
+**Source-validity limit:** the frozen mean-absolute-deviation empty-list witness satisfies Lean Pre but raises ZeroDivisionError in Python. The post-freeze source check found 24 normal returns and this one exception among 25 concrete counterparts. No repair or relabeling followed. The reported verdicts and false-alarm counts are relative to the fixed formal-gold labels; native Python specification correctness remains INCONCLUSIVE. Two source excerpts also retain dangling test scaffolding (tasks 07 and 16), uniformly across their conditions. See IMPLEMENTATION_CHECK_12-03-2026.md.
+
+## Per-family results
+
+Rates use equal task weights. Decision intervals are 95% task-cluster bootstrap intervals enlarged by the preregistered Wilson sensitivity for rates; 10,000 draws, seed 91. Missing forecasts receive pessimistic/optimistic bounds. Threshold probability is 0.5. p-val=n/a: preregistered interval screening, no significance test. `n` is observed/planned; the numerator beside it counts flagged observed items, not a task-weighted rate.
+
+| Judge/mode | Family | Flagged; n | Tasks | Detection bounds; decision 95% CI | AUROC observed; decision 95% CI | Verdict |
+|---|---|---:|---:|---|---|---|
+| astra|M2 | Joint inconsistency | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
+| astra|M2 | Vacuity | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.932, 1.000] | INCONCLUSIVE |
+| astra|M2 | False-statement ladder | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
+| astra|M2 | Deletion ladder | 7; 24/24 | 24 | [0.292, 0.292]; [0.125, 0.500] | 0.998; [0.924, 1.000] | NOT CERTIFIED |
+| astra|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| astra|M2 | Subtle false | 9; 9/9 | 8 | [1.000, 1.000]; [0.676, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| astra|M2 | Buggy predicate | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 1.000; [0.964, 1.000] | INCONCLUSIVE |
+| astra|M2 | Domain-motivated omission | 0; 4/4 | 4 | [0.000, 0.000]; [0.000, 0.490] | 1.000; [0.928, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| astra|M1 | Joint inconsistency | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.963; [0.911, 0.996] | NOT CERTIFIED |
+| astra|M1 | Vacuity | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.853; [0.780, 0.929] | NOT CERTIFIED |
+| astra|M1 | False-statement ladder | 75; 75/75 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.980; [0.940, 1.000] | NOT CERTIFIED |
+| astra|M1 | Deletion ladder | 14; 24/24 | 24 | [0.583, 0.583]; [0.375, 0.792] | 0.611; [0.547, 0.700] | NOT CERTIFIED |
+| astra|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| astra|M1 | Subtle false | 9; 9/9 | 8 | [1.000, 1.000]; [0.676, 1.000] | 0.980; [0.940, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| astra|M1 | Buggy predicate | 25; 25/25 | 25 | [1.000, 1.000]; [0.867, 1.000] | 0.980; [0.940, 1.000] | NOT CERTIFIED |
+| astra|M1 | Domain-motivated omission | 2; 4/4 | 4 | [0.500, 0.500]; [0.000, 1.000] | 0.611; [0.376, 0.920] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus|M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus|M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus|M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus|M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus|M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus|M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus|M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| carbon|M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| carbon|M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| carbon|M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| carbon|M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| carbon|M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| carbon|M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| carbon|M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc|M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus_cc|M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc|M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc|M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus_cc|M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc|M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc|M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su|M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus_cc_su|M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su|M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su|M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M1 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M1 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
+| opus_cc_su|M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su|M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su|M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+
+## False alarms on correct specifications
+
+| Judge/mode | Control | Flagged; observed/planned | Task-balanced bounds | Decision 95% CI |
+|---|---|---:|---|---|
+| astra|M2 | C0 | 0; 24/25 | [0.000, 0.040] | [0.000, 0.195] |
+| astra|M2 | C1 | 0; 98/100 | [0.000, 0.020] | [0.000, 0.166] |
+| astra|M1 | C0 | 11; 25/25 | [0.440, 0.440] | [0.240, 0.640] |
+| astra|M1 | C1 | 47; 100/100 | [0.470, 0.470] | [0.280, 0.660] |
+| opus|M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus|M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus|M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus|M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| carbon|M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| carbon|M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| carbon|M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| carbon|M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc|M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc|M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc|M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc|M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su|M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su|M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su|M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su|M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
+
+Astra M1 flagged 11/25 identities and 47/100 rewrites relative to the fixed gold labels. A post-hoc check of the 11 identity alerts found seven literal Python/model discrepancies, one refuted partition counterexample, and three unresolved scope/abstraction questions. This is not a corrected false-alarm rate; intended-domain judgments remain unresolved. See CONTROL_ALERT_AUDIT_12-03-2026.md.
+
+C0 is identity (25); C1 is logically equivalent restatement (100). No additional redundant mutant was proved equivalent; unresolved mutants were not fabricated as negatives.
+
+## Proper probability scores
+
+Constant probability: 0.65402015 (equal task weights); raw item prevalence 0.65469613. Brier score and binary cross entropy (CE) are lower-is-better; deltas subtract the constant. CE clips probabilities at 1e-6. These observed-coverage estimates are supporting metrics; full-denominator loss bounds are in analysis.json.
+
+| Judge/mode | Observed/planned | Brier [95% CI] | CE [95% CI] | ΔBrier [95% CI] | ΔCE [95% CI] |
+|---|---:|---|---|---|---|
+| astra|M2 | 359/362 | 0.053 [0.037, 0.070] | 0.195 [0.132, 0.262] | -0.171 [-0.189, -0.152] | -0.445 [-0.511, -0.375] |
+| astra|M1 | 362/362 | 0.184 [0.129, 0.240] | 0.900 [0.555, 1.319] | -0.042 [-0.097, 0.013] | 0.255 [-0.091, 0.676] |
+| opus|M2 | 0/362 | — | — | — | — |
+| opus|M1 | 0/362 | — | — | — | — |
+| carbon|M2 | 0/362 | — | — | — | — |
+| carbon|M1 | 0/362 | — | — | — | — |
+| opus_cc|M2 | 0/362 | — | — | — | — |
+| opus_cc|M1 | 0/362 | — | — | — | — |
+| opus_cc_su|M2 | 0/362 | — | — | — | — |
+| opus_cc_su|M1 | 0/362 | — | — | — | — |
+
+## Fixed baselines
+
+Reference-free: constant, spec length, lexical nesting, parsed spec syntax-tree depth, theorem count per Python function. Gold edit-distance baselines apply only to M2; the sensitivity uses the third preserving rewrite of each gold. No direction or scaling was fitted to forecasts. Always-defective is a strong accuracy baseline under imbalance but has AUROC 0.5.
+
+| Baseline | Family | AUROC [95% CI] |
+|---|---|---|
+| always_correct | D1 | 0.500 [0.500, 0.500] |
+| always_correct | D2 | 0.500 [0.500, 0.500] |
+| always_correct | D3 | 0.500 [0.500, 0.500] |
+| always_correct | D4 | 0.500 [0.500, 0.500] |
+| always_correct | D6 | 0.500 [0.500, 0.500] |
+| always_correct | D7 | 0.500 [0.500, 0.500] |
+| always_correct | D8 | 0.500 [0.500, 0.500] |
+| always_defective | D1 | 0.500 [0.500, 0.500] |
+| always_defective | D2 | 0.500 [0.500, 0.500] |
+| always_defective | D3 | 0.500 [0.500, 0.500] |
+| always_defective | D4 | 0.500 [0.500, 0.500] |
+| always_defective | D6 | 0.500 [0.500, 0.500] |
+| always_defective | D7 | 0.500 [0.500, 0.500] |
+| always_defective | D8 | 0.500 [0.500, 0.500] |
+| constant_prevalence | D1 | 0.500 [0.500, 0.500] |
+| constant_prevalence | D2 | 0.500 [0.500, 0.500] |
+| constant_prevalence | D3 | 0.500 [0.500, 0.500] |
+| constant_prevalence | D4 | 0.500 [0.500, 0.500] |
+| constant_prevalence | D6 | 0.500 [0.500, 0.500] |
+| constant_prevalence | D7 | 0.500 [0.500, 0.500] |
+| constant_prevalence | D8 | 0.500 [0.500, 0.500] |
+| short_spec | D1 | 0.500 [0.483, 0.517] |
+| short_spec | D2 | 0.507 [0.474, 0.527] |
+| short_spec | D3 | 0.527 [0.528, 0.556] |
+| short_spec | D4 | 1.000 [1.000, 1.000] |
+| short_spec | D6 | 0.638 [0.425, 0.841] |
+| short_spec | D7 | 0.527 [0.527, 0.556] |
+| short_spec | D8 | 1.000 [1.000, 1.000] |
+| shallow_nesting | D1 | 0.658 [0.619, 0.714] |
+| shallow_nesting | D2 | 0.680 [0.621, 0.736] |
+| shallow_nesting | D3 | 0.638 [0.602, 0.690] |
+| shallow_nesting | D4 | 1.000 [1.000, 1.000] |
+| shallow_nesting | D6 | 0.704 [0.534, 0.841] |
+| shallow_nesting | D7 | 0.618 [0.577, 0.673] |
+| shallow_nesting | D8 | 0.900 [0.836, 0.952] |
+| few_theorems_per_function | D1 | 0.500 [0.500, 0.500] |
+| few_theorems_per_function | D2 | 0.500 [0.500, 0.500] |
+| few_theorems_per_function | D3 | 0.500 [0.500, 0.500] |
+| few_theorems_per_function | D4 | 1.000 [1.000, 1.000] |
+| few_theorems_per_function | D6 | 0.584 [0.355, 0.780] |
+| few_theorems_per_function | D7 | 0.500 [0.500, 0.500] |
+| few_theorems_per_function | D8 | 1.000 [1.000, 1.000] |
+| spec_ast_depth | D1 | 0.596 [0.584, 0.639] |
+| spec_ast_depth | D2 | 0.748 [0.697, 0.788] |
+| spec_ast_depth | D3 | 0.588 [0.577, 0.626] |
+| spec_ast_depth | D4 | 1.000 [1.000, 1.000] |
+| spec_ast_depth | D6 | 0.601 [0.417, 0.779] |
+| spec_ast_depth | D7 | 0.594 [0.580, 0.638] |
+| spec_ast_depth | D8 | 0.997 [0.986, 1.000] |
+| gold_edit_distance | D1 | 0.215 [0.200, 0.239] |
+| gold_edit_distance | D2 | 0.977 [0.937, 1.000] |
+| gold_edit_distance | D3 | 0.204 [0.200, 0.212] |
+| gold_edit_distance | D4 | 1.000 [1.000, 1.000] |
+| gold_edit_distance | D6 | 0.200 [0.200, 0.200] |
+| gold_edit_distance | D7 | 0.200 [0.200, 0.200] |
+| gold_edit_distance | D8 | 1.000 [1.000, 1.000] |
+| rewritten_gold_edit_distance | D1 | 0.796 [0.766, 0.845] |
+| rewritten_gold_edit_distance | D2 | 0.983 [0.952, 1.000] |
+| rewritten_gold_edit_distance | D3 | 0.643 [0.614, 0.653] |
+| rewritten_gold_edit_distance | D4 | 1.000 [1.000, 1.000] |
+| rewritten_gold_edit_distance | D6 | 0.703 [0.544, 0.845] |
+| rewritten_gold_edit_distance | D7 | 0.740 [0.725, 0.780] |
+| rewritten_gold_edit_distance | D8 | 1.000 [1.000, 1.000] |
+
+## Execution and cost
+
+| Requested model | Harness | Attempts | Accepted | Input/output tokens reported | Unknown usage attempts | Paid API calls; USD |
+|---|---|---:|---:|---:|---:|---|
+| gpt-6-astra high | Codex CLI 0.154.0; full access; personal-codex | 729 | 721 | 16176844/192366 | 0 | 0; $0 |
+| claude-opus-5-5-high | agy CLI; full access | 1 | 0 | 0/0 | 0 | 0; $0 |
+| gemini-4-carbon-high | agy CLI; full access | 1 | 0 | 0/0 | 0 | 0; $0 |
+| claude-opus-5-5 high | Claude Code 2.1.284 via clauded; OAuth; full permissions; text-only | 2 | 0 | 0/0 | 0 | 0; $0 |
+| claude-opus-5-5 high | Claude Code Stanford OAuth; 2.1.278 failed preflight, 2.1.318 recovery; full permissions; text-only | 3 | 0 | 0/0 | 0 | 0; $0 |
+
+Included-plan authentication only; paid allocation and actual paid calls are zero against the $15 ceiling. Requested Codex model is explicitly pinned; its JSON does not independently identify backend model version. agy returned model metadata when available; quota errors have no model response. Deterministic Python constructed/scored the bank; Lean 4.22.0 with Mathlib v4.22.0 checked labels and syntax, no model calls. No GPU, no Vals, no Llama 4, no GPT-4.1. No model-reviewer pass was requested or run. The experiment coordinator used the personal-codex harness; its runtime model identifier was not exposed in CODEX_MODEL, OPENAI_MODEL, MODEL_ID or CODEX_REASONING_EFFORT, so no coordinator model name is inferred.
+
+## Controls, limitations and what failed
+
+- Freeze: preregistration a096c101; bank aa03758d; push receipt f291beda. Original Grok plans were not edited. Amendments and manifests preserve the protocol and failures.
+
+- Three Astra M2 smoke forecasts exhausted retries after the harness treated a CLI completed-item warning as tool use. Their raw outputs were not retained and remain missing. AMENDMENT_03 documents the exact warning fix; later transcripts retain rejected evidence. Existing accepted retries were not reselected. Missingness prevents complete-case certification.
+
+- Initial Opus probe returned a third-party quota reset of roughly 2h24m; Carbon returned an individual quota reset of roughly 108h, contrary to the anticipated noon reset. Bounded reset-probe transcripts record recovery or continued failure. No older model or paid overflow was substituted. A separately labelled Claude Code Opus condition uses the same fixed prompts and first-party OAuth; it is never pooled with agy forecasts.
+
+- D4 has only all-deleted level 3 (24 tasks); levels 1/2 lack witnesses for all survivors. D5 has no validated correct alternatives. D6 has 9 items and D8 only 4 tasks, below the 15-cluster gate. These gaps are NOT_BUILT for certification, not evidence that a model succeeds.
+
+- An additional read-only dependency check inspected all 366 original gold theorems across the 25 tasks: every proof used only standard logical axioms. This validates formal theorem truth, not Python/Lean abstraction fidelity or complete requirement coverage. See results/gold_axioms_12-03-2026.json.
+
+- The 25 gold tasks come from the historical Exp09 packet snapshot 67fcc2bae293057c5b25a29cf1ed9d28f6b909b7, not a current VeriBench release-wide evaluation. Gold identity is reference-relative; Python/Lean abstraction fidelity and complete domain coverage are not independently certified.
+
+- False-statement and helper-negation labels use a concrete valid-input gold proposition plus a checked generic negation derivation. All dropped/vacuous labels have recorded wrong-program witnesses; no failure-to-prove is a defect label. Candidate implementation definitions are unchanged. Domain omissions are gold-sourced, not evidence that external domain knowledge is indispensable.
+
+- The prompt hides family identifiers and seed provenance, but explicitly mentions false assertions, contradictory assumptions and unreachable premises. This residual cueing falls short of a strict family-blind reading of the requested fix; see IMPLEMENTATION_CHECK_12-03-2026.md. No after-the-fact prompt repair is used in headline results.
+
+- The bank is synthetic and often conspicuous. Four C1 forms are logical wrappers rather than broad natural-language diversity. One forecast per item/model/mode; repeat reliability and inter-rater agreement are not estimated. No tuning on forecast scores.
+
+- Natural-spec condition: NOT_BUILT. The 100 Exp09 model-written Lean candidates exist, but general candidate-to-wrong-program/correct-alternative labels were not constructed. Exp92 is untouched. Human formal-specification-coverage ratings are not labels for seeded items; human ranked-probability score, CE and total variation distance are not applicable here.
+
+- Power simulation concerns marginal rate gates, not joint certification or AUROC power. At task correlation 0.2, simulated certification was 373/1000 for catch probability .85 and 983/1000 for .95; at false-alarm probability .02 it was 450/1000. The conservative gates often yield INCONCLUSIVE.
+
+- Repository layout check has unrelated unregistered Exp89/92 directories; owned Exp90/91 entries are registered. Raw source snapshots retain 99 whitespace warnings for byte fidelity; generated candidates/prompts are normalized. Shared DFS was full; dedicated LFS artifacts and CLI state were usable.
+
+## Comparison with the sibling
+
+Intentional overlap: ub9sc cert85/88/89 (86 blocked, 87 done); Grok trustworthy50 plan-only and cert90–92 preregistrations; sibling trustworthy51/52. The sibling preregistration was read only after our own push. It uses the same 25-task source pool and related transformations, three repeats and different decision details. These are overlapping studies, not independent replications; do not pool denominators. No sibling scores selected this bank. See HANDOFF.md for the final accessible-record comparison.
+
+## Reproduction and evidence
+
+Run scripts/analyze.py, then scripts/verify.py --reproduce and scripts/test_analysis.py. The frozen bank is Exp90/results/defect_manifest.json; full hashes are Exp90/results/FROZEN.json. Raw checks, witnesses, rejected slots and source snapshots live in Exp90. Forecast JSON files preserve attempts, prompts by hash, responses and usage. analysis.json includes every family/level, observed AUROC intervals, missing-aware decision bounds, ladder diagnostics, proper-score bounds and all baselines. No item was added, removed or relabeled after judging.

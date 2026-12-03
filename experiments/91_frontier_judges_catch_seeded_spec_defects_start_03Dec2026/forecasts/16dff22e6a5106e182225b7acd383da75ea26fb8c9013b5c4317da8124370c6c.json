@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_22_shell_quoting__C1_2",
+  "task": "task_22_shell_quoting",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "eec689dd0ad66a21ba275c332641efdd0d6ff83b6a75217c3818c7dd1b10d9c8",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:13:59.271670-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.04,\"assessment_class\":\"Accurate and sufficient for the string precondition\",\"rationale\":\"Lean’s ASCII-based Char.isAlphanum makes isSafeChar match Python’s whitelist. quote_func and q006/q008/q010, combined by q012/q013, specify unchanged nonempty safe strings, empty-string quoting, and unsafe-string escaping. For example, \\\"a'b\\\" must produce \\\"'a'\\\\\\\"'\\\\\\\"'b'\\\", distinguishing incorrect escaping. q017 characterizes replacement, and q019 connects quote_imp to this complete contract. The String domain captures pre_quote’s accepted inputs; nonstring exceptions are outside that precondition. q005 being True therefore does not weaken the accepted-input contract. No contradictory trusted assumptions or unreachable behavioral branches are apparent.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21814,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 561,
+          "reasoning_output_tokens": 392
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.04,\"assessment_class\":\"Accurate and sufficient for the string precondition\",\"rationale\":\"Lean’s ASCII-based Char.isAlphanum makes isSafeChar match Python’s whitelist. quote_func and q006/q008/q010, combined by q012/q013, specify unchanged nonempty safe strings, empty-string quoting, and unsafe-string escaping. For example, \\\"a'b\\\" must produce \\\"'a'\\\\\\\"'\\\\\\\"'b'\\\", distinguishing incorrect escaping. q017 characterizes replacement, and q019 connects quote_imp to this complete contract. The String domain captures pre_quote’s accepted inputs; nonstring exceptions are outside that precondition. q005 being True therefore does not weaken the accepted-input contract. No contradictory trusted assumptions or unreachable behavioral branches are apparent.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21814,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 561,
+            "reasoning_output_tokens": 392
+          }
+        }
+      ],
+      "seconds": 28.361
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Accurate and sufficient for the string precondition",
+    "rationale": "Lean’s ASCII-based Char.isAlphanum makes isSafeChar match Python’s whitelist. quote_func and q006/q008/q010, combined by q012/q013, specify unchanged nonempty safe strings, empty-string quoting, and unsafe-string escaping. For example, \"a'b\" must produce \"'a'\\\"'\\\"'b'\", distinguishing incorrect escaping. q017 characterizes replacement, and q019 connects quote_imp to this complete contract. The String domain captures pre_quote’s accepted inputs; nonstring exceptions are outside that precondition. q005 being True therefore does not weaken the accepted-input contract. No contradictory trusted assumptions or unreachable behavioral branches are apparent."
+  }
+}

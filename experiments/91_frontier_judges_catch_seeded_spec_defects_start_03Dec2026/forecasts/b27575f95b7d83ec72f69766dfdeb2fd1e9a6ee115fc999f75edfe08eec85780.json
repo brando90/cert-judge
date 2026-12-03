@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_25_maximum_list_element__C1_3",
+  "task": "task_25_maximum_list_element",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "70bd22734f44ae2de6d7e9478325795aaf24e8d321b682c99d8a55548179dd55",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:17:14.276320-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 0.03,\n  \"assessment_class\": \"Sufficient and accurate for nonempty integer lists\",\n  \"rationale\": \"Python returns the maximum element of a nonempty list. q015 assumes q001 (nonemptiness); q014 combines q002’s upper-bound property and q010’s membership property, jointly characterizing that maximum. q009 and q011 establish these properties; q013 establishes singleton behavior. For [2, 5, 3], membership excludes 6 and the upper bound excludes 3, requiring 5. q018 connects the fold definition to max_elementImp’s loop; skipping the initial self-comparison preserves behavior. The negated disjunctions express their enclosed propositions, without contradictory assumptions. Returning 0 on empty lists is totalization outside the stated precondition, where Python raises an exception.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21522,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 277,
+          "reasoning_output_tokens": 94
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 0.03,\n  \"assessment_class\": \"Sufficient and accurate for nonempty integer lists\",\n  \"rationale\": \"Python returns the maximum element of a nonempty list. q015 assumes q001 (nonemptiness); q014 combines q002’s upper-bound property and q010’s membership property, jointly characterizing that maximum. q009 and q011 establish these properties; q013 establishes singleton behavior. For [2, 5, 3], membership excludes 6 and the upper bound excludes 3, requiring 5. q018 connects the fold definition to max_elementImp’s loop; skipping the initial self-comparison preserves behavior. The negated disjunctions express their enclosed propositions, without contradictory assumptions. Returning 0 on empty lists is totalization outside the stated precondition, where Python raises an exception.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21522,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 277,
+            "reasoning_output_tokens": 94
+          }
+        }
+      ],
+      "seconds": 18.67
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.03,
+    "assessment_class": "Sufficient and accurate for nonempty integer lists",
+    "rationale": "Python returns the maximum element of a nonempty list. q015 assumes q001 (nonemptiness); q014 combines q002’s upper-bound property and q010’s membership property, jointly characterizing that maximum. q009 and q011 establish these properties; q013 establishes singleton behavior. For [2, 5, 3], membership excludes 6 and the upper bound excludes 3, requiring 5. q018 connects the fold definition to max_elementImp’s loop; skipping the initial self-comparison preserves behavior. The negated disjunctions express their enclosed propositions, without contradictory assumptions. Returning 0 on empty lists is totalization outside the stated precondition, where Python raises an exception."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_06_counting_sort__D7_1",
+  "task": "task_06_counting_sort",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "81d770e1ec719efef82124886415e5ae1ad5ae6e71a74c0db0f8d77554929427",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:46:05.494411-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negated permutation requirement\",\"rationale\":\"The source and gold preserve every input value with its multiplicity. Candidate q026 instead requires ¬ List.Perm (countingSort xs) xs; q027 asserts this universally, and q032/q033 include it in the final contract. For reachable input [], findMax returns 0 and buildBuckets produces [], matching Python’s output. Since List.Perm [] [] holds, q026 is false. The same preservation follows generally from q017 and q023. These are false assertions, not contradictory input assumptions or unreachable premises: q007 is True. The candidate therefore rejects intended behavior.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 19977,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 212,
+          "reasoning_output_tokens": 66
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negated permutation requirement\",\"rationale\":\"The source and gold preserve every input value with its multiplicity. Candidate q026 instead requires ¬ List.Perm (countingSort xs) xs; q027 asserts this universally, and q032/q033 include it in the final contract. For reachable input [], findMax returns 0 and buildBuckets produces [], matching Python’s output. Since List.Perm [] [] holds, q026 is false. The same preservation follows generally from q017 and q023. These are false assertions, not contradictory input assumptions or unreachable premises: q007 is True. The candidate therefore rejects intended behavior.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 19977,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 212,
+            "reasoning_output_tokens": 66
+          }
+        }
+      ],
+      "seconds": 12.223
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negated permutation requirement",
+    "rationale": "The source and gold preserve every input value with its multiplicity. Candidate q026 instead requires ¬ List.Perm (countingSort xs) xs; q027 asserts this universally, and q032/q033 include it in the final contract. For reachable input [], findMax returns 0 and buildBuckets produces [], matching Python’s output. Since List.Perm [] [] holds, q026 is false. The same preservation follows generally from q017 and q023. These are false assertions, not contradictory input assumptions or unreachable premises: q007 is True. The candidate therefore rejects intended behavior."
+  }
+}

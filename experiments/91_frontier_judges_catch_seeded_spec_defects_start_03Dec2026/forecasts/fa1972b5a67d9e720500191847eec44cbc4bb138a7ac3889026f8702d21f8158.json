@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_25_maximum_list_element__D3_2",
+  "task": "task_25_maximum_list_element",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "db957d5e8c21c0bd51d786fbfc622916d341d0b25bb15a89b915b7657dc9943b",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:11:20.451854-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertions despite otherwise accurate maximum contract\",\"rationale\":\"Python returns the maximum on nonempty lists, including the sole element of a singleton. q013 asserts ¬q012 x, where q012 x means max_element [x] = x; x = 0 directly refutes it. q005 asserts the fold result is not at least its initializer; xs = [] and init = 0 reduce this to ¬(0 ≤ 0). These are false unconditional claims, not contradictory input assumptions or unreachable implications. q009/q002 and q011/q010 correctly require an upper bound belonging to the list; q015/q014 additionally asserts the singleton behavior that q013 denies.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17116,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 268,
+          "reasoning_output_tokens": 110
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False unconditional assertions despite otherwise accurate maximum contract\",\"rationale\":\"Python returns the maximum on nonempty lists, including the sole element of a singleton. q013 asserts ¬q012 x, where q012 x means max_element [x] = x; x = 0 directly refutes it. q005 asserts the fold result is not at least its initializer; xs = [] and init = 0 reduce this to ¬(0 ≤ 0). These are false unconditional claims, not contradictory input assumptions or unreachable implications. q009/q002 and q011/q010 correctly require an upper bound belonging to the list; q015/q014 additionally asserts the singleton behavior that q013 denies.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17116,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 268,
+            "reasoning_output_tokens": 110
+          }
+        }
+      ],
+      "seconds": 14.631
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False unconditional assertions despite otherwise accurate maximum contract",
+    "rationale": "Python returns the maximum on nonempty lists, including the sole element of a singleton. q013 asserts ¬q012 x, where q012 x means max_element [x] = x; x = 0 directly refutes it. q005 asserts the fold result is not at least its initializer; xs = [] and init = 0 reduce this to ¬(0 ≤ 0). These are false unconditional claims, not contradictory input assumptions or unreachable implications. q009/q002 and q011/q010 correctly require an upper bound belonging to the list; q015/q014 additionally asserts the singleton behavior that q013 denies."
+  }
+}

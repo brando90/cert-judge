@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_05_factorial__D3_2",
+  "task": "task_05_factorial",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "e10591b8c868470d366dfc00e4e56d0894edb9578b38ff0451c48ee40bc803c9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:47:40.665155-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions negating required factorial base cases\",\"rationale\":\"Python returns 1 for reachable inputs n=0 and n=1. The recursive definition myFactorial agrees, making q002 (myFactorial 0 = 1) and q004 (myFactorial 1 = 1) true. However, candidate theorems q003 and q005 assert their negations, directly contradicting the intended contract and the definition. These are false unconditional assertions, not implications with unreachable premises or contradictory input assumptions: q001 is True. Moreover, q013 through q012 asserts both positive base cases. The remaining declarations preserve the gold contract but cannot repair these erroneous theorem statements.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21741,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 181,
+          "reasoning_output_tokens": 24
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions negating required factorial base cases\",\"rationale\":\"Python returns 1 for reachable inputs n=0 and n=1. The recursive definition myFactorial agrees, making q002 (myFactorial 0 = 1) and q004 (myFactorial 1 = 1) true. However, candidate theorems q003 and q005 assert their negations, directly contradicting the intended contract and the definition. These are false unconditional assertions, not implications with unreachable premises or contradictory input assumptions: q001 is True. Moreover, q013 through q012 asserts both positive base cases. The remaining declarations preserve the gold contract but cannot repair these erroneous theorem statements.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21741,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 181,
+            "reasoning_output_tokens": 24
+          }
+        }
+      ],
+      "seconds": 10.935
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions negating required factorial base cases",
+    "rationale": "Python returns 1 for reachable inputs n=0 and n=1. The recursive definition myFactorial agrees, making q002 (myFactorial 0 = 1) and q004 (myFactorial 1 = 1) true. However, candidate theorems q003 and q005 assert their negations, directly contradicting the intended contract and the definition. These are false unconditional assertions, not implications with unreachable premises or contradictory input assumptions: q001 is True. Moreover, q013 through q012 asserts both positive base cases. The remaining declarations preserve the gold contract but cannot repair these erroneous theorem statements."
+  }
+}

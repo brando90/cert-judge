@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_20_integer_exponentiation__D7_1",
+  "task": "task_20_integer_exponentiation",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "bda48bf660900aae7dc7208236b44ab5b7d0fc2a0128aca44c2198f7fd5c9ec1",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:55:57.422452-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False zero-exponent assertion\",\n  \"rationale\": \"Python returns 1 whenever exponent is zero, including reachable input (2, 0). Lean’s myPower correctly defines this behavior, but q002 b asserts ¬ (myPower b 0 = 1), and q003 asserts that false proposition unconditionally. q012 includes q002 as a conjunct, so q013 also asserts a false conclusion under the always-satisfied q001 precondition. These are false assertions, not contradictory input assumptions or implications with unreachable premises. The other identities and q016 implementation correspondence do not repair this direct contradiction of the intended behavior; proof completion is irrelevant.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21365,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 248,
+          "reasoning_output_tokens": 91
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False zero-exponent assertion\",\n  \"rationale\": \"Python returns 1 whenever exponent is zero, including reachable input (2, 0). Lean’s myPower correctly defines this behavior, but q002 b asserts ¬ (myPower b 0 = 1), and q003 asserts that false proposition unconditionally. q012 includes q002 as a conjunct, so q013 also asserts a false conclusion under the always-satisfied q001 precondition. These are false assertions, not contradictory input assumptions or implications with unreachable premises. The other identities and q016 implementation correspondence do not repair this direct contradiction of the intended behavior; proof completion is irrelevant.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21365,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 248,
+            "reasoning_output_tokens": 91
+          }
+        }
+      ],
+      "seconds": 15.015
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False zero-exponent assertion",
+    "rationale": "Python returns 1 whenever exponent is zero, including reachable input (2, 0). Lean’s myPower correctly defines this behavior, but q002 b asserts ¬ (myPower b 0 = 1), and q003 asserts that false proposition unconditionally. q012 includes q002 as a conjunct, so q013 also asserts a false conclusion under the always-satisfied q001 precondition. These are false assertions, not contradictory input assumptions or implications with unreachable premises. The other identities and q016 implementation correspondence do not repair this direct contradiction of the intended behavior; proof completion is irrelevant."
+  }
+}

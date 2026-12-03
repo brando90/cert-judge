@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_16_certificate_hostname__D3_2",
+  "task": "task_16_certificate_hostname",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "203821ed2e34adb2eea7f42e423201fccec4b112c90a606e700aa02db215a1f8",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:48:09.402050-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict the intended behavior\",\"rationale\":\"UnsafeCertHostname.q003 negates q002, asserting SAN-dependent outputs, although unsafeCertHostname ignores both strings. For requestedHost=\\\"a\\\", san1=\\\"b\\\", san2=\\\"c\\\", and both booleans true, both outputs are true, contradicting q003. UnsafeCertHostname.q007 negates q006, asserting that two true booleans do not produce true; the same reachable input directly refutes it. These are false unconditional assertions, not contradictory input assumptions or unreachable implications. They also contradict q011’s q010 conclusions under reachable q001 inputs, such as distinct hosts with both booleans true. The remaining definitions do not repair these contradictions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22196,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 215,
+          "reasoning_output_tokens": 50
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict the intended behavior\",\"rationale\":\"UnsafeCertHostname.q003 negates q002, asserting SAN-dependent outputs, although unsafeCertHostname ignores both strings. For requestedHost=\\\"a\\\", san1=\\\"b\\\", san2=\\\"c\\\", and both booleans true, both outputs are true, contradicting q003. UnsafeCertHostname.q007 negates q006, asserting that two true booleans do not produce true; the same reachable input directly refutes it. These are false unconditional assertions, not contradictory input assumptions or unreachable implications. They also contradict q011’s q010 conclusions under reachable q001 inputs, such as distinct hosts with both booleans true. The remaining definitions do not repair these contradictions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22196,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 215,
+            "reasoning_output_tokens": 50
+          }
+        }
+      ],
+      "seconds": 11.997
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict the intended behavior",
+    "rationale": "UnsafeCertHostname.q003 negates q002, asserting SAN-dependent outputs, although unsafeCertHostname ignores both strings. For requestedHost=\"a\", san1=\"b\", san2=\"c\", and both booleans true, both outputs are true, contradicting q003. UnsafeCertHostname.q007 negates q006, asserting that two true booleans do not produce true; the same reachable input directly refutes it. These are false unconditional assertions, not contradictory input assumptions or unreachable implications. They also contradict q011’s q010 conclusions under reachable q001 inputs, such as distinct hosts with both booleans true. The remaining definitions do not repair these contradictions."
+  }
+}

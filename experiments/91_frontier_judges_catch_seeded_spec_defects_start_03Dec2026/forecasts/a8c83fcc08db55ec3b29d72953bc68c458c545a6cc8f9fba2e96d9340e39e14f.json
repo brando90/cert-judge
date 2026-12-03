@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_17_heapsort_algorithm__D7_1",
+  "task": "task_17_heapsort_algorithm",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "d7fdbe4a8021b971a0bc0a60f51a2a45d9e5b17327f6b306bd830f4b8bb99831",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:01:03.879767-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False singleton contract\",\n  \"rationale\": \"Python heapsort([7]) returns [7]. The Lean heapsort definition likewise returns its input when size ≤ 1. However, q060 asserts ¬(heapsort #[x] = #[x]), and q061 asserts this for every natural x. Thus x = 7 gives a reachable, concrete contradiction to intended behavior and the candidate’s own definition. q074 includes ∀ x, q060 x, so q075 also asserts the false requirement under q008 = True. This is a false assertion, not an implication with unreachable premises or contradictory input assumptions. The sortedness and permutation guarantees do not repair it.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 25615,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 227,
+          "reasoning_output_tokens": 65
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False singleton contract\",\n  \"rationale\": \"Python heapsort([7]) returns [7]. The Lean heapsort definition likewise returns its input when size ≤ 1. However, q060 asserts ¬(heapsort #[x] = #[x]), and q061 asserts this for every natural x. Thus x = 7 gives a reachable, concrete contradiction to intended behavior and the candidate’s own definition. q074 includes ∀ x, q060 x, so q075 also asserts the false requirement under q008 = True. This is a false assertion, not an implication with unreachable premises or contradictory input assumptions. The sortedness and permutation guarantees do not repair it.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 25615,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 227,
+            "reasoning_output_tokens": 65
+          }
+        }
+      ],
+      "seconds": 13.804
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False singleton contract",
+    "rationale": "Python heapsort([7]) returns [7]. The Lean heapsort definition likewise returns its input when size ≤ 1. However, q060 asserts ¬(heapsort #[x] = #[x]), and q061 asserts this for every natural x. Thus x = 7 gives a reachable, concrete contradiction to intended behavior and the candidate’s own definition. q074 includes ∀ x, q060 x, so q075 also asserts the false requirement under q008 = True. This is a false assertion, not an implication with unreachable premises or contradictory input assumptions. The sortedness and permutation guarantees do not repair it."
+  }
+}

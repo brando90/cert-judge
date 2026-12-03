@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__C1_3",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "c1f87f0635670ab8e4dfa73f1828042b5a66923634a2486e7a87b58a3e6141e5",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:16:56.789574-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Insufficient input-domain and validation coverage\",\"rationale\":\"Python accepts negative integers: heap_sort([0, -1]) returns [-1, 0]. However, heapSort and every input theorem use List Nat, leaving this reachable case unrepresented; an implementation dropping negative values escapes these constraints. q024/q023 and q026/q025 correctly require ascending order and permutation for naturals, while q009 specifies insertion-sort-equivalent output through buildHeap and drainHeap. These adequately constrain natural-number results regardless of algorithm. But q034 assumes q006 = True, providing no counterpart to pre or the required ValueError for invalid input. These are coverage omissions, not contradictory assumptions or unreachable-premise implications.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 18134,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 302,
+          "reasoning_output_tokens": 142
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Insufficient input-domain and validation coverage\",\"rationale\":\"Python accepts negative integers: heap_sort([0, -1]) returns [-1, 0]. However, heapSort and every input theorem use List Nat, leaving this reachable case unrepresented; an implementation dropping negative values escapes these constraints. q024/q023 and q026/q025 correctly require ascending order and permutation for naturals, while q009 specifies insertion-sort-equivalent output through buildHeap and drainHeap. These adequately constrain natural-number results regardless of algorithm. But q034 assumes q006 = True, providing no counterpart to pre or the required ValueError for invalid input. These are coverage omissions, not contradictory assumptions or unreachable-premise implications.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 18134,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 302,
+            "reasoning_output_tokens": 142
+          }
+        }
+      ],
+      "seconds": 17.485
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Insufficient input-domain and validation coverage",
+    "rationale": "Python accepts negative integers: heap_sort([0, -1]) returns [-1, 0]. However, heapSort and every input theorem use List Nat, leaving this reachable case unrepresented; an implementation dropping negative values escapes these constraints. q024/q023 and q026/q025 correctly require ascending order and permutation for naturals, while q009 specifies insertion-sort-equivalent output through buildHeap and drainHeap. These adequately constrain natural-number results regardless of algorithm. But q034 assumes q006 = True, providing no counterpart to pre or the required ValueError for invalid input. These are coverage omissions, not contradictory assumptions or unreachable-premise implications."
+  }
+}

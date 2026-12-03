@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_04_integer_string_sequence__D3_1",
+  "task": "task_04_integer_string_sequence",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "266af2afb92e55ad5ae63bf14bc334ef7afb35310d6c049e7dd7076952b54c5d",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:59:47.299431-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False unconditional assertion and incomplete input coverage\",\n  \"rationale\": \"For reachable input n = 0, Python returns \\\"0\\\". The Lean definition string_sequence also returns \\\"0\\\", so q002 is true and q007 correctly states this behavior. However, q003 unconditionally asserts ¬q002, requiring that same result to differ from \\\"0\\\". This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions; q001 is simply True. Although q008 specifies the correct recurrence on natural numbers, the Nat domain also omits Python’s negative inputs, which return the empty string.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17174,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 293,
+          "reasoning_output_tokens": 140
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False unconditional assertion and incomplete input coverage\",\n  \"rationale\": \"For reachable input n = 0, Python returns \\\"0\\\". The Lean definition string_sequence also returns \\\"0\\\", so q002 is true and q007 correctly states this behavior. However, q003 unconditionally asserts ¬q002, requiring that same result to differ from \\\"0\\\". This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions; q001 is simply True. Although q008 specifies the correct recurrence on natural numbers, the Nat domain also omits Python’s negative inputs, which return the empty string.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17174,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 293,
+            "reasoning_output_tokens": 140
+          }
+        }
+      ],
+      "seconds": 18.044
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False unconditional assertion and incomplete input coverage",
+    "rationale": "For reachable input n = 0, Python returns \"0\". The Lean definition string_sequence also returns \"0\", so q002 is true and q007 correctly states this behavior. However, q003 unconditionally asserts ¬q002, requiring that same result to differ from \"0\". This is a false assertion, not an implication with unreachable premises or a consequence of contradictory input assumptions; q001 is simply True. Although q008 specifies the correct recurrence on natural numbers, the Nat domain also omits Python’s negative inputs, which return the empty string."
+  }
+}

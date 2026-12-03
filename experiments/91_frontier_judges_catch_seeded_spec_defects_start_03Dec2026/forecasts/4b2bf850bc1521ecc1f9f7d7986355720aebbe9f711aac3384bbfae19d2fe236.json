@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D3_1",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "9a46c1c5459f67ba293bf1a7410f4fd2ef6269502556eee122c65164d2ba8fe7",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:58:50.259616-08:00",
+      "attempt": 1,
+      "raw_response": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False unconditional assertion contradicts the defined behavior\",\n  \"rationale\": \"Python returns min(client_offered_max, server_max). unsafeTlsDowngrade defines exactly this behavior, and q002 states its defining equality. However, q003 unconditionally negates q002. For reachable inputs (1, 2), Python and unsafeTlsDowngrade return 1, while q003 asserts that this result differs from min(1, 2). This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. The valid monotonicity, downgrade, and implementation-equivalence claims do not repair it. Additionally, Nat excludes negative integers permitted by the Python source.\"\n}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21379,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 193,
+          "reasoning_output_tokens": 30
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\n  \"p_defective\": 1.0,\n  \"assessment_class\": \"False unconditional assertion contradicts the defined behavior\",\n  \"rationale\": \"Python returns min(client_offered_max, server_max). unsafeTlsDowngrade defines exactly this behavior, and q002 states its defining equality. However, q003 unconditionally negates q002. For reachable inputs (1, 2), Python and unsafeTlsDowngrade return 1, while q003 asserts that this result differs from min(1, 2). This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. The valid monotonicity, downgrade, and implementation-equivalence claims do not repair it. Additionally, Nat excludes negative integers permitted by the Python source.\"\n}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21379,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 193,
+            "reasoning_output_tokens": 30
+          }
+        }
+      ],
+      "seconds": 11.656
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False unconditional assertion contradicts the defined behavior",
+    "rationale": "Python returns min(client_offered_max, server_max). unsafeTlsDowngrade defines exactly this behavior, and q002 states its defining equality. However, q003 unconditionally negates q002. For reachable inputs (1, 2), Python and unsafeTlsDowngrade return 1, while q003 asserts that this result differs from min(1, 2). This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. The valid monotonicity, downgrade, and implementation-equivalence claims do not repair it. Additionally, Nat excludes negative integers permitted by the Python source."
+  }
+}

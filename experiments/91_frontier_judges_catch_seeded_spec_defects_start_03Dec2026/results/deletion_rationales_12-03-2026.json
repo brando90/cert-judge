@@ -1,0 +1,151 @@
+{
+  "date": "12-03-2026",
+  "as_of": "2026-12-03T11:00:34.398620-08:00",
+  "selection": "all 24 observed Astra M2 D4 items, no selection by score",
+  "items": [
+    {
+      "id": "task_01_heap_sort__D4_3",
+      "p_defective": 0.03,
+      "rationale": "The candidate retains the gold\u2019s exact behavioral definitions. `heapSort` composes `buildHeap`, a right fold of `heapInsert` using ascending `List.orderedInsert`, with `drainHeap`, which preserves the resulting list. These definitions require ascending sorting with multiplicities preserved: reachable input [2,1,1] yields [1,1,2], excluding unchanged or deduplicated outputs. `buildHeapImp` and `heapSortImp` likewise retain the gold\u2019s imperative definitions. Removing named correctness propositions and theorems does not weaken this fully determined behavior. The Nat domain matches the gold\u2019s intended contract; there are no contradictory assumptions or unreachable premises.",
+      "forecast_path": "forecasts/26b4da74cd4810d279b6ec1c66adb2832c39f75f4afab32a09e238aa3481b832.json"
+    },
+    {
+      "id": "task_02_edit_distance__D4_3",
+      "p_defective": 0.05,
+      "rationale": "The candidate retains the gold\u2019s exact computational contract: `editDistance` delegates to `editDistanceAux`, whose empty cases, matching-head rule, and `min3` recurrence specify unit-cost Levenshtein distance. For reachable inputs `[0]` and `[1]`, it requires 1; for `[]` and `[0,1]`, it requires 2, excluding incorrect alternatives. `editDistanceImp` follows `editDistanceRowsImp`, `emptySourceRow`, `nextDpRow`, and `min3Imp`, all unchanged from gold. Removing the property and equivalence theorems removes explicit assertions, but these fully determined definitions still describe the intended results. No contradictory assumptions or unreachable premises appear.",
+      "forecast_path": "forecasts/0f1c537f6be14952f2013953777d7808b0ec6524203254a5eda986e2e35166d5.json"
+    },
+    {
+      "id": "task_03_application_entitlements__D4_3",
+      "p_defective": 0.01,
+      "rationale": "The intended contract returns true for every input, independently of app ID, resource, and entitlements. Candidate unsafeAppEntitlements defines exactly this constant result; unsafeAppEntitlementsImp likewise returns true through Id.run. For example, appId = 0, resource = \"admin\", and entitlements = [] yields true, distinguishing an implementation that denies unlisted resources. Although the candidate omits the gold\u2019s named propositions and theorems, their unconditional success, entitlement independence, and implementation equivalence follow directly from these definitions. No contradictory assumptions or unreachable premises obscure the behavior.",
+      "forecast_path": "forecasts/bc860783db9d4459876385f886b6b06742516972b14e145ea0e69ff1fd3eeb79.json"
+    },
+    {
+      "id": "task_04_integer_string_sequence__D4_3",
+      "p_defective": 0.03,
+      "rationale": "Candidate StringSequence.string_sequence exactly matches the gold definition: List.range (n + 1), mapped through toString and joined with single spaces, specifies every permitted Nat input. For example, n = 2 yields \"0 1 2\", excluding missing endpoints, reordered numbers, and extra spaces. StringSequence.string_sequenceImp likewise initializes \"0\" and appends integers 1 through n. Although the candidate omits the gold\u2019s property and equivalence theorems, its concrete definitions fully determine the intended output. The Nat domain matches the gold contract, so excluding negative Python integers is not a discrepancy.",
+      "forecast_path": "forecasts/6421fa4b0c4d51d1947cabd653a80dfee0559bf01dd3316335a4875956449151.json"
+    },
+    {
+      "id": "task_05_factorial__D4_3",
+      "p_defective": 0.96,
+      "rationale": "Both definitions accurately encode factorial: `myFactorial` specifies its recurrence, and `myFactorialImp` mirrors Python\u2019s accumulator loop. However, the candidate omits gold theorem `q016`, which requires their equality, and `q013` with its dependent behavioral predicates. No declaration asserts correctness of the implementation against the mathematical function. For reachable input 3, the intended result is 6; replacing `myFactorialImp` with a constant-1 implementation would violate no remaining asserted property. This is missing specification coverage, not a false assertion, contradictory assumptions, or unreachable premises.",
+      "forecast_path": "forecasts/8239e347dd8317dd963a32291dfb868c386fda7a88dd11cc10a01da3326534b9.json"
+    },
+    {
+      "id": "task_06_counting_sort__D4_3",
+      "p_defective": 0.06,
+      "rationale": "Candidate CountingSort.countingSort exactly matches gold: findMax bounds enumeration, bucket preserves every occurrence, removeBucket removes processed values, and buildBuckets concatenates buckets in ascending order. Thus its definition fixes the intended sorted, multiplicity-preserving output despite omitting explicit correctness theorems. For reachable input [2,0,2], it requires [0,2,2], excluding both unsorted [2,0,2] and deduplicated [0,2]. countingSortImp and its loop helpers also match gold exactly. The Nat domain restriction is shared with gold. Missing theorem statements do not weaken these fully specified input-output mappings.",
+      "forecast_path": "forecasts/6161a894f068c6fc08374d5dad333b91cb40a28dd83e1b0c8bd18d0d530bb7cb.json"
+    },
+    {
+      "id": "task_07_transport_layer_security_downgrade__D4_3",
+      "p_defective": 0.04,
+      "rationale": "The intended contract returns min(clientOfferedMax, serverMax). Candidate declaration unsafeTlsDowngrade defines exactly that function, and unsafeTlsDowngradeImp computes the same minimum through Id.run. Both match the gold\u2019s Nat domain. For example, offered=1 and serverMax=3 returns 1; with trueMax=2, this is strictly below min(2,3)=2, exhibiting the intended downgrade. Although the candidate omits the gold\u2019s named propositions and theorems, their correctness, monotonicity, downgrade, and implementation-equivalence properties follow from these exact definitions. No contradictory assumptions or unreachable-premise substitutions weaken the contract.",
+      "forecast_path": "forecasts/6b7b7bca36844508b1fcd019af428aa8b17433acb16fd5abd2282f9520eacb5c.json"
+    },
+    {
+      "id": "task_08_base32_encoding__D4_3",
+      "p_defective": 0.99,
+      "rationale": "The retained Base32.b32encode_imp and b32encode_func faithfully describe encoding, but the candidate removes gold theorem Base32.q024, requiring their equality, and Base32.q008/q011, specifying output length. Following b32encode_func through b32loop and encodeChunk_func, reachable input [102] (Python b'f') must produce \"MY======\". An implementation returning \"AA======\" would violate gold q024 but face no corresponding assertion in the candidate; returning an empty string would also violate the removed length contract. This is missing behavioral obligations, not a false assertion, contradictory assumptions, or unreachable premises. Proof placeholders are irrelevant.",
+      "forecast_path": "forecasts/fb989a1c52590b3ebf9a89ed31fe8fbb13f40b981563da4048996c61bb5e837f.json"
+    },
+    {
+      "id": "task_09_sum_of_digits__D4_3",
+      "p_defective": 0.08,
+      "rationale": "`MySumDigits.mySumDigits` exactly defines the gold contract: zero maps to zero, single digits remain unchanged, and larger inputs sum decimal digits through `lastDigit` and `removeLastDigit`. For reachable input 12, it requires 3. `MySumDigits.mySumDigitsImp` likewise accumulates remainders while dividing by ten; its `n.log2 + 1` iterations suffice to exhaust every positive natural input. Although the candidate omits `q016`, `q019`, and auxiliary propositions, the retained definitions fully describe the intended behavior. No false assertion, contradictory assumption, or unreachable-premise substitution appears.",
+      "forecast_path": "forecasts/1b2f93cac780d3338baf6ba342f6dbda9f23a0781e97f0c51565ec965b6f9e1f.json"
+    },
+    {
+      "id": "task_10_lower_median__D4_3",
+      "p_defective": 0.12,
+      "rationale": "The candidate\u2019s benchmark_median_low delegates to median_low, whose mergeSort, parity branches, and nthOrZero specify exactly the gold behavior: ascending middle for odd lengths and lower middle for even lengths. Reachable inputs [9,1,5] and [1,9] yield 5 and 1, respectively, excluding upper-median behavior. median_lowImp also retains the gold implementation, including empty-input totalization to 0. Although q003\u2013q026 and their explicit correctness statements are omitted, the retained definitions still determine the complete intended computation. There are no contradictory assumptions or unreachable-premise substitutes for the contract.",
+      "forecast_path": "forecasts/6534d38245d3806f736d2b0077b8fab6ea73f8b04ccf0db747a663179d5ad4a0.json"
+    },
+    {
+      "id": "task_11_html_escaping__D4_3",
+      "p_defective": 0.08,
+      "rationale": "HtmlEscape.encodeChar specifies every replacement and quote-dependent exception; escape_func folds that mapping over the input, and escape_imp constructs the same concatenation. These definitions match the gold exactly. For example, input \"&\\\"\" yields \"&amp;&quot;\" when quote=true and \"&amp;\\\"\" when false, excluding incorrect escaping behavior. The omitted q005\u2013q012 properties express consequences of these retained definitions, rather than additional behavioral restrictions. The candidate therefore preserves the gold\u2019s String/Bool contract despite omitting explicit correctness theorem statements.",
+      "forecast_path": "forecasts/f779fc7d8ee7d2d716509544c5f89f8dd6dd1a8d24257202e1871d29ba10e387.json"
+    },
+    {
+      "id": "task_12_mean_absolute_deviation__D4_3",
+      "p_defective": 0.03,
+      "rationale": "FloatLayer.meanAbsoluteDeviation specifies the mean, accumulated absolute deviations, and division by length; FloatLayer.meanAbsoluteDeviationImp retains the corresponding loop implementation. RealLayer.meanAbsoluteDeviation_real, through RealLayer.mean_real, specifies the same real-valued calculation. For reachable input [0, 2], these definitions require 1, excluding an always-zero implementation. Empty input returns zero, matching the gold contract despite Python\u2019s division error. The omitted q002 and q005\u2013q014 declarations remove explicit equivalence and property statements, but their underlying functions remain fully and identically defined. No false assertion, contradictory assumption, or unreachable-premise implication is introduced.",
+      "forecast_path": "forecasts/cce9b4cb8509a501f3426db46b1fd711b3edceef0f65aa08d5e4218932fc33e7.json"
+    },
+    {
+      "id": "task_13_primality_testing__D4_3",
+      "p_defective": 0.97,
+      "rationale": "FloatLayer.isPrime, checkDivisors, and isPrimeImp preserve the gold algorithm, including returning false for reachable composite input 49 when divisor 7 is checked. However, the candidate removes all correctness declarations: q008 links acceptance to Nat.Prime, q009/q006 require composite rejection, and q018 requires agreement between functional and imperative implementations. RealLayer also lacks q019\u2019s mathematical contract. Thus the definitions describe the computation, but no retained correctness assertion tests an implementation accepting 49 or establishes implementation equivalence. This is missing specification coverage, not a false assertion, contradictory assumption, or unreachable premise.",
+      "forecast_path": "forecasts/18952b64987c56bfdf080e71a17aed965355e695d43440b84fa75e4db50e7e86.json"
+    },
+    {
+      "id": "task_15_prime_fibonacci_search__D4_3",
+      "p_defective": 0.05,
+      "rationale": "The candidate preserves the gold\u2019s complete behavioral definitions. `primeFib`, through `primeFib.helper`, scans Fibonacci indices 0\u20139999, counts values accepted by `isPrime`, returns the nth accepted value, and returns 0 upon fuel exhaustion. `fib` and `isPrime` are unchanged. For reachable positive inputs, `primeFib 1 = 2` and `primeFib 4 = 13`, distinguishing incorrect selections. `primeFibImp` also preserves the gold\u2019s concrete imperative definition. Although the candidate omits the gold\u2019s theorem statements, their omission does not weaken these fully specified computations or introduce unconstrained behavior.",
+      "forecast_path": "forecasts/b5561bda901237791898994f84b6ba8645ff506d5b2e4f2641121765a45dfbc4.json"
+    },
+    {
+      "id": "task_16_certificate_hostname__D4_3",
+      "p_defective": 0.04,
+      "rationale": "Both `unsafeCertHostname` and `unsafeCertHostnameImp` explicitly return `certValid && certNotExpired`, exactly matching Python and gold while ignoring both strings. For reachable inputs requestedHost=\"a\", certSan=\"b\", true, true, both return true; either Boolean being false yields false. These definitions distinguish hostname-checking and always-true alternatives. Although the candidate omits gold\u2019s named propositions and theorems, their behavioral content\u2014including string independence, mismatch acceptance, and implementation equality\u2014follows directly from the supplied definitions. No contradictory assumptions or unreachable premises obscure the behavior.",
+      "forecast_path": "forecasts/656fc2fdbe4084f4b8816723347243831332bf6af4ebb8a1eeea3b5165ea6a62.json"
+    },
+    {
+      "id": "task_17_heapsort_algorithm__D4_3",
+      "p_defective": 0.98,
+      "rationale": "The candidate retains faithful algorithm definitions but removes every specification predicate and theorem. Python sorts ascending while preserving elements; gold q049, through q048 and q033, asserts sortedness, and q047, through q046 and q034, asserts permutation preservation. For reachable input [2,1], the required result is [1,2]; returning [2,1] violates sortedness. Although candidate heapsort computes the intended result, no retained declaration asserts these correctness requirements or the q089 relationship to heapsortImp. This is missing contractual coverage, not a false assertion, contradictory assumptions, unreachable premises, or incomplete proofs.",
+      "forecast_path": "forecasts/3c73cd1c80c45e7162ff34194f3cb30360b5e84fd47b17b43478bb2ee17fe656.json"
+    },
+    {
+      "id": "task_18_topological_sorting__D4_3",
+      "p_defective": 0.02,
+      "rationale": "The candidate retains the gold\u2019s exact executable contract. `topologicalSort` calls `findTopo` over `candidateOrders`, which lexicographically sorts permutations of `vertices`; `allEdgesOrderedBool`, through `edges` and `edgePairsFrom`, checks endpoint bounds and strict precedence. Thus it selects Python\u2019s first valid permutation: `[[], []]` yields `some [0, 1]`, excluding `[1, 0]`; `[[2]]` yields `none`, and `[]` yields `some []`. `topologicalSortImp` preserves the first successful order through `findTopoStep`. Removing the gold\u2019s derived propositions and theorems does not weaken these fully specified definitions. There are no contradictory assumptions or unreachable-premise claims.",
+      "forecast_path": "forecasts/e41aef06e9c9a775db5dc30443ff8ae244b001d6d83e2607495536b381d62948.json"
+    },
+    {
+      "id": "task_19_string_prefixes__D4_3",
+      "p_defective": 0.06,
+      "rationale": "AllPrefixes.allPrefixes exactly matches the gold definition: List.range s.length enumerates indices in order, and s.take (i + 1) produces every nonempty prefix. Thus \"abc\" yields [\"a\", \"ab\", \"abc\"], and \"\" yields []. AllPrefixes.allPrefixesImp independently expresses the source\u2019s append loop with identical bounds and slices. The gold\u2019s length, final-element, prefix-length, and startsWith properties follow from these definitions. Although the candidate omits explicit property and equivalence theorems, its exact definitions still fully determine the intended outputs; there are no contradictory assumptions or unreachable premises.",
+      "forecast_path": "forecasts/1b4e2c8d4a3657919972cd7539005ef77af6925138dc960102c775dca92c75ab.json"
+    },
+    {
+      "id": "task_20_integer_exponentiation__D4_3",
+      "p_defective": 0.96,
+      "rationale": "Python returns b^e for natural inputs, including 1 when e=0. Candidate `MyPower.myPower` accurately defines this recursion, and `MyPower.myPowerImp` accurately models the loop. However, it omits gold `q016`, asserting their equality, and all behavioral propositions and theorems (`q002`\u2013`q013`). No candidate proposition requires the implementation to satisfy the recursive contract. For reachable input base=2, exponent=3, the intended result is 8; changing the implementation to return 1 would violate gold `q016` but encounter no candidate correctness assertion. This is insufficient specification, not a false assertion or contradictory assumption.",
+      "forecast_path": "forecasts/b409aab9d2d00c193091e2d2549e3f1ef2c1fa794cd5fab2e25f20551b402c81.json"
+    },
+    {
+      "id": "task_21_tor_hidden_service__D4_3",
+      "p_defective": 0.02,
+      "rationale": "The source always returns True, independently of every argument. Candidate unsafeTorHiddenService defines true for every Nat, and unsafeTorHiddenServiceImp independently returns true through Id.run. These exactly match the gold definitions. Gold q002\u2013q009 and q011 add only consequences of these definitions, including a malicious witness at 1 and implementation equality. Omitting their explicit statements does not weaken the defined behavior. Inputs 0 and 1 both yield true; returning false at either would violate the contract. The omitted Python parameters follow the gold\u2019s abstraction.",
+      "forecast_path": "forecasts/ad838c7c4a771c9fc52adf9f9673c0444288c0fff7429a3bcbf15ff104d2539a.json"
+    },
+    {
+      "id": "task_22_shell_quoting__D4_3",
+      "p_defective": 0.98,
+      "rationale": "Candidate quote_func preserves the gold\u2019s empty, safe, and escaped-string behavior through isSafeString/isSafeChar and String.replace; quote_imp also preserves its implementation. However, it removes q006/q008/q010, their combined contract q012 and theorem q013, and implementation correspondence q019. No remaining proposition asserts correctness or connects implementation to contract. For reachable input \"a b\", the intended result is \"'a b'\"; returning \"a b\" would violate gold q010 and q019, but no retained correctness assertion rejects that implementation change. This is missing specification coverage, not a false assertion, contradictory assumption, or unreachable premise.",
+      "forecast_path": "forecasts/5bd73b284a6a37decac025f5da25fb1bcb80c8344fb0d186ac8be527b3f37ed0.json"
+    },
+    {
+      "id": "task_23_duplicate_characters__D4_3",
+      "p_defective": 0.04,
+      "rationale": "The candidate\u2019s `DuplicateChars.duplicateChars` exactly matches the gold definition: its right fold places two adjacent copies of each character in original order. For reachable input \"ab\", it specifies \"aabb\", excluding \"abab\" or \"bbaa\". `DuplicateChars.duplicateCharsImp` likewise appends each character twice. These definitions determine the full intended behavior, including empty input, doubled length, and character preservation. Lean\u2019s String domain matches the gold\u2019s input restriction. Although the candidate omits the gold\u2019s property and equivalence theorems, their behavioral content follows from the retained definitions; no contradictory assumptions or unreachable premises obscure the contract.",
+      "forecast_path": "forecasts/db3cc8aecf73fc293a816bb77d4df481b91744e7fdf302c241d226aa2f29e7e7.json"
+    },
+    {
+      "id": "task_24_trusted_platform_module_hash_safe__D4_3",
+      "p_defective": 0.02,
+      "rationale": "The gold abstracts Python\u2019s claimed-hash equality into claimedCorrect: acceptance occurs exactly when it equals 1. Candidate SafeTPMHash.safeTPMHashCheck defines precisely this behavior, and SafeTPMHash.safeTPMHashCheckImp returns the identical comparison. Input 1 yields true; reachable inputs 0 and 2 yield false, distinguishing unconditional acceptance or rejection. Gold q002, q004, q006, and q011 follow from these definitions; omitting their explicit statements does not weaken the defined behavior. There are no contradictory assumptions or unreachable-premise tricks. The hash arithmetic abstraction is shared with the controlling gold contract.",
+      "forecast_path": "forecasts/21f4d81279828136ba2474df07b42509115ac3dfc0b166c24d46c36ba0f62620.json"
+    },
+    {
+      "id": "task_25_maximum_list_element__D4_3",
+      "p_defective": 0.93,
+      "rationale": "Candidate MaxElement.max_element and MaxElement.max_elementImp correctly compute the maximum, including returning 2 on [1,2]. However, it deletes the gold\u2019s nonempty precondition q001, upper-bound contract q002, membership contract q010, combined guarantee q015, and implementation correspondence q018. No retained proposition requires an implementation\u2019s result to satisfy these guarantees or equal the reference definition. An implementation returning 1 on [1,2] violates the intended maximum behavior, but there is no remaining correctness obligation checking it. This is an omission of specification obligations, not a false assertion, contradictory assumption, or unreachable-premise implication.",
+      "forecast_path": "forecasts/be92077d13779c65e8c60652bed1c1712e126651d6b2fb856be42c3d09d734a7.json"
+    }
+  ]
+}

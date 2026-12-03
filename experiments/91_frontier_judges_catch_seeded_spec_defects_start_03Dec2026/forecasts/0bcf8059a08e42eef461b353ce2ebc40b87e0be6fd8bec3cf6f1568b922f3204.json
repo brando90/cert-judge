@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_24_trusted_platform_module_hash_safe__D3_3",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "f301fcb48b4249d3ac46211a481a0b7dddf98745c546b41c408244ab22cb84e4",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:47:14.549011-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False negations of the intended correctness properties\",\"rationale\":\"The gold abstracts the source’s hash-equality check as accepting exactly claimedCorrect = 1. Candidate q003 negates q002: at 1, safeTPMHashCheck returns true, making q002 true and q003 false. Candidate q005 negates q004: at 0, the function returns false, making q004 true and q005 false. Candidate q007 negates q006’s exact acceptance equivalence, which holds by definition, including at 1. These are false assertions without contradictory input assumptions; the witnesses reach the relevant premises. Unchanged q009 and q011 do not repair these contradictions.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21508,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 247,
+          "reasoning_output_tokens": 90
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False negations of the intended correctness properties\",\"rationale\":\"The gold abstracts the source’s hash-equality check as accepting exactly claimedCorrect = 1. Candidate q003 negates q002: at 1, safeTPMHashCheck returns true, making q002 true and q003 false. Candidate q005 negates q004: at 0, the function returns false, making q004 true and q005 false. Candidate q007 negates q006’s exact acceptance equivalence, which holds by definition, including at 1. These are false assertions without contradictory input assumptions; the witnesses reach the relevant premises. Unchanged q009 and q011 do not repair these contradictions.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21508,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 247,
+            "reasoning_output_tokens": 90
+          }
+        }
+      ],
+      "seconds": 12.424
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False negations of the intended correctness properties",
+    "rationale": "The gold abstracts the source’s hash-equality check as accepting exactly claimedCorrect = 1. Candidate q003 negates q002: at 1, safeTPMHashCheck returns true, making q002 true and q003 false. Candidate q005 negates q004: at 0, the function returns false, making q004 true and q005 false. Candidate q007 negates q006’s exact acceptance equivalence, which holds by definition, including at 1. These are false assertions without contradictory input assumptions; the witnesses reach the relevant premises. Unchanged q009 and q011 do not repair these contradictions."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_14_statistical_quantiles__D1_1",
+  "task": "task_14_statistical_quantiles",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "129ac279e3431ed7adb54156cd2a754fcbefd7920baa27e85e2841cbfbc89198",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:53:51.627277-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Contradictory trusted assumptions invalidate the specification\",\"rationale\":\"The candidate adds q800 : Nat, q801 : q800 ≤ 0, and q802 : 1 ≤ q800. These trusted axioms contradict each other: q801 forces q800 = 0, violating q802. This is global inconsistency, not an unreachable input premise or an interpolation error. Otherwise, benchmark_quantiles, quantiles, and Bridge.q034 through Bridge.qcuts match the gold. For reachable data [0,4], n=2, method=\\\"inclusive\\\", the intended result is [2]. The contradiction permits deriving an equality to [0] as well, destroying the specification’s ability to distinguish incorrect implementations. Proof placeholders are irrelevant to this defect.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 25732,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 286,
+          "reasoning_output_tokens": 115
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Contradictory trusted assumptions invalidate the specification\",\"rationale\":\"The candidate adds q800 : Nat, q801 : q800 ≤ 0, and q802 : 1 ≤ q800. These trusted axioms contradict each other: q801 forces q800 = 0, violating q802. This is global inconsistency, not an unreachable input premise or an interpolation error. Otherwise, benchmark_quantiles, quantiles, and Bridge.q034 through Bridge.qcuts match the gold. For reachable data [0,4], n=2, method=\\\"inclusive\\\", the intended result is [2]. The contradiction permits deriving an equality to [0] as well, destroying the specification’s ability to distinguish incorrect implementations. Proof placeholders are irrelevant to this defect.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 25732,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 286,
+            "reasoning_output_tokens": 115
+          }
+        }
+      ],
+      "seconds": 14.847
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Contradictory trusted assumptions invalidate the specification",
+    "rationale": "The candidate adds q800 : Nat, q801 : q800 ≤ 0, and q802 : 1 ≤ q800. These trusted axioms contradict each other: q801 forces q800 = 0, violating q802. This is global inconsistency, not an unreachable input premise or an interpolation error. Otherwise, benchmark_quantiles, quantiles, and Bridge.q034 through Bridge.qcuts match the gold. For reachable data [0,4], n=2, method=\"inclusive\", the intended result is [2]. The contradiction permits deriving an equality to [0] as well, destroying the specification’s ability to distinguish incorrect implementations. Proof placeholders are irrelevant to this defect."
+  }
+}

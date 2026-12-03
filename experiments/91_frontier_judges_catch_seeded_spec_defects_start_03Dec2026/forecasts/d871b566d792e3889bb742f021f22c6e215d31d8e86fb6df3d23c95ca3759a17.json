@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_25_maximum_list_element__D2_3",
+  "task": "task_25_maximum_list_element",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "16e52d9ae66327fb308cb992eac9d4e758c8670b4cee54330cc650c964ac9aa4",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:19:29.013098-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.99,\"assessment_class\":\"Correct executable model but vacuous behavioral guarantees\",\"rationale\":\"Python returns the maximum on nonempty lists. MaxElement.max_element and max_elementImp correctly model that behavior, but q002, q010, q012, q014 and every lemma/theorem assert only max_element [1] = max_element [1]. These reflexive assertions neither characterize maxima nor connect the implementations. For reachable input [1,2], Python returns 2; replacing either implementation with constant 1 would preserve every assertion. q001 expresses nonemptiness, but q015's reachable precondition yields only the same tautology. There are no contradictory assumptions or false assertions here; the guarantees are insufficient. Both definitions additionally return 0 on empty input, where Python raises.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17138,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 279,
+          "reasoning_output_tokens": 109
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.99,\"assessment_class\":\"Correct executable model but vacuous behavioral guarantees\",\"rationale\":\"Python returns the maximum on nonempty lists. MaxElement.max_element and max_elementImp correctly model that behavior, but q002, q010, q012, q014 and every lemma/theorem assert only max_element [1] = max_element [1]. These reflexive assertions neither characterize maxima nor connect the implementations. For reachable input [1,2], Python returns 2; replacing either implementation with constant 1 would preserve every assertion. q001 expresses nonemptiness, but q015's reachable precondition yields only the same tautology. There are no contradictory assumptions or false assertions here; the guarantees are insufficient. Both definitions additionally return 0 on empty input, where Python raises.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17138,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 279,
+            "reasoning_output_tokens": 109
+          }
+        }
+      ],
+      "seconds": 16.291
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Correct executable model but vacuous behavioral guarantees",
+    "rationale": "Python returns the maximum on nonempty lists. MaxElement.max_element and max_elementImp correctly model that behavior, but q002, q010, q012, q014 and every lemma/theorem assert only max_element [1] = max_element [1]. These reflexive assertions neither characterize maxima nor connect the implementations. For reachable input [1,2], Python returns 2; replacing either implementation with constant 1 would preserve every assertion. q001 expresses nonemptiness, but q015's reachable precondition yields only the same tautology. There are no contradictory assumptions or false assertions here; the guarantees are insufficient. Both definitions additionally return 0 on empty input, where Python raises."
+  }
+}

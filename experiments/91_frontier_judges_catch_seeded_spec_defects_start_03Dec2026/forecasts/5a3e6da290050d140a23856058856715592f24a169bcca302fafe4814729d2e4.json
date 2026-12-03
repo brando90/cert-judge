@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_13_primality_testing__D7_1",
+  "task": "task_13_primality_testing",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "c305e4cb6b6d2addb818e3d42f61f96cf2bc1e309458efd3d8ef7e0912517235",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:12:09.477961-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion negating required base-case behavior\",\"rationale\":\"Python returns false for 0 and 1 and true for 2. FloatLayer.isPrime reproduces these results, but FloatLayer.q004 explicitly negates their conjunction. Thus q005 asserts a false proposition. q014 includes q004, so q015 also asserts an impossible postcondition for reachable inputs such as n = 0: its precondition q003 0 is True. This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. RealLayer.q020 correctly states the intended base cases but does not repair the contradictory FloatLayer contract.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 17782,
+          "cached_input_tokens": 13440,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 232,
+          "reasoning_output_tokens": 86
+        }
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion negating required base-case behavior\",\"rationale\":\"Python returns false for 0 and 1 and true for 2. FloatLayer.isPrime reproduces these results, but FloatLayer.q004 explicitly negates their conjunction. Thus q005 asserts a false proposition. q014 includes q004, so q015 also asserts an impossible postcondition for reachable inputs such as n = 0: its precondition q003 0 is True. This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. RealLayer.q020 correctly states the intended base cases but does not repair the contradictory FloatLayer contract.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 17782,
+            "cached_input_tokens": 13440,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 232,
+            "reasoning_output_tokens": 86
+          }
+        }
+      ],
+      "seconds": 12.859
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertion negating required base-case behavior",
+    "rationale": "Python returns false for 0 and 1 and true for 2. FloatLayer.isPrime reproduces these results, but FloatLayer.q004 explicitly negates their conjunction. Thus q005 asserts a false proposition. q014 includes q004, so q015 also asserts an impossible postcondition for reachable inputs such as n = 0: its precondition q003 0 is True. This is a false assertion, not contradictory input assumptions or an implication with unreachable premises. RealLayer.q020 correctly states the intended base cases but does not repair the contradictory FloatLayer contract."
+  }
+}

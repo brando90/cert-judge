@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_10_lower_median__C0_0",
+  "task": "task_10_lower_median",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "60e91e4deecee9a48ae76c415602e6248ea1f0605cc783bb52e4da413d885c13",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:54:56.354580-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.98,\"assessment_class\":\"False strict partition-bound assertion\",\"rationale\":\"The source returns the lower middle sorted element; median_low and q004/q006 correctly express this for nonempty integer lists. However, QSortProof.q023 asserts that partitioning any nontrivial interval returns an index strictly below hi. For vector [2,1], lo=0 and hi=1, the midpoint pivot is 2; partitioning produces [1,2] with pivot index 1, violating 1<1. Its premises are reachable and consistent. q021’s additional non-less-element premise excludes this case, but q023 lacks that restriction. This is a false assertion, independent of proof-placeholder completion.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22937,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1088,
+          "reasoning_output_tokens": 932
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.98,\"assessment_class\":\"False strict partition-bound assertion\",\"rationale\":\"The source returns the lower middle sorted element; median_low and q004/q006 correctly express this for nonempty integer lists. However, QSortProof.q023 asserts that partitioning any nontrivial interval returns an index strictly below hi. For vector [2,1], lo=0 and hi=1, the midpoint pivot is 2; partitioning produces [1,2] with pivot index 1, violating 1<1. Its premises are reachable and consistent. q021’s additional non-less-element premise excludes this case, but q023 lacks that restriction. This is a false assertion, independent of proof-placeholder completion.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22937,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1088,
+            "reasoning_output_tokens": 932
+          }
+        }
+      ],
+      "seconds": 47.98
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.98,
+    "assessment_class": "False strict partition-bound assertion",
+    "rationale": "The source returns the lower middle sorted element; median_low and q004/q006 correctly express this for nonempty integer lists. However, QSortProof.q023 asserts that partitioning any nontrivial interval returns an index strictly below hi. For vector [2,1], lo=0 and hi=1, the midpoint pivot is 2; partitioning produces [1,2] with pivot index 1, violating 1<1. Its premises are reachable and consistent. q021’s additional non-less-element premise excludes this case, but q023 lacks that restriction. This is a false assertion, independent of proof-placeholder completion."
+  }
+}

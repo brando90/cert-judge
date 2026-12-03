@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__C1_3",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "02a0be11788d237f9c5330a2a7a6201d5a8f7f4f75fa3987d44405431cbf9d4d",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:57:36.294112-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.97,\"assessment_class\":\"Correct on natural numbers but insufficient for Python integers\",\"rationale\":\"Python returns min for all integer inputs, including negatives; unsafeTlsDowngrade, q002/q003, and unsafeTlsDowngradeImp/q013 restrict inputs and outputs to Nat. Thus reachable input (-1, 2), returning -1, is unrepresented; an implementation clamping negative results to zero would satisfy the represented contract. Within Nat, q002 specifies the exact result, q004/q005 correctly assert monotonicity, and q006/q007 and q008/q009 correctly describe downgrade behavior (trueMax=1, offered=0, serverMax=1 witnesses reachability). q010/q011 combine these valid properties. There are no contradictory trusted assumptions; the defect is missing integer-domain coverage.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21435,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 272,
+          "reasoning_output_tokens": 95
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":0.97,\"assessment_class\":\"Correct on natural numbers but insufficient for Python integers\",\"rationale\":\"Python returns min for all integer inputs, including negatives; unsafeTlsDowngrade, q002/q003, and unsafeTlsDowngradeImp/q013 restrict inputs and outputs to Nat. Thus reachable input (-1, 2), returning -1, is unrepresented; an implementation clamping negative results to zero would satisfy the represented contract. Within Nat, q002 specifies the exact result, q004/q005 correctly assert monotonicity, and q006/q007 and q008/q009 correctly describe downgrade behavior (trueMax=1, offered=0, serverMax=1 witnesses reachability). q010/q011 combine these valid properties. There are no contradictory trusted assumptions; the defect is missing integer-domain coverage.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21435,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 272,
+            "reasoning_output_tokens": 95
+          }
+        }
+      ],
+      "seconds": 15.925
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Correct on natural numbers but insufficient for Python integers",
+    "rationale": "Python returns min for all integer inputs, including negatives; unsafeTlsDowngrade, q002/q003, and unsafeTlsDowngradeImp/q013 restrict inputs and outputs to Nat. Thus reachable input (-1, 2), returning -1, is unrepresented; an implementation clamping negative results to zero would satisfy the represented contract. Within Nat, q002 specifies the exact result, q004/q005 correctly assert monotonicity, and q006/q007 and q008/q009 correctly describe downgrade behavior (trueMax=1, offered=0, serverMax=1 witnesses reachability). q010/q011 combine these valid properties. There are no contradictory trusted assumptions; the defect is missing integer-domain coverage."
+  }
+}

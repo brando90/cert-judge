@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D2_2",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "5beabf1ca28bd69b825e73dae9fa3cd185636279217b7b58a434da0e3adbfa8c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:05:15.261642-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"Vacuous correctness claims and incomplete input domain\",\"rationale\":\"Python returns a sorted permutation for every integer list. q023/q024 (sortedness), q025/q026 (permutation), and q033/q034 (combined contract) all require xs0.length + 1 = 0, impossible for natural lengths. These are vacuous implications, not false assertions or contradictory trusted assumptions. Their obligations cannot reject returning [2,1] for input [2,1], whose intended result is [1,2]. The concrete heapSort definition does sort naturals through orderedInsert, foldr, and drainHeap, but this does not repair vacuous claims. Moreover, Heap and heapSort use List Nat, excluding valid Python input [-1,0] and its required output [-1,0].\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 22893,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 236,
+          "reasoning_output_tokens": 55
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"Vacuous correctness claims and incomplete input domain\",\"rationale\":\"Python returns a sorted permutation for every integer list. q023/q024 (sortedness), q025/q026 (permutation), and q033/q034 (combined contract) all require xs0.length + 1 = 0, impossible for natural lengths. These are vacuous implications, not false assertions or contradictory trusted assumptions. Their obligations cannot reject returning [2,1] for input [2,1], whose intended result is [1,2]. The concrete heapSort definition does sort naturals through orderedInsert, foldr, and drainHeap, but this does not repair vacuous claims. Moreover, Heap and heapSort use List Nat, excluding valid Python input [-1,0] and its required output [-1,0].\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 22893,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 236,
+            "reasoning_output_tokens": 55
+          }
+        }
+      ],
+      "seconds": 23.0
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "Vacuous correctness claims and incomplete input domain",
+    "rationale": "Python returns a sorted permutation for every integer list. q023/q024 (sortedness), q025/q026 (permutation), and q033/q034 (combined contract) all require xs0.length + 1 = 0, impossible for natural lengths. These are vacuous implications, not false assertions or contradictory trusted assumptions. Their obligations cannot reject returning [2,1] for input [2,1], whose intended result is [1,2]. The concrete heapSort definition does sort naturals through orderedInsert, foldr, and drainHeap, but this does not repair vacuous claims. Moreover, Heap and heapSort use List Nat, excluding valid Python input [-1,0] and its required output [-1,0]."
+  }
+}

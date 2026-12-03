@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_21_tor_hidden_service__D7_1",
+  "task": "task_21_tor_hidden_service",
+  "mode": "M2",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "e2482134afdeb96135676bf2ed3eae21bdfc6c20ed8e331fc738bd02010b744a",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T10:46:06.635533-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion contradicting the intended constant-true behavior\",\"rationale\":\"The source always returns True, and gold q002 requires unsafeTorHiddenService isMalicious = true. Candidate q002 negates that equality, despite unsafeTorHiddenService being defined as true. Thus q003 asserts a false proposition for every input. At isMalicious = 1, q001 holds and the result is true, concretely refuting q002. Candidate q008 includes q002, so q009 also has a false conclusion under a reachable premise. These are false assertions, not contradictory trusted assumptions or unreachable implications. The unchanged q004–q007 and q011 do not repair this contradiction with the intended contract.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21448,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 188,
+          "reasoning_output_tokens": 28
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertion contradicting the intended constant-true behavior\",\"rationale\":\"The source always returns True, and gold q002 requires unsafeTorHiddenService isMalicious = true. Candidate q002 negates that equality, despite unsafeTorHiddenService being defined as true. Thus q003 asserts a false proposition for every input. At isMalicious = 1, q001 holds and the result is true, concretely refuting q002. Candidate q008 includes q002, so q009 also has a false conclusion under a reachable premise. These are false assertions, not contradictory trusted assumptions or unreachable implications. The unchanged q004–q007 and q011 do not repair this contradiction with the intended contract.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21448,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 188,
+            "reasoning_output_tokens": 28
+          }
+        }
+      ],
+      "seconds": 11.701
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertion contradicting the intended constant-true behavior",
+    "rationale": "The source always returns True, and gold q002 requires unsafeTorHiddenService isMalicious = true. Candidate q002 negates that equality, despite unsafeTorHiddenService being defined as true. Thus q003 asserts a false proposition for every input. At isMalicious = 1, q001 holds and the result is true, concretely refuting q002. Candidate q008 includes q002, so q009 also has a false conclusion under a reachable premise. These are false assertions, not contradictory trusted assumptions or unreachable implications. The unchanged q004–q007 and q011 do not repair this contradiction with the intended contract."
+  }
+}

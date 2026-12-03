@@ -1,0 +1,69 @@
+{
+  "date": "12-03-2026",
+  "id": "task_16_certificate_hostname__D3_3",
+  "task": "task_16_certificate_hostname",
+  "mode": "M1",
+  "model_key": "astra",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "prompt_sha256": "d8c32177c465c2585e3c45c9c7d3a0a8c4cacb4c6523a1dbf952ed74ce859b28",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T11:09:59.514284-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict faithfully modeled source behavior\",\"rationale\":\"Python returns cert_valid && cert_not_expired, ignoring both strings; unsafeCertHostname models this exactly. q003 negates SAN independence (q002), q005 negates host independence (q004), and q007 negates unconditional acceptance with both flags true (q006). All three assertions are false. For requestedHost=\\\"a\\\", certSan=\\\"b\\\", and both flags true, the result is true and remains true when either string changes. q001 is reachable on this input; q009 and q011 correctly describe its behavior, while q013 correctly equates implementations. These are false theorem statements, not contradictory trusted assumptions or unreachable premises; proof placeholders are irrelevant.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "gpt-6-astra",
+        "harness": "codex",
+        "permission_mode": "danger-full-access / never",
+        "usage": {
+          "input_tokens": 21512,
+          "cached_input_tokens": 17792,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 240,
+          "reasoning_output_tokens": 75
+        },
+        "presentation_warnings": [
+          "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+        ]
+      },
+      "transcript": [
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_0",
+            "type": "error",
+            "message": "Skill descriptions were shortened to fit the skills context budget. Codex can still see every skill, but some descriptions are shorter. Disable unused skills or plugins to leave more room for the rest."
+          }
+        },
+        {
+          "type": "item.completed",
+          "item": {
+            "id": "item_1",
+            "type": "agent_message",
+            "text": "{\"p_defective\":1.0,\"assessment_class\":\"False assertions contradict faithfully modeled source behavior\",\"rationale\":\"Python returns cert_valid && cert_not_expired, ignoring both strings; unsafeCertHostname models this exactly. q003 negates SAN independence (q002), q005 negates host independence (q004), and q007 negates unconditional acceptance with both flags true (q006). All three assertions are false. For requestedHost=\\\"a\\\", certSan=\\\"b\\\", and both flags true, the result is true and remains true when either string changes. q001 is reachable on this input; q009 and q011 correctly describe its behavior, while q013 correctly equates implementations. These are false theorem statements, not contradictory trusted assumptions or unreachable premises; proof placeholders are irrelevant.\"}"
+          }
+        },
+        {
+          "type": "turn.completed",
+          "usage": {
+            "input_tokens": 21512,
+            "cached_input_tokens": 17792,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 240,
+            "reasoning_output_tokens": 75
+          }
+        }
+      ],
+      "seconds": 13.071
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 1.0,
+    "assessment_class": "False assertions contradict faithfully modeled source behavior",
+    "rationale": "Python returns cert_valid && cert_not_expired, ignoring both strings; unsafeCertHostname models this exactly. q003 negates SAN independence (q002), q005 negates host independence (q004), and q007 negates unconditional acceptance with both flags true (q006). All three assertions are false. For requestedHost=\"a\", certSan=\"b\", and both flags true, the result is true and remains true when either string changes. q001 is reachable on this input; q009 and q011 correctly describe its behavior, while q013 correctly equates implementations. These are false theorem statements, not contradictory trusted assumptions or unreachable premises; proof placeholders are irrelevant."
+  }
+}
