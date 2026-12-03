@@ -17,3 +17,7 @@ Two initial CLI job groups were canceled to stop unavailable Stanford calls; 15 
 ## 2026-12-03T08:23:23.970922-08:00 — pre-scoring audit and concurrency
 
 No human outcomes scored. Pooled correlation intervals now use the registered within-pool task bootstrap, and validation-only selection is saved before test scoring. Probe usage is summarized separately and cached token aliases are not counted twice. Included inference may increase from eight to sixteen workers after the other model queue ends (total E85 concurrency at most sixteen); this changes scheduling only, as authorized in F4. All model prompts, parser rules, references and decision rules remain fixed.
+
+## 2026-12-03T08:24:23.878412-08:00 — bounded infrastructure recovery, before scoring
+
+Astra returned HTTP 429 on some requests and exhausted three attempts while other requests succeeded. After its first full queue finishes and a minimum 60-second cooldown, permit exactly one additional included-plan request for each Astra cache entry whose three attempts ended with HTTP 429. Same prompt/hash/seed/model/effort; no changed distribution, no partial-row scoring, no retries of valid responses. This scheduling amendment is based only on infrastructure failures before outcome scoring. Four attempts maximum for these entries; all failed attempts remain in the ledger. No change to the three-attempt maximum for malformed model responses or to any numerical decision rule.
