@@ -90,6 +90,8 @@ def summarize(mat,data,idx):
 
 def main():
  a=argparse.ArgumentParser();a.add_argument('--out',default=str(EXP/'results/scored'));args=a.parse_args();outdir=Path(args.out);outdir.mkdir(parents=True,exist_ok=True)
+ for pin in json.loads((EXP/'results/frozen_inputs.json').read_text())['files']:
+  source=(REPO if pin['root']=='cert-judge' else TTJ)/pin['path'];assert digest(source)==pin['sha256'], str(source)
  hist=next((REPO/'experiments').glob('72_*'))/'results/ratings_item_hist_N_live.csv';data=E.Data(E.items_from_hist(hist),'N316');assert data.n==100 and data.n_ratings==316 and len(data.all_tasks)==25
  panel,meta,coverage,logs,inputs=collect(data);assert all(np.isfinite(v['probs']).all() for v in panel.values())
  mats=prediction_matrices(panel,data)
