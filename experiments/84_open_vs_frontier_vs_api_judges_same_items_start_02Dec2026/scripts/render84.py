@@ -52,6 +52,11 @@ def main():
   r=json.loads(p.read_text());lines.append(f"- {r['model']}: end-to-end wall time {r['wall_seconds']:.1f} seconds, GPU {r['gpu']}, $0.\n")
  lines.append('\n| Forecast | Harness and model |\n|---|---|\n')
  for n,m in d['metadata'].items():lines.append('| '+n+' | '+m['harness_model']+' |\n')
+ lines.append('\n## Native readout and format compliance\n\n| Model / condition | Valid unique items | Native digit mass min / median / max | Digit support counts | Responses ending at token limit | Mean forecast entropy (nats) |\n|---|---|---|---|---|---|\n')
+ for n,r in d['diagnostics'].items():
+  mass=r.get('digit_mass');m=' / '.join(f'{mass[k]:.6g}' for k in ['min','median','max']) if mass else 'not applicable';entropy=r.get('mean_entropy_nats')
+  lines.append(f"| {n} | {r['valid_items']} / {r['unique_items']} | {m} | {r['digit_support']} | {r['finish_length']} | {entropy if entropy is not None else 'unavailable'} |\n")
+ lines.append('\nThese diagnostics use the final attempt per item; native digit mass includes failed zero-mass responses when recorded. Full status and modal-class counts are in summary.json. Tiny native mass values above one reflect floating-point rounding.\n')
  lines+=['\n## Completeness, limitations and failures\n', '| Forecast | Valid files / 100 | Complete |\n|---|---|---|\n']
  for r in d['coverage']:lines.append(f"| {r['judge']} | {r.get('files_covered',0)} / 100 | {r.get('complete',False)} |\n")
  lines+=['\n- Failed and missing predictions are not imputed. Incomplete conditions are excluded from primary all-file comparisons; failures stay in raw JSONL and coverage. This completeness rule makes model selection conditional on output validity and may induce selection bias; the separate normalization sensitivity does not remove all missingness. API top-k probabilities omit unreturned digit mass, so they are not full native six-class forecasts.\n',

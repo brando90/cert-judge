@@ -50,7 +50,7 @@ def collect(data):
       for suffix,pr in [('F3_onehot',one),('F3_gauss075',gauss)]:
        rows.setdefault(name[:-2]+suffix,{})[r['item_id']]=r|{'probs':pr.tolist(),'score':int(sc)}
      pp=np.array([obj['score_distribution'][str(i)] for i in range(6)],float)
-     if np.isfinite(pp).all() and min(pp)>=0 and pp.sum()>0 and isinstance(sc,(int,float)) and int(sc)==sc and 0<=sc<=5:
+     if np.isfinite(pp).all() and min(pp)>=0 and pp.sum()>0 and isinstance(sc,(int,float)) and not isinstance(sc,bool) and int(sc)==sc and 0<=sc<=5:
       rows.setdefault(name+'_renorm',{})[r['item_id']]=r|{'probs':(pp/pp.sum()).tolist(),'score':int(sc)}
     except (ValueError,KeyError,TypeError):pass
  allnames=sorted(set(r['model'].split('/')[-1]+'__'+r['condition'] for r in logs)|set(rows))
@@ -122,7 +122,7 @@ def main():
    mats['sealed']['selected_paired_F2']=panel[sealed[:-2]+'F2']['probs'];p2=np.zeros_like(pr)
    for t,pick in choices.items():p2[data.t_arr==t]=panel[pick[:-2]+'F2']['probs'][data.t_arr==t]
    mats['loto']['selected_paired_F2']=p2
- result={'selection':selection,'metadata':meta,'coverage':coverage,'frames':{},'bootstrap':{'draws':B,'seed':SEED,'unit':'task','p_value':'n/a'},'inputs':inputs+[{'path':str(hist.relative_to(REPO)),'sha256':digest(hist)}],'environment':{'python':platform.python_version(),'numpy':np.__version__}}
+ result={'selection':selection,'metadata':meta,'coverage':coverage,'frames':{},'bootstrap':{'draws':B,'seed':SEED,'unit':'task','p_value':'n/a'},'inputs':inputs+[{'path':str(hist.relative_to(REPO)),'sha256':digest(hist)}],'environment':{'python':platform.python_version(),'numpy':np.__version__,'scipy':__import__('scipy').__version__}}
  for frame,methods in mats.items():
   idx=data.idx('test') if frame=='sealed' else np.arange(data.n);stats={}
   for name,p in methods.items():stats[name]=summarize(p,data,idx)
@@ -154,6 +154,16 @@ def main():
   if it is None or ot is None:u['missing_usage_requests']+=1
   else:u['input_tokens']+=it;u['output_tokens']+=ot
   u['known_api_cost_usd']+=r.get('cost_usd') or 0;u['budget_charge_usd']+=r.get('budget_charge_usd',0);u['request_seconds_sum']+=r.get('wall_seconds',r.get('batch_wall_seconds',0)/r.get('batch_size',1))
+ diagnostics={}
+ from collections import Counter
+ for model,condition in sorted(set((r['model'],r['condition']) for r in logs)):
+  rr=[r for r in logs if r['model']==model and r['condition']==condition];latest={r['item_id']:r for r in rr};valid=[r for r in latest.values() if r['status']=='ok'];mass=[r['digit_mass'] for r in latest.values() if 'digit_mass' in r]
+  block={'requests':len(rr),'unique_items':len(latest),'valid_items':len(valid),'latest_status':dict(Counter(r['status'] for r in latest.values())),'digit_support':dict(Counter(r.get('digit_support') for r in latest.values() if 'digit_support' in r)),'finish_length':sum(r.get('finish_reason')=='length' for r in latest.values())}
+  if mass:block['digit_mass']={'min':float(min(mass)),'median':float(np.median(mass)),'max':float(max(mass))}
+  if valid:
+   pp=np.array([r['probs'] for r in valid]);modes=np.argmax(pp,axis=1);block['modal_class_counts']=dict(Counter(map(int,modes)));block['mean_entropy_nats']=float(-np.sum(pp*np.log(np.maximum(pp,1e-12)),axis=1).mean())
+  diagnostics[model+'__'+condition]=block
+ result['diagnostics']=diagnostics
  result['usage']=usage;result['historical_probe_reserve_usd']=2.;result['budget_total_usd']=2+sum(u['budget_charge_usd'] for u in usage.values())
  write(outdir/'summary.json',result)
  np.savez_compressed(outdir/'predictions.npz',**{frame+'___'+k:v for frame,d in mats.items() for k,v in d.items()})
