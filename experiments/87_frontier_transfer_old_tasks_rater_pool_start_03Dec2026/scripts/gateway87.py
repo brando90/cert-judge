@@ -8,12 +8,12 @@ class Runner:
  def __init__(self):
   self.key=(Path.home()/'keys/stanford_stair_bm_gateway_key.txt').read_text().strip();self.reserved=0;self.stop=False
   self.ledger=E/'results/gateway_ledger.jsonl'
-  self.used=sum(json.loads(x)['budget_charge_usd'] for x in self.ledger.read_text().splitlines()) if self.ledger.exists() else 0
+  self.used=sum(json.loads(x)['budget_charge_usd'] for p in [self.ledger,E/'results/gemini_ledger.jsonl'] if p.exists() for x in p.read_text().splitlines())
   req=urllib.request.Request(URL+'model/info',headers={'Authorization':'Bearer '+self.key})
   with urllib.request.urlopen(req,timeout=30) as f:catalog=json.load(f)
   self.rates={}
   for r in catalog['data']:
-   if r.get('model_name') in ['claude-opus-5-5','gpt-6.1-sol','claude-fable-5-1']:
+   if r.get('model_name') in ['claude-opus-5-5','gpt-6.1-sol','claude-fable-5-1','gpt-6-astra']:
     info=r['model_info'];self.rates[r['model_name']]={k:info[k] for k in ['input_cost_per_token','output_cost_per_token']}
   (E/'results/gateway_prices.json').write_text(json.dumps(self.rates,indent=2))
  def call(self,model,row,probe=False):
@@ -56,5 +56,5 @@ class Runner:
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--probe',action='store_true');ap.add_argument('--model');a=ap.parse_args();r=Runner()
  if a.probe:
-  for m in r.rates:r.call(m,{'id':'probe','system':'Return exactly OK.','user':'OK'},True)
+  for m in ([a.model] if a.model else r.rates):r.call(m,{'id':'probe','system':'Return exactly OK.','user':'OK'},True)
  else:r.run(a.model)

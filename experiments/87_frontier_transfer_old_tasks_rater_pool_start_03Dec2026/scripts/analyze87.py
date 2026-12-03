@@ -52,6 +52,10 @@ def identities(ds):
  return {'old':old,'native_main':native}
 def poolaudit(ds):
  ids=identities(ds);out={}
+ with (E/'results/data_inventory.csv').open('w') as f:
+  fields=['pool','item','task','split','ratings','verified_rater_ids','missing_identity_count'];w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
+  for pool,d in ds.items():
+   for i,item in enumerate(d.ids):w.writerow(dict(pool=pool,item=item,task=d.tasks[i],split=d.split[i],ratings=int(d.nr[i]),verified_rater_ids=','.join(sorted(ids[pool].get(item,{}))),missing_identity_count=int(d.nr[i])-len(ids[pool].get(item,{}))))
  for pool,d in ds.items():
   rl=d.rating_lists();p=d.counts.sum(0)/d.counts.sum();mu=p@K
   r={'items':d.n,'tasks':len(d.all_tasks),'ratings':int(d.counts.sum()),'marginal':p,'mean':mu,'sd':np.sqrt(p@(K-mu)**2),'ratings_per_file':{str(int(k)):int(np.sum(d.nr==k)) for k in sorted(set(d.nr))},'identity_rows_available':sum(len(x) for x in ids[pool].values())}
@@ -88,9 +92,10 @@ def poolaudit(ds):
    matrix=np.array([[ids[pool][item][rid] for rid in complete] for item in d.ids])
    r['balanced_complete_rater_ids']=complete;r['balanced_ICC']={complete[a]+'__'+complete[b]:M.icc_two_way_both(matrix[:,a],matrix[:,b]) for a in range(len(complete)) for b in range(a+1,len(complete))}
   else:r['balanced_ICC']='unavailable: fewer than two complete identifiable raters'
-  rng=np.random.default_rng(8704);v=[]
+  rng=np.random.default_rng(8704);v=[];peritem=[]
   for _ in range(200):
-   v.append(np.mean([np.mean(abs(np.diff(rng.choice(y,2,replace=False))))/5 for y in rl]))
+   vv=[np.mean(abs(np.diff(rng.choice(y,2,replace=False))))/5 for y in rl];peritem.append(vv);v.append(np.mean(vv))
+  r['two_rater_RPS_task_CI']=ci(taskvals(np.mean(peritem,axis=0),d))
   r['two_rater_RPS_mean_and_resampling_interval']=[float(np.mean(v)),*np.quantile(v,[.025,.975]).tolist()]
   # For two point-mass raters RPS equals |a-b|/5. These intervals describe subsampling, not task uncertainty.
   out[pool]=r
@@ -132,8 +137,11 @@ def loto(kind,q,d):
  return out
 
 def loadfresh(ds):
+ inputs=json.loads((E/'results/input_freeze.json').read_text())
+ for rel,h in inputs['files'].items():assert hashlib.sha256((CJ.parent/rel).read_bytes()).hexdigest()==h,rel
  freeze=json.loads((E/'results/forecast_freeze.json').read_text())
  for rel,h in freeze['files'].items():assert hashlib.sha256((E/rel).read_bytes()).hexdigest()==h,rel
+ for rel,h in freeze['external_files'].items():assert hashlib.sha256((CJ.parent/rel).read_bytes()).hexdigest()==h,rel
  by={};coverage={}
  for rel in freeze['files']:
   if not rel.startswith('results/cache/'):continue
@@ -144,7 +152,7 @@ def loadfresh(ds):
  return valid,coverage
 
 def controls(q,d,identity):
- rng=np.random.default_rng(8701);orig=taskvals(loss(q,d)['rps'],d).mean();null=[];ex=[]
+ rng=np.random.default_rng(8701);orig={k:taskvals(v,d).mean() for k,v in loss(q,d).items()};null={k:[] for k in orig};ex={k:[] for k in orig}
  for b in range(1000):
   c=d.counts.copy();c2=d.counts.copy()
   for t in d.all_tasks:
@@ -159,8 +167,10 @@ def controls(q,d,identity):
    else:
     rs=np.concatenate([np.repeat(K,d.counts[i].astype(int)) for i in ix]);rs=rng.permutation(rs);start=0
     for i in ix:n=int(d.nr[i]);c2[i]=np.bincount(rs[start:start+n],minlength=6);start+=n
-  null.append(taskvals(L.item_losses(q,c)['rps'],d).mean());ex.append(taskvals(L.item_losses(q,c2)['rps'],d).mean())
- return {'original_rps':orig,'within_task_histogram_shuffle':{'mean':np.mean(null),'interval':np.quantile(null,[.025,.975]),'tail_fraction':(1+sum(x<=orig for x in null))/1001},'rater_permutation':{'mean':np.mean(ex),'interval':np.quantile(ex,[.025,.975]),'tail_fraction':(1+sum(x<=orig for x in ex))/1001},'identity_permutation_invariance':'aggregate histograms unchanged by bijective renaming; verified in tests','maps':'fixed; diagnostic conditional permutation, not full-pipeline inference'}
+  for k,v in L.item_losses(q,c).items():null[k].append(taskvals(v,d).mean())
+  for k,v in L.item_losses(q,c2).items():ex[k].append(taskvals(v,d).mean())
+ summary=lambda values:{k:{'mean':np.mean(values[k]),'interval':np.quantile(values[k],[.025,.975]),'tail_fraction':(1+sum(x<=orig[k] for x in values[k]))/1001} for k in ['rps','ce','tvd']}
+ return {'original_scores':orig,'within_task_histogram_shuffle':summary(null),'rater_permutation':summary(ex),'identity_permutation_invariance':'aggregate histograms unchanged by bijective renaming; verified in tests','maps':'fixed; diagnostic conditional permutation, not full-pipeline inference'}
 
 def verdict(delta):
  if delta['rps'][1]>0:return 'REFUTED'
@@ -186,6 +196,7 @@ def analyze():
  b,_=L._from_jsonl(next((CJ/'experiments').glob('77_*'))/'forecasts/codex_astra_rerun_1202.jsonl')
  arms['CACHED_astra_1202']={p:np.array([b[i] for i in d.ids]) for p,d in ds.items()}
  predictions={};per_task=[]
+ out['standardized_target_T1S']={}
  for pool,d in ds.items():
   for frame in ['loto25','sealed10','cross_from_other']:
    other='old' if pool=='native_main' else 'native_main';source=ds[other]
@@ -230,6 +241,17 @@ def analyze():
     ls=loss(q,target)
     for j,t in enumerate(target.all_tasks):per_task.append({'pool':pool,'frame':frame,'arm':name,'task':t,**{k:taskvals(v,target)[j] for k,v in ls.items()}})
    print('Scored',key,flush=True)
+ # Explicit pool-standardized labels, prospective sensitivity; never selected for H1/H2.
+ for pool,d in ds.items():
+  transformed_counts=np.zeros_like(d.counts);allq=predictions[pool+'__loto25'];keep=['CONST','STRONG_length_CE']+[m+'__T0' for m in fresh];transformed_q={n:np.zeros((d.n,6)) for n in keep}
+  for task in d.all_tasks:
+   tr=np.where(d.tasks!=task)[0];te=np.where(d.tasks==task)[0];marg=d.p[tr].mean(0);mu=marg@K;sd=np.sqrt(marg@(K-mu)**2);support=np.clip(2.5+(K-mu)/max(sd,.1),0,5);T=np.zeros((6,6))
+   for k,x in enumerate(support):
+    lo=int(np.floor(x));hi=min(5,lo+1);T[k,lo]+=1-(x-lo);T[k,hi]+=x-lo
+   transformed_counts[te]=d.counts[te]@T
+   for n in keep:transformed_q[n][te]=allq[n][te]@T
+  td=d.subset(range(d.n));td.counts=transformed_counts;td.p=td.counts/td.nr[:,None];td.h05=td.p@K
+  out['standardized_target_T1S'][pool]={n:report(q,td,transformed_q['CONST']) for n,q in transformed_q.items()}
  if selection:
   sel=selection[0];name=sel['model']+'__'+sel['handling'];out['selected']=sel
   row=out['tables']['old__loto25'][name];out['H1']=verdict(row['delta'])
