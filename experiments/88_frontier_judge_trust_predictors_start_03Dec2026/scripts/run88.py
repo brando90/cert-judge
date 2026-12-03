@@ -26,6 +26,10 @@ def call(lane,model,prompt,tag,timeout=360):
    cmd=['claude','-p','--model',model,'--effort','high','--tools','','--dangerously-skip-permissions','--output-format','json']
   elif lane=='agy':cmd=['agy','--dangerously-skip-permissions','--model',('claude-opus-5-5-high' if model=='claude-opus-5-5' else model),'--print-timeout','360s','-p='+prompt]
   else:cmd=['grok','-p',prompt,'--model',model,'--effort','high','--tools','']
+  if lane.startswith('claude') or lane=='agy':
+   from meter88 import preflight
+   admitted,reason=preflight(lane,model,env,cwd,tag)
+   if not admitted:return {'text':'Included-plan admission stopped: '+reason,'usage':None,'returncode':75,'status':'failed'}
   try:
    p=subprocess.run(cmd,input=prompt if lane in ('codex','claude','claude_personal','claude_generic','claude_s1') else '',capture_output=True,text=True,cwd=cwd,env=env,timeout=timeout)
    raw=p.stdout;err=p.stderr;rc=p.returncode
@@ -66,7 +70,7 @@ def run(only=None,workers=None,lane_override=None):
   if stopped[model] or time.time()>DEADLINE:return
   prompt=r['system']+'\n\n'+r['user']+'\n\n'+SUFFIX[rep]+f' Replicate seed label: {8800+rep}. Do not use tools.';h=sha(prompt);key=sha(model+h+str(8800+rep));path=E/'results/cache'/f'{key}.json'
   if path.exists() and json.loads(path.read_text())['status']=='ok':return
-  prior=list((E/'logs').glob(key+'_a*.json'));first=max([int(p.stem.rsplit('_a',1)[1])+1 for p in prior]+[0])
+  prior=[p for p in (E/'logs').glob(key+'_a*.json') if p.stem.rsplit('_a',1)[1].isdigit()];first=max([int(p.stem.rsplit('_a',1)[1])+1 for p in prior]+[0])
   if first>=4:return
   z=None
   for a in range(first,4):

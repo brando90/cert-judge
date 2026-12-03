@@ -20,7 +20,10 @@ def usage():
   try:
    if d['lane']=='codex':
     es=[json.loads(l) for l in d['stdout'].splitlines() if l.startswith('{')];u=next((x['usage'] for x in es if x.get('type')=='turn.completed'),None)
-   elif d['lane'] in ('claude','claude_personal','claude_generic','claude_s1'):u=json.loads(d['stdout']).get('usage')
+   elif d['lane'] in ('claude','claude_personal','claude_generic','claude_s1'):
+    try:u=json.loads(d['stdout']).get('usage')
+    except ValueError:
+     es=[json.loads(l) for l in d['stdout'].splitlines() if l.startswith('{')];u=next((x.get('usage') for x in es if x.get('type')=='result'),None)
    else:u=None
    if u:
     v['usage_receipts']+=1

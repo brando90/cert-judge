@@ -15,7 +15,7 @@ run=E/'scripts/run88.py';deadline=datetime.datetime.fromisoformat('2026-12-03T14
 for _ in range(340):
  if not alive(4139364) or time.time()>deadline:break
  time.sleep(60)
-if time.time()<deadline:
+if time.time()<deadline and sum(json.loads(f.read_text()).get('model')=='gpt-6-astra' and json.loads(f.read_text()).get('status')=='ok' for f in (E/'results/cache').glob('*.json'))<875:
  log('Astra first pass ended; retry missing samples, three workers, existing four-attempt ceiling.')
  with (E/'logs/astra_retry.log').open('w') as f:
   p=subprocess.Popen(['python3','-u',str(run),'--run','--model','gpt-6-astra','--workers','3'],stdout=f,stderr=subprocess.STDOUT,start_new_session=True)

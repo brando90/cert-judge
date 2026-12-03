@@ -2,7 +2,7 @@
 Date: 12-03-2026. As of 2026-12-03T09:24:41.454885-08:00.
 
 ## Current state
-Personal-codex, skampere1, alone. PREREG pushed 8abdbe0f; latest analysis/report implementation pushed 131cb07c. No human outcomes scored. No final freeze.json or results.md exists. Hard stop 14:50:42 PST; all inference cutoff 14:10:42.
+Personal-codex, skampere1, alone. PREREG pushed 8abdbe0f; latest analysis/report implementation pushed 6405de0d. No human outcomes scored. No final freeze.json or results.md exists. Hard stop 14:50:42 PST; all inference cutoff 14:10:42.
 
 Astra and Sol each complete: 875 valid fresh samples, 175 complete-five files, all 25 tasks in both pools. All paid calls and probes settled at $24.783411/$25. No further paid calls planned. Their immutable completion SHA snapshot is results/completed_arms_sha256.json.
 
@@ -29,3 +29,6 @@ None.
 
 ## 12-03-2026 — final analysis preparation before outcomes
 The registered task-block shuffled control remains unchanged. A documented supplemental control also permutes within-block file positions, seed 880091, reported alongside it without changing H1. Aggregate within-task pair error and baseline secondary correlations are now reported, preserving the registered tie convention. Eight synthetic checks pass, including ordering/tie behavior and full nested outer-label isolation. Completed forecast/transcript checkpoint pushed 54f844cd. No scoring yet.
+
+## 12-03-2026 10:06 PST — guarded recovery checkpoint
+Current idle scheduler PID805970; prior3770749 terminated after verifying no children. Per-launch meter88.py admitted neither Stanford nor Antigravity in two live tests (expected exhausted short windows); no forecast dispatched. Both completed875 arms immutable. Stanford12:40 reset, Antigravity12:53:45 reset; schedule12:42/13:05/13:30/14:00, cutoff14:10:42. Personal weekly exhausted. No human outcome scoring. Local job manifest and native meter transcripts retained. Updated reporter counts stream-json meter usage; forecasts unchanged.
