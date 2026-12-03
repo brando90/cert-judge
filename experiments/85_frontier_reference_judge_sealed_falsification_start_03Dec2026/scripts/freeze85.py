@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 E=Path(__file__).resolve().parents[1];CJ=E.parents[1];TTJ=CJ.parent/'trustworthy-theorem-judges'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert not (E/'FORECAST_FREEZE.json').exists(),'freeze is immutable'
-files=list((E/'forecasts').glob('*.json'))+list((E/'scripts').glob('*.py'))+[E/'requests.jsonl',E/'old_requests.jsonl',E/'old_artifacts.jsonl',E/'input_pins.json',E/'all_requests.jsonl',E/'gateway_ledger.json']
+files=list((E/'forecasts').glob('*.json'))+list((E/'scripts').glob('*.py'))+[E/'requests.jsonl',E/'old_requests.jsonl',E/'old_artifacts.jsonl',E/'input_pins.json',E/'all_requests.jsonl',E/'gateway_ledger.json',E/'ENVIRONMENT.json']
 probes=[]
 for p in sorted((E/'logs').glob('probe*.json')):
  r=json.loads(p.read_text());v={};s=r.get('stdout','')

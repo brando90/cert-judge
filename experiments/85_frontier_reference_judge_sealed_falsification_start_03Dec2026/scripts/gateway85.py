@@ -1,4 +1,4 @@
-"""12-03-2026 bounded Stanford gateway forecasts; atomic reservation ledger, $25 total cap."""
+"""12-03-2026 bounded Stanford gateway forecasts; locked reservation ledger, $25 total cap."""
 import argparse,concurrent.futures,hashlib,json,os,threading,time,urllib.request,urllib.error
 from pathlib import Path
 from infer85 import parse,now,E
