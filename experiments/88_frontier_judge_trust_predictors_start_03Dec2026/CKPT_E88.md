@@ -41,3 +41,9 @@ Opus now has 688 valid forecasts; Stanford added 235 before its shared short-win
 
 ## 2026-12-03T13:03:24.218029-08:00 — collection closed, before first outcome scoring
 All model jobs and scheduler are stopped. Final valid samples: Astra875, Sol875, Opus752; Carbon4 partial and excluded. Opus complete support is six native tasks/78 files and24 old tasks/72 files, so native Opus and native three-judge disagreement are unavailable under the unchanged minimum20-task gate. Native GPT comparisons retain25 tasks; old common support is24 tasks. Paid total remains $24.783411. Preparing a committed forecast freeze, then scored/reproduced runs. No freeze/results.md yet at this checkpoint.
+
+## 2026-12-03T13:22:40.245830-08:00 — outcome analysis reproduced
+Forecast freeze pushed b01f624b, SHA256 5b6d4be1a418beb459f2192862150ec49ac2800e6c79ac9c508d9a8535a79ccf. Both from-scratch CPU runs completed and match exactly: 8,499 numerical leaves and all arrays. Literal global H1 SUPPORTED: two Sol/native comparisons (entropy and confidence); 26 NOT SUPPORTED and14 INCONCLUSIVE. No old-pool predictor passes. Analysis code still matches its pre-scoring freeze hash. Completing report figures, handoff, registry and final publication; results.md has not been committed.
+
+## 2026-12-03T13:39:58.717167-08:00 — ready for final publication
+Results, HANDOFF and five risk-coverage figures are complete. Exact numerical reproduction,962 reported interval occurrences,42 verdict rows, accounting and secret/hash checks passed. The original PREREG is byte-identical to8abdbe0f. The global layout checker flags only sibling E89/E92; no sibling files were changed. All model and analysis jobs have ended. Final commit/push is the remaining publication step; the external STATUS_E88.txt records its final commit. Independent QA remains deferred until after12-07-2026.

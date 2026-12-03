@@ -52,3 +52,9 @@ Final valid forecast counts: Astra875, Sol875 and Opus752. Antigravity added64 v
 
 ## 2026-12-03T13:06:50.547222-08:00 — explicit complete-family reporting before scoring
 Enumerate all 42 planned comparisons in summary.json and the report, including the seven native Opus comparisons that fail the completeness gate. Missing comparisons receive literal INCONCLUSIVE and assigned p=1 as preregistered. This presentation change does not alter scores, fitting, bootstrap draws, Holm correction or any verdict rule.
+
+## 2026-12-03T13:20:23.221063-08:00 — post-scoring report presentation only
+Both complete analysis runs agree exactly (8,499 numerical leaves and all saved arrays). Add an automatically generated results-first paragraph naming every passing comparison and showing RPS/CE/TVD changes, coverage and Holm p. Explicitly state that no old-pool predictor passes and flag Monte Carlo/whole-pipeline uncertainty for the two near-threshold Holm results. Clarify the historical comparison as GPT-6-astra-specific. Only report/handoff presentation changes; analysis code, frozen forecasts, fitted models, bootstrap draws, thresholds, scores and verdicts are unchanged.
+
+## 2026-12-03T13:33:35.470488-08:00 — control interpretation in the results narrative
+Bring the already computed controls into the report opening: fixed random abstention has a small nominal RPS win, and both fixed shuffled-target controls have negative associations for the first passing feature. These were descriptive controls under PREREG; do not add a new gate or change the literal SUPPORTED verdict after observing them. Flag their interpretation for independent QA. No scoring code, outputs, thresholds or forecasts change.

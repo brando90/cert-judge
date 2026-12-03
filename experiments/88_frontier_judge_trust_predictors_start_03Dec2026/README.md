@@ -1,7 +1,7 @@
 # 12-03-2026 — Exp 88: frontier judge trust predictors
-Date: 12-03-2026. As of 12-03-2026: forecast collection is in progress; outcomes remain unopened.
+Date: 12-03-2026. As of 2026-12-03T13:22:40.245830-08:00: analysis and exact reproduction are complete. The registered verdict is SUPPORTED, limited to Sol entropy/confidence on native tasks; no old-pool predictor passes.
 
-This experiment tests whether features available without deployment-time human ratings predict frontier-judge loss and improve selective forecasting. See [PREREG.md](PREREG.md), committed before calls and outcome scoring, and [AMENDMENTS.md](AMENDMENTS.md) for dated execution changes. The final [results.md](results.md) and [HANDOFF.md](HANDOFF.md) will record the literal decision-rule verdict and reproduction evidence.
+This experiment tests whether features available without deployment-time human ratings predict frontier-judge loss and improve selective forecasting. See [PREREG.md](PREREG.md), committed before calls and outcome scoring, and [AMENDMENTS.md](AMENDMENTS.md) for dated execution changes. The final [results.md](results.md) and [HANDOFF.md](HANDOFF.md) record the literal decision-rule verdict and reproduction evidence.
 
 Run owner: the E88 experiment agent launched by ub9sc (ultimate_brando9), on skampere1 through the personal-codex lane. No emails, external messages or posts are authorized. Only this experiment and its registry rows are writable in cert-judge.
 
