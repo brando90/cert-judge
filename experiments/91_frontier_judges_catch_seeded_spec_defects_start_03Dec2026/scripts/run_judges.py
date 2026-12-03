@@ -40,6 +40,8 @@ def invoke(lane,model,txt):
   lines=wrapper_input.splitlines();targets=[i for i,line in enumerate(lines) if line.startswith('exec ')]
   assert len(targets)==1
   lines[targets[0]]='exec '+shlex.quote(shutil.which('claude'))+' "$@"'
+  private_config=E/'runtime/claude_su_private';private_config.mkdir(parents=True,exist_ok=True,mode=0o700)
+  lines.insert(targets[0],'export CLAUDE_CONFIG_DIR='+shlex.quote(str(private_config)))
   wrapper_input='\n'.join(lines)+'\n'
   cmd=['bash','-s','--',*cmd[1:]]
  (E/'runtime').mkdir(exist_ok=True)
