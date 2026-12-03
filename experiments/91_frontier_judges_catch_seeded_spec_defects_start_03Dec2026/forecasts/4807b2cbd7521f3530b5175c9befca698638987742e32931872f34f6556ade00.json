@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D4_3",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "b68c705e63dec3728352040c8bf6f91f77c9a3210f87979701244caefb9f92b0",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:57:28.410610-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.97, \"assessment_class\": \"Implementation-only artifact: it states no theorems, and it changes the domain from Int to Nat\", \"rationale\": \"The intended behavior of heap_sort is that it returns an ascending permutation of the input List[int] and raises an error on invalid input. The candidate contains only definitions (heapInsert, buildHeap, drainHeap, heapSort, heapSortImp). It has no theorem asserting List.Sorted or List.Perm of the output, so nothing separates a correct sort from a wrong one. For example, a heapSort returning [] would satisfy every declaration. It also restricts the input to Nat, so negative inputs such as [-1, 2] cannot even be expressed. Precondition and error behavior are also absent.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 19378,
+          "output_tokens": 259,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 19637
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "179536e6-ae27-4286-b21c-f17d6d3f1dce",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\": 0.97, \"assessment_class\": \"Implementation-only artifact: it states no theorems, and it changes the domain from Int to Nat\", \"rationale\": \"The intended behavior of heap_sort is that it returns an ascending permutation of the input List[int] and raises an error on invalid input. The candidate contains only definitions (heapInsert, buildHeap, drainHeap, heapSort, heapSortImp). It has no theorem asserting List.Sorted or List.Perm of the output, so nothing separates a correct sort from a wrong one. For example, a heapSort returning [] would satisfy every declaration. It also restricts the input to Nat, so negative inputs such as [-1, 2] cannot even be expressed. Precondition and error behavior are also absent.\"}\n",
+          "duration_seconds": 4.124867189,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 19378,
+            "output_tokens": 259,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 19637
+          }
+        }
+      ],
+      "seconds": 7.508
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Implementation-only artifact: it states no theorems, and it changes the domain from Int to Nat",
+    "rationale": "The intended behavior of heap_sort is that it returns an ascending permutation of the input List[int] and raises an error on invalid input. The candidate contains only definitions (heapInsert, buildHeap, drainHeap, heapSort, heapSortImp). It has no theorem asserting List.Sorted or List.Perm of the output, so nothing separates a correct sort from a wrong one. For example, a heapSort returning [] would satisfy every declaration. It also restricts the input to Nat, so negative inputs such as [-1, 2] cannot even be expressed. Precondition and error behavior are also absent."
+  }
+}

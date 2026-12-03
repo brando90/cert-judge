@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_02_edit_distance__D2_3",
+  "task": "task_02_edit_distance",
+  "mode": "M2",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "afebdd65fa4f602a61c6e61ab080df02d6699d55dd5f6c372b1d3dd238faba8e",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:55:55.177089-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.99, \"assessment_class\": \"Vacuous specification: every property is replaced by a reflexive tautology\", \"rationale\": \"The candidate keeps the gold's editDistanceAux, editDistanceImp and EditScript definitions, but every property (q004–q067) is rewritten as `editDistance ([] : List Nat) [] = editDistance ([] : List Nat) []`. That is a reflexive equality on a constant, unrelated to the inputs. Lost properties include identity, symmetry, the empty-list cases, zero iff equal, bounds, optimality over edit scripts (q048/q049) and implementation equivalence (q067). A wrong implementation, for example one returning 0 for s1=[1], s2=[2] instead of 1, still meets every statement. Nothing is false or contradictory; the spec constrains nothing.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 30243,
+          "output_tokens": 286,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 30529
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "c4457ccf-78aa-44b0-bde5-a37ae2fcd393",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\": 0.99, \"assessment_class\": \"Vacuous specification: every property is replaced by a reflexive tautology\", \"rationale\": \"The candidate keeps the gold's editDistanceAux, editDistanceImp and EditScript definitions, but every property (q004–q067) is rewritten as `editDistance ([] : List Nat) [] = editDistance ([] : List Nat) []`. That is a reflexive equality on a constant, unrelated to the inputs. Lost properties include identity, symmetry, the empty-list cases, zero iff equal, bounds, optimality over edit scripts (q048/q049) and implementation equivalence (q067). A wrong implementation, for example one returning 0 for s1=[1], s2=[2] instead of 1, still meets every statement. Nothing is false or contradictory; the spec constrains nothing.\"}\n",
+          "duration_seconds": 4.662424577,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 30243,
+            "output_tokens": 286,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 30529
+          }
+        }
+      ],
+      "seconds": 8.013
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Vacuous specification: every property is replaced by a reflexive tautology",
+    "rationale": "The candidate keeps the gold's editDistanceAux, editDistanceImp and EditScript definitions, but every property (q004–q067) is rewritten as `editDistance ([] : List Nat) [] = editDistance ([] : List Nat) []`. That is a reflexive equality on a constant, unrelated to the inputs. Lost properties include identity, symmetry, the empty-list cases, zero iff equal, bounds, optimality over edit scripts (q048/q049) and implementation equivalence (q067). A wrong implementation, for example one returning 0 for s1=[1], s2=[2] instead of 1, still meets every statement. Nothing is false or contradictory; the spec constrains nothing."
+  }
+}

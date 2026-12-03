@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_19_string_prefixes__C0_0",
+  "task": "task_19_string_prefixes",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "05b7db6a36fe744e78ea9704c34f5f0dc2bc8f032ab8aa5e2fc6ccea76c17962",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:47:06.420216-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Faithful: candidate is textually identical to gold\", \"rationale\": \"The candidate matches the gold declaration for declaration. allPrefixes maps range(len) to s.take(i+1), as Python's string[:i+1] does. q003/q005/q007/q009/q013 state the empty case, the length, that the last element is s, the element lengths i+1, and the prefix property. q015 bundles these under a trivial precondition. q017 matches the loop-style implementation. Example: \\\"abc\\\" gives [\\\"a\\\",\\\"ab\\\",\\\"abc\\\"], and dropping the final prefix violates q006. The q011/q012 helper lemmas are shared with gold. No assumptions are contradictory or vacuous.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4038,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 386,
+          "output_tokens_details": {
+            "thinking_tokens": 127
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4038,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 386,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 4038,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4038
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 386,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 4038,
+            "webSearchRequests": 0,
+            "costUSD": 0.0402972,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 127,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4038,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 5276,
+          "stop_reason": "end_turn",
+          "session_id": "00ae692a-ffe6-42be-ad09-411dda36e3ac",
+          "total_cost_usd": 0.0402972,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 4038,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 386,
+            "output_tokens_details": {
+              "thinking_tokens": 127
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 4038,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 386,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 4038,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 4038
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 386,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 4038,
+              "webSearchRequests": 0,
+              "costUSD": 0.0402972,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 127,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 4038,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Faithful: candidate is textually identical to gold\", \"rationale\": \"The candidate matches the gold declaration for declaration. allPrefixes maps range(len) to s.take(i+1), as Python's string[:i+1] does. q003/q005/q007/q009/q013 state the empty case, the length, that the last element is s, the element lengths i+1, and the prefix property. q015 bundles these under a trivial precondition. q017 matches the loop-style implementation. Example: \\\"abc\\\" gives [\\\"a\\\",\\\"ab\\\",\\\"abc\\\"], and dropping the final prefix violates q006. The q011/q012 helper lemmas are shared with gold. No assumptions are contradictory or vacuous.\"}\n```",
+          "ttft_ms": 2884,
+          "type": "result",
+          "duration_ms": 5499,
+          "uuid": "cd2671be-d127-41d4-8b02-36871d98a1f3",
+          "ttft_stream_ms": 1714,
+          "time_to_request_ms": 221,
+          "first_content_frame_ms": 1715,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.8
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Faithful: candidate is textually identical to gold",
+    "rationale": "The candidate matches the gold declaration for declaration. allPrefixes maps range(len) to s.take(i+1), as Python's string[:i+1] does. q003/q005/q007/q009/q013 state the empty case, the length, that the last element is s, the element lengths i+1, and the prefix property. q015 bundles these under a trivial precondition. q017 matches the loop-style implementation. Example: \"abc\" gives [\"a\",\"ab\",\"abc\"], and dropping the final prefix violates q006. The q011/q012 helper lemmas are shared with gold. No assumptions are contradictory or vacuous."
+  }
+}

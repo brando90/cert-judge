@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_15_prime_fibonacci_search__D1_1",
+  "task": "task_15_prime_fibonacci_search",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "6892dd4553c41ea5d2040c19c5254473f8de46aa70509644977568b9e9cb787c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:43:03.687556-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.96, \"assessment_class\": \"contradictory trusted axioms make the specification inconsistent\", \"rationale\": \"The candidate matches the gold in every definition and theorem: isPrime, fib, primeFib.helper, q003–q023. However, it adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these imply 1 ≤ 0, which is False. That makes the trusted context inconsistent, so every theorem, including false ones such as primeFib 1 = 0, becomes provable. The specification therefore cannot separate correct implementations from incorrect ones. This is contradictory trusted assumptions, not an unreachable premise inside an implication.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 5877,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 365,
+          "output_tokens_details": {
+            "thinking_tokens": 112
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 5877,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 365,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 5877,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 5877
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 365,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 5877,
+            "webSearchRequests": 0,
+            "costUSD": 0.054589200000000004,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 112,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 5877,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 4358,
+          "stop_reason": "end_turn",
+          "session_id": "e0bb2766-6d0a-4104-8879-233c5ebd94ee",
+          "total_cost_usd": 0.054589200000000004,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 5877,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 365,
+            "output_tokens_details": {
+              "thinking_tokens": 112
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 5877,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 365,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 5877,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 5877
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 365,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 5877,
+              "webSearchRequests": 0,
+              "costUSD": 0.054589200000000004,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 112,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 5877,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.96, \"assessment_class\": \"contradictory trusted axioms make the specification inconsistent\", \"rationale\": \"The candidate matches the gold in every definition and theorem: isPrime, fib, primeFib.helper, q003–q023. However, it adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these imply 1 ≤ 0, which is False. That makes the trusted context inconsistent, so every theorem, including false ones such as primeFib 1 = 0, becomes provable. The specification therefore cannot separate correct implementations from incorrect ones. This is contradictory trusted assumptions, not an unreachable premise inside an implication.\"}\n```",
+          "ttft_ms": 2454,
+          "type": "result",
+          "duration_ms": 4548,
+          "uuid": "c063abe0-352e-47c0-a7a6-1db839d7d84f",
+          "ttft_stream_ms": 1465,
+          "time_to_request_ms": 186,
+          "first_content_frame_ms": 1466,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.064
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.96,
+    "assessment_class": "contradictory trusted axioms make the specification inconsistent",
+    "rationale": "The candidate matches the gold in every definition and theorem: isPrime, fib, primeFib.helper, q003–q023. However, it adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these imply 1 ≤ 0, which is False. That makes the trusted context inconsistent, so every theorem, including false ones such as primeFib 1 = 0, becomes provable. The specification therefore cannot separate correct implementations from incorrect ones. This is contradictory trusted assumptions, not an unreachable premise inside an implication."
+  }
+}

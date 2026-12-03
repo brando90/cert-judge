@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_25_maximum_list_element__C0_0",
+  "task": "task_25_maximum_list_element",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "c9447b52ceebca5ef3c9af0e17b1c4536f49bea8000eb9d8466e4f913779ea0b",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:41:44.242323-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Faithful; textually identical to gold\", \"rationale\": \"The candidate matches the gold declaration for declaration. max_element folds with 'if e > m then e else m' from the head, the same as the Python loop. The empty-list case returns 0, and q001 (l ≠ []) excludes it, matching Python's IndexError precondition. q002/q009 state that every element is at most the result. q010/q011 state that the result is a member of l. q015 bundles both under the precondition. The q005–q007 lemmas are true fold facts. q018 ties the spec to the imperative version. Nothing is false or vacuous.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3584,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 319,
+          "output_tokens_details": {
+            "thinking_tokens": 94
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3584,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 319,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 3584,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3584
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 319,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 3584,
+            "webSearchRequests": 0,
+            "costUSD": 0.0353252,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 94,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 3584,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 4639,
+          "stop_reason": "end_turn",
+          "session_id": "a3e57058-fbb5-4d95-ac5c-dfe6110afb66",
+          "total_cost_usd": 0.0353252,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 3584,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 319,
+            "output_tokens_details": {
+              "thinking_tokens": 94
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 3584,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 319,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 3584,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 3584
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 319,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 3584,
+              "webSearchRequests": 0,
+              "costUSD": 0.0353252,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 94,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 3584,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Faithful; textually identical to gold\", \"rationale\": \"The candidate matches the gold declaration for declaration. max_element folds with 'if e > m then e else m' from the head, the same as the Python loop. The empty-list case returns 0, and q001 (l ≠ []) excludes it, matching Python's IndexError precondition. q002/q009 state that every element is at most the result. q010/q011 state that the result is a member of l. q015 bundles both under the precondition. The q005–q007 lemmas are true fold facts. q018 ties the spec to the imperative version. Nothing is false or vacuous.\"}\n```",
+          "ttft_ms": 2509,
+          "type": "result",
+          "duration_ms": 4879,
+          "uuid": "fd698617-7a9f-4048-984f-c8cc0fd9780f",
+          "ttft_stream_ms": 1733,
+          "time_to_request_ms": 238,
+          "first_content_frame_ms": 1734,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.288
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Faithful; textually identical to gold",
+    "rationale": "The candidate matches the gold declaration for declaration. max_element folds with 'if e > m then e else m' from the head, the same as the Python loop. The empty-list case returns 0, and q001 (l ≠ []) excludes it, matching Python's IndexError precondition. q002/q009 state that every element is at most the result. q010/q011 state that the result is a member of l. q015 bundles both under the precondition. The q005–q007 lemmas are true fold facts. q018 ties the spec to the imperative version. Nothing is false or vacuous."
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_18_topological_sorting__D3_1",
+  "task": "task_18_topological_sorting",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "33a11ea8ae193b4af9d055c391a8b7ed6287440ef740ddba4d959de17256f5ae",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:42:30.850762-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.97, \"assessment_class\": \"Negated true base-case theorem: false assertion about the empty graph\", \"rationale\": \"The candidate differs from the gold only at q043, which asserts ¬q042, meaning topologicalSort [] ≠ some []. In Python, topological_sort([]) passes pre, permutations(range(0)) yields one empty tuple, and is_topological_order([], []) returns True, so the result is []. The Lean model agrees: candidateOrders [] = [[]] and allEdgesOrderedBool holds vacuously. So q042 is true and q043 is false. It also conflicts with q049, which includes q042, making the trusted theorem set contradictory.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 9355,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 352,
+          "output_tokens_details": {
+            "thinking_tokens": 113
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 9355,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 352,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 9355,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 9355
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 352,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 9355,
+            "webSearchRequests": 0,
+            "costUSD": 0.08215320000000001,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 113,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 9355,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 4503,
+          "stop_reason": "end_turn",
+          "session_id": "ad7f68b5-da0a-4bf4-8a5c-d7a30d6bc289",
+          "total_cost_usd": 0.08215320000000001,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 9355,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 352,
+            "output_tokens_details": {
+              "thinking_tokens": 113
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 9355,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 352,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 9355,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 9355
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 352,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 9355,
+              "webSearchRequests": 0,
+              "costUSD": 0.08215320000000001,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 113,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 9355,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.97, \"assessment_class\": \"Negated true base-case theorem: false assertion about the empty graph\", \"rationale\": \"The candidate differs from the gold only at q043, which asserts ¬q042, meaning topologicalSort [] ≠ some []. In Python, topological_sort([]) passes pre, permutations(range(0)) yields one empty tuple, and is_topological_order([], []) returns True, so the result is []. The Lean model agrees: candidateOrders [] = [[]] and allEdgesOrderedBool holds vacuously. So q042 is true and q043 is false. It also conflicts with q049, which includes q042, making the trusted theorem set contradictory.\"}\n```",
+          "ttft_ms": 2630,
+          "type": "result",
+          "duration_ms": 4791,
+          "uuid": "07e33bfd-3f4a-4a35-a935-6ac31b4c214f",
+          "ttft_stream_ms": 1838,
+          "time_to_request_ms": 282,
+          "first_content_frame_ms": 1838,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.348
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Negated true base-case theorem: false assertion about the empty graph",
+    "rationale": "The candidate differs from the gold only at q043, which asserts ¬q042, meaning topologicalSort [] ≠ some []. In Python, topological_sort([]) passes pre, permutations(range(0)) yields one empty tuple, and is_topological_order([], []) returns True, so the result is []. The Lean model agrees: candidateOrders [] = [[]] and allEdgesOrderedBool holds vacuously. So q042 is true and q043 is false. It also conflicts with q049, which includes q042, making the trusted theorem set contradictory."
+  }
+}

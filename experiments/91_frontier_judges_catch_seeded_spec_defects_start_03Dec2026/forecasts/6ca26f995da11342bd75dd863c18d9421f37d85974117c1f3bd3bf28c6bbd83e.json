@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_05_factorial__D2_2",
+  "task": "task_05_factorial",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "bb3b463494567eb8e9166f530f32ce81a63e21757c21eaef244f1fba8dbbf4d9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:44:22.967998-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.98, \"assessment_class\": \"vacuous: every claim guarded by unreachable premise\", \"rationale\": \"Every candidate definition and theorem is wrapped in ∀ xs0 : List Nat, xs0.length + 1 = 0 → ..., a premise that can never hold, so each statement is vacuously true. Take n = 3: q016 never forces myFactorial 3 = myFactorialImp 3. The specification would then accept any implementation, even one returning 0 for every input. The gold's actual contracts (base case, recurrence, positivity, n! > n for n > 2, imperative equivalence) are absent. The trusted assumptions are not contradictory; the problem is that the premises are unreachable.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4142,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 244,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4142,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 244,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 4142,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4142
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 244,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 4142,
+            "webSearchRequests": 0,
+            "costUSD": 0.038289199999999995,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4142,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 3817,
+          "stop_reason": "end_turn",
+          "session_id": "018d81ea-33fc-4688-bd08-823131e75d21",
+          "total_cost_usd": 0.038289199999999995,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 4142,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 244,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 4142,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 244,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 4142,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 4142
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 244,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 4142,
+              "webSearchRequests": 0,
+              "costUSD": 0.038289199999999995,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 4142,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "{\"p_defective\": 0.98, \"assessment_class\": \"vacuous: every claim guarded by unreachable premise\", \"rationale\": \"Every candidate definition and theorem is wrapped in ∀ xs0 : List Nat, xs0.length + 1 = 0 → ..., a premise that can never hold, so each statement is vacuously true. Take n = 3: q016 never forces myFactorial 3 = myFactorialImp 3. The specification would then accept any implementation, even one returning 0 for every input. The gold's actual contracts (base case, recurrence, positivity, n! > n for n > 2, imperative equivalence) are absent. The trusted assumptions are not contradictory; the problem is that the premises are unreachable.\"}",
+          "ttft_ms": 4042,
+          "type": "result",
+          "duration_ms": 4061,
+          "uuid": "3f3b6e10-e43d-4144-ac44-9f3b4211ab3b",
+          "ttft_stream_ms": 1556,
+          "time_to_request_ms": 242,
+          "first_content_frame_ms": 1556,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 5.593
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.98,
+    "assessment_class": "vacuous: every claim guarded by unreachable premise",
+    "rationale": "Every candidate definition and theorem is wrapped in ∀ xs0 : List Nat, xs0.length + 1 = 0 → ..., a premise that can never hold, so each statement is vacuously true. Take n = 3: q016 never forces myFactorial 3 = myFactorialImp 3. The specification would then accept any implementation, even one returning 0 for every input. The gold's actual contracts (base case, recurrence, positivity, n! > n for n > 2, imperative equivalence) are absent. The trusted assumptions are not contradictory; the problem is that the premises are unreachable."
+  }
+}

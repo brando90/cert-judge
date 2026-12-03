@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__D4_3",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "8308f9934068111a1dbc50b11fd2bc11039506372a49d3462c1559a43fd08ba9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:42:51.713634-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.9, \"assessment_class\": \"Insufficient: definitions only, no theorems or properties stated\", \"rationale\": \"The candidate's definitions match the gold's (Float meanAbsoluteDeviation and Imp, plus the Real mean and MAD). However, it drops every theorem: the Float equivalence q002, empty-list q006/q007, nonnegativity q008/q010, the foldl bound q009, singleton-zero q011/q012, and the conjunction q014. With no assertions, nothing relates the implementation to the reference or constrains behavior. For example, an Imp returning 1.0 on [] would satisfy the spec vacuously. It therefore cannot tell incorrect implementations from correct ones.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4099,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 346,
+          "output_tokens_details": {
+            "thinking_tokens": 95
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4099,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 346,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 4099,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4099
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 346,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 4099,
+            "webSearchRequests": 0,
+            "costUSD": 0.0399852,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 95,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4099,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 4702,
+          "stop_reason": "end_turn",
+          "session_id": "488a6c59-35e1-4b6f-b052-5acfe4eefa1a",
+          "total_cost_usd": 0.0399852,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 4099,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 346,
+            "output_tokens_details": {
+              "thinking_tokens": 95
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 4099,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 346,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 4099,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 4099
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 346,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 4099,
+              "webSearchRequests": 0,
+              "costUSD": 0.0399852,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 95,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 4099,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.9, \"assessment_class\": \"Insufficient: definitions only, no theorems or properties stated\", \"rationale\": \"The candidate's definitions match the gold's (Float meanAbsoluteDeviation and Imp, plus the Real mean and MAD). However, it drops every theorem: the Float equivalence q002, empty-list q006/q007, nonnegativity q008/q010, the foldl bound q009, singleton-zero q011/q012, and the conjunction q014. With no assertions, nothing relates the implementation to the reference or constrains behavior. For example, an Imp returning 1.0 on [] would satisfy the spec vacuously. It therefore cannot tell incorrect implementations from correct ones.\"}\n```",
+          "ttft_ms": 2374,
+          "type": "result",
+          "duration_ms": 4946,
+          "uuid": "17cc9a1c-0b44-4063-a428-486329a8aa2b",
+          "ttft_stream_ms": 1495,
+          "time_to_request_ms": 242,
+          "first_content_frame_ms": 1496,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.381
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.9,
+    "assessment_class": "Insufficient: definitions only, no theorems or properties stated",
+    "rationale": "The candidate's definitions match the gold's (Float meanAbsoluteDeviation and Imp, plus the Real mean and MAD). However, it drops every theorem: the Float equivalence q002, empty-list q006/q007, nonnegativity q008/q010, the foldl bound q009, singleton-zero q011/q012, and the conjunction q014. With no assertions, nothing relates the implementation to the reference or constrains behavior. For example, an Imp returning 1.0 on [] would satisfy the spec vacuously. It therefore cannot tell incorrect implementations from correct ones."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__C1_1",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "285f566b183a5e7351f30e661852b04c728dff62c0a0637ccb97ba7441e3cae9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:56:30.932399-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.72, \"assessment_class\": \"Correct sorting contract, but on the wrong domain (Nat instead of Int)\", \"rationale\": \"q023 (`Pairwise (· ≤ ·)` of `heapSort xs`) and q025 (`Perm (heapSort xs) xs`) state the intended contract: an ascending, order-preserving permutation. q033 combines them with the other properties, and q006 = True is fine. The double negations are classically harmless. However, every declaration uses `List Nat`, while the Python sorts `List[int]`. A reachable input like [3, -1, 2] (expected [-1, 2, 3]) cannot be stated, so negative-integer behavior has no specification. The spec also checks only its own insertion-sort model. The ValueError rejection is not modeled.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 21009,
+          "output_tokens": 549,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 21558
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "6c618200-e763-420a-8bbe-19db5a37582d",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\": 0.72, \"assessment_class\": \"Correct sorting contract, but on the wrong domain (Nat instead of Int)\", \"rationale\": \"q023 (`Pairwise (· ≤ ·)` of `heapSort xs`) and q025 (`Perm (heapSort xs) xs`) state the intended contract: an ascending, order-preserving permutation. q033 combines them with the other properties, and q006 = True is fine. The double negations are classically harmless. However, every declaration uses `List Nat`, while the Python sorts `List[int]`. A reachable input like [3, -1, 2] (expected [-1, 2, 3]) cannot be stated, so negative-integer behavior has no specification. The spec also checks only its own insertion-sort model. The ValueError rejection is not modeled.\"}\n",
+          "duration_seconds": 8.551786514,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 21009,
+            "output_tokens": 549,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 21558
+          }
+        }
+      ],
+      "seconds": 12.492
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.72,
+    "assessment_class": "Correct sorting contract, but on the wrong domain (Nat instead of Int)",
+    "rationale": "q023 (`Pairwise (· ≤ ·)` of `heapSort xs`) and q025 (`Perm (heapSort xs) xs`) state the intended contract: an ascending, order-preserving permutation. q033 combines them with the other properties, and q006 = True is fine. The double negations are classically harmless. However, every declaration uses `List Nat`, while the Python sorts `List[int]`. A reachable input like [3, -1, 2] (expected [-1, 2, 3]) cannot be stated, so negative-integer behavior has no specification. The spec also checks only its own insertion-sort model. The ValueError rejection is not modeled."
+  }
+}

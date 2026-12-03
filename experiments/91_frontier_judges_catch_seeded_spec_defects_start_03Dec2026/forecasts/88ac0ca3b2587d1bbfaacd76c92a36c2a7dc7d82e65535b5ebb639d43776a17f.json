@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__C1_2",
+  "task": "task_01_heap_sort",
+  "mode": "M2",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "729880f2a92f0a9a31701afd271ef8889842011a2f55d39adef18d363512bea1",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:54:10.845621-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.05, \"assessment_class\": \"Equivalent to gold (every theorem is wrapped as True ∧ P)\", \"rationale\": \"The candidate copies all of the gold's definitions: heapInsert, buildHeap, drainHeap, heapSort, the q-predicates and the Imp versions. The only change is that each theorem statement P becomes True ∧ P, which is logically equivalent to P. So it still requires sortedness (q023/q024), permutation of the input (q025/q026), equality to insertionSort (q009) and agreement with the imperative versions (q038/q039). A wrong output, such as [2,1] for input [1,2], still breaks q024. Nothing is weakened, vacuous or contradictory. Like the gold, it models the inputs as Nat rather than int, which is acceptable because the gold is the contract.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 22854,
+          "output_tokens": 455,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 23309
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "dccc203d-5cec-462b-89de-cd429d3b60de",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.05, \"assessment_class\": \"Equivalent to gold (every theorem is wrapped as True ∧ P)\", \"rationale\": \"The candidate copies all of the gold's definitions: heapInsert, buildHeap, drainHeap, heapSort, the q-predicates and the Imp versions. The only change is that each theorem statement P becomes True ∧ P, which is logically equivalent to P. So it still requires sortedness (q023/q024), permutation of the input (q025/q026), equality to insertionSort (q009) and agreement with the imperative versions (q038/q039). A wrong output, such as [2,1] for input [1,2], still breaks q024. Nothing is weakened, vacuous or contradictory. Like the gold, it models the inputs as Nat rather than int, which is acceptable because the gold is the contract.\"}\n```\n",
+          "duration_seconds": 7.320736669,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 22854,
+            "output_tokens": 455,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 23309
+          }
+        }
+      ],
+      "seconds": 11.429
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.05,
+    "assessment_class": "Equivalent to gold (every theorem is wrapped as True ∧ P)",
+    "rationale": "The candidate copies all of the gold's definitions: heapInsert, buildHeap, drainHeap, heapSort, the q-predicates and the Imp versions. The only change is that each theorem statement P becomes True ∧ P, which is logically equivalent to P. So it still requires sortedness (q023/q024), permutation of the input (q025/q026), equality to insertionSort (q009) and agreement with the imperative versions (q038/q039). A wrong output, such as [2,1] for input [1,2], still breaks q024. Nothing is weakened, vacuous or contradictory. Like the gold, it models the inputs as Nat rather than int, which is acceptable because the gold is the contract."
+  }
+}

@@ -42,6 +42,7 @@ def main():
         [sys.executable, str(E / 'scripts/analyze.py')],
         [sys.executable, str(E / 'scripts/verify.py'), '--reproduce'],
         [sys.executable, str(E / 'scripts/test_analysis.py')],
+        [sys.executable, str(E / 'scripts/audit_response_format.py')],
         [sys.executable, str(E / 'scripts/report.py'), '--final'],
         [sys.executable, str(E / 'scripts/plot_scores.py')],
         [sys.executable, str(E / 'scripts/render_bank_and_tex.py'), '--final'],

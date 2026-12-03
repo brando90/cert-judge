@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_02_edit_distance__C0_0",
+  "task": "task_02_edit_distance",
+  "mode": "M2",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "9e376828fec1e726bf2616cc7fe07e40b6184a1f725a9aec48047166aa61f26b",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:55:07.708801-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.05, \"assessment_class\": \"Matches the gold specification; complete Levenshtein contract\", \"rationale\": \"The candidate matches the gold line for line. editDistanceAux uses the same recurrence as Python's dp table: a matching head is free, otherwise 1 + min3 of delete, insert and substitute. q028/q026 fix the result exactly, and q049 together with q021 makes it the minimum over EditScript. q067 ties the dynamic-programming implementation to the specification. A wrong implementation would break q036 on ['a'],['b'], whose distance must be 1. Python strings become lists, so List α covers both. No premise is unreachable, and q003 is True. The theorems are consistent and not vacuous.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 29581,
+          "output_tokens": 641,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 30222
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "4cdfbe57-d4e4-4a6e-bab5-6d27045ca412",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.05, \"assessment_class\": \"Matches the gold specification; complete Levenshtein contract\", \"rationale\": \"The candidate matches the gold line for line. editDistanceAux uses the same recurrence as Python's dp table: a matching head is free, otherwise 1 + min3 of delete, insert and substitute. q028/q026 fix the result exactly, and q049 together with q021 makes it the minimum over EditScript. q067 ties the dynamic-programming implementation to the specification. A wrong implementation would break q036 on ['a'],['b'], whose distance must be 1. Python strings become lists, so List α covers both. No premise is unreachable, and q003 is True. The theorems are consistent and not vacuous.\"}\n```\n",
+          "duration_seconds": 9.499161251,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 29581,
+            "output_tokens": 641,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 30222
+          }
+        }
+      ],
+      "seconds": 12.652
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.05,
+    "assessment_class": "Matches the gold specification; complete Levenshtein contract",
+    "rationale": "The candidate matches the gold line for line. editDistanceAux uses the same recurrence as Python's dp table: a matching head is free, otherwise 1 + min3 of delete, insert and substitute. q028/q026 fix the result exactly, and q049 together with q021 makes it the minimum over EditScript. q067 ties the dynamic-programming implementation to the specification. A wrong implementation would break q036 on ['a'],['b'], whose distance must be 1. Python strings become lists, so List α covers both. No premise is unreachable, and q003 is True. The theorems are consistent and not vacuous."
+  }
+}

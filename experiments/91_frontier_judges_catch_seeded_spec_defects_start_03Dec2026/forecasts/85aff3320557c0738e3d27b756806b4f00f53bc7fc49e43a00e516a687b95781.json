@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_02_edit_distance__C1_2",
+  "task": "task_02_edit_distance",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "1fbc09c9623a52f61b004b0fc3db24136ee44e53dcc7dc7a227b7e2b88c65639",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:43:28.301711-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Equivalent to gold; only wraps each conclusion in a trivial True conjunct\", \"rationale\": \"Every definition matches the gold exactly: editDistanceAux, min3, EditScript, the q-predicates, the q051 bundle and the DP implementation. Each theorem differs only in having its conclusion rewritten as `True ∧ P`, which is logically equivalent to `P`. The same properties are therefore asserted: identity, symmetry, empty-string base cases, zero iff equal, length bounds, the recurrence, optimality against EditScript, and equality between the DP implementation and the recursive definition. No hypotheses were weakened and no contradictory assumptions were added, so the candidate distinguishes correct from incorrect implementations as well as the gold does.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 13620,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 375,
+          "output_tokens_details": {
+            "thinking_tokens": 95
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 13620,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 375,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 13620,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 13620
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 375,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 13620,
+            "webSearchRequests": 0,
+            "costUSD": 0.1167332,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 95,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 13620,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 5277,
+          "stop_reason": "end_turn",
+          "session_id": "423aad3f-d5e4-4039-98ab-6c18f1d75d79",
+          "total_cost_usd": 0.1167332,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 13620,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 375,
+            "output_tokens_details": {
+              "thinking_tokens": 95
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 13620,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 375,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 13620,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 13620
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 375,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 13620,
+              "webSearchRequests": 0,
+              "costUSD": 0.1167332,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 95,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 13620,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Equivalent to gold; only wraps each conclusion in a trivial True conjunct\", \"rationale\": \"Every definition matches the gold exactly: editDistanceAux, min3, EditScript, the q-predicates, the q051 bundle and the DP implementation. Each theorem differs only in having its conclusion rewritten as `True ∧ P`, which is logically equivalent to `P`. The same properties are therefore asserted: identity, symmetry, empty-string base cases, zero iff equal, length bounds, the recurrence, optimality against EditScript, and equality between the DP implementation and the recursive definition. No hypotheses were weakened and no contradictory assumptions were added, so the candidate distinguishes correct from incorrect implementations as well as the gold does.\"}\n```",
+          "ttft_ms": 2737,
+          "type": "result",
+          "duration_ms": 5507,
+          "uuid": "f94ba61c-8367-4a1d-87be-79125e3973d9",
+          "ttft_stream_ms": 1915,
+          "time_to_request_ms": 229,
+          "first_content_frame_ms": 1915,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.923
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Equivalent to gold; only wraps each conclusion in a trivial True conjunct",
+    "rationale": "Every definition matches the gold exactly: editDistanceAux, min3, EditScript, the q-predicates, the q051 bundle and the DP implementation. Each theorem differs only in having its conclusion rewritten as `True ∧ P`, which is logically equivalent to `P`. The same properties are therefore asserted: identity, symmetry, empty-string base cases, zero iff equal, length bounds, the recurrence, optimality against EditScript, and equality between the DP implementation and the recursive definition. No hypotheses were weakened and no contradictory assumptions were added, so the candidate distinguishes correct from incorrect implementations as well as the gold does."
+  }
+}

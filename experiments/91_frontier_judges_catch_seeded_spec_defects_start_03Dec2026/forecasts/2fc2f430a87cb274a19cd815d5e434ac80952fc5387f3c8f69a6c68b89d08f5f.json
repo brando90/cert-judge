@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_20_integer_exponentiation__C1_2",
+  "task": "task_20_integer_exponentiation",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "51a87a7e1855bea72063e7ca7fcbb12bf08a56c75bf2d28085150b3ded46f4d8",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:45:05.834527-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.04, \"assessment_class\": \"Equivalent to gold; trivial True-conjunction wrapping only\", \"rationale\": \"Candidate is identical to gold except each theorem statement is wrapped as `True ∧ P`, which is logically equivalent to P. Definitions myPower, myPowerImp, q001–q012 match exactly; q015 fold lemma and q016 equivalence myPower b e = myPowerImp b e are preserved. Since myPower is the recursive Nat power matching prog (e.g., base=2, exponent=3 → 8, exponent=0 → 1), the spec fully constrains behavior. No weakened premises, no contradictory assumptions; precondition True matches Nat domain. No discriminating defect found.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3893,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 254,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3893,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 254,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 3893,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3893
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 254,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 3893,
+            "webSearchRequests": 0,
+            "costUSD": 0.0364972,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 3893,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 3494,
+          "stop_reason": "end_turn",
+          "session_id": "d991304e-be85-4f49-984b-2682131a0070",
+          "total_cost_usd": 0.0364972,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 3893,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 254,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 3893,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 254,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 3893,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 3893
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 254,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 3893,
+              "webSearchRequests": 0,
+              "costUSD": 0.0364972,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 3893,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "{\"p_defective\": 0.04, \"assessment_class\": \"Equivalent to gold; trivial True-conjunction wrapping only\", \"rationale\": \"Candidate is identical to gold except each theorem statement is wrapped as `True ∧ P`, which is logically equivalent to P. Definitions myPower, myPowerImp, q001–q012 match exactly; q015 fold lemma and q016 equivalence myPower b e = myPowerImp b e are preserved. Since myPower is the recursive Nat power matching prog (e.g., base=2, exponent=3 → 8, exponent=0 → 1), the spec fully constrains behavior. No weakened premises, no contradictory assumptions; precondition True matches Nat domain. No discriminating defect found.\"}",
+          "ttft_ms": 3729,
+          "type": "result",
+          "duration_ms": 3754,
+          "uuid": "059a4f32-4976-42af-8076-fea9d9cf3fe5",
+          "ttft_stream_ms": 1589,
+          "time_to_request_ms": 259,
+          "first_content_frame_ms": 1589,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 5.266
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Equivalent to gold; trivial True-conjunction wrapping only",
+    "rationale": "Candidate is identical to gold except each theorem statement is wrapped as `True ∧ P`, which is logically equivalent to P. Definitions myPower, myPowerImp, q001–q012 match exactly; q015 fold lemma and q016 equivalence myPower b e = myPowerImp b e are preserved. Since myPower is the recursive Nat power matching prog (e.g., base=2, exponent=3 → 8, exponent=0 → 1), the spec fully constrains behavior. No weakened premises, no contradictory assumptions; precondition True matches Nat domain. No discriminating defect found."
+  }
+}

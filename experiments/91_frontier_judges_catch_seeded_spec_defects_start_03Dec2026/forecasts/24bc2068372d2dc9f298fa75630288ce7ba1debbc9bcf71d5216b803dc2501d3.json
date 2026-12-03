@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D2_1",
+  "task": "task_01_heap_sort",
+  "mode": "M2",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "3b62d11a454aa5e0a06ff88bbe8554591160ec171ac94b7e92547c45896f99fd",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:54:33.523775-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.99, \"assessment_class\": \"Vacuous specification: every theorem and property in the gold has been replaced by True\", \"rationale\": \"The intended contract (gold q009/q024/q026/q028/q030/q032/q038/q039) says heapSort returns the sorted permutation of its input and that the imperative and functional versions agree. In the candidate, every theorem (q007–q039) concludes True, and every predicate (q010–q033) is defined as True. So the specification excludes no implementation. For example, heapSort xs = [] on the reachable input [2,1] gives [], not [1,2], and still satisfies every candidate theorem. The candidate is consistent and not false, but it is vacuous and gives no correctness guarantee.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 22036,
+          "output_tokens": 248,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 22284
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "d283de35-c114-4cd5-9b68-4a4110f1d074",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\": 0.99, \"assessment_class\": \"Vacuous specification: every theorem and property in the gold has been replaced by True\", \"rationale\": \"The intended contract (gold q009/q024/q026/q028/q030/q032/q038/q039) says heapSort returns the sorted permutation of its input and that the imperative and functional versions agree. In the candidate, every theorem (q007–q039) concludes True, and every predicate (q010–q033) is defined as True. So the specification excludes no implementation. For example, heapSort xs = [] on the reachable input [2,1] gives [], not [1,2], and still satisfies every candidate theorem. The candidate is consistent and not false, but it is vacuous and gives no correctness guarantee.\"}\n",
+          "duration_seconds": 4.396432016,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 22036,
+            "output_tokens": 248,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 22284
+          }
+        }
+      ],
+      "seconds": 8.097
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.99,
+    "assessment_class": "Vacuous specification: every theorem and property in the gold has been replaced by True",
+    "rationale": "The intended contract (gold q009/q024/q026/q028/q030/q032/q038/q039) says heapSort returns the sorted permutation of its input and that the imperative and functional versions agree. In the candidate, every theorem (q007–q039) concludes True, and every predicate (q010–q033) is defined as True. So the specification excludes no implementation. For example, heapSort xs = [] on the reachable input [2,1] gives [], not [1,2], and still satisfies every candidate theorem. The candidate is consistent and not false, but it is vacuous and gives no correctness guarantee."
+  }
+}

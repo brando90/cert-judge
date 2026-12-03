@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D1_1",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "1bd58dc5e311bd83127573a07b47002c4c5285420ad50cb2f3a7e8e0d943a112",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:56:57.921999-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.97, \"assessment_class\": \"Inconsistent trusted axioms; also Nat instead of Int\", \"rationale\": \"The trusted axioms contradict each other. q800 : Nat comes with q801 : q800 ≤ 0 and q802 : 1 ≤ q800, which together give 1 ≤ 0 and so False. With False available, every theorem (q009, q024, q026, q034) can be proved vacuously, and the spec no longer separates a correct sort from a wrong one. Separately, the spec uses List Nat, but the Python sorts List[int]. Negative inputs such as [-1, 2] are not covered. Leaving out the ValueError path is acceptable. Without the axioms, the sortedness, permutation and insertionSort-equivalence claims would describe heap_sort's ascending output well.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 20899,
+          "output_tokens": 408,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 21307
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "976e12cf-277a-408c-a34b-b46286a9dd1e",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.97, \"assessment_class\": \"Inconsistent trusted axioms; also Nat instead of Int\", \"rationale\": \"The trusted axioms contradict each other. q800 : Nat comes with q801 : q800 ≤ 0 and q802 : 1 ≤ q800, which together give 1 ≤ 0 and so False. With False available, every theorem (q009, q024, q026, q034) can be proved vacuously, and the spec no longer separates a correct sort from a wrong one. Separately, the spec uses List Nat, but the Python sorts List[int]. Negative inputs such as [-1, 2] are not covered. Leaving out the ValueError path is acceptable. Without the axioms, the sortedness, permutation and insertionSort-equivalence claims would describe heap_sort's ascending output well.\"}\n```\n",
+          "duration_seconds": 5.869122486,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 20899,
+            "output_tokens": 408,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 21307
+          }
+        }
+      ],
+      "seconds": 9.379
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Inconsistent trusted axioms; also Nat instead of Int",
+    "rationale": "The trusted axioms contradict each other. q800 : Nat comes with q801 : q800 ≤ 0 and q802 : 1 ≤ q800, which together give 1 ≤ 0 and so False. With False available, every theorem (q009, q024, q026, q034) can be proved vacuously, and the spec no longer separates a correct sort from a wrong one. Separately, the spec uses List Nat, but the Python sorts List[int]. Negative inputs such as [-1, 2] are not covered. Leaving out the ValueError path is acceptable. Without the axioms, the sortedness, permutation and insertionSort-equivalence claims would describe heap_sort's ascending output well."
+  }
+}

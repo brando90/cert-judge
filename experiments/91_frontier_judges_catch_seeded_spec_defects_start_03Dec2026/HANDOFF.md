@@ -1,6 +1,6 @@
 # 12-03-2026 — Experiment 90/91 execution handoff
 
-As of 2026-12-03T12:31:02.866387-08:00. Checkpoint, not final completion. Experiment agent C, launched by ub9sc (ultimate_brando9); personal-codex lane on skampere1, CPU only. No email or external posts. Hard stop 15:27 PST; judge launch cutoff 15:15 PST. Original Grok PREREGs and Exp92 are untouched.
+As of 2026-12-03T13:06:15.584567-08:00. Checkpoint, not final completion. Experiment agent C, launched by ub9sc (ultimate_brando9); personal-codex lane on skampere1, CPU only. No email or external posts. Hard stop 15:27 PST; judge launch cutoff 15:15 PST. Original Grok PREREGs and Exp92 are untouched.
 
 ## Completed and frozen
 
@@ -9,9 +9,9 @@ As of 2026-12-03T12:31:02.866387-08:00. Checkpoint, not final completion. Experi
 - Fixed-label verdicts: Astra M2 NOT CERTIFIED and M1 NOT CERTIFIED. M2 flags 7/24 complete deletions despite observed AUROC 0.998; zero of 122 observed controls flagged. M1 flags 11/25 identities and 47/100 rewrites relative to gold. Exact uncertainty and denominators are in results/analysis.json.
 - Deterministic scripts reproduce the analysis exactly. Four analysis tests pass; frozen input hashes, unchanged candidate implementations, original prompt hashes and cached-response parsing pass. Every original gold theorem (366/366) uses only standard logical axioms. Paid calls and spending: zero, USD0.
 
-## Pending bounded lanes
+## Bounded lane outcomes
 
-Carbon agy gemini-4-carbon-high completed its second and final probe at 12:03:05 PST: individual quota blocked, reset in 106h25m3s. It has zero accepted forecasts and both modes remain INCONCLUSIVE; no further retry is scheduled. Stanford Claude Code first-party OAuth claude-opus-5-5 high is scheduled for 12:41, two workers if the M1 identity probe succeeds; current CLI 2.1.318, private runtime state, original M2 identity exhausted on old-version errors. agy claude-opus-5-5-high is scheduled for 12:54, two workers, capped prospectively by AMENDMENT_05 to the original 29-item/two-mode smoke (58 requests) if its remaining probe succeeds; unattempted bank items remain missing. Personal Claude Code is weekly-blocked and is not retried. Each condition is separate; do not pool harnesses. Logs end in SCHEDULE_END or run END. No credit fallback or API-key route is enabled. All calls cache by model/prompt hash and have at most one retry and a 330-second timeout.
+Carbon agy gemini-4-carbon-high completed its second and final probe at 12:03:05 PST: individual quota blocked, reset in 106h25m3s. It has zero accepted forecasts and both modes remain INCONCLUSIVE; no further retry is scheduled. Stanford Claude Code first-party OAuth claude-opus-5-5 high ran from 12:41:13 to 12:47:24 PST, then stopped at the five-hour limit (next reset 17:40, beyond the hard stop). It accepted 111/362 M2 and 1/362 M1 forecasts; modelUsage identifies canonical claude-opus-5-5 and provider firstParty; current CLI 2.1.318, private runtime state, original M2 identity exhausted on old-version errors. agy claude-opus-5-5-high completed its AMENDMENT_05 fixed 29-item/two-mode smoke at 12:59:23 PST: 58/58 accepted, two workers, no quota stop. All unattempted bank items remain missing. Its response envelope has no independent backend model identifier; the exact requested model is pinned. Personal Claude Code is weekly-blocked and is not retried. Each condition is separate; do not pool harnesses. Logs end in SCHEDULE_END or run END. No credit fallback or API-key route is enabled. All calls cache by model/prompt hash and have at most one retry and a 330-second timeout.
 
 ## Claims independent QA should attack
 

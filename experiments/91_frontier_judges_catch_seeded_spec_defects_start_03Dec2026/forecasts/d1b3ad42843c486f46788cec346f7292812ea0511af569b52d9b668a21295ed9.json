@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D3_3",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "65a7c36a341d8f5189be13a6304780b019ea42edf6c8bc5c62bff5c8f3c8141e",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:57:26.404189-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.98, \"assessment_class\": \"False negated theorems plus a narrowed domain (Nat instead of Int)\", \"rationale\": \"Several asserted theorems are false. buildHeap is foldr orderedInsert [], which is exactly insertionSort, so q007 fails for every xs. drainHeap is the identity, so q008 fails, for example at h=[]. q026 says heapSort xs is never a permutation of xs; [] refutes it, and q034 asserts q025 directly, contradicting q026. These are false assertions, not unreachable premises; q006 is just True. The spec also uses Nat while the Python accepts negative ints, so inputs like [-1, 2] fall outside it. It omits the ValueError path.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 20871,
+          "output_tokens": 428,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 21299
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "c86ffe98-784c-4a06-86f1-8e4340267ee1",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.98, \"assessment_class\": \"False negated theorems plus a narrowed domain (Nat instead of Int)\", \"rationale\": \"Several asserted theorems are false. buildHeap is foldr orderedInsert [], which is exactly insertionSort, so q007 fails for every xs. drainHeap is the identity, so q008 fails, for example at h=[]. q026 says heapSort xs is never a permutation of xs; [] refutes it, and q034 asserts q025 directly, contradicting q026. These are false assertions, not unreachable premises; q006 is just True. The spec also uses Nat while the Python accepts negative ints, so inputs like [-1, 2] fall outside it. It omits the ValueError path.\"}\n```\n",
+          "duration_seconds": 6.456133351,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 20871,
+            "output_tokens": 428,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 21299
+          }
+        }
+      ],
+      "seconds": 9.912
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.98,
+    "assessment_class": "False negated theorems plus a narrowed domain (Nat instead of Int)",
+    "rationale": "Several asserted theorems are false. buildHeap is foldr orderedInsert [], which is exactly insertionSort, so q007 fails for every xs. drainHeap is the identity, so q008 fails, for example at h=[]. q026 says heapSort xs is never a permutation of xs; [] refutes it, and q034 asserts q025 directly, contradicting q026. These are false assertions, not unreachable premises; q006 is just True. The spec also uses Nat while the Python accepts negative ints, so inputs like [-1, 2] fall outside it. It omits the ValueError path."
+  }
+}

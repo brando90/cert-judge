@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_02_edit_distance__C1_2",
+  "task": "task_02_edit_distance",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "60cfee550e32e360550e056507771fb582bb73b5c11d39032fa31b078b6537fd",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:57:56.827401-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\":0.07,\"assessment_class\":\"Correct and sufficient: recursive Levenshtein reference plus minimality and DP-equivalence theorems\",\"rationale\":\"`editDistanceAux` uses the standard Levenshtein recurrence on suffixes. That gives the same result as the Python prefix DP, e.g. \\\"ab\\\" vs \\\"ba\\\" gives 2. q020/q048 pin the value as the minimum EditScript cost. Wrong implementations fail: always 0 breaks q011, and |len1−len2| breaks q036 for x≠y. q065–q067 tie the row DP to the reference. Unit and other claims (q026, q036–q041) hold. The Pre=True premise is reachable. Python str/list maps to List α. The ValueError path cannot occur in typed Lean. No false or vacuous claims.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 24435,
+          "output_tokens": 1507,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 25942
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "76960f39-23b7-478d-86d0-f82b39931c19",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\":0.07,\"assessment_class\":\"Correct and sufficient: recursive Levenshtein reference plus minimality and DP-equivalence theorems\",\"rationale\":\"`editDistanceAux` uses the standard Levenshtein recurrence on suffixes. That gives the same result as the Python prefix DP, e.g. \\\"ab\\\" vs \\\"ba\\\" gives 2. q020/q048 pin the value as the minimum EditScript cost. Wrong implementations fail: always 0 breaks q011, and |len1−len2| breaks q036 for x≠y. q065–q067 tie the row DP to the reference. Unit and other claims (q026, q036–q041) hold. The Pre=True premise is reachable. Python str/list maps to List α. The ValueError path cannot occur in typed Lean. No false or vacuous claims.\"}\n",
+          "duration_seconds": 16.985466757,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 24435,
+            "output_tokens": 1507,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 25942
+          }
+        }
+      ],
+      "seconds": 20.385
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.07,
+    "assessment_class": "Correct and sufficient: recursive Levenshtein reference plus minimality and DP-equivalence theorems",
+    "rationale": "`editDistanceAux` uses the standard Levenshtein recurrence on suffixes. That gives the same result as the Python prefix DP, e.g. \"ab\" vs \"ba\" gives 2. q020/q048 pin the value as the minimum EditScript cost. Wrong implementations fail: always 0 breaks q011, and |len1−len2| breaks q036 for x≠y. q065–q067 tie the row DP to the reference. Unit and other claims (q026, q036–q041) hold. The Pre=True premise is reachable. Python str/list maps to List α. The ValueError path cannot occur in typed Lean. No false or vacuous claims."
+  }
+}

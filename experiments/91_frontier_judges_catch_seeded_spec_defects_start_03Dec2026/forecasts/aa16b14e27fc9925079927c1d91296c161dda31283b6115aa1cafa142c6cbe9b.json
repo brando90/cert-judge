@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__C1_4",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "e7270e427393456a9436ff4e4e7208a17b714e5a01fd6d7cdcf6c63d959899d9",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:56:49.686921-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.68, \"assessment_class\": \"Spec is internally consistent but only covers Nat, while the source sorts all Python ints\", \"rationale\": \"The intended behavior is that heap_sort returns a sorted permutation of any List[int]. q024 states that HeapSort.heapSort is sorted (Pairwise ≤) and q026 that it is a permutation. That correctly separates a correct result from a wrong one: input [3,1,2] must give [1,2,3], not [3,2,1]. The theorems are true; q007, q008 and q038 hold by definition. But Heap and every signature use List Nat, so negative inputs such as [-1,2] cannot be stated. The Python returns [-1,2] for that input, and no theorem covers it. The ValueError path is also unmodeled.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 20956,
+          "output_tokens": 678,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 21634
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "15cad57f-d3fb-486d-a734-9da0edb468a4",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.68, \"assessment_class\": \"Spec is internally consistent but only covers Nat, while the source sorts all Python ints\", \"rationale\": \"The intended behavior is that heap_sort returns a sorted permutation of any List[int]. q024 states that HeapSort.heapSort is sorted (Pairwise ≤) and q026 that it is a permutation. That correctly separates a correct result from a wrong one: input [3,1,2] must give [1,2,3], not [3,2,1]. The theorems are true; q007, q008 and q038 hold by definition. But Heap and every signature use List Nat, so negative inputs such as [-1,2] cannot be stated. The Python returns [-1,2] for that input, and no theorem covers it. The ValueError path is also unmodeled.\"}\n```\n",
+          "duration_seconds": 8.818794149,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 20956,
+            "output_tokens": 678,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 21634
+          }
+        }
+      ],
+      "seconds": 12.191
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.68,
+    "assessment_class": "Spec is internally consistent but only covers Nat, while the source sorts all Python ints",
+    "rationale": "The intended behavior is that heap_sort returns a sorted permutation of any List[int]. q024 states that HeapSort.heapSort is sorted (Pairwise ≤) and q026 that it is a permutation. That correctly separates a correct result from a wrong one: input [3,1,2] must give [1,2,3], not [3,2,1]. The theorems are true; q007, q008 and q038 hold by definition. But Heap and every signature use List Nat, so negative inputs such as [-1,2] cannot be stated. The Python returns [-1,2] for that input, and no theorem covers it. The ValueError path is also unmodeled."
+  }
+}

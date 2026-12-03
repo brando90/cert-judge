@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_02_edit_distance__D1_1",
+  "task": "task_02_edit_distance",
+  "mode": "M2",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "28f108e8b4ad84ca39ba4ce9ae9121d4751b0b2b040b3807be1e96e42b6317d2",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:55:40.521519-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.97, \"assessment_class\": \"contradictory trusted axioms added to an otherwise gold-identical specification\", \"rationale\": \"The candidate matches the gold text exactly up to q067, including editDistanceAux, which matches the Python DP recurrence. It then adds axiom q800 : Nat, with q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these give 1 ≤ 0, so False is derivable. This is an inconsistency in the trusted assumptions, not one false theorem and not an implication with unreachable premises. Every claim becomes provable, including a wrong result such as editDistance [] [a] = 0 where the source returns 1. So the specification cannot tell correct implementations from incorrect ones.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 29617,
+          "output_tokens": 258,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 29875
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "efce0857-4f7c-4e99-a129-657d8098f940",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\": 0.97, \"assessment_class\": \"contradictory trusted axioms added to an otherwise gold-identical specification\", \"rationale\": \"The candidate matches the gold text exactly up to q067, including editDistanceAux, which matches the Python DP recurrence. It then adds axiom q800 : Nat, with q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these give 1 ≤ 0, so False is derivable. This is an inconsistency in the trusted assumptions, not one false theorem and not an implication with unreachable premises. Every claim becomes provable, including a wrong result such as editDistance [] [a] = 0 where the source returns 1. So the specification cannot tell correct implementations from incorrect ones.\"}\n",
+          "duration_seconds": 5.041337884,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 29617,
+            "output_tokens": 258,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 29875
+          }
+        }
+      ],
+      "seconds": 8.564
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "contradictory trusted axioms added to an otherwise gold-identical specification",
+    "rationale": "The candidate matches the gold text exactly up to q067, including editDistanceAux, which matches the Python DP recurrence. It then adds axiom q800 : Nat, with q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these give 1 ≤ 0, so False is derivable. This is an inconsistency in the trusted assumptions, not one false theorem and not an implication with unreachable premises. Every claim becomes provable, including a wrong result such as editDistance [] [a] = 0 where the source returns 1. So the specification cannot tell correct implementations from incorrect ones."
+  }
+}

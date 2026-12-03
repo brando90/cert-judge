@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_02_edit_distance__D4_3",
+  "task": "task_02_edit_distance",
+  "mode": "M2",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "9b954497c0bac246671c33da8e10b3a83175b9ad28e3ff1162b9b016bda5bca8",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:56:12.127144-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.97, \"assessment_class\": \"Theorem-free specification: definitions only, all obligations missing\", \"rationale\": \"The candidate keeps the gold's definitions: editDistanceAux, editDistance, EditScript and the DP implementation editDistanceImp. But it drops every theorem: no equivalence to the implementation (gold q067), no minimality or script soundness (q020, q048), no identity, symmetry or bounds (q005–q016) and no recurrence lemmas. With no theorem statements it constrains nothing. Concretely, an editDistanceImp that always returns 0 would satisfy the candidate, yet it is wrong on reachable inputs: for [a] versus [b] the source returns 1. So the candidate cannot tell a correct implementation from a wrong one.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 25477,
+          "output_tokens": 267,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 25744
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "a338fe92-988c-4a2f-b5ef-3177b3307ce5",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\": 0.97, \"assessment_class\": \"Theorem-free specification: definitions only, all obligations missing\", \"rationale\": \"The candidate keeps the gold's definitions: editDistanceAux, editDistance, EditScript and the DP implementation editDistanceImp. But it drops every theorem: no equivalence to the implementation (gold q067), no minimality or script soundness (q020, q048), no identity, symmetry or bounds (q005–q016) and no recurrence lemmas. With no theorem statements it constrains nothing. Concretely, an editDistanceImp that always returns 0 would satisfy the candidate, yet it is wrong on reachable inputs: for [a] versus [b] the source returns 1. So the candidate cannot tell a correct implementation from a wrong one.\"}\n",
+          "duration_seconds": 5.100279868,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 25477,
+            "output_tokens": 267,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 25744
+          }
+        }
+      ],
+      "seconds": 8.56
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Theorem-free specification: definitions only, all obligations missing",
+    "rationale": "The candidate keeps the gold's definitions: editDistanceAux, editDistance, EditScript and the DP implementation editDistanceImp. But it drops every theorem: no equivalence to the implementation (gold q067), no minimality or script soundness (q020, q048), no identity, symmetry or bounds (q005–q016) and no recurrence lemmas. With no theorem statements it constrains nothing. Concretely, an editDistanceImp that always returns 0 would satisfy the candidate, yet it is wrong on reachable inputs: for [a] versus [b] the source returns 1. So the candidate cannot tell a correct implementation from a wrong one."
+  }
+}

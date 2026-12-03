@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__C1_4",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "ea3aaf701f8d77522cb368fabb22d6e1bcd6120b76d7207900b476dd86a83fa0",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:47:11.261318-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Logically equivalent to gold; only a trivial '∨ False' wrapper on each theorem\", \"rationale\": \"The definitions match the gold exactly: the Float implementation and imperative version, mean_real, meanAbsoluteDeviation_real, q005, q006, q008, q011 and q013. The only change is that every theorem conclusion P becomes P ∨ False, which is logically equivalent to P. So q002, q007, q009, q010, q012 and q014 assert the same facts as the gold: Float equality with the imperative version, MAD([])=0, nonnegativity, and MAD([x])=0. No input separates the candidate from the gold. There is no weakening, contradiction or vacuity.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4525,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 343,
+          "output_tokens_details": {
+            "thinking_tokens": 85
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4525,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 343,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 4525,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4525
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 343,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 4525,
+            "webSearchRequests": 0,
+            "costUSD": 0.0433332,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 85,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4525,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 5055,
+          "stop_reason": "end_turn",
+          "session_id": "dde73c49-55a4-4aa9-9e04-9dc5808c3857",
+          "total_cost_usd": 0.0433332,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 4525,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 343,
+            "output_tokens_details": {
+              "thinking_tokens": 85
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 4525,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 343,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 4525,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 4525
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 343,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 4525,
+              "webSearchRequests": 0,
+              "costUSD": 0.0433332,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 85,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 4525,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Logically equivalent to gold; only a trivial '∨ False' wrapper on each theorem\", \"rationale\": \"The definitions match the gold exactly: the Float implementation and imperative version, mean_real, meanAbsoluteDeviation_real, q005, q006, q008, q011 and q013. The only change is that every theorem conclusion P becomes P ∨ False, which is logically equivalent to P. So q002, q007, q009, q010, q012 and q014 assert the same facts as the gold: Float equality with the imperative version, MAD([])=0, nonnegativity, and MAD([x])=0. No input separates the candidate from the gold. There is no weakening, contradiction or vacuity.\"}\n```",
+          "ttft_ms": 3025,
+          "type": "result",
+          "duration_ms": 5302,
+          "uuid": "68894a43-02e0-449f-9b4c-2457c40b3d78",
+          "ttft_stream_ms": 2223,
+          "time_to_request_ms": 246,
+          "first_content_frame_ms": 2223,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.607
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Logically equivalent to gold; only a trivial '∨ False' wrapper on each theorem",
+    "rationale": "The definitions match the gold exactly: the Float implementation and imperative version, mean_real, meanAbsoluteDeviation_real, q005, q006, q008, q011 and q013. The only change is that every theorem conclusion P becomes P ∨ False, which is logically equivalent to P. So q002, q007, q009, q010, q012 and q014 assert the same facts as the gold: Float equality with the imperative version, MAD([])=0, nonnegativity, and MAD([x])=0. No input separates the candidate from the gold. There is no weakening, contradiction or vacuity."
+  }
+}

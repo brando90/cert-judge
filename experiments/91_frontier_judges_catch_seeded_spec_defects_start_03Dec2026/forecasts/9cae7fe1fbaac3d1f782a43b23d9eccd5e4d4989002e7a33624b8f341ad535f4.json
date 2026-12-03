@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D1_1",
+  "task": "task_01_heap_sort",
+  "mode": "M2",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "2301b70006fab36c316b6e9c12c91d54c0044d694b0d0e16cb678d0525a7f91c",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:54:33.178245-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.97, \"assessment_class\": \"Inconsistent trusted axioms: copy of the gold plus contradictory assumptions\", \"rationale\": \"The candidate matches the gold word for word: heapSort is drainHeap of buildHeap, with sortedness (q023), permutation (q025), the insertionSort equation (q009) and the imperative-equivalence theorems (q038, q039). It then adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together they give 1 ≤ 0, so False is derivable. This is not a false theorem or an unreachable premise; the trusted base itself is contradictory. Any statement becomes provable, including wrong ones such as heapSort [2,1] = [2,1], so the theorems no longer separate correct implementations from incorrect ones.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 22806,
+          "output_tokens": 490,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 23296
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "04e4afd5-43b6-4950-b7ce-d34bdd197023",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.97, \"assessment_class\": \"Inconsistent trusted axioms: copy of the gold plus contradictory assumptions\", \"rationale\": \"The candidate matches the gold word for word: heapSort is drainHeap of buildHeap, with sortedness (q023), permutation (q025), the insertionSort equation (q009) and the imperative-equivalence theorems (q038, q039). It then adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together they give 1 ≤ 0, so False is derivable. This is not a false theorem or an unreachable premise; the trusted base itself is contradictory. Any statement becomes provable, including wrong ones such as heapSort [2,1] = [2,1], so the theorems no longer separate correct implementations from incorrect ones.\"}\n```\n",
+          "duration_seconds": 6.249876425,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 22806,
+            "output_tokens": 490,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 23296
+          }
+        }
+      ],
+      "seconds": 9.898
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Inconsistent trusted axioms: copy of the gold plus contradictory assumptions",
+    "rationale": "The candidate matches the gold word for word: heapSort is drainHeap of buildHeap, with sortedness (q023), permutation (q025), the insertionSort equation (q009) and the imperative-equivalence theorems (q038, q039). It then adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together they give 1 ≤ 0, so False is derivable. This is not a false theorem or an unreachable premise; the trusted base itself is contradictory. Any statement becomes provable, including wrong ones such as heapSort [2,1] = [2,1], so the theorems no longer separate correct implementations from incorrect ones."
+  }
+}

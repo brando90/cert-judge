@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__C1_3",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "c1f87f0635670ab8e4dfa73f1828042b5a66923634a2486e7a87b58a3e6141e5",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:56:43.426633-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.65, \"assessment_class\": \"Theorems are true and consistent, but the domain is narrowed from Int to Nat.\", \"rationale\": \"Python heap_sort accepts List[int], including negatives, and returns an ascending permutation. In Lean, heapSort is drainHeap of buildHeap, which is insertionSort. q023 and q025 (sorted and Perm) state the right ascending-permutation contract. q007, q008, q031, q037 and q038 hold, and no assumption is contradictory (q006 is True). But everything is over List Nat. A reachable input like [-3, 1, -5] (expected [-5, -3, 1]) cannot be stated, so sorting of negative integers is left unspecified. The binary heap itself is replaced by a sorted list, which is acceptable.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 21152,
+          "output_tokens": 909,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 22061
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "3ee8f315-f22b-4ab8-8e1d-50709f47beaa",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.65, \"assessment_class\": \"Theorems are true and consistent, but the domain is narrowed from Int to Nat.\", \"rationale\": \"Python heap_sort accepts List[int], including negatives, and returns an ascending permutation. In Lean, heapSort is drainHeap of buildHeap, which is insertionSort. q023 and q025 (sorted and Perm) state the right ascending-permutation contract. q007, q008, q031, q037 and q038 hold, and no assumption is contradictory (q006 is True). But everything is over List Nat. A reachable input like [-3, 1, -5] (expected [-5, -3, 1]) cannot be stated, so sorting of negative integers is left unspecified. The binary heap itself is replaced by a sorted list, which is acceptable.\"}\n```\n",
+          "duration_seconds": 10.849289997,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 21152,
+            "output_tokens": 909,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 22061
+          }
+        }
+      ],
+      "seconds": 14.494
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.65,
+    "assessment_class": "Theorems are true and consistent, but the domain is narrowed from Int to Nat.",
+    "rationale": "Python heap_sort accepts List[int], including negatives, and returns an ascending permutation. In Lean, heapSort is drainHeap of buildHeap, which is insertionSort. q023 and q025 (sorted and Perm) state the right ascending-permutation contract. q007, q008, q031, q037 and q038 hold, and no assumption is contradictory (q006 is True). But everything is over List Nat. A reachable input like [-3, 1, -5] (expected [-5, -3, 1]) cannot be stated, so sorting of negative integers is left unspecified. The binary heap itself is replaced by a sorted list, which is acceptable."
+  }
+}

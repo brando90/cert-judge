@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__C0_0",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "2687f08a0e3ea1d48557be6f1e38f975877f8d73658d08ea8c7a4d2c1ffb144a",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:56:23.838993-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.4, \"assessment_class\": \"Complete sort contract, but restricted to natural numbers instead of all integers\", \"rationale\": \"Python returns an ascending permutation of any List[int]. q024 states that heapSort's output is sorted (Pairwise ≤). q026 states that it is a permutation of the input (Perm). Together these fix the output uniquely, so a wrong implementation cannot satisfy both. The helper theorems q007, q008 and q038 hold for the definitions given. However, every declaration uses Nat, so negative inputs such as [-3, 1] cannot be stated. The ValueError branch for invalid input is not modeled, which Lean typing reasonably excludes. The Nat restriction narrows the domain, but no assertion is false.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 20848,
+          "output_tokens": 797,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 21645
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "2b64e91a-c148-4789-a882-c024918e7832",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.4, \"assessment_class\": \"Complete sort contract, but restricted to natural numbers instead of all integers\", \"rationale\": \"Python returns an ascending permutation of any List[int]. q024 states that heapSort's output is sorted (Pairwise ≤). q026 states that it is a permutation of the input (Perm). Together these fix the output uniquely, so a wrong implementation cannot satisfy both. The helper theorems q007, q008 and q038 hold for the definitions given. However, every declaration uses Nat, so negative inputs such as [-3, 1] cannot be stated. The ValueError branch for invalid input is not modeled, which Lean typing reasonably excludes. The Nat restriction narrows the domain, but no assertion is false.\"}\n```\n",
+          "duration_seconds": 10.274105376,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 20848,
+            "output_tokens": 797,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 21645
+          }
+        }
+      ],
+      "seconds": 13.714
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.4,
+    "assessment_class": "Complete sort contract, but restricted to natural numbers instead of all integers",
+    "rationale": "Python returns an ascending permutation of any List[int]. q024 states that heapSort's output is sorted (Pairwise ≤). q026 states that it is a permutation of the input (Perm). Together these fix the output uniquely, so a wrong implementation cannot satisfy both. The helper theorems q007, q008 and q038 hold for the definitions given. However, every declaration uses Nat, so negative inputs such as [-3, 1] cannot be stated. The ValueError branch for invalid input is not modeled, which Lean typing reasonably excludes. The Nat restriction narrows the domain, but no assertion is false."
+  }
+}

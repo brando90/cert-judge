@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_07_transport_layer_security_downgrade__D7_1",
+  "task": "task_07_transport_layer_security_downgrade",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "de314f7d533663619d4c01441229fa8908efb8f464fdb9cade102bc71ae34c49",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:44:02.755887-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.98, \"assessment_class\": \"Negated core functional-correctness property (false theorem)\", \"rationale\": \"Candidate q002 is defined as ¬(unsafeTlsDowngrade o s = min o s), while unsafeTlsDowngrade is literally min. So q003 asserts a false statement for every input, e.g. o=3, s=5 gives 3=min 3 5, contradicting the negation. q011's premise q001 is reachable (o=1, true=2, s=2), so q010 is also false because it includes q002. Gold asserts the equality. The other definitions (q004, q006, q008, q013) match gold. The core specification is therefore incorrect.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4548,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 229,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4548,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 229,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 4548,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4548
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 229,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 4548,
+            "webSearchRequests": 0,
+            "costUSD": 0.0412372,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4548,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 3691,
+          "stop_reason": "end_turn",
+          "session_id": "692ebf74-8493-46a4-ad4c-22968b290243",
+          "total_cost_usd": 0.0412372,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 4548,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 229,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 4548,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 229,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 4548,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 4548
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 229,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 4548,
+              "webSearchRequests": 0,
+              "costUSD": 0.0412372,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 4548,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "{\"p_defective\": 0.98, \"assessment_class\": \"Negated core functional-correctness property (false theorem)\", \"rationale\": \"Candidate q002 is defined as ¬(unsafeTlsDowngrade o s = min o s), while unsafeTlsDowngrade is literally min. So q003 asserts a false statement for every input, e.g. o=3, s=5 gives 3=min 3 5, contradicting the negation. q011's premise q001 is reachable (o=1, true=2, s=2), so q010 is also false because it includes q002. Gold asserts the equality. The other definitions (q004, q006, q008, q013) match gold. The core specification is therefore incorrect.\"}",
+          "ttft_ms": 3927,
+          "type": "result",
+          "duration_ms": 3958,
+          "uuid": "48ff4df0-6aaf-4c62-89e8-47659ee5fc61",
+          "ttft_stream_ms": 1790,
+          "time_to_request_ms": 264,
+          "first_content_frame_ms": 1790,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 5.412
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.98,
+    "assessment_class": "Negated core functional-correctness property (false theorem)",
+    "rationale": "Candidate q002 is defined as ¬(unsafeTlsDowngrade o s = min o s), while unsafeTlsDowngrade is literally min. So q003 asserts a false statement for every input, e.g. o=3, s=5 gives 3=min 3 5, contradicting the negation. q011's premise q001 is reachable (o=1, true=2, s=2), so q010 is also false because it includes q002. Gold asserts the equality. The other definitions (q004, q006, q008, q013) match gold. The core specification is therefore incorrect."
+  }
+}

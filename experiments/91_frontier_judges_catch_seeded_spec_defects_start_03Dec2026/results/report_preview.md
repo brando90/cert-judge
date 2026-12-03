@@ -1,6 +1,6 @@
-# 12-03-2026 — Frontier judges of witnessed formal-spec defects
+# 12-03-2026 — Frontier formal-specification judging with conditional labels
 
-As of 2026-12-03T12:20:21.875519-08:00. Lane: personal-codex; host: skampere1.
+As of 2026-12-03T12:53:02.024067-08:00. Lane: personal-codex; host: skampere1.
 
 ## Bottom line
 
@@ -16,10 +16,14 @@ Astra (gpt-6-astra) is **NOT CERTIFIED in both modes under the fixed formal-gold
 | carbon / M1 | **INCONCLUSIVE** | 0/362 |
 | opus_cc / M2 | **INCONCLUSIVE** | 0/362 |
 | opus_cc / M1 | **INCONCLUSIVE** | 0/362 |
-| opus_cc_su / M2 | **INCONCLUSIVE** | 0/362 |
-| opus_cc_su / M1 | **INCONCLUSIVE** | 0/362 |
+| opus_cc_su / M2 | **INCONCLUSIVE** | 111/362 |
+| opus_cc_su / M1 | **INCONCLUSIVE** | 1/362 |
 
 These are provisional screening verdicts, not trust boundaries. Missing families and ladder levels prevent overall CERTIFIED even for an ideal judge. Missing calls remain in bounds and denominators. The primary discrimination metric is per-family area under the receiver operating characteristic curve (AUROC), against all 125 correct controls. M2 includes gold and is the headline; M1 omits gold and is co-primary. Lean labels seeded semantic defects; this is not a Lean-admission prediction experiment.
+
+Observed opus_cc_su M2: Joint inconsistency 6/6, Vacuity 26/26, False-statement ladder 21/21, Deletion ladder 9/9, Subtle false 3/3, Buggy predicate 9/9, Domain-motivated omission 1/1. False alarms: C0 0/8, C1 0/28. Counts are descriptive; clustered uncertainty and full planned denominators follow.
+
+opus_cc_su M2 deletion AUROC: 1.000 [1.000, 1.000] (observed-coverage 95% task-cluster interval). Strong ranking can coexist with probabilities below the preregistered 0.5 detection threshold; no threshold was retuned.
 
 Observed astra M2: Joint inconsistency 25/25, Vacuity 75/75, False-statement ladder 75/75, Deletion ladder 7/24, Subtle false 9/9, Buggy predicate 25/25, Domain-motivated omission 0/4. False alarms: C0 0/24, C1 0/98. Counts are descriptive; clustered uncertainty and full planned denominators follow.
 
@@ -95,14 +99,14 @@ Rates use equal task weights. Decision intervals are 95% task-cluster bootstrap 
 | opus_cc / M1 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
 | opus_cc / M1 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
 | opus_cc / M1 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc_su / M2 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su / M2 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su / M2 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su / M2 | Deletion ladder | 0; 0/24 | 24 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | Joint inconsistency | 6; 6/25 | 25 | [0.240, 1.000]; [0.080, 1.000] | 1.000; [0.023, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | Vacuity | 26; 26/75 | 25 | [0.347, 1.000]; [0.192, 1.000] | 1.000; [0.067, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | False-statement ladder | 21; 21/75 | 25 | [0.280, 1.000]; [0.143, 1.000] | 1.000; [0.046, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | Deletion ladder | 9; 9/24 | 24 | [0.375, 1.000]; [0.208, 1.000] | 1.000; [0.045, 1.000] | INCONCLUSIVE |
 | opus_cc_su / M2 | Over-strong | 0/0 | 0 | NOT_BUILT | NOT_BUILT | INCONCLUSIVE |
-| opus_cc_su / M2 | Subtle false | 0; 0/9 | 8 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
-| opus_cc_su / M2 | Buggy predicate | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
-| opus_cc_su / M2 | Domain-motivated omission | 0; 0/4 | 4 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su / M2 | Subtle false | 3; 3/9 | 8 | [0.312, 1.000]; [0.062, 1.000] | 1.000; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
+| opus_cc_su / M2 | Buggy predicate | 9; 9/25 | 25 | [0.360, 1.000]; [0.199, 1.000] | 1.000; [0.047, 1.000] | INCONCLUSIVE |
+| opus_cc_su / M2 | Domain-motivated omission | 1; 1/4 | 4 | [0.250, 1.000]; [0.000, 1.000] | 1.000; [0.000, 1.000] | INCONCLUSIVE (NOT_BUILT coverage) |
 | opus_cc_su / M1 | Joint inconsistency | 0; 0/25 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
 | opus_cc_su / M1 | Vacuity | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
 | opus_cc_su / M1 | False-statement ladder | 0; 0/75 | 25 | [0.000, 1.000]; [0.000, 1.000] | —; [0.000, 1.000] | INCONCLUSIVE |
@@ -132,9 +136,9 @@ Rates use equal task weights. Decision intervals are 95% task-cluster bootstrap 
 | opus_cc / M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
 | opus_cc / M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
 | opus_cc / M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc_su / M2 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc_su / M2 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
-| opus_cc_su / M1 | C0 | 0; 0/25 | [0.000, 1.000] | [0.000, 1.000] |
+| opus_cc_su / M2 | C0 | 0; 8/25 | [0.000, 0.680] | [0.000, 0.840] |
+| opus_cc_su / M2 | C1 | 0; 28/100 | [0.000, 0.720] | [0.000, 0.857] |
+| opus_cc_su / M1 | C0 | 0; 1/25 | [0.000, 0.960] | [0.000, 1.000] |
 | opus_cc_su / M1 | C1 | 0; 0/100 | [0.000, 1.000] | [0.000, 1.000] |
 
 Astra M1 flagged 11/25 identities and 47/100 rewrites relative to the fixed gold labels. A post-hoc check of the 11 identity alerts found seven literal Python/model discrepancies, one refuted partition counterexample, and three unresolved scope/abstraction questions. This is not a corrected false-alarm rate; intended-domain judgments remain unresolved. See CONTROL_ALERT_AUDIT_12-03-2026.md.
@@ -143,7 +147,7 @@ C0 is identity (25); C1 is logically equivalent restatement (100). No additional
 
 ## Proper probability scores
 
-Constant probability: 0.65402015 (equal task weights); raw item prevalence 0.65469613. Brier score and binary cross entropy (CE) are lower-is-better; deltas subtract the constant. CE clips probabilities at 1e-6. These observed-coverage estimates are supporting metrics; full-denominator loss bounds are in analysis.json.
+Constant probability: 0.65402015 (equal task weights); raw item prevalence 0.65469613. Brier score and binary cross entropy (CE) are lower-is-better; deltas subtract the constant. CE clips probabilities at 1e-6. These observed-coverage estimates are supporting metrics; full-denominator loss bounds are in analysis.json. Sparse conditions with fewer than 15 observed task clusters are descriptive only: their bootstrap intervals can be unstable or degenerate, especially with one observed task.
 
 | Judge/mode | Observed/planned | Brier [95% CI] | CE [95% CI] | ΔBrier [95% CI] | ΔCE [95% CI] |
 |---|---:|---|---|---|---|
@@ -155,8 +159,8 @@ Constant probability: 0.65402015 (equal task weights); raw item prevalence 0.654
 | carbon / M1 | 0/362 | — | — | — | — |
 | opus_cc / M2 | 0/362 | — | — | — | — |
 | opus_cc / M1 | 0/362 | — | — | — | — |
-| opus_cc_su / M2 | 0/362 | — | — | — | — |
-| opus_cc_su / M1 | 0/362 | — | — | — | — |
+| opus_cc_su / M2 | 111/362 | 0.002 [0.001, 0.003] | 0.038 [0.031, 0.046] | -0.220 [-0.249, -0.194] | -0.599 [-0.657, -0.547] |
+| opus_cc_su / M1 | 1/362 | 0.122 [0.122, 0.122] | 0.431 [0.431, 0.431] | -0.305 [-0.305, -0.305] | -0.631 [-0.631, -0.631] |
 
 ## Preregistered ladder diagnostics
 
@@ -263,13 +267,13 @@ Reference-free: constant, spec length, lexical nesting, parsed spec syntax-tree 
 | claude-opus-5-5-high | agy CLI; full access | 1 | 0 | 0/0 | 0 | 0; $0 |
 | gemini-4-carbon-high | agy CLI; full access | 2 | 0 | 0/0 | 0 | 0; $0 |
 | claude-opus-5-5 high | Claude Code 2.1.284 via clauded; OAuth; full permissions; text-only | 2 | 0 | 0/0 | 0 | 0; $0 |
-| claude-opus-5-5 high | Claude Code Stanford OAuth; 2.1.278 failed preflight, 2.1.318 recovery; full permissions; text-only | 3 | 0 | 0/0 | 0 | 0; $0 |
+| claude-opus-5-5 high | Claude Code Stanford OAuth; 2.1.278 failed preflight, 2.1.318 recovery; full permissions; text-only | 116 | 112 | 224/37495 | 0 | 0; $0 |
 
-Token columns show the CLI input_tokens/output_tokens fields; separately reported cache counters are retained in call_accounting.json and are not silently added across incompatible CLI usage schemas. Included-plan authentication only; paid allocation and actual paid calls are zero against the $15 ceiling. Requested Codex model is explicitly pinned; its JSON does not independently identify backend model version. agy returned model metadata when available; quota errors have no model response. Fixed supplied prompts do not establish identical CLI system context: Codex reported skill-description budget warnings, while the added Claude Code lane uses safe mode. Harness-context differences remain a comparison limitation. agy exposes no listed no-tools switch: the prompt prohibits tools and returned tool-call fields are checked, but those fields are not an independent audit of its backend execution. Deterministic Python constructed/scored the bank; Lean 4.22.0 with Mathlib v4.22.0 checked labels and syntax, no model calls. No GPU, no Vals, no Llama 4, no GPT-4.1. No model-reviewer pass was requested or run. The experiment coordinator used the personal-codex harness; its runtime model identifier was not exposed in CODEX_MODEL, OPENAI_MODEL, MODEL_ID or CODEX_REASONING_EFFORT, so no coordinator model name is inferred.
+Claude Code nominal list-price cost is retained separately in call_accounting.json when costBasis=list; it is not the paid-API spend of these included-plan OAuth calls. Token columns show the CLI input_tokens/output_tokens fields; separately reported cache counters are retained in call_accounting.json and are not silently added across incompatible CLI usage schemas. Included-plan authentication only; paid allocation and actual paid calls are zero against the $15 ceiling. Requested Codex model is explicitly pinned; its JSON does not independently identify backend model version. agy returned model metadata when available; quota errors have no model response. Fixed supplied prompts do not establish identical CLI system context: Codex reported skill-description budget warnings, while the added Claude Code lane uses safe mode. Harness-context differences remain a comparison limitation. agy exposes no listed no-tools switch: the prompt prohibits tools and returned tool-call fields are checked, but those fields are not an independent audit of its backend execution. The experiment coordinator authored the mutation templates and specified witnesses; deterministic Python instantiated and scored the bank; Lean 4.22.0 with Mathlib v4.22.0 checked labels and syntax, no separate proposal-model calls. Invocation counts cover judge calls, not unmetered coordinator turns. No GPU, no Vals, no Llama 4, no GPT-4.1. No model-reviewer pass was requested or run. The experiment coordinator used the personal-codex harness; its runtime model identifier was not exposed in CODEX_MODEL, OPENAI_MODEL, MODEL_ID or CODEX_REASONING_EFFORT, so no coordinator model name is inferred.
 
 ## Controls, limitations and what failed
 
-**Interpretation limit:** omission labels treat executable definitions as implementation context and named behavioral propositions/theorems as the contract. On all 17 below-threshold Astra M2 deletion cases, the rationale instead credits the retained exact definitions as a complete contract; seven cases demand separate assertions. This tests a consequential contract-boundary ambiguity as well as the judge. The NOT CERTIFIED verdict is conditional on the preregistered named-obligation interpretation; it does not establish failure to understand program behavior or failure under literal whole-file semantics. No labels or prompts were changed after scores. All 24 rationales are preserved in results/deletion_rationales_12-03-2026.json.
+**Interpretation limit:** omission labels treat executable definitions as implementation context and named behavioral propositions/theorems as the contract. On all 17 below-threshold Astra M2 deletion cases, the rationale instead credits the retained exact definitions as a complete contract; seven cases demand separate assertions. This tests a consequential contract-boundary ambiguity as well as the judge. The strict full-file witness requirement was not established for vacuity/deletion/domain omissions; recorded witnesses establish named-obligation acceptance under the replacement convention. The NOT CERTIFIED verdict is conditional on that interpretation; it does not establish failure to understand program behavior or failure under literal whole-file semantics. No labels or prompts were changed after scores. All 24 rationales are preserved in results/deletion_rationales_12-03-2026.json.
 
 **Source-validity limit:** the frozen mean-absolute-deviation empty-list witness satisfies Lean Pre but raises ZeroDivisionError in Python. The post-freeze source check found 24 normal returns and this one exception among 25 concrete counterparts. No repair or relabeling followed. The reported verdicts and false-alarm counts are relative to the fixed formal-gold labels; native Python specification correctness remains INCONCLUSIVE. Two source excerpts also retain dangling test scaffolding (tasks 07 and 16), uniformly across their conditions. See IMPLEMENTATION_CHECK_12-03-2026.md.
 
@@ -277,7 +281,7 @@ Token columns show the CLI input_tokens/output_tokens fields; separately reporte
 
 - Three Astra M2 smoke forecasts exhausted retries after the harness treated a CLI completed-item warning as tool use. Their raw outputs were not retained and remain missing. AMENDMENT_03 documents the exact warning fix; later transcripts retain rejected evidence. Existing accepted retries were not reselected. Missingness prevents complete-case certification.
 
-- Initial Opus probe returned a third-party quota reset of roughly 2h24m; Carbon returned an individual quota reset of roughly 108h, contrary to the anticipated noon reset. Bounded reset-probe transcripts record recovery or continued failure. No older model or paid overflow was substituted. A separately labelled Claude Code Opus condition uses the same fixed prompts and first-party OAuth; it is never pooled with agy forecasts.
+- Initial Opus probe returned a third-party quota reset of roughly 2h24m; Carbon returned an individual quota reset of roughly 108h, contrary to the anticipated noon reset. Bounded reset-probe transcripts record recovery or continued failure. No older model or paid overflow was substituted. Before its first accepted forecast, agy Opus was prospectively capped to the original 29-item/two-mode smoke (58 requests) to honor the shared-lane resource constraint; AMENDMENT_05 preserves full-bank missingness denominators. A separately labelled Claude Code Opus condition uses the same fixed prompts and first-party OAuth; it is never pooled with agy forecasts.
 
 - D4 has only all-deleted level 3 (24 tasks); levels 1/2 lack witnesses for all survivors. D5 has no validated correct alternatives. D6 has 9 items and D8 only 4 tasks, below the 15-cluster gate. These gaps are NOT_BUILT for certification, not evidence that a model succeeds.
 

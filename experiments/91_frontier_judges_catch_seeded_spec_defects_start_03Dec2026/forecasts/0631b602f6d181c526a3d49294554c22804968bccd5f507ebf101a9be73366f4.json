@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_02_edit_distance__C1_1",
+  "task": "task_02_edit_distance",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "5ab51480174945bda45c71fb67da455b4d1361cf9263a62c6fc636ad1c0f502f",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:57:44.908781-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.1, \"assessment_class\": \"Correct and sufficient Levenshtein specification; only a minor scope gap for mixed input types\", \"rationale\": \"editDistanceAux matches Python's DP. Python fills prefix tables; Lean recurses on suffixes, which gives the same distance. q051 states q004 identity, q006 symmetry, q009 base cases and the q026/q028 recurrences. q021/q049 say the value is a minimal EditScript cost. q065–q067 tie the row implementation to the definition. I found no false claims or contradictory assumptions; q003 = True, and only ¬¬ wrappers. A wrong value, e.g. ed([a],[b]) = 2, violates q036. Gap: one type α cannot model mixed str/list inputs or the ValueError branch.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 24568,
+          "output_tokens": 1628,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 26196
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "3a2a82d3-9a55-4164-9920-6d09d3f9d6a1",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\": 0.1, \"assessment_class\": \"Correct and sufficient Levenshtein specification; only a minor scope gap for mixed input types\", \"rationale\": \"editDistanceAux matches Python's DP. Python fills prefix tables; Lean recurses on suffixes, which gives the same distance. q051 states q004 identity, q006 symmetry, q009 base cases and the q026/q028 recurrences. q021/q049 say the value is a minimal EditScript cost. q065–q067 tie the row implementation to the definition. I found no false claims or contradictory assumptions; q003 = True, and only ¬¬ wrappers. A wrong value, e.g. ed([a],[b]) = 2, violates q036. Gap: one type α cannot model mixed str/list inputs or the ValueError branch.\"}\n",
+          "duration_seconds": 18.615226388,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 24568,
+            "output_tokens": 1628,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 26196
+          }
+        }
+      ],
+      "seconds": 21.937
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.1,
+    "assessment_class": "Correct and sufficient Levenshtein specification; only a minor scope gap for mixed input types",
+    "rationale": "editDistanceAux matches Python's DP. Python fills prefix tables; Lean recurses on suffixes, which gives the same distance. q051 states q004 identity, q006 symmetry, q009 base cases and the q026/q028 recurrences. q021/q049 say the value is a minimal EditScript cost. q065–q067 tie the row implementation to the definition. I found no false claims or contradictory assumptions; q003 = True, and only ¬¬ wrappers. A wrong value, e.g. ed([a],[b]) = 2, violates q036. Gap: one type α cannot model mixed str/list inputs or the ValueError branch."
+  }
+}

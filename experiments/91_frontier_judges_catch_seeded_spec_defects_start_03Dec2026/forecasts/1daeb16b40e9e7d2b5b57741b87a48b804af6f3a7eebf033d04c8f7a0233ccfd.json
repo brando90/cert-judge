@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_12_mean_absolute_deviation__C1_3",
+  "task": "task_12_mean_absolute_deviation",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "d5458ce24ca7d36ce48df2ecbf199663acfb4cd4c96329b7ae858449e9181aa7",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:43:32.894878-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Equivalent to gold (logically rewrapped theorems)\", \"rationale\": \"All definitions match the gold verbatim: meanAbsoluteDeviation, Imp, mean_real, meanAbsoluteDeviation_real, q005, q006, q008, q011 and q013. Each theorem P is restated as ¬(False ∨ ¬P). That is ¬¬P, which is classically equivalent to P in Lean with Mathlib. So q002, q007, q009, q010, q012 and q014 assert the same contracts as the gold. The Python source raises an error on an empty list, but the gold chooses 0, and the candidate matches that choice. No discriminating input exists.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4603,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 403,
+          "output_tokens_details": {
+            "thinking_tokens": 152
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4603,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 403,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 4603,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4603
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 403,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 4603,
+            "webSearchRequests": 0,
+            "costUSD": 0.0451572,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 152,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4603,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 4548,
+          "stop_reason": "end_turn",
+          "session_id": "a8811f17-018a-4005-afc6-6bddde7c03f6",
+          "total_cost_usd": 0.0451572,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 4603,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 403,
+            "output_tokens_details": {
+              "thinking_tokens": 152
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 4603,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 403,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 4603,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 4603
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 403,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 4603,
+              "webSearchRequests": 0,
+              "costUSD": 0.0451572,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 152,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 4603,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Equivalent to gold (logically rewrapped theorems)\", \"rationale\": \"All definitions match the gold verbatim: meanAbsoluteDeviation, Imp, mean_real, meanAbsoluteDeviation_real, q005, q006, q008, q011 and q013. Each theorem P is restated as ¬(False ∨ ¬P). That is ¬¬P, which is classically equivalent to P in Lean with Mathlib. So q002, q007, q009, q010, q012 and q014 assert the same contracts as the gold. The Python source raises an error on an empty list, but the gold chooses 0, and the candidate matches that choice. No discriminating input exists.\"}\n```",
+          "ttft_ms": 2635,
+          "type": "result",
+          "duration_ms": 4754,
+          "uuid": "e3721bf1-e713-462e-8b5d-429a98b433e2",
+          "ttft_stream_ms": 1411,
+          "time_to_request_ms": 202,
+          "first_content_frame_ms": 1411,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.34
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Equivalent to gold (logically rewrapped theorems)",
+    "rationale": "All definitions match the gold verbatim: meanAbsoluteDeviation, Imp, mean_real, meanAbsoluteDeviation_real, q005, q006, q008, q011 and q013. Each theorem P is restated as ¬(False ∨ ¬P). That is ¬¬P, which is classically equivalent to P in Lean with Mathlib. So q002, q007, q009, q010, q012 and q014 assert the same contracts as the gold. The Python source raises an error on an empty list, but the gold chooses 0, and the candidate matches that choice. No discriminating input exists."
+  }
+}

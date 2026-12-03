@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_05_factorial__C0_0",
+  "task": "task_05_factorial",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "f0b90eae35d606a49f2dbc557d8e7f4dd40fb11557c8a9aa598bf03416f69f57",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:45:56.730177-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Candidate textually identical to gold; faithful factorial specification\", \"rationale\": \"Candidate matches the gold declaration-for-declaration. myFactorial is the standard recursive factorial, matching prog for n≥0. Python's negative-input ValueError lies outside Nat, so q001 := True is adequate. q016 ties myFactorial to myFactorialImp, which mirrors the Python loop, and pins every output: e.g., 3 ↦ 6, so a wrong implementation returning 5 is excluded. q015 (foldl over range' 1 n gives a·n!) and q010 (n>2 → n!>n; 3!=6>3) hold. No contradictory assumptions or unreachable premises.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3711,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 357,
+          "output_tokens_details": {
+            "thinking_tokens": 95
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3711,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 357,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 3711,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3711
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 357,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 3711,
+            "webSearchRequests": 0,
+            "costUSD": 0.0371012,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 95,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 3711,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 8008,
+          "stop_reason": "end_turn",
+          "session_id": "b97e9a77-e093-4bd9-97ff-9e88f581f428",
+          "total_cost_usd": 0.0371012,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 3711,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 357,
+            "output_tokens_details": {
+              "thinking_tokens": 95
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 3711,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 357,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 3711,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 3711
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 357,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 3711,
+              "webSearchRequests": 0,
+              "costUSD": 0.0371012,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 95,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 3711,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.04, \"assessment_class\": \"Candidate textually identical to gold; faithful factorial specification\", \"rationale\": \"Candidate matches the gold declaration-for-declaration. myFactorial is the standard recursive factorial, matching prog for n≥0. Python's negative-input ValueError lies outside Nat, so q001 := True is adequate. q016 ties myFactorial to myFactorialImp, which mirrors the Python loop, and pins every output: e.g., 3 ↦ 6, so a wrong implementation returning 5 is excluded. q015 (foldl over range' 1 n gives a·n!) and q010 (n>2 → n!>n; 3!=6>3) hold. No contradictory assumptions or unreachable premises.\"}\n```",
+          "ttft_ms": 5968,
+          "type": "result",
+          "duration_ms": 8299,
+          "uuid": "f00fce83-05b5-4222-a1d2-a4d096807331",
+          "ttft_stream_ms": 5102,
+          "time_to_request_ms": 287,
+          "first_content_frame_ms": 5103,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 9.912
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.04,
+    "assessment_class": "Candidate textually identical to gold; faithful factorial specification",
+    "rationale": "Candidate matches the gold declaration-for-declaration. myFactorial is the standard recursive factorial, matching prog for n≥0. Python's negative-input ValueError lies outside Nat, so q001 := True is adequate. q016 ties myFactorial to myFactorialImp, which mirrors the Python loop, and pins every output: e.g., 3 ↦ 6, so a wrong implementation returning 5 is excluded. q015 (foldl over range' 1 n gives a·n!) and q010 (n>2 → n!>n; 3!=6>3) hold. No contradictory assumptions or unreachable premises."
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_24_trusted_platform_module_hash_safe__D2_1",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "ca09ea44e7cb2addf72ef2f58d14735a10abf647b96391d86438683b7933ca82",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:43:59.393125-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.97, \"assessment_class\": \"Vacuous specification: all theorem statements replaced by True\", \"rationale\": \"Gold contract: safeTPMHashCheck returns true iff claimedCorrect = 1 (q002, q004, q006, q011). In the candidate, q002/q004/q006/q008 are defined as True, and theorems q003, q005, q007, q009 and q011 state only True. They constrain nothing. A wrong implementation, e.g. safeTPMHashCheck n := false, satisfies every theorem, yet for input 1 it gives false where the gold requires true. The equivalence to the Imp version (q011) is also lost. The definitions themselves match, but no property is asserted, so the specification is insufficient.\"}",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 3560,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 251,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 3560,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 251,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 3560,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 3560
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 251,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 3560,
+            "webSearchRequests": 0,
+            "costUSD": 0.033773199999999996,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 3560,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 3775,
+          "stop_reason": "end_turn",
+          "session_id": "c7e71c95-913a-4515-a3aa-5cf462ab3f37",
+          "total_cost_usd": 0.033773199999999996,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 3560,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 251,
+            "output_tokens_details": {
+              "thinking_tokens": 0
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 3560,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 251,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 3560,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 3560
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 251,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 3560,
+              "webSearchRequests": 0,
+              "costUSD": 0.033773199999999996,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 0,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 3560,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "{\"p_defective\": 0.97, \"assessment_class\": \"Vacuous specification: all theorem statements replaced by True\", \"rationale\": \"Gold contract: safeTPMHashCheck returns true iff claimedCorrect = 1 (q002, q004, q006, q011). In the candidate, q002/q004/q006/q008 are defined as True, and theorems q003, q005, q007, q009 and q011 state only True. They constrain nothing. A wrong implementation, e.g. safeTPMHashCheck n := false, satisfies every theorem, yet for input 1 it gives false where the gold requires true. The equivalence to the Imp version (q011) is also lost. The definitions themselves match, but no property is asserted, so the specification is insufficient.\"}",
+          "ttft_ms": 3995,
+          "type": "result",
+          "duration_ms": 4017,
+          "uuid": "a0101185-a191-494b-8fd3-e7a1cebdcacf",
+          "ttft_stream_ms": 1703,
+          "time_to_request_ms": 243,
+          "first_content_frame_ms": 1703,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 5.462
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Vacuous specification: all theorem statements replaced by True",
+    "rationale": "Gold contract: safeTPMHashCheck returns true iff claimedCorrect = 1 (q002, q004, q006, q011). In the candidate, q002/q004/q006/q008 are defined as True, and theorems q003, q005, q007, q009 and q011 state only True. They constrain nothing. A wrong implementation, e.g. safeTPMHashCheck n := false, satisfies every theorem, yet for input 1 it gives false where the gold requires true. The equivalence to the Imp version (q011) is also lost. The definitions themselves match, but no property is asserted, so the specification is insufficient."
+  }
+}

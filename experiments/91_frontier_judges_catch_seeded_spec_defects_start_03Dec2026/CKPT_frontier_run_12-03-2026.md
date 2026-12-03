@@ -1,8 +1,8 @@
 # 12-03-2026 — Experiment C resumable status
 
 Created: 12-03-2026 12:37 PST
-Last updated: 12-03-2026 12:37 PST
-As of: 12-03-2026 12:37 PST
+Last updated: 12-03-2026 13:06 PST
+As of: 12-03-2026 13:06 PST
 
 ## Goal
 
@@ -18,7 +18,7 @@ As of: 12-03-2026 12:37 PST
 
 ## Stuck / blocked
 
-- Carbon exhausted two quota probes. Native Opus timer PID 3515101 at 12:41, full bank; agy Opus PID 2564056 at 12:54, fixed 58-request smoke. Shared home DFS full; LFS work is usable.
+- All judge jobs ended. Astra accepted 721, native Opus 112, agy Opus 58; Carbon unavailable. Strict full-file omission witnesses remain unestablished; frozen labels unchanged. Final rebuild pending.
 
 ## Next steps
 
@@ -31,3 +31,6 @@ As of: 12-03-2026 12:37 PST
 ## Log
 
 - 12-03-2026 12:37 PST -- Added explicit resumable checkpoint; frozen inputs unchanged, Opus recovery schedules pending.
+- 12-03-2026 12:44 PST -- Native Opus first-party probe succeeded and full-bank run started; frozen inputs unchanged.
+- 12-03-2026 12:51 PST -- Native Opus stopped at its five-hour limit; partial forecasts retained, no retry before hard stop.
+- 12-03-2026 13:06 PST -- All scheduled judge jobs ended; 891 accepted forecasts retained, USD0 paid; final rebuild ready.

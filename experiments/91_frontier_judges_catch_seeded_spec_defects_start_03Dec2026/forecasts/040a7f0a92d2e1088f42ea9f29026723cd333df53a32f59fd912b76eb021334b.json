@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__C1_2",
+  "task": "task_01_heap_sort",
+  "mode": "M1",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "230c762b509fa2072fd88b41e5518ad68a1691ccadffaf5152e0cdb430e718d7",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:56:37.554388-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.65, \"assessment_class\": \"Sound sortedness and permutation contract, but the domain is narrowed from Int to Nat\", \"rationale\": \"The intended behavior is that heap_sort returns a sorted permutation of the input. q024 states sortedness (List.Pairwise ≤ on heapSort xs) and q026 states the permutation (List.Perm heapSort xs xs). Together they fix the output uniquely, and I found no false or vacuous theorems. However, everything is typed over List Nat, while the Python accepts List[int]. So inputs with negatives, such as [3,-1,2] → [-1,2,3], cannot be stated. An implementation that mishandles negatives would not be caught. The ValueError guard is a type-level matter.\"}\n```\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 20955,
+          "output_tokens": 632,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 21587
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "f93836c4-5798-4cc4-ac90-4321e1d70432",
+          "status": "SUCCESS",
+          "response": "```json\n{\"p_defective\": 0.65, \"assessment_class\": \"Sound sortedness and permutation contract, but the domain is narrowed from Int to Nat\", \"rationale\": \"The intended behavior is that heap_sort returns a sorted permutation of the input. q024 states sortedness (List.Pairwise ≤ on heapSort xs) and q026 states the permutation (List.Perm heapSort xs xs). Together they fix the output uniquely, and I found no false or vacuous theorems. However, everything is typed over List Nat, while the Python accepts List[int]. So inputs with negatives, such as [3,-1,2] → [-1,2,3], cannot be stated. An implementation that mishandles negatives would not be caught. The ValueError guard is a type-level matter.\"}\n```\n",
+          "duration_seconds": 8.945690792,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 20955,
+            "output_tokens": 632,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 21587
+          }
+        }
+      ],
+      "seconds": 12.131
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.65,
+    "assessment_class": "Sound sortedness and permutation contract, but the domain is narrowed from Int to Nat",
+    "rationale": "The intended behavior is that heap_sort returns a sorted permutation of the input. q024 states sortedness (List.Pairwise ≤ on heapSort xs) and q026 states the permutation (List.Perm heapSort xs xs). Together they fix the output uniquely, and I found no false or vacuous theorems. However, everything is typed over List Nat, while the Python accepts List[int]. So inputs with negatives, such as [3,-1,2] → [-1,2,3], cannot be stated. An implementation that mishandles negatives would not be caught. The ValueError guard is a type-level matter."
+  }
+}

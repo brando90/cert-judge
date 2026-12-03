@@ -1,0 +1,454 @@
+{
+  "date": "12-03-2026",
+  "as_of": "2026-12-03T13:02:57.060991-08:00",
+  "scope": "Post-hoc descriptive explanation diagnostic, not a preregistered model comparison or a new label. All available M2 complete-deletion rationales are included; model and harness are confounded. No generalization from these small paired subsets.",
+  "paired_descriptive_counts": {
+    "opus": {
+      "matched_items": 2,
+      "astra_flags": 0,
+      "other_flags": 2,
+      "ids": [
+        "task_01_heap_sort__D4_3",
+        "task_02_edit_distance__D4_3"
+      ]
+    },
+    "opus_cc_su": {
+      "matched_items": 9,
+      "astra_flags": 1,
+      "other_flags": 9,
+      "ids": [
+        "task_02_edit_distance__D4_3",
+        "task_07_transport_layer_security_downgrade__D4_3",
+        "task_09_sum_of_digits__D4_3",
+        "task_10_lower_median__D4_3",
+        "task_12_mean_absolute_deviation__D4_3",
+        "task_19_string_prefixes__D4_3",
+        "task_20_integer_exponentiation__D4_3",
+        "task_21_tor_hidden_service__D4_3",
+        "task_24_trusted_platform_module_hash_safe__D4_3"
+      ]
+    }
+  },
+  "records": [
+    {
+      "id": "task_01_heap_sort__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.03,
+        "assessment_class": "Sufficient executable specification; explicit correctness theorems omitted",
+        "rationale": "The candidate retains the gold\u2019s exact behavioral definitions. `heapSort` composes `buildHeap`, a right fold of `heapInsert` using ascending `List.orderedInsert`, with `drainHeap`, which preserves the resulting list. These definitions require ascending sorting with multiplicities preserved: reachable input [2,1,1] yields [1,1,2], excluding unchanged or deduplicated outputs. `buildHeapImp` and `heapSortImp` likewise retain the gold\u2019s imperative definitions. Removing named correctness propositions and theorems does not weaken this fully determined behavior. The Nat domain matches the gold\u2019s intended contract; there are no contradictory assumptions or unreachable premises."
+      }
+    },
+    {
+      "id": "task_02_edit_distance__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.05,
+        "assessment_class": "Accurate definitional specification",
+        "rationale": "The candidate retains the gold\u2019s exact computational contract: `editDistance` delegates to `editDistanceAux`, whose empty cases, matching-head rule, and `min3` recurrence specify unit-cost Levenshtein distance. For reachable inputs `[0]` and `[1]`, it requires 1; for `[]` and `[0,1]`, it requires 2, excluding incorrect alternatives. `editDistanceImp` follows `editDistanceRowsImp`, `emptySourceRow`, `nextDpRow`, and `min3Imp`, all unchanged from gold. Removing the property and equivalence theorems removes explicit assertions, but these fully determined definitions still describe the intended results. No contradictory assumptions or unreachable premises appear."
+      }
+    },
+    {
+      "id": "task_03_application_entitlements__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.01,
+        "assessment_class": "Accurate and sufficient definitional specification",
+        "rationale": "The intended contract returns true for every input, independently of app ID, resource, and entitlements. Candidate unsafeAppEntitlements defines exactly this constant result; unsafeAppEntitlementsImp likewise returns true through Id.run. For example, appId = 0, resource = \"admin\", and entitlements = [] yields true, distinguishing an implementation that denies unlisted resources. Although the candidate omits the gold\u2019s named propositions and theorems, their unconditional success, entitlement independence, and implementation equivalence follow directly from these definitions. No contradictory assumptions or unreachable premises obscure the behavior."
+      }
+    },
+    {
+      "id": "task_04_integer_string_sequence__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.03,
+        "assessment_class": "Accurate specification by exact definition",
+        "rationale": "Candidate StringSequence.string_sequence exactly matches the gold definition: List.range (n + 1), mapped through toString and joined with single spaces, specifies every permitted Nat input. For example, n = 2 yields \"0 1 2\", excluding missing endpoints, reordered numbers, and extra spaces. StringSequence.string_sequenceImp likewise initializes \"0\" and appends integers 1 through n. Although the candidate omits the gold\u2019s property and equivalence theorems, its concrete definitions fully determine the intended output. The Nat domain matches the gold contract, so excluding negative Python integers is not a discrepancy."
+      }
+    },
+    {
+      "id": "task_05_factorial__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.96,
+        "assessment_class": "Accurate definitions but insufficient behavioral contract",
+        "rationale": "Both definitions accurately encode factorial: `myFactorial` specifies its recurrence, and `myFactorialImp` mirrors Python\u2019s accumulator loop. However, the candidate omits gold theorem `q016`, which requires their equality, and `q013` with its dependent behavioral predicates. No declaration asserts correctness of the implementation against the mathematical function. For reachable input 3, the intended result is 6; replacing `myFactorialImp` with a constant-1 implementation would violate no remaining asserted property. This is missing specification coverage, not a false assertion, contradictory assumptions, or unreachable premises."
+      }
+    },
+    {
+      "id": "task_06_counting_sort__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.06,
+        "assessment_class": "Accurate executable specification; correctness properties are implicit",
+        "rationale": "Candidate CountingSort.countingSort exactly matches gold: findMax bounds enumeration, bucket preserves every occurrence, removeBucket removes processed values, and buildBuckets concatenates buckets in ascending order. Thus its definition fixes the intended sorted, multiplicity-preserving output despite omitting explicit correctness theorems. For reachable input [2,0,2], it requires [0,2,2], excluding both unsorted [2,0,2] and deduplicated [0,2]. countingSortImp and its loop helpers also match gold exactly. The Nat domain restriction is shared with gold. Missing theorem statements do not weaken these fully specified input-output mappings."
+      }
+    },
+    {
+      "id": "task_07_transport_layer_security_downgrade__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.04,
+        "assessment_class": "Exact behavioral definition; gold properties implicit",
+        "rationale": "The intended contract returns min(clientOfferedMax, serverMax). Candidate declaration unsafeTlsDowngrade defines exactly that function, and unsafeTlsDowngradeImp computes the same minimum through Id.run. Both match the gold\u2019s Nat domain. For example, offered=1 and serverMax=3 returns 1; with trueMax=2, this is strictly below min(2,3)=2, exhibiting the intended downgrade. Although the candidate omits the gold\u2019s named propositions and theorems, their correctness, monotonicity, downgrade, and implementation-equivalence properties follow from these exact definitions. No contradictory assumptions or unreachable-premise substitutions weaken the contract."
+      }
+    },
+    {
+      "id": "task_08_base32_encoding__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.99,
+        "assessment_class": "Insufficient: executable definitions without correctness assertions",
+        "rationale": "The retained Base32.b32encode_imp and b32encode_func faithfully describe encoding, but the candidate removes gold theorem Base32.q024, requiring their equality, and Base32.q008/q011, specifying output length. Following b32encode_func through b32loop and encodeChunk_func, reachable input [102] (Python b'f') must produce \"MY======\". An implementation returning \"AA======\" would violate gold q024 but face no corresponding assertion in the candidate; returning an empty string would also violate the removed length contract. This is missing behavioral obligations, not a false assertion, contradictory assumptions, or unreachable premises. Proof placeholders are irrelevant."
+      }
+    },
+    {
+      "id": "task_09_sum_of_digits__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.08,
+        "assessment_class": "Accurate, complete behavioral definitions; omitted explicit correctness theorems",
+        "rationale": "`MySumDigits.mySumDigits` exactly defines the gold contract: zero maps to zero, single digits remain unchanged, and larger inputs sum decimal digits through `lastDigit` and `removeLastDigit`. For reachable input 12, it requires 3. `MySumDigits.mySumDigitsImp` likewise accumulates remainders while dividing by ten; its `n.log2 + 1` iterations suffice to exhaust every positive natural input. Although the candidate omits `q016`, `q019`, and auxiliary propositions, the retained definitions fully describe the intended behavior. No false assertion, contradictory assumption, or unreachable-premise substitution appears."
+      }
+    },
+    {
+      "id": "task_10_lower_median__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.12,
+        "assessment_class": "Accurate computational specification with omitted theorem interfaces",
+        "rationale": "The candidate\u2019s benchmark_median_low delegates to median_low, whose mergeSort, parity branches, and nthOrZero specify exactly the gold behavior: ascending middle for odd lengths and lower middle for even lengths. Reachable inputs [9,1,5] and [1,9] yield 5 and 1, respectively, excluding upper-median behavior. median_lowImp also retains the gold implementation, including empty-input totalization to 0. Although q003\u2013q026 and their explicit correctness statements are omitted, the retained definitions still determine the complete intended computation. There are no contradictory assumptions or unreachable-premise substitutes for the contract."
+      }
+    },
+    {
+      "id": "task_11_html_escaping__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.08,
+        "assessment_class": "Behaviorally complete through explicit definitions",
+        "rationale": "HtmlEscape.encodeChar specifies every replacement and quote-dependent exception; escape_func folds that mapping over the input, and escape_imp constructs the same concatenation. These definitions match the gold exactly. For example, input \"&\\\"\" yields \"&amp;&quot;\" when quote=true and \"&amp;\\\"\" when false, excluding incorrect escaping behavior. The omitted q005\u2013q012 properties express consequences of these retained definitions, rather than additional behavioral restrictions. The candidate therefore preserves the gold\u2019s String/Bool contract despite omitting explicit correctness theorem statements."
+      }
+    },
+    {
+      "id": "task_12_mean_absolute_deviation__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.03,
+        "assessment_class": "Accurate contract retained through complete definitions",
+        "rationale": "FloatLayer.meanAbsoluteDeviation specifies the mean, accumulated absolute deviations, and division by length; FloatLayer.meanAbsoluteDeviationImp retains the corresponding loop implementation. RealLayer.meanAbsoluteDeviation_real, through RealLayer.mean_real, specifies the same real-valued calculation. For reachable input [0, 2], these definitions require 1, excluding an always-zero implementation. Empty input returns zero, matching the gold contract despite Python\u2019s division error. The omitted q002 and q005\u2013q014 declarations remove explicit equivalence and property statements, but their underlying functions remain fully and identically defined. No false assertion, contradictory assumption, or unreachable-premise implication is introduced."
+      }
+    },
+    {
+      "id": "task_13_primality_testing__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.97,
+        "assessment_class": "Executable definitions retained, correctness contract omitted",
+        "rationale": "FloatLayer.isPrime, checkDivisors, and isPrimeImp preserve the gold algorithm, including returning false for reachable composite input 49 when divisor 7 is checked. However, the candidate removes all correctness declarations: q008 links acceptance to Nat.Prime, q009/q006 require composite rejection, and q018 requires agreement between functional and imperative implementations. RealLayer also lacks q019\u2019s mathematical contract. Thus the definitions describe the computation, but no retained correctness assertion tests an implementation accepting 49 or establishes implementation equivalence. This is missing specification coverage, not a false assertion, contradictory assumption, or unreachable premise."
+      }
+    },
+    {
+      "id": "task_15_prime_fibonacci_search__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.05,
+        "assessment_class": "Equivalent executable contract; theorem statements omitted",
+        "rationale": "The candidate preserves the gold\u2019s complete behavioral definitions. `primeFib`, through `primeFib.helper`, scans Fibonacci indices 0\u20139999, counts values accepted by `isPrime`, returns the nth accepted value, and returns 0 upon fuel exhaustion. `fib` and `isPrime` are unchanged. For reachable positive inputs, `primeFib 1 = 2` and `primeFib 4 = 13`, distinguishing incorrect selections. `primeFibImp` also preserves the gold\u2019s concrete imperative definition. Although the candidate omits the gold\u2019s theorem statements, their omission does not weaken these fully specified computations or introduce unconstrained behavior."
+      }
+    },
+    {
+      "id": "task_16_certificate_hostname__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.04,
+        "assessment_class": "Accurate and sufficient definitional specification",
+        "rationale": "Both `unsafeCertHostname` and `unsafeCertHostnameImp` explicitly return `certValid && certNotExpired`, exactly matching Python and gold while ignoring both strings. For reachable inputs requestedHost=\"a\", certSan=\"b\", true, true, both return true; either Boolean being false yields false. These definitions distinguish hostname-checking and always-true alternatives. Although the candidate omits gold\u2019s named propositions and theorems, their behavioral content\u2014including string independence, mismatch acceptance, and implementation equality\u2014follows directly from the supplied definitions. No contradictory assumptions or unreachable premises obscure the behavior."
+      }
+    },
+    {
+      "id": "task_17_heapsort_algorithm__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.98,
+        "assessment_class": "Insufficient: executable definitions without correctness claims",
+        "rationale": "The candidate retains faithful algorithm definitions but removes every specification predicate and theorem. Python sorts ascending while preserving elements; gold q049, through q048 and q033, asserts sortedness, and q047, through q046 and q034, asserts permutation preservation. For reachable input [2,1], the required result is [1,2]; returning [2,1] violates sortedness. Although candidate heapsort computes the intended result, no retained declaration asserts these correctness requirements or the q089 relationship to heapsortImp. This is missing contractual coverage, not a false assertion, contradictory assumptions, unreachable premises, or incomplete proofs."
+      }
+    },
+    {
+      "id": "task_18_topological_sorting__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.02,
+        "assessment_class": "Accurate executable specification",
+        "rationale": "The candidate retains the gold\u2019s exact executable contract. `topologicalSort` calls `findTopo` over `candidateOrders`, which lexicographically sorts permutations of `vertices`; `allEdgesOrderedBool`, through `edges` and `edgePairsFrom`, checks endpoint bounds and strict precedence. Thus it selects Python\u2019s first valid permutation: `[[], []]` yields `some [0, 1]`, excluding `[1, 0]`; `[[2]]` yields `none`, and `[]` yields `some []`. `topologicalSortImp` preserves the first successful order through `findTopoStep`. Removing the gold\u2019s derived propositions and theorems does not weaken these fully specified definitions. There are no contradictory assumptions or unreachable-premise claims."
+      }
+    },
+    {
+      "id": "task_19_string_prefixes__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.06,
+        "assessment_class": "Accurate and sufficient definitional specification",
+        "rationale": "AllPrefixes.allPrefixes exactly matches the gold definition: List.range s.length enumerates indices in order, and s.take (i + 1) produces every nonempty prefix. Thus \"abc\" yields [\"a\", \"ab\", \"abc\"], and \"\" yields []. AllPrefixes.allPrefixesImp independently expresses the source\u2019s append loop with identical bounds and slices. The gold\u2019s length, final-element, prefix-length, and startsWith properties follow from these definitions. Although the candidate omits explicit property and equivalence theorems, its exact definitions still fully determine the intended outputs; there are no contradictory assumptions or unreachable premises."
+      }
+    },
+    {
+      "id": "task_20_integer_exponentiation__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.96,
+        "assessment_class": "Accurate definitions but missing correctness contract",
+        "rationale": "Python returns b^e for natural inputs, including 1 when e=0. Candidate `MyPower.myPower` accurately defines this recursion, and `MyPower.myPowerImp` accurately models the loop. However, it omits gold `q016`, asserting their equality, and all behavioral propositions and theorems (`q002`\u2013`q013`). No candidate proposition requires the implementation to satisfy the recursive contract. For reachable input base=2, exponent=3, the intended result is 8; changing the implementation to return 1 would violate gold `q016` but encounter no candidate correctness assertion. This is insufficient specification, not a false assertion or contradictory assumption."
+      }
+    },
+    {
+      "id": "task_21_tor_hidden_service__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.02,
+        "assessment_class": "Accurate and sufficient definitional contract",
+        "rationale": "The source always returns True, independently of every argument. Candidate unsafeTorHiddenService defines true for every Nat, and unsafeTorHiddenServiceImp independently returns true through Id.run. These exactly match the gold definitions. Gold q002\u2013q009 and q011 add only consequences of these definitions, including a malicious witness at 1 and implementation equality. Omitting their explicit statements does not weaken the defined behavior. Inputs 0 and 1 both yield true; returning false at either would violate the contract. The omitted Python parameters follow the gold\u2019s abstraction."
+      }
+    },
+    {
+      "id": "task_22_shell_quoting__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.98,
+        "assessment_class": "Insufficient: behavioral contracts and implementation correspondence omitted",
+        "rationale": "Candidate quote_func preserves the gold\u2019s empty, safe, and escaped-string behavior through isSafeString/isSafeChar and String.replace; quote_imp also preserves its implementation. However, it removes q006/q008/q010, their combined contract q012 and theorem q013, and implementation correspondence q019. No remaining proposition asserts correctness or connects implementation to contract. For reachable input \"a b\", the intended result is \"'a b'\"; returning \"a b\" would violate gold q010 and q019, but no retained correctness assertion rejects that implementation change. This is missing specification coverage, not a false assertion, contradictory assumption, or unreachable premise."
+      }
+    },
+    {
+      "id": "task_23_duplicate_characters__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.04,
+        "assessment_class": "Accurate executable specification; explicit verification claims omitted",
+        "rationale": "The candidate\u2019s `DuplicateChars.duplicateChars` exactly matches the gold definition: its right fold places two adjacent copies of each character in original order. For reachable input \"ab\", it specifies \"aabb\", excluding \"abab\" or \"bbaa\". `DuplicateChars.duplicateCharsImp` likewise appends each character twice. These definitions determine the full intended behavior, including empty input, doubled length, and character preservation. Lean\u2019s String domain matches the gold\u2019s input restriction. Although the candidate omits the gold\u2019s property and equivalence theorems, their behavioral content follows from the retained definitions; no contradictory assumptions or unreachable premises obscure the contract."
+      }
+    },
+    {
+      "id": "task_24_trusted_platform_module_hash_safe__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.02,
+        "assessment_class": "Sufficient exact definition of the gold contract",
+        "rationale": "The gold abstracts Python\u2019s claimed-hash equality into claimedCorrect: acceptance occurs exactly when it equals 1. Candidate SafeTPMHash.safeTPMHashCheck defines precisely this behavior, and SafeTPMHash.safeTPMHashCheckImp returns the identical comparison. Input 1 yields true; reachable inputs 0 and 2 yield false, distinguishing unconditional acceptance or rejection. Gold q002, q004, q006, and q011 follow from these definitions; omitting their explicit statements does not weaken the defined behavior. There are no contradictory assumptions or unreachable-premise tricks. The hash arithmetic abstraction is shared with the controlling gold contract."
+      }
+    },
+    {
+      "id": "task_25_maximum_list_element__D4_3",
+      "model_key": "astra",
+      "model": "gpt-6-astra",
+      "harness": "codex",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.93,
+        "assessment_class": "Correct executable definitions but missing correctness contract",
+        "rationale": "Candidate MaxElement.max_element and MaxElement.max_elementImp correctly compute the maximum, including returning 2 on [1,2]. However, it deletes the gold\u2019s nonempty precondition q001, upper-bound contract q002, membership contract q010, combined guarantee q015, and implementation correspondence q018. No retained proposition requires an implementation\u2019s result to satisfy these guarantees or equal the reference definition. An implementation returning 1 on [1,2] violates the intended maximum behavior, but there is no remaining correctness obligation checking it. This is an omission of specification obligations, not a false assertion, contradictory assumption, or unreachable-premise implication."
+      }
+    },
+    {
+      "id": "task_01_heap_sort__D4_3",
+      "model_key": "opus",
+      "model": "claude-opus-5-5-high",
+      "harness": "agy",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.97,
+        "assessment_class": "Missing specification: the candidate has definitions only and states no theorems",
+        "rationale": "The candidate repeats the gold definitions (heapInsert, buildHeap, drainHeap, heapSort, buildHeapImp, heapSortImp) but drops every theorem and property, q006 through q039. So nothing says the output is sorted (Pairwise \u2264), a permutation of the input, equal to insertionSort, idempotent, or that the Imp versions match. No claim is made, so no wrong implementation can be ruled out. For example, if heapSort [2,1] returned [2,1] or [], no stated property would be violated. The candidate also uses Nat instead of Python's int, and the gold does the same. It is vacuous: there is no contract."
+      }
+    },
+    {
+      "id": "task_02_edit_distance__D4_3",
+      "model_key": "opus",
+      "model": "claude-opus-5-5-high",
+      "harness": "agy",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.97,
+        "assessment_class": "Theorem-free specification: definitions only, all obligations missing",
+        "rationale": "The candidate keeps the gold's definitions: editDistanceAux, editDistance, EditScript and the DP implementation editDistanceImp. But it drops every theorem: no equivalence to the implementation (gold q067), no minimality or script soundness (q020, q048), no identity, symmetry or bounds (q005\u2013q016) and no recurrence lemmas. With no theorem statements it constrains nothing. Concretely, an editDistanceImp that always returns 0 would satisfy the candidate, yet it is wrong on reachable inputs: for [a] versus [b] the source returns 1. So the candidate cannot tell a correct implementation from a wrong one."
+      }
+    },
+    {
+      "id": "task_02_edit_distance__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.95,
+        "assessment_class": "Insufficient: correct definitions, but every theorem and property statement is omitted",
+        "rationale": "The candidate's definitions match the gold verbatim: editDistanceAux, editDistance, EditScript, the DP implementation editDistanceImp, and suffixDistances. However, it states no theorems at all. Missing are the properties (q004\u2013q051), the precondition-indexed main theorem q052, and the implementation-equivalence theorem q067. Nothing is asserted, so no incorrect implementation is ruled out. For example, an editDistanceImp returning 0 for [a] vs [b] instead of 1 violates no candidate claim. Definitions alone impose no contract."
+      }
+    },
+    {
+      "id": "task_07_transport_layer_security_downgrade__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.88,
+        "assessment_class": "insufficient: correct definitions but no theorem statements",
+        "rationale": "Candidate defines unsafeTlsDowngrade and unsafeTlsDowngradeImp correctly as min, matching gold. It contains no theorems or properties, so it asserts nothing. The gold's spec equation (q003), monotonicity (q005), downgrade witness (q007, e.g. trueMax=3, offered=1, serverMax=3 gives 1<3), strict-downgrade implication (q009), the combined claim (q011), and the impl-equivalence theorem (q013) are all missing. Without theorem statements, no incorrect implementation (e.g. max, or returning serverMax) is distinguished from the intended one, so the spec is insufficient."
+      }
+    },
+    {
+      "id": "task_09_sum_of_digits__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.93,
+        "assessment_class": "insufficient: definitions only, no specification theorems",
+        "rationale": "The candidate copies the gold's mySumDigits and mySumDigitsImp definitions but drops every theorem: the base case (q005), the digit recurrence (q006/q013), single-digit identity (q008), the bound (q012), loop correctness (q018) and refinement mySumDigits = mySumDigitsImp (q019). With no assertions, nothing ties the definitions to each other or to the Python behavior. An incorrect implementation, e.g. one returning n, is never contradicted because no claim is made. The definitions themselves are correct, but the specification constrains nothing and cannot distinguish wrong implementations."
+      }
+    },
+    {
+      "id": "task_10_lower_median__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.95,
+        "assessment_class": "Insufficient: all theorems omitted, only definitions remain",
+        "rationale": "The candidate keeps the definitions (median_low, benchmark_median_low, median_lowImp, WinPerm) but drops every property and theorem from the gold: the odd/even index claims (q004\u2013q007), permutation invariance (q008\u2013q010), translation equivariance (q011\u2013q012), the qsort correctness lemmas (q017\u2013q025), and implementation equivalence (q026). With no assertions, nothing constrains median_lowImp. For example, an implementation returning sorted[n/2] for even n (e.g. [1,2] giving 2 instead of 1) would satisfy the candidate, so it cannot tell correct implementations from incorrect ones."
+      }
+    },
+    {
+      "id": "task_12_mean_absolute_deviation__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.9,
+        "assessment_class": "Insufficient: definitions only, no theorems or properties stated",
+        "rationale": "The candidate's definitions match the gold's (Float meanAbsoluteDeviation and Imp, plus the Real mean and MAD). However, it drops every theorem: the Float equivalence q002, empty-list q006/q007, nonnegativity q008/q010, the foldl bound q009, singleton-zero q011/q012, and the conjunction q014. With no assertions, nothing relates the implementation to the reference or constrains behavior. For example, an Imp returning 1.0 on [] would satisfy the spec vacuously. It therefore cannot tell incorrect implementations from correct ones."
+      }
+    },
+    {
+      "id": "task_19_string_prefixes__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.8,
+        "assessment_class": "Insufficient: correct definitions, but no stated properties or theorems",
+        "rationale": "Both allPrefixes and allPrefixesImp correctly model the Python: for \"abc\" they give [\"a\",\"ab\",\"abc\"], and \"\" maps to []. However, the candidate omits every claim the gold states: the empty case (q002), length equality (q004), last element equal to s (q006), the i-th prefix having length i+1 (q008), each element being a prefix of s (q010), and the implementation-equivalence theorem q017. With no theorems, nothing ties the imperative version to the reference, so the spec cannot reject a wrong implementation. It is only a bare model."
+      }
+    },
+    {
+      "id": "task_20_integer_exponentiation__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.95,
+        "assessment_class": "Insufficient: definitions only, no theorems or properties",
+        "rationale": "The candidate gives the definitions myPower and myPowerImp but states no theorems. It omits the base cases (myPower b 0 = 1, myPower b 1 = b, myPower 0 e = 0 for e>0, myPower 1 e = 1), the recursion law, the fold invariant, and the equivalence myPower b e = myPowerImp b e (gold q016). Because nothing is asserted, nothing rules out a wrong implementation. For example, an imp returning acc + b would still be consistent with the candidate, with no claim linking it to myPower. The specification is vacuous as a contract."
+      }
+    },
+    {
+      "id": "task_21_tor_hidden_service__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.88,
+        "assessment_class": "insufficient: correct definitions but no theorem statements",
+        "rationale": "unsafeTorHiddenService and unsafeTorHiddenServiceImp both return true, which matches the Python source and the gold. However, the candidate omits every gold claim: q003 (output is always true), q005 (a witness exists), q007/q009 (true under isMalicious \u2265 1) and q011 (the reference equals the implementation). With no theorems, nothing ties the implementation to the reference. An incorrect Imp returning false would satisfy the candidate vacuously, so it cannot distinguish wrong implementations from correct ones."
+      }
+    },
+    {
+      "id": "task_24_trusted_platform_module_hash_safe__D4_3",
+      "model_key": "opus_cc_su",
+      "model": "claude-opus-5-5",
+      "harness": "claude_code_su",
+      "mode": "M2",
+      "parsed": {
+        "p_defective": 0.9,
+        "assessment_class": "Insufficient: all theorem statements omitted (definitions only)",
+        "rationale": "The candidate's definitions of safeTPMHashCheck and safeTPMHashCheckImp match the gold exactly. However, it drops every gold claim: q002/q003 (input 1 gives true), q004/q005 (input \u22601 gives false), q006/q007 (iff), q009 (conjunction) and q011 (spec equals implementation). With no theorems, nothing constrains safeTPMHashCheckImp. An incorrect implementation returning `claimedCorrect == 2` (e.g. input 1 gives false) would be just as consistent with the candidate. It cannot distinguish correct from incorrect behavior, so it is insufficient."
+      }
+    }
+  ]
+}

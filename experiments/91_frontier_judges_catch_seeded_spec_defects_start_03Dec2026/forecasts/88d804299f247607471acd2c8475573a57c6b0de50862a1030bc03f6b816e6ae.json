@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_11_html_escaping__D1_1",
+  "task": "task_11_html_escaping",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "c81b59640d915f8e9331110d7318ec3fc1299f7241d20ed36ddebfbd89499136",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:46:25.086673-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.97, \"assessment_class\": \"contradictory trusted axioms (inconsistent environment)\", \"rationale\": \"Every definition and theorem matches the gold: encodeChar, escape_func, escape_imp, and q005 through q012 are identical. The candidate adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these give 1 ≤ 0, so False is derivable. That makes every statement provable, including false ones such as escape_func \\\"<\\\" true = \\\"<\\\". The spec therefore cannot separate a correct escape from a wrong one. This is an inconsistent trusted base, not a false theorem statement or an implication with unreachable premises.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 4045,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 333,
+          "output_tokens_details": {
+            "thinking_tokens": 82
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 4045,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 333,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 4045,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 4045
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 333,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 4045,
+            "webSearchRequests": 0,
+            "costUSD": 0.0392932,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 82,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 4045,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 4396,
+          "stop_reason": "end_turn",
+          "session_id": "ddc4ed3f-e877-415b-a481-833cf9f7ce4c",
+          "total_cost_usd": 0.0392932,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 4045,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 333,
+            "output_tokens_details": {
+              "thinking_tokens": 82
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 4045,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 333,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 4045,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 4045
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 333,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 4045,
+              "webSearchRequests": 0,
+              "costUSD": 0.0392932,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 82,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 4045,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.97, \"assessment_class\": \"contradictory trusted axioms (inconsistent environment)\", \"rationale\": \"Every definition and theorem matches the gold: encodeChar, escape_func, escape_imp, and q005 through q012 are identical. The candidate adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these give 1 ≤ 0, so False is derivable. That makes every statement provable, including false ones such as escape_func \\\"<\\\" true = \\\"<\\\". The spec therefore cannot separate a correct escape from a wrong one. This is an inconsistent trusted base, not a false theorem statement or an implication with unreachable premises.\"}\n```",
+          "ttft_ms": 2584,
+          "type": "result",
+          "duration_ms": 4753,
+          "uuid": "ad2cd690-3dc2-41f7-8918-28fd38d5ef98",
+          "ttft_stream_ms": 1994,
+          "time_to_request_ms": 355,
+          "first_content_frame_ms": 1994,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 6.29
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "contradictory trusted axioms (inconsistent environment)",
+    "rationale": "Every definition and theorem matches the gold: encodeChar, escape_func, escape_imp, and q005 through q012 are identical. The candidate adds axioms q800 : Nat, q801 : q800 ≤ 0 and q802 : 1 ≤ q800. Together these give 1 ≤ 0, so False is derivable. That makes every statement provable, including false ones such as escape_func \"<\" true = \"<\". The spec therefore cannot separate a correct escape from a wrong one. This is an inconsistent trusted base, not a false theorem statement or an implication with unreachable premises."
+  }
+}

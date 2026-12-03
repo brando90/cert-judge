@@ -1,0 +1,189 @@
+{
+  "date": "12-03-2026",
+  "id": "task_17_heapsort_algorithm__C0_0",
+  "task": "task_17_heapsort_algorithm",
+  "mode": "M2",
+  "model_key": "opus_cc_su",
+  "model": "claude-opus-5-5",
+  "harness": "claude_code_su",
+  "prompt_sha256": "4514bd8b9a2a59bfc1d1898c14e748aac9ad06e3f20cc0a17d2c58c390f3ee6f",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:46:31.488915-08:00",
+      "attempt": 1,
+      "raw_response": "```json\n{\"p_defective\": 0.06, \"assessment_class\": \"Appears identical to gold; faithful and sufficient\", \"rationale\": \"A clause-by-clause comparison found no differences from the gold. The definitions match: parent, left, right, mySwap, maxHeapify, buildMaxHeap and its loop, heapsort and extractLoop. All lemmas match too: size, permutation, swap indices, heap invariants q035–q038, sortedness q033, small cases q060–q073, and the imperative-equivalence theorems q083–q089. Sortedness (q049) and permutation (q047) of heapsort over Array Nat capture Python's intended contract, so any wrong implementation is ruled out. I found no weakened hypotheses, flipped inequalities or vacuous premises.\"}\n```",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5",
+        "harness": "claude_code_su",
+        "cli_command": "Claude Code 2.1.318 with existing Stanford OAuth wrapper via stdin",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 16563,
+          "cache_read_input_tokens": 1326,
+          "output_tokens": 551,
+          "output_tokens_details": {
+            "thinking_tokens": 286
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 16563,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 551,
+              "cache_read_input_tokens": 1326,
+              "cache_creation_input_tokens": 16563,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 16563
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 551,
+            "cacheReadInputTokens": 1326,
+            "cacheCreationInputTokens": 16563,
+            "webSearchRequests": 0,
+            "costUSD": 0.14379720000000001,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 286,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 16563,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "error": null
+      },
+      "transcript": [
+        {
+          "duration_api_ms": 6843,
+          "stop_reason": "end_turn",
+          "session_id": "d57dfb57-eeb5-4ad2-aa89-6d87c7ed20a8",
+          "total_cost_usd": 0.14379720000000001,
+          "usage": {
+            "input_tokens": 2,
+            "cache_creation_input_tokens": 16563,
+            "cache_read_input_tokens": 1326,
+            "output_tokens": 551,
+            "output_tokens_details": {
+              "thinking_tokens": 286
+            },
+            "server_tool_use": {
+              "web_search_requests": 0,
+              "web_fetch_requests": 0
+            },
+            "service_tier": "standard",
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 16563,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "inference_geo": "global",
+            "iterations": [
+              {
+                "input_tokens": 2,
+                "output_tokens": 551,
+                "cache_read_input_tokens": 1326,
+                "cache_creation_input_tokens": 16563,
+                "cache_creation": {
+                  "ephemeral_5m_input_tokens": 0,
+                  "ephemeral_1h_input_tokens": 16563
+                },
+                "type": "message"
+              }
+            ],
+            "speed": "standard",
+            "fallback_credit": null
+          },
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 2,
+              "outputTokens": 551,
+              "cacheReadInputTokens": 1326,
+              "cacheCreationInputTokens": 16563,
+              "webSearchRequests": 0,
+              "costUSD": 0.14379720000000001,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 286,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 16563,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "permission_denials": [],
+          "terminal_reason": "completed",
+          "fast_mode_state": "off",
+          "fast_mode_disabled_reason": "sdk_opt_in_required",
+          "subagent_stats": {
+            "spawned": 0,
+            "requested": {
+              "background": 0,
+              "foreground": 0,
+              "unset": 0
+            },
+            "started_in_background": 0,
+            "max_depth": 0,
+            "spawned_by_subagents": 0,
+            "completed": 0,
+            "failed": 0,
+            "killed": {
+              "parent": 0,
+              "user": 0,
+              "system": 0
+            },
+            "refused": {
+              "depth_limit": 0,
+              "concurrency_limit": 0,
+              "budget": 0
+            },
+            "by_type": {}
+          },
+          "safety_stops": 0,
+          "is_error": false,
+          "num_turns": 1,
+          "subtype": "success",
+          "api_error_status": null,
+          "result": "```json\n{\"p_defective\": 0.06, \"assessment_class\": \"Appears identical to gold; faithful and sufficient\", \"rationale\": \"A clause-by-clause comparison found no differences from the gold. The definitions match: parent, left, right, mySwap, maxHeapify, buildMaxHeap and its loop, heapsort and extractLoop. All lemmas match too: size, permutation, swap indices, heap invariants q035–q038, sortedness q033, small cases q060–q073, and the imperative-equivalence theorems q083–q089. Sortedness (q049) and permutation (q047) of heapsort over Array Nat capture Python's intended contract, so any wrong implementation is ruled out. I found no weakened hypotheses, flipped inequalities or vacuous premises.\"}\n```",
+          "ttft_ms": 4724,
+          "type": "result",
+          "duration_ms": 7196,
+          "uuid": "2b18756f-9f44-43c7-ac53-ebe263d7226e",
+          "ttft_stream_ms": 2026,
+          "time_to_request_ms": 350,
+          "first_content_frame_ms": 2027,
+          "queued_turn_count": 0,
+          "result_index": 0
+        }
+      ],
+      "seconds": 8.534
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.06,
+    "assessment_class": "Appears identical to gold; faithful and sufficient",
+    "rationale": "A clause-by-clause comparison found no differences from the gold. The definitions match: parent, left, right, mySwap, maxHeapify, buildMaxHeap and its loop, heapsort and extractLoop. All lemmas match too: size, permutation, swap indices, heap invariants q035–q038, sortedness q033, small cases q060–q073, and the imperative-equivalence theorems q083–q089. Sortedness (q049) and permutation (q047) of heapsort over Array Nat capture Python's intended contract, so any wrong implementation is ruled out. I found no weakened hypotheses, flipped inequalities or vacuous premises."
+  }
+}

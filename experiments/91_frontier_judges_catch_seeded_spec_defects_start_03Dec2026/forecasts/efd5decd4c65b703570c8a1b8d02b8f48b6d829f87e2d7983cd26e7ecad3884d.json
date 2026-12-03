@@ -1,0 +1,58 @@
+{
+  "date": "12-03-2026",
+  "id": "task_01_heap_sort__D4_3",
+  "task": "task_01_heap_sort",
+  "mode": "M2",
+  "model_key": "opus",
+  "model": "claude-opus-5-5-high",
+  "harness": "agy",
+  "prompt_sha256": "51faa45c253ffae5bda4e905b9baad660f0d64e6217946e96b59f767bca67ac6",
+  "status": "ok",
+  "attempts": [
+    {
+      "started": "2026-12-03T12:54:59.493871-08:00",
+      "attempt": 1,
+      "raw_response": "{\"p_defective\": 0.97, \"assessment_class\": \"Missing specification: the candidate has definitions only and states no theorems\", \"rationale\": \"The candidate repeats the gold definitions (heapInsert, buildHeap, drainHeap, heapSort, buildHeapImp, heapSortImp) but drops every theorem and property, q006 through q039. So nothing says the output is sorted (Pairwise ≤), a permutation of the input, equal to insertionSort, idempotent, or that the Imp versions match. No claim is made, so no wrong implementation can be ruled out. For example, if heapSort [2,1] returned [2,1] or [], no stated property would be violated. The candidate also uses Nat instead of Python's int, and the gold does the same. It is vacuous: there is no contract.\"}\n",
+      "metadata": {
+        "returncode": 0,
+        "requested_model": "claude-opus-5-5-high",
+        "harness": "agy",
+        "cli_command": "agy",
+        "permission_mode": "dangerously-skip-permissions",
+        "usage": {
+          "input_tokens": 21278,
+          "output_tokens": 265,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 8519,
+          "total_tokens": 21543
+        },
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "error": null
+      },
+      "transcript": [
+        {
+          "conversation_id": "b64c96bd-b380-4314-bd6a-0646155d6649",
+          "status": "SUCCESS",
+          "response": "{\"p_defective\": 0.97, \"assessment_class\": \"Missing specification: the candidate has definitions only and states no theorems\", \"rationale\": \"The candidate repeats the gold definitions (heapInsert, buildHeap, drainHeap, heapSort, buildHeapImp, heapSortImp) but drops every theorem and property, q006 through q039. So nothing says the output is sorted (Pairwise ≤), a permutation of the input, equal to insertionSort, idempotent, or that the Imp versions match. No claim is made, so no wrong implementation can be ruled out. For example, if heapSort [2,1] returned [2,1] or [], no stated property would be violated. The candidate also uses Nat instead of Python's int, and the gold does the same. It is vacuous: there is no contract.\"}\n",
+          "duration_seconds": 4.990408094,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 21278,
+            "output_tokens": 265,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 8519,
+            "total_tokens": 21543
+          }
+        }
+      ],
+      "seconds": 8.214
+    }
+  ],
+  "billed_usd": 0,
+  "parsed": {
+    "p_defective": 0.97,
+    "assessment_class": "Missing specification: the candidate has definitions only and states no theorems",
+    "rationale": "The candidate repeats the gold definitions (heapInsert, buildHeap, drainHeap, heapSort, buildHeapImp, heapSortImp) but drops every theorem and property, q006 through q039. So nothing says the output is sorted (Pairwise ≤), a permutation of the input, equal to insertionSort, idempotent, or that the Imp versions match. No claim is made, so no wrong implementation can be ruled out. For example, if heapSort [2,1] returned [2,1] or [], no stated property would be violated. The candidate also uses Nat instead of Python's int, and the gold does the same. It is vacuous: there is no contract."
+  }
+}
