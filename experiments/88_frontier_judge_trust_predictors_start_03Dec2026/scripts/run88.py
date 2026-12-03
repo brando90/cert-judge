@@ -20,14 +20,14 @@ def call(lane,model,prompt,tag,timeout=360):
  with tempfile.TemporaryDirectory(prefix='e88-') as cwd:
   if lane=='codex':
    cmd=['codex','--ask-for-approval','never','exec','--json','--skip-git-repo-check','--dangerously-bypass-approvals-and-sandbox','--model',model,'--ignore-user-config','-c','forced_login_method="chatgpt"','-c','model_reasoning_effort="high"','-']
-  elif lane=='claude':
+  elif lane in ('claude','claude_personal'):
    env['CLAUDE_CONFIG_DIR']=str(E.parents[2]/'claude_sessions88');Path(env['CLAUDE_CONFIG_DIR']).mkdir(exist_ok=True)
-   env['CLAUDE_CODE_OAUTH_TOKEN']=(Path.home()/'keys/claude_su_oauth_token.txt').read_text().strip()
+   env['CLAUDE_CODE_OAUTH_TOKEN']=(Path.home()/('keys/claude_personal_oauth_token.txt' if lane=='claude_personal' else 'keys/claude_su_oauth_token.txt')).read_text().strip()
    cmd=['claude','-p','--model',model,'--effort','high','--tools','','--dangerously-skip-permissions','--output-format','json']
-  elif lane=='agy':cmd=['agy','--dangerously-skip-permissions','--model',model,'--print-timeout','360s','-p='+prompt]
+  elif lane=='agy':cmd=['agy','--dangerously-skip-permissions','--model',('claude-opus-5-5-high' if model=='claude-opus-5-5' else model),'--print-timeout','360s','-p='+prompt]
   else:cmd=['grok','-p',prompt,'--model',model,'--effort','high','--tools','']
   try:
-   p=subprocess.run(cmd,input=prompt if lane in ('codex','claude') else '',capture_output=True,text=True,cwd=cwd,env=env,timeout=timeout)
+   p=subprocess.run(cmd,input=prompt if lane in ('codex','claude','claude_personal') else '',capture_output=True,text=True,cwd=cwd,env=env,timeout=timeout)
    raw=p.stdout;err=p.stderr;rc=p.returncode
   except subprocess.TimeoutExpired as ex:raw=(ex.stdout or b'');err='timeout';rc=124;raw=raw.decode(errors='replace') if isinstance(raw,bytes) else raw
  # redaction exact env secrets, token-shaped strings; no raw key-bearing environment written
@@ -46,7 +46,7 @@ def call(lane,model,prompt,tag,timeout=360):
     if v.get('type')=='item.completed' and v['item'].get('type')=='agent_message':text=v['item'].get('text','')
     if v.get('type')=='turn.completed':usage=v.get('usage')
    except (ValueError,KeyError):pass
- elif lane=='claude':
+ elif lane in ('claude','claude_personal'):
   try:v=json.loads(raw);text=v.get('result','');usage=v.get('usage')
   except ValueError:pass
  return {'text':text,'usage':usage,'returncode':rc,'status':'ok' if rc==0 and text else 'failed'}
@@ -60,19 +60,38 @@ def probe():
 
 def run():
  sel=json.loads((E/'results/selected_lanes.json').read_text());rows=[json.loads(l) for l in (E/'results/requests.jsonl').read_text().splitlines()]
- jobs=[(lane,model,r,rep) for r in rows for rep in range(5) for lane,model in sel]
+ stopped={m:False for _,m in sel};bad={m:0 for _,m in sel}
  def one(job):
-  lane,model,r,rep=job;prompt=r['system']+'\n\n'+r['user']+'\n\n'+SUFFIX[rep]+f' Replicate seed label: {8800+rep}. Do not use tools.';h=sha(prompt);key=sha(model+h+str(8800+rep));path=E/'results/cache'/f'{key}.json'
-  if path.exists():return
-  for a in range(2):
-   if time.time()>DEADLINE:return
+  lane,model,r,rep=job
+  if stopped[model] or time.time()>DEADLINE:return
+  prompt=r['system']+'\n\n'+r['user']+'\n\n'+SUFFIX[rep]+f' Replicate seed label: {8800+rep}. Do not use tools.';h=sha(prompt);key=sha(model+h+str(8800+rep));path=E/'results/cache'/f'{key}.json'
+  if path.exists() and json.loads(path.read_text())['status']=='ok':return
+  prior=list((E/'logs').glob(key+'_a*.json'));first=max([int(p.stem.rsplit('_a',1)[1])+1 for p in prior]+[0])
+  if first>=4:return
+  z=None
+  for a in range(first,4):
+   if stopped[model] or time.time()>DEADLINE:return
    z=call(lane,model,prompt,key+f'_a{a}',360);z.update(model=model,lane=lane,id=r['id'],task=r['task'],set=r['set'],seed=8800+rep,prompt_sha256=h,attempt=a+1,date=datetime.now().astimezone().isoformat());z['parsed']=parse(z['text']);z['status']='ok' if z['status']=='ok' and z['parsed'] else 'failed'
-   if z['status']=='ok':break
-   time.sleep(2*(a+1))
-  path.write_text(json.dumps(z));
-  with LOCK:print(model,r['id'],rep,z['status'],flush=True)
+   if z['status']=='ok':
+    with LOCK:bad[model]=0
+    break
+   low=z['text'].lower()
+   if model=='claude-opus-5-5' and lane=='claude_personal' and ('limit' in low or 'credits' in low):lane='agy'
+   if z['returncode']==0 or a>=first+1:break # at most two new attempts in this invocation
+   time.sleep(min(30,2**(a+1)))
+  if z is None:return
+  path.write_text(json.dumps(z))
+  with LOCK:
+   if z['status']!='ok':bad[model]+=1
+   if bad[model]>=6:
+    stopped[model]=True;print('CIRCUIT_STOP',model,'six consecutive failed samples',flush=True)
+   print(model,r['id'],rep,z['status'],flush=True)
+ def modelrun(pair):
+  lane,model=pair;jobs=[(lane,model,r,rep) for r in rows for rep in range(5)]
+  with concurrent.futures.ThreadPoolExecutor(6 if lane=='agy' else 5) as p:list(p.map(one,jobs))
  (E/'results/cache').mkdir(exist_ok=True)
- with concurrent.futures.ThreadPoolExecutor(16) as p:list(p.map(one,jobs))
+ with concurrent.futures.ThreadPoolExecutor(3) as p:list(p.map(modelrun,sel))
+ print('DRIVER_DONE',json.dumps(stopped),flush=True)
 if __name__=='__main__':
  a=argparse.ArgumentParser();a.add_argument('--probe',action='store_true');a.add_argument('--run',action='store_true');v=a.parse_args()
  if v.probe:probe()
