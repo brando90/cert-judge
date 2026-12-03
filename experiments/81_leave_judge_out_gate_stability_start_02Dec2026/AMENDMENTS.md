@@ -1,0 +1,8 @@
+# 12-02-2026 — E81 implementation and operational notes
+As of 12-02-2026 22:35 PST. PREREG remains unchanged.
+- Corrected input reader to skip genuinely blank human-score TSV fields; no scores filled.
+- Fixed JSON serialization of zero-dimensional NumPy arrays after first analysis stopped before G0 JSON output. Statistics unchanged.
+- At 22:35 PST, code review found native CE-map input used 0–1 expected scores while E71 uses 0–5. Corrected to match E71 before any native analysis result; attempted to interrupt the owned run, but it had already failed its label-parity assertion; restarted. Historical G0 and gate/subset outputs had already been seen; no decision rule changed. Vectorized scalar task bootstraps using padded indices, preserving sampled tasks and masking padding; test added against scalar calculation.
+- STATUS initially wrote an estimated preregistration push time 22:35; authoritative commit time is 22:27:28 PST, with push completed immediately thereafter. A correction line is appended to STATUS.
+
+- 22:37 PST: historical proper-score label parity failed. The loose participant TSV files are not the canonical E58/E68 item manifest: one malformed row and incompatible aliases lost authentic ratings. Located `/lfs/skampere1/0/brando9/veribench_e39/experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test/inputs/items.jsonl`, SHA256 ad9ed552fc2ffac6328e6010bf6be82215dd74f1eddd791622d433126877a96c, exactly matching the published E58/E68 pin. Extracted p1/p2/p3 without names and verified task/split/target identity. No ratings inferred from means; source file only read. Superseded proper-score outputs are not interpreted. Gate inputs/criterion reproduction are unchanged.

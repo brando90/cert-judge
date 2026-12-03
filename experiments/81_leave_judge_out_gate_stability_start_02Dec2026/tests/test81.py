@@ -30,4 +30,17 @@ class TestMetrics(unittest.TestCase):
         ix=m.boot_indices(['a','a','b','b'],seed=8)
         self.assertEqual(len(ix),10000)
         for row in ix[:50]:self.assertEqual(sum(row==0),sum(row==1));self.assertEqual(sum(row==2),sum(row==3))
+    def test_padded_bootstrap_parity(self):
+        tasks=['a','a','b','c','c'];x=np.array([0,1,2,2,3]);y=np.array([1,0,3,1,2])
+        actual=m.boot_corr(x,y,tasks);inds=m.boot_indices(tasks)
+        for b in range(20):
+            ix=inds[b];np.testing.assert_allclose(actual[b],[spearmanr(x[ix],y[ix]).statistic,pearsonr(x[ix],y[ix]).statistic],equal_nan=True,atol=1e-14)
+    def test_canonical_human_targets(self):
+        import json
+        data=json.loads((S.parents[1]/'data/historical.json').read_text())
+        self.assertEqual(len(data['items']),75)
+        for row in data['items']:self.assertAlmostEqual(np.mean(row['ratings'])/5,row['target_expert'])
+    def test_json_scalars(self):
+        self.assertEqual(m.clean(np.asarray(.5)),.5)
+        self.assertIsNone(m.clean(np.asarray(float('nan'))))
 if __name__=='__main__':unittest.main()

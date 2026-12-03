@@ -12,6 +12,7 @@ B=10000
 SEED=81
 
 def clean(x):
+    if isinstance(x,np.ndarray) and x.ndim==0: return clean(x.item())
     if isinstance(x,dict): return {str(k):clean(v) for k,v in x.items()}
     if isinstance(x,(list,tuple,np.ndarray)): return [clean(v) for v in x]
     if isinstance(x,(float,np.floating)): return float(x) if np.isfinite(x) else None
@@ -40,10 +41,15 @@ def boot_indices(tasks,seed=SEED):
     picks=np.random.default_rng(seed).integers(len(keys),size=(B,len(keys)))
     # variable group sizes need a list; used only for scalar diagnostics.
     return [np.concatenate([groups[j] for j in row]) for row in picks]
+BOOT_CACHE={}
 def boot_corr(x,y,tasks):
-    inds=boot_indices(tasks); out=np.empty((B,2))
-    for b,ix in enumerate(inds): out[b]=[corr(x[ix],y[ix]),corr(x[ix],y[ix],False)]
-    return out
+    key=tuple(tasks)
+    if key not in BOOT_CACHE:
+        inds=boot_indices(tasks);width=max(map(len,inds));padded=np.full((B,width),len(x),int)
+        for i,ix in enumerate(inds):padded[i,:len(ix)]=ix
+        BOOT_CACHE[key]=padded
+    ix=BOOT_CACHE[key];xx=np.append(x,np.nan)[ix];yy=np.append(y,np.nan)[ix]
+    return np.column_stack([corr(xx,yy),corr(xx,yy,False)])
 
 def losses(p,c):
     p=np.asarray(p);c=np.asarray(c);q=c/c.sum(axis=-1,keepdims=True)
@@ -167,7 +173,7 @@ def native(out,ha):
     for snap,n in [('N251',251),('N_live',316)]:
         rows=json.loads((E/f'data/{snap}.json').read_text());rows.sort(key=lambda r:r['item_id']);c=np.array([r['counts'] for r in rows]);tasks=np.array([r['task'] for r in rows]);splits=np.array([r['split'] for r in rows]);assert c.sum()==n and len(rows)==100 and len(set(tasks))==25
         p=np.array([[forecasts[name][r['item_id']]['probs'] for r in rows] for name in names]); assert p.shape==(7,100,6) and np.allclose(p.sum(-1),1) and np.all(p>=0)
-        train=splits=='train';ct=c[train].sum(0)+.5;const=ct/ct.sum();lists=[np.repeat(np.arange(6),v).tolist() for v in c[train]];refidx=names.index('api_gpt_4_1');ev=p[refidx]@np.arange(6)/5
+        train=splits=='train';ct=c[train].sum(0)+.5;const=ct/ct.sum();lists=[np.repeat(np.arange(6),v).tolist() for v in c[train]];refidx=names.index('api_gpt_4_1');ev=p[refidx]@np.arange(6)
         ref=M.fit_ce_ordinal(ev[train],lists)(ev)
         methods={'CONST':np.tile(const,(100,1)),'ref_gpt41_cemap':ref,'ensemble7':p.mean(0)}
         for j,name in enumerate(names):methods['drop:'+name]=np.delete(p,j,axis=0).mean(0)

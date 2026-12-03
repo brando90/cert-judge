@@ -11,16 +11,15 @@ def dump(p,d): p.write_text(json.dumps(d,indent=2,allow_nan=False)+'\n')
 e58=R/'experiments/58_open_weight_judges_on_e39_e42_probes'
 a=json.loads(read(e58/'results/full_13_judges_2026-10-30/ANALYSIS.json'))
 items=json.loads(read(e58/'results/criterion_items.json'))['items']
-# Authentic corrected three-expert labels; explicit legacy alias used by E67.
-labels=[]
-for fn in ['participant1_data_correct_prompt.tsv','participant2_data_pass_1.tsv','participant3_data_pass_1.tsv']:
-    rows=csv.DictReader(read(R/'experiments/human_labels'/fn).splitlines(),delimiter='\t'); d={}
-    for row in rows:
-        if (row['human_score_0_5'] or '').strip():
-            name=Path(row['candidate_file']).stem.replace('1_unsafeMultiply_safe','0_unsafeMultiply_safe')
-            d[name]=float(row['human_score_0_5'])
-    labels.append(d)
-for it in items: it['ratings']=[d[it['item']] for d in labels if it['item'] in d]
+# Exact E58/E68-pinned canonical item manifest, read-only local source.
+original=Path('/lfs/skampere1/0/brando9/veribench_e39/experiments/100_karpathy_recipe_tc_judge_search_human_train_val_test/inputs/items.jsonl')
+raw=read(original)
+assert hashlib.sha256(raw.encode()).hexdigest()=='ad9ed552fc2ffac6328e6010bf6be82215dd74f1eddd791622d433126877a96c'
+source={v['item']:v for v in map(json.loads,raw.splitlines())}
+for it in items:
+    row=source[it['item']]
+    assert all(row[k]==it[k] for k in ['task','split','target_expert'])
+    it['ratings']=[float(row[k]) for k in ['p1','p2','p3'] if row[k] is not None]
 units=[]
 for u in a['units']:
     hp=R.parent/'e58_merged/main/harvest/e39'/ (u['config'].replace('|','__')+'.json')
