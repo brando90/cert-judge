@@ -1,0 +1,21 @@
+12-02-2026 America/Los_Angeles — E81 transcript: run81.log
+Traceback (most recent call last):
+  File "/lfs/skampere1/0/brando9/at3859/work_E81/cert-judge/experiments/81_leave_judge_out_gate_stability_start_02Dec2026/scripts/run81.py", line 207, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/lfs/skampere1/0/brando9/at3859/work_E81/cert-judge/experiments/81_leave_judge_out_gate_stability_start_02Dec2026/scripts/run81.py", line 204, in main
+    h=historical(out);native(out,h)
+      ^^^^^^^^^^^^^^^
+  File "/lfs/skampere1/0/brando9/at3859/work_E81/cert-judge/experiments/81_leave_judge_out_gate_stability_start_02Dec2026/scripts/run81.py", line 88, in historical
+    dump(out/'g0.json',g0);print('G0',clean(g0),flush=True)
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/lfs/skampere1/0/brando9/at3859/work_E81/cert-judge/experiments/81_leave_judge_out_gate_stability_start_02Dec2026/scripts/run81.py", line 22, in dump
+    def dump(p,x): p.write_text(json.dumps(clean(x),indent=2,allow_nan=False)+'\n')
+                                           ^^^^^^^^
+  File "/lfs/skampere1/0/brando9/at3859/work_E81/cert-judge/experiments/81_leave_judge_out_gate_stability_start_02Dec2026/scripts/run81.py", line 15, in clean
+    if isinstance(x,dict): return {str(k):clean(v) for k,v in x.items()}
+                                          ^^^^^^^^
+  File "/lfs/skampere1/0/brando9/at3859/work_E81/cert-judge/experiments/81_leave_judge_out_gate_stability_start_02Dec2026/scripts/run81.py", line 16, in clean
+    if isinstance(x,(list,tuple,np.ndarray)): return [clean(v) for v in x]
+                                                                        ^
+TypeError: iteration over a 0-d array
