@@ -3,6 +3,19 @@
 > **Paper**: *Trusting the Formal Judge: Certifying LLM Theorem Scorers for Code Verification in Lean 4*
 > Submitted to ICML 2026 · NeurIPS 2025 Math-AI Workshop
 
+## What this project is and is not (Brando, 12-03-2026)
+
+**The goal in one line:** make the formal specifications that AI models write trustworthy, by building a formal-spec judge that checks a model-written spec against the human-written gold specs of VeriBench. We are not trying to beat or replace Lean.
+
+Brando, 12-03-2026 (voice): "the one part that cannot be made automatically by Lean is writing the axioms or the formal specs, the improvement theorems." "If the theorem is false, we can prove everything." "If there's a formal spec that is missing, then we can't guarantee the code is actually correct, which is the whole point of the project, that verification can give us more trustworthy code than tests." "Once the models are creating the axioms or the improvement theorems, then they're creating the trust itself. So we need to make sure that they're creating the right trust. That's why we're creating this formal spec judge and comparing it with the answers we wrote in VeriBench." "We're not trying to beat Lean."
+
+- **Where trust is made:** when a model writes the Lean theorem statements (the formal spec), it decides what "correct" means. Lean then checks the code against that spec and nothing else checks the spec.
+- **Failure cases the judge must catch:** a spec that is false (even if hard to detect), inconsistent (it lets you prove `False`, so everything is provable) or vacuous (true for the wrong reason); a spec that is weakened or incomplete, or a missing property (a theorem or pre/postcondition that should be there), so "verified" code can still be wrong.
+- **What the judge is compared with:** the human-written gold specs in VeriBench and the human ratings of formal specification coverage (FSC), and, where it can be built, seeded spec defects with known labels.
+- **What counts as on-target work:** an experiment tests whether a judge tells good from bad or incomplete formal specs. Predicting whether Lean accepts a file, or whether a prover succeeds, is not the goal. Lean is used only to label ground truth where it can (for example, a spec that proves `False` is inconsistent; a wrong program that the spec accepts shows the spec is incomplete).
+- **Before a new experiment:** write its question, hypothesis, falsifier and decision rule, and check that the question is the one above. Run quality assurance on the plan first, not only on the numbers and code afterwards.
+- **How this repository fits:** this is the certification of the formal-spec judge: falsifiable properties (reflexivity; the score falls as bugs are injected; the score falls as spec properties are removed), to be extended to false, inconsistent, vacuous and over-constrained specs, on VeriBench gold specs. `trustworthy-theorem-judges` holds the human-rating collection and the judge study; `veribench` and `vb-priv` supply the tasks and gold specs. Matching rater distributions (RPS, CE, TVD) is a supporting check, never a stand-in for catching wrong or incomplete specs.
+
 ## What this is
 
 Formal proof assistants (Lean 4, Coq) verify that a *proof is correct*, but they cannot verify whether an agent proved the *right* theorem — the specification adequacy problem. This repo provides an **LLM-based judge** that scores AI-generated Lean 4 theorems for correctness, completeness, and semantic alignment with a reference implementation, along with a **certification protocol** that verifies the judge's trustworthiness before deployment.
@@ -104,7 +117,7 @@ See `experiments/archive/02_neurips_reviews/SUMMARY.md` for full details.
 
 1. **Human validation** (`experiments/archive/03_human_validation/`) — ICC(2,1) + Spearman human-vs-judge; code prompt ready
 2. **More LLM judges** — Claude 3.5/3.7, Llama 3, Gemini on the same certification protocol
-3. **Lean 4 compilation ground truth** — use Lean as binary oracle; AUC-ROC for judge as compiler proxy
+3. **Lean 4 ground truth for spec defects only (12-03-2026 correction)** — Lean may label seeded defects (a spec that proves `False` is inconsistent; a wrong program the spec accepts shows the spec is incomplete); it is not a target for the judge, and the judge is not a compiler proxy
 
 ## Known inconsistencies and fixes (Nov 20 2026)
 

@@ -4,6 +4,19 @@
 
 **TLDR:** Load the shared rules and preserve the project's scientific protocols. New work is an experiment folder on `main`, shared by every agent. Human-rating forms and exports use verified names first and stable IDs second.
 
+## What this project is and is not (Brando, 12-03-2026)
+
+**The goal in one line:** make the formal specifications that AI models write trustworthy, by building a formal-spec judge that checks a model-written spec against the human-written gold specs of VeriBench. We are not trying to beat or replace Lean.
+
+Brando, 12-03-2026 (voice): "the one part that cannot be made automatically by Lean is writing the axioms or the formal specs, the improvement theorems." "If the theorem is false, we can prove everything." "If there's a formal spec that is missing, then we can't guarantee the code is actually correct, which is the whole point of the project, that verification can give us more trustworthy code than tests." "Once the models are creating the axioms or the improvement theorems, then they're creating the trust itself. So we need to make sure that they're creating the right trust. That's why we're creating this formal spec judge and comparing it with the answers we wrote in VeriBench." "We're not trying to beat Lean."
+
+- **Where trust is made:** when a model writes the Lean theorem statements (the formal spec), it decides what "correct" means. Lean then checks the code against that spec and nothing else checks the spec.
+- **Failure cases the judge must catch:** a spec that is false (even if hard to detect), inconsistent (it lets you prove `False`, so everything is provable) or vacuous (true for the wrong reason); a spec that is weakened or incomplete, or a missing property (a theorem or pre/postcondition that should be there), so "verified" code can still be wrong.
+- **What the judge is compared with:** the human-written gold specs in VeriBench and the human ratings of formal specification coverage (FSC), and, where it can be built, seeded spec defects with known labels.
+- **What counts as on-target work:** an experiment tests whether a judge tells good from bad or incomplete formal specs. Predicting whether Lean accepts a file, or whether a prover succeeds, is not the goal. Lean is used only to label ground truth where it can (for example, a spec that proves `False` is inconsistent; a wrong program that the spec accepts shows the spec is incomplete).
+- **Before a new experiment:** write its question, hypothesis, falsifier and decision rule, and check that the question is the one above. Run quality assurance on the plan first, not only on the numbers and code afterwards.
+- **How this repository fits:** this is the certification of the formal-spec judge: falsifiable properties (reflexivity; the score falls as bugs are injected; the score falls as spec properties are removed), to be extended to false, inconsistent, vacuous and over-constrained specs, on VeriBench gold specs. `trustworthy-theorem-judges` holds the human-rating collection and the judge study; `veribench` and `vb-priv` supply the tasks and gold specs. Matching rater distributions (RPS, CE, TVD) is a supporting check, never a stand-in for catching wrong or incomplete specs.
+
 ## Human-rating identity and collection — Brando, 11-11-2026
 
 - Every active personal human-rating Google Sheet and comma-separated values (CSV) form/export begins with `rater_name`, then `rater_id`. Prefill the actual name from the verified roster on every assigned row; keep the stable ID for joins and duplicate detection. Apply this to every participant.
