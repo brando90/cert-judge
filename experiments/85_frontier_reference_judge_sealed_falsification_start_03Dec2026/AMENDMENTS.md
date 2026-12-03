@@ -39,3 +39,11 @@ Run at most two initial Sol packet requests, require valid six-class parses, the
 ## 2026-12-03T09:18:00.678598-08:00 — forecast freeze before scoring
 
 FORECAST_FREEZE.json SHA-256: `615bf046819acca7e04817fa1c703322d647589cb186764cbf775efff3b10735`. Its files map lists every forecast file SHA-256; external lists reused code and historical forecasts. Coverage: `{"R2": {"native_main": 200, "old": 150, "failed": 0}, "R1": {"native_main": 200, "old": 150, "failed": 0}, "R4": {"native_main": 200, "old": 150, "failed": 0}, "R3": {"native_main": 102, "old": 0, "failed": 12}}`. No outcomes have been scored. The freeze is committed and pushed before analyze85.py runs.
+
+## 2026-12-03T09:28:59.043644-08:00 — post-scoring presentation clarification only
+
+First CPU run completed successfully; primary H1 is NOT SUPPORTED for R1/R2/R4 because C1 fails. Added report_notes85.py and plot_primary85.py, which read existing analysis JSON to explain the failed condition and show RPS/CE/TVD together with readable model labels. They also distinguish raw old-pool prediction from old-pool CE-map adaptation and report repository-layout failures outside E85. No frozen forecast, scorer, selector, metric, interval, decision rule or numerical result is changed. Exact refit/rescore reproduction is still running.
+
+## 2026-12-03T09:38:48.654585-08:00 — verification complete; reporting audit
+
+Fresh refit/rescore matched all35,000 numeric leaves exactly (maximum difference0) and all saved fitted-forecast hashes. audit_report85.py regenerates all485 report table lines from the frozen renderer/analysis JSON without altering the report, and compares them exactly; audit85.py additionally checks251 score/difference rows and credentials/provenance. Reporting notes clarify driver-versus-internal-CLI attempt counts and preserve the literal missing-forecast verdict for original Carbon. No numeric analysis or registered verdict changed.

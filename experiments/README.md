@@ -119,4 +119,4 @@ Completed on 10-09-2026: [47_simulated_panel_v5_label_free_judge_screening](arch
 
 - [88_frontier_judge_trust_predictors_start_03Dec2026](88_frontier_judge_trust_predictors_start_03Dec2026/PREREG.md): 12-03-2026 — personal-codex; preregistered fresh frontier label-free reliability predictors; outcomes pending.
 
-- [85_frontier_reference_judge_sealed_falsification_start_03Dec2026](85_frontier_reference_judge_sealed_falsification_start_03Dec2026/README.md): 12-03-2026 — fresh frontier reference judge falsification; preregistration before scoring; vals-codex.
+- [85_frontier_reference_judge_sealed_falsification_start_03Dec2026](85_frontier_reference_judge_sealed_falsification_start_03Dec2026/README.md): 12-03-2026 — fresh Astra/Opus/Sol primary H1 NOT SUPPORTED: RPS wins, C1 shuffle condition fails. Exact CPU reproduction; independent QA after Dec 7. [Results](85_frontier_reference_judge_sealed_falsification_start_03Dec2026/results.md).
