@@ -191,10 +191,16 @@ def run_remote(lane, rows, out, workers, key_file, cap, retries):
     print(f"[{lane}] FINISHED {n}", flush=True)
 
 
-def run_vllm(lane, rows, out, tp, max_len):
+def run_vllm(lane, rows, out, tp, max_len, retry=False, max_tokens=0):
     from vllm import LLM, SamplingParams
     kind, model = lane.split(":", 1); native = kind == "vllm_native"
     out = Path(out); out.parent.mkdir(parents=True, exist_ok=True)
+    if retry:  # only ids without an ok row; appended; attempts: greedy with larger budget, then T=0.6 seeds 1, 2
+        okids = {json.loads(l)["id"] for l in out.read_text().splitlines() if l.strip() and json.loads(l)["status"] == "ok"}
+        rows = [r for r in rows if r["id"] not in okids]
+        print(f"[{lane}] retry {len(rows)} ids", flush=True)
+        if not rows:
+            return
     llm = LLM(model=model, tensor_parallel_size=tp, max_model_len=max_len, trust_remote_code=True, seed=0, gpu_memory_utilization=0.88)
     tok = llm.get_tokenizer()
     prompts, keep = [], []
@@ -206,12 +212,21 @@ def run_vllm(lane, rows, out, tp, max_len):
         except TypeError:
             p = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
         n_tok = len(tok(p)["input_ids"])
-        if n_tok > max_len - (8 if native else 2048):
+        if n_tok > max_len - (8 if native else (max_tokens or (8192 if "gpt-oss" in model else 2048))):
             keep.append((r, None, f"prompt too long: {n_tok} tokens")); continue
         prompts.append(p); keep.append((r, len(prompts) - 1, ""))
-    sp = SamplingParams(max_tokens=1, temperature=0.0, logprobs=20) if native else SamplingParams(max_tokens=2048, temperature=0.0, seed=0)
+    mt = max_tokens or (8192 if "gpt-oss" in model else 2048)
+    sp = SamplingParams(max_tokens=1, temperature=0.0, logprobs=20) if native else SamplingParams(max_tokens=mt, temperature=0.0, seed=0)
     outs = llm.generate(prompts, sp)
-    with out.open("w") as f:
+    if retry and not native:
+        for att, seed in ((2, 1), (3, 2)):
+            bad = [j for j in range(len(prompts)) if parse_h4_json(outs[j].outputs[0].text.split("assistantfinal")[-1]) is None]
+            if not bad:
+                break
+            o2 = llm.generate([prompts[j] for j in bad], SamplingParams(max_tokens=mt, temperature=0.6, seed=seed))
+            for j, o in zip(bad, o2):
+                outs[j] = o
+    with out.open("a" if retry else "w") as f:
         for r, j, why in keep:
             rec = {"id": r["id"], "task": r["task"], "set": r["set"], "lane": lane, "requests_sha256": REQ_SHA}
             if j is None:
@@ -224,7 +239,8 @@ def run_vllm(lane, rows, out, tp, max_len):
                     parsed = None if probs is None else {"probs": probs, "digit_mass": m, "final_score_0_5": int(max(range(6), key=lambda k: probs[k])),
                                                          "expected_score": sum(k * p for k, p in enumerate(probs))}
                 else:
-                    parsed = parse_h4_json(text)
+                    body = text.split("assistantfinal")[-1] if "assistantfinal" in text else text
+                    parsed = parse_h4_json(body)
                 rec.update(status="ok" if parsed else "error", parsed=parsed, raw_response=text[:20000], **({} if parsed else {"error": "unparsable"}))
             f.write(json.dumps(rec) + "\n")
     print(f"[{lane}] FINISHED ok={sum(1 for r,j,_ in keep if j is not None)} of {len(rows)}", flush=True)
@@ -236,6 +252,7 @@ def main():
     ap.add_argument("--workers", type=int, default=6); ap.add_argument("--api-key-file", default="")
     ap.add_argument("--cap-usd", type=float, default=25.0); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--retries", type=int, default=2); ap.add_argument("--tp", type=int, default=1); ap.add_argument("--max-len", type=int, default=32768)
+    ap.add_argument("--retry-failed", action="store_true"); ap.add_argument("--max-tokens", type=int, default=0)
     a = ap.parse_args()
     raw = Path(a.requests).read_bytes()
     assert hashlib.sha256(raw).hexdigest() == REQ_SHA, "requests file sha256 mismatch"
@@ -243,7 +260,7 @@ def main():
     if a.limit:
         rows = rows[:2] + rows[-(a.limit - 2):] if a.limit > 2 else rows[:a.limit]  # smoke: old and new items
     if a.lane.startswith("vllm_"):
-        run_vllm(a.lane, rows, a.out, a.tp, a.max_len)
+        run_vllm(a.lane, rows, a.out, a.tp, a.max_len, a.retry_failed, a.max_tokens)
     else:
         run_remote(a.lane, rows, a.out, a.workers, a.api_key_file, a.cap_usd, a.retries)
 

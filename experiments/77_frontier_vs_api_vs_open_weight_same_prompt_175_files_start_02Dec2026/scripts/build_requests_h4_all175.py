@@ -1,6 +1,6 @@
-import json, hashlib, importlib.util
+import json, hashlib, importlib.util, os
 from pathlib import Path
-TTJ=TTJ_ROOT
+TTJ=Path(os.environ.get("TTJ_ROOT", Path.home()/"agent-tools/cj-overnight-1202/ttj"))
 E28=next((TTJ/'experiments').glob('28_*'))
 spec=importlib.util.spec_from_file_location('b',E28/'scripts/build_h4_bundle.py'); b=importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
 audit={r['item']:r for r in json.load(open(E28/'results/input_hash_audit_11-26-2026.json'))['items']}
