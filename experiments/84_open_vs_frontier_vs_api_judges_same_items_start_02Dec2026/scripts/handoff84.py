@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 from prompts84 import EXP
 now=datetime.now(ZoneInfo('America/Los_Angeles'));d=json.loads((EXP/'results/scored/summary.json').read_text())
 s=[f'# {now:%m-%d-%Y} — E84 handoff\n\nDate: {now:%m-%d-%Y}. As of {now.isoformat()}.\n\n',
-'Owner: Codex experiment agent, personal-codex lane, skampere1 as brando9, for ub9sc (ultimate_brando9, Brando Miranda\'s coordinating assistant). No subagents, emails, messages, branches, PRs or outside-repository posts. Prior Claude Code setup was preserved; current runtime model identifier was not attested by the available tools.\n\n',
+'Owner: Codex experiment agent, personal-codex lane, skampere1 as brando9, for ub9sc (ultimate_brando9, Brando Miranda\'s coordinating assistant). No subagents, emails, messages, branches, PRs or outside-repository posts. Prior Claude Code setup was preserved; runtime model gpt-6-astra was verified from the running Codex process command line; configured effort is ultra.\n\n',
 'What ran: scripts/run_local84.py through vLLM, scripts/run_api84.py through the Stanford gateway, scripts/score84.py through deterministic CPU Python. No Lean compilation or differential testing (no DT); judge outputs are model readings. Each job has a bounded timeout and transcript under logs/.\n\n',
 '| Model | Requests | Valid | Known API cost USD | Conservative charge USD |\n|---|---|---|---|---|\n']
 for k,v in d['usage'].items():s.append(f"| {k} | {v['requests']} | {v['ok']} | {v['known_api_cost_usd']:.6f} | {v['budget_charge_usd']:.6f} |\n")
