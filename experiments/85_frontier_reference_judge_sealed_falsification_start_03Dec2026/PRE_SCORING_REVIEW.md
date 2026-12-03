@@ -1,0 +1,10 @@
+# 12-03-2026 — E85 pre-scoring implementation review
+Date: 12-03-2026, America/Los_Angeles. Codex on vals-codex; deterministic CPU checks; no new model-review call. No human outcomes scored at this review.
+
+Seven synthetic tests pass: canonical RPS/CE/TVD parity, parser rejection, within-task shuffle and rating-count conservation, Holm correction, decision branches, training-task exclusion, empirical oracle behavior. Analysis reuses E80 Scored/controls and E68 CE fitting. Primary predictions use only the ten E69C training tasks. Validation selection is saved before test scoring. Leave-one-task-out maps exclude their prediction task and fit within rater pool. Pooled bootstrap resamples tasks within each pool for scores and secondary correlations. Confidence intervals condition on fitted models and observed raters.
+
+The historical split is not a new sealed test. E80 reports prior inspection; E74/E82 cross-validation trains on these tasks in other folds; H3 demonstrations use task_12/task_13. H3 is not used here. H4 has expert-derived conventions. Fresh calls cannot undo that exposure. Never-inspected-task correctness is therefore INCONCLUSIVE regardless of the numerical result.
+
+C3 reassigns rating values, not actual rater identities. Available histograms cannot support a rater-identity permutation. The per-task pooled-label oracle is optimistic but not a mathematical upper bound; the per-file empirical oracle is the in-sample optimum. CE and RPS are proper individual-rating scores; TVD is a distance. Bootstrap tail probabilities are labeled diagnostics rather than exact p-values. Holm uses exactly three slots, including unavailable references at p=1.
+
+Network isolation was not enforced at host level. Codex tool events are rejected, Claude tools disabled, gateway requests have no tools. Antigravity tool isolation is not independently verified. All are model readings with no Lean replay and no DT. Independent QA after Dec 7 must challenge these limits as well as the control implementation.

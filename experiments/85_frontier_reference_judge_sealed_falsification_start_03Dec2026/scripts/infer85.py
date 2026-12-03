@@ -65,13 +65,13 @@ def one(job):
   time.sleep(2**attempt*2)
  return d.get('status','stopped')
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--run',action='store_true');ap.add_argument('--requests',default='requests.jsonl');ap.add_argument('--limit',type=int,default=0);ap.add_argument('--refs',default='R1,R2,R3');a=ap.parse_args();assert a.run
+ ap=argparse.ArgumentParser();ap.add_argument('--run',action='store_true');ap.add_argument('--requests',default='requests.jsonl');ap.add_argument('--limit',type=int,default=0);ap.add_argument('--refs',default='R1,R2,R3');ap.add_argument('--workers',type=int,default=8,choices=[8,16]);a=ap.parse_args();assert a.run
  assert (E/'PREREG_PUSHED.json').exists(),'preregistration push receipt required'
  rows=[json.loads(l) for l in (E/a.requests).read_text().splitlines()]
  if a.limit:rows=rows[:a.limit]
  jobs=[(ref,r) for r in rows for ref in a.refs.split(',')]
- print(now(),'START',len(jobs),'jobs, workers=8, max 3 attempts, 510 seconds each, included plan only',flush=True)
- with concurrent.futures.ThreadPoolExecutor(8) as ex:
+ print(now(),'START',len(jobs),f'jobs, workers={a.workers}, max 3 attempts, 510 seconds each, included plan only',flush=True)
+ with concurrent.futures.ThreadPoolExecutor(a.workers) as ex:
   counts={}
   for status in ex.map(one,jobs):counts[status]=counts.get(status,0)+1
  print(now(),'DONE',counts,'quota_stop',STOP.is_set(),flush=True)

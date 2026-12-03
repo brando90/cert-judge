@@ -84,12 +84,24 @@ def boot_samples(v,S,seed=85):
 def interval(v,S):
  bs=boot_samples(v,S);lo,hi=np.percentile(bs,[2.5,97.5]);p=min(1.,2*min((1+sum(bs>=0))/(B+1),(1+sum(bs<=0))/(B+1)))
  return {'mean':float(v.mean()),'lo':float(lo),'hi':float(hi),'bootstrap_tail_p':float(p)}
+def correlations(x,y,S):
+ if not all(t.startswith(('native_main::','old::')) for t in S.tasks):
+  return A.corr_cols(x,y,[S.tasks[t] for t in S.tix])
+ rng=np.random.default_rng(850);blocks=[]
+ for pool in ['native_main','old']:
+  ii=np.asarray([i for i,t in enumerate(S.tasks) if t.startswith(pool+'::')]);blocks.append(ii[rng.integers(0,len(ii),(2000,len(ii)))])
+ ti=np.concatenate(blocks,axis=1);indices=[np.concatenate([np.where(S.tix==t)[0] for t in row]) for row in ti];out={}
+ for kind,fn in [('spearman',M.spearman_corr),('pearson',M.pearson_corr)]:
+  bs=np.asarray([fn(x[ix],y[ix]) for ix in indices],dtype=float);finite=bs[np.isfinite(bs)];point=fn(x,y)
+  out[kind]={'point':point,'lo':float(np.percentile(finite,2.5)) if len(finite) else None,'hi':float(np.percentile(finite,97.5)) if len(finite) else None,'finite_draws':len(finite),'draws':2000}
+ return out
+
 def report(F,Fc,S,controls=None):
  ls=A.per_task(F,S);lc=A.per_task(Fc,S);o={};obs={}
  for m in METRICS:
   o[m]=interval(ls[m],S);o['d'+m]=interval(ls[m]-lc[m],S);obs[m]=o['d'+m]['mean']
  o['per_task']={m:dict(zip(S.tasks,ls[m].tolist())) for m in METRICS};o['per_task_delta']={m:dict(zip(S.tasks,(ls[m]-lc[m]).tolist())) for m in METRICS}
- o.update(A.corr_cols(F@np.arange(6),S.human05,[S.tasks[t] for t in S.tix]));o.update(mean_judge=float((F@np.arange(6)).mean()),mean_human=float(S.human05.mean()),bias=float(((F@np.arange(6))-S.human05).mean()),mae=float(np.abs((F@np.arange(6))-S.human05).mean()))
+ o.update(correlations(F@np.arange(6),S.human05,S));o.update(mean_judge=float((F@np.arange(6)).mean()),mean_human=float(S.human05.mean()),bias=float(((F@np.arange(6))-S.human05).mean()),mae=float(np.abs((F@np.arange(6))-S.human05).mean()))
  if controls is not None:
   draws={};o['controls']=A.control_block(F,Fc,S,controls,obs,draws_out=draws)
   return o,draws
@@ -137,6 +149,7 @@ def run(outdir):
   scores={k:{m:float(A.per_task(P[k][va.idx],va)[m].mean()) for m in ['rps','ce']} for k in cand}
   if cand:
    chosen=min(cand,key=lambda k:(scores[k]['rps'],scores[k]['ce'],k));P['SELECTED:validation']=P[chosen];out['selection'][snap]={'selected':chosen,'validation_scores':scores}
+  outdir.mkdir(exist_ok=True,parents=True);dump(outdir/('validation_selection_'+snap+'.json'),out['selection'].get(snap,{'selected':None}))
   out['frames']['sealed_'+snap]=frame('sealed_'+snap,d,P,d.idx('test'),outdir)
  dn=native('N_live');do=old();pn,cn,fn=predict(dn,True);po,co,fo=predict(do,True,True)
  out['coverage']['old']=co;out['fits']['native_loto']=fn;out['fits']['old_loto']=fo
