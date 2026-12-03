@@ -18,6 +18,9 @@ def compare(x,y,path=''):
  else:assert x==y,path
 compare(a,b)
 assert not errors,errors[:10]
+for q in a['prediction_files'].values():
+ for folder in ['results','reproduction']:
+  assert hashlib.sha256((E/folder/q['file']).read_bytes()).hexdigest()==q['sha256']
 for name,f in a['frames'].items():
  m=f['methods'];assert all(m['CONST']['d'+k]['mean']==0 for k in ['rps','ce','tvd'])
  assert abs(m['ORACLE:per_file_empirical']['tvd']['mean'])<1e-12

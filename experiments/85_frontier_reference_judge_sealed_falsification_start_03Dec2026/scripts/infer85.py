@@ -40,6 +40,7 @@ def call(lane,model,prompt):
    o=json.loads(r.stdout);text=o.get('result',o.get('response',''));usage=o.get('usage',{});meta.update(modelUsage=o.get('modelUsage'),status=o.get('status',o.get('subtype')),num_turns=o.get('num_turns'),list_price_usd=o.get('total_cost_usd'))
    if usage.get('fallback_credit') is not None:STOP.set();raise RuntimeError('unexpected_credit_fallback')
    if o.get('is_error'):meta['provider_error']=text[:400]
+   if o.get('error'):meta['provider_error']=str(o['error'])[:400]
   except json.JSONDecodeError:meta['parse_error']='non_json_cli_output'
  if r.returncode or not text:raise RuntimeError(json.dumps(meta))
  if tool_used:raise RuntimeError('tool_used_forecast_rejected')

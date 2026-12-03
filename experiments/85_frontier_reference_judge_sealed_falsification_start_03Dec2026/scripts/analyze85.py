@@ -10,7 +10,8 @@ M=A.M; C=A.C
 A.SEED_C1,A.SEED_C2,A.SEED_C3,A.SEED_C4=851,852,853,854
 A.B_CORR,A.SEED_CORR=2000,850
 B=10000
-REFS=['R1','R2','R3']
+REFS=json.loads((E/'REFERENCE_SELECTION.json').read_text())['primary_references']
+assert len(REFS)==3 and len(set(REFS))==3
 METRICS=['rps','ce','tvd']
 def dump(p,d):p.write_text(json.dumps(A.jsonable(d),indent=2,allow_nan=False)+'\n')
 def native(snap):
@@ -30,7 +31,7 @@ def load_q(data):
  got={r:{} for r in REFS};coverage={}
  for p in sorted((E/'forecasts').glob('*.json')):
   r=json.loads(p.read_text())
-  if r.get('status')=='ok':got[r['ref']][(r['id'],r['seed'])]=r['parsed']['probs']
+  if r.get('status')=='ok' and r['ref'] in got:got[r['ref']][(r['id'],r['seed'])]=r['parsed']['probs']
  F={}
  for ref in REFS:
   coverage[ref]=sum((i,s) in got[ref] for i in data.ids for s in [8500,8501])
@@ -140,9 +141,15 @@ def frame(name,data,pred,idx,outdir):
  result['heterogeneous_tasks']=sum(len({tuple(x) for x in S.P[S.tix==t]})>1 for t in range(S.T))
  dump(outdir/(name+'.json'),result);print(name,'complete',result['decisions'],flush=True);return result
 
+def save_predictions(data,pred,name,outdir):
+ outdir.mkdir(exist_ok=True,parents=True);path=outdir/('predictions_'+name+'.jsonl')
+ rows=[{'date':'12-03-2026','id':data.ids[i],'task':data.tasks[i],'forecasts':{k:v[i].tolist() for k,v in pred.items()}} for i in range(data.n)]
+ path.write_text(''.join(json.dumps(r,sort_keys=True,allow_nan=False)+'\n' for r in rows))
+ return {'file':path.name,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'written_before_frame_scoring':True}
+
 def run(outdir):
  freeze=verify_freeze();assert max(A.self_test().values())<1e-12
- out={'date':'12-03-2026','freeze':freeze,'settings':{'bootstrap_draws':B,'seed':85,'permutations':10000,'seeds':[851,852,853,854]},'frames':{},'coverage':{},'fits':{},'selection':{}}
+ out={'date':'12-03-2026','primary_references':REFS,'freeze':freeze,'settings':{'bootstrap_draws':B,'seed':85,'permutations':10000,'seeds':[851,852,853,854]},'frames':{},'coverage':{},'fits':{},'selection':{},'prediction_files':{}}
  for snap in ['N_live','N251']:
   d=native(snap);P,cov,fits=predict(d);out['coverage'][snap]=cov;out['fits'][snap]=fits
   va=A.Scored(d,d.idx('val'));cand=[r+':ce_map' for r in REFS if r+':ce_map' in P]
@@ -150,13 +157,16 @@ def run(outdir):
   if cand:
    chosen=min(cand,key=lambda k:(scores[k]['rps'],scores[k]['ce'],k));P['SELECTED:validation']=P[chosen];out['selection'][snap]={'selected':chosen,'validation_scores':scores}
   outdir.mkdir(exist_ok=True,parents=True);dump(outdir/('validation_selection_'+snap+'.json'),out['selection'].get(snap,{'selected':None}))
+  out['prediction_files']['sealed_'+snap]=save_predictions(d,P,'sealed_'+snap,outdir)
   out['frames']['sealed_'+snap]=frame('sealed_'+snap,d,P,d.idx('test'),outdir)
  dn=native('N_live');do=old();pn,cn,fn=predict(dn,True);po,co,fo=predict(do,True,True)
  out['coverage']['old']=co;out['fits']['native_loto']=fn;out['fits']['old_loto']=fo
+ out['prediction_files']['native_loto']=save_predictions(dn,pn,'native_loto',outdir);out['prediction_files']['old_loto']=save_predictions(do,po,'old_loto',outdir)
  out['frames']['native_loto']=frame('native_loto',dn,pn,np.arange(dn.n),outdir)
  out['frames']['old_loto']=frame('old_loto',do,po,np.arange(do.n),outdir)
  dp=SimpleNamespace(ids=['native_main::'+i for i in dn.ids]+['old::'+i for i in do.ids],tasks=['native_main::'+t for t in dn.tasks]+['old::'+t for t in do.tasks],rl=dn.rl+do.rl,n=dn.n+do.n)
  pp={k:np.concatenate([pn[k],po[k]]) for k in pn if k in po}
+ out['prediction_files']['pooled_loto']=save_predictions(dp,pp,'pooled_loto',outdir)
  out['frames']['pooled_loto']=frame('pooled_loto',dp,pp,np.arange(dp.n),outdir)
  dump(outdir/'analysis.json',out)
 if __name__=='__main__':
