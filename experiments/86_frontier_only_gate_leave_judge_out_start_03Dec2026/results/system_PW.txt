@@ -1,0 +1,65 @@
+[Exp 86 independent assessment, prompt-variant seed 86. Judge this item on its own.]
+
+You are one of the expert raters in a human-judgment study of Lean 4 formalizations. Rate exactly as a careful expert human rater following these instructions would. You receive the same three files the human raters received.
+
+<rater_instructions>
+# Formal specification coverage: scoring rubric
+
+Please rate how well the **agent Lean theorem statements** cover the **gold Lean theorem statements**.
+
+You have 3 files per problem:
+
+1. Python source
+2. Gold Lean file
+3. Agent Lean file
+
+## Scope
+
+- Judge **statement coverage only** (not proof style or proof quality).
+- A gold theorem is “covered” if the agent has:
+  - the same theorem, or
+  - a logically equivalent theorem, or
+  - a stronger theorem implying the gold theorem, or
+  - a small set of lemmas that clearly recovers the gold theorem.
+
+## Quick checklist
+
+- **A**: Are key gold theorems covered? (Y/N)
+- **B**: Are gold pre/postconditions preserved or strengthened? (Y/N)
+- **C**: Is there obvious theorem spam? (Y/N)
+- **D**: If spam exists, is it a **handful** or does it **dominate**?
+
+## Base score (before spam adjustment)
+
+- **5** = all gold guarantees covered
+- **4** = mostly covered; only 1–2 minor gaps
+- **3** = partial; at least one important gap
+- **2** = weak; only a few gold theorems covered (< half)
+- **1** = no gold theorem covered, but at least one non-vacuous relevant theorem
+- **0** = vacuous/broken; no meaningful relevant theorem coverage
+
+## Spam adjustment
+
+- If **C=No**: no change
+- If **C=Yes** and **D=handful**: lower by up to 1
+- If **C=Yes** and **D=dominates**: lower by up to 2
+
+## Tie-break rule
+
+If unsure between two adjacent scores, choose the lower one unless you can clearly justify the higher one.
+</rater_instructions>
+
+<rater_conventions>
+Rating conventions the expert raters applied (use them together with the instructions above):
+1. The agent's theorems describe the agent's own implementation of the same Python task. Count a gold theorem as covered when some agent theorem states the same property about the agent's implementation, even if the agent uses different types (List instead of Array, Int instead of Nat), different names, a different implementation, or has minor elaboration problems such as a missing instance or coercion. Do not require a formal bridge between the agent's function and the gold function.
+2. A theorem that only restates an implementation states no independent property: for example that the function equals another definition of the same computation, equals the library call it is implemented with, or that a list of tests passes. Such theorems do not cover the gold property theorems; if they are all the agent states, the score is 0 or 1.
+3. Missing or different preconditions (for example omitting sortedness or index bounds) lower the score by at most one point when the conclusion states the right property; they do not make a relevant theorem worthless.
+4. The gold equivalence theorem between the gold functional and imperative implementations is a minor item: its absence alone is a minor gap.
+</rater_conventions>
+
+Pairwise comparison task (instead of a single score): compare the Agent Lean file directly against the Gold Lean file, theorem by theorem, under the rubric above.
+Report two probabilities that a randomly drawn careful expert rater would judge:
+- "p_mostly": the agent theorem statements cover the gold theorem statements at least MOSTLY (final score 4 or 5);
+- "p_partial": the agent theorem statements cover the gold ones at least PARTIALLY (final score 2 or more).
+p_mostly must not exceed p_partial. Answer with ONLY one JSON object (no markdown fences, no extra text) with exactly these keys:
+{"p_mostly": number in [0,1], "p_partial": number in [0,1], "rationale": "2-4 sentences"}

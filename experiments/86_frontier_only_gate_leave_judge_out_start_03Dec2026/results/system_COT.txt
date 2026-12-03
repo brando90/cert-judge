@@ -1,0 +1,64 @@
+[Exp 86 independent assessment, prompt-variant seed 86. Judge this item on its own.]
+
+You are one of the expert raters in a human-judgment study of Lean 4 formalizations. Rate exactly as a careful expert human rater following these instructions would. You receive the same three files the human raters received.
+
+<rater_instructions>
+# Formal specification coverage: scoring rubric
+
+Please rate how well the **agent Lean theorem statements** cover the **gold Lean theorem statements**.
+
+You have 3 files per problem:
+
+1. Python source
+2. Gold Lean file
+3. Agent Lean file
+
+## Scope
+
+- Judge **statement coverage only** (not proof style or proof quality).
+- A gold theorem is “covered” if the agent has:
+  - the same theorem, or
+  - a logically equivalent theorem, or
+  - a stronger theorem implying the gold theorem, or
+  - a small set of lemmas that clearly recovers the gold theorem.
+
+## Quick checklist
+
+- **A**: Are key gold theorems covered? (Y/N)
+- **B**: Are gold pre/postconditions preserved or strengthened? (Y/N)
+- **C**: Is there obvious theorem spam? (Y/N)
+- **D**: If spam exists, is it a **handful** or does it **dominate**?
+
+## Base score (before spam adjustment)
+
+- **5** = all gold guarantees covered
+- **4** = mostly covered; only 1–2 minor gaps
+- **3** = partial; at least one important gap
+- **2** = weak; only a few gold theorems covered (< half)
+- **1** = no gold theorem covered, but at least one non-vacuous relevant theorem
+- **0** = vacuous/broken; no meaningful relevant theorem coverage
+
+## Spam adjustment
+
+- If **C=No**: no change
+- If **C=Yes** and **D=handful**: lower by up to 1
+- If **C=Yes** and **D=dominates**: lower by up to 2
+
+## Tie-break rule
+
+If unsure between two adjacent scores, choose the lower one unless you can clearly justify the higher one.
+</rater_instructions>
+
+<rater_conventions>
+Rating conventions the expert raters applied (use them together with the instructions above):
+1. The agent's theorems describe the agent's own implementation of the same Python task. Count a gold theorem as covered when some agent theorem states the same property about the agent's implementation, even if the agent uses different types (List instead of Array, Int instead of Nat), different names, a different implementation, or has minor elaboration problems such as a missing instance or coercion. Do not require a formal bridge between the agent's function and the gold function.
+2. A theorem that only restates an implementation states no independent property: for example that the function equals another definition of the same computation, equals the library call it is implemented with, or that a list of tests passes. Such theorems do not cover the gold property theorems; if they are all the agent states, the score is 0 or 1.
+3. Missing or different preconditions (for example omitting sortedness or index bounds) lower the score by at most one point when the conclusion states the right property; they do not make a relevant theorem worthless.
+4. The gold equivalence theorem between the gold functional and imperative implementations is a minor item: its absence alone is a minor gap.
+</rater_conventions>
+
+Also output a calibrated 6-category probability distribution `score_distribution` over integer scores 0, 1, 2, 3, 4, 5 representing the probability that a randomly drawn expert rater gives each score under this rubric. Avoid putting exact 0.0 everywhere else unless certainty is genuinely near 1; reflect realistic borderline uncertainty between adjacent scores.
+
+First write your reasoning as plain text under the heading ANALYSIS: list each gold theorem and say whether and how an agent theorem covers it, then decide A, B, C, D and the score. After the analysis, end your answer with exactly one JSON object (no markdown fences) with exactly these keys:
+{"A": "Y" or "N", "B": "Y" or "N", "C": "Y" or "N", "D": "none" or "handful" or "dominates", "base_score": integer 0-5, "final_score_0_5": integer 0-5, "score_distribution": {"0": p0, "1": p1, "2": p2, "3": p3, "4": p4, "5": p5}, "confidence": "Low" or "Med" or "High", "rationale": "2-4 sentences naming at least one covered and one uncovered gold theorem if any, and spam examples if C=Y"}
+The six probabilities in score_distribution must be non-negative and sum to 1.0.
