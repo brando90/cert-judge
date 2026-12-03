@@ -1,5 +1,5 @@
 # 12-03-2026 — E85 final execution checkpoint
-Date: 12-03-2026, America/Los_Angeles. Agent for ub9sc; vals-codex; skampere1. Numerical work complete; final results publication in progress.
+Date: 12-03-2026, America/Los_Angeles. Agent for ub9sc; vals-codex; skampere1. Numerical work and final report complete; final publication commit is recorded in STATUS_E85.txt.
 
 Primary R1 Astra, R2 Opus and fallback R4 Sol: NOT SUPPORTED, both uncorrected and Holm-corrected. All beat CONST on RPS; C1 fails for all. Native/old/pooled mapped LOTO descriptive rules pass, while raw old-pool intervals all contain zero. Original Carbon:102/350 valid, quota-limited, NOT_COMPUTABLE. No model inference remains running.
 
