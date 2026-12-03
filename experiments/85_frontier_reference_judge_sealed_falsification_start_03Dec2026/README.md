@@ -1,0 +1,2 @@
+# 12-03-2026 — E85 frontier reference judge falsification
+Date: 12-03-2026. Agent for ub9sc, Codex, vals-codex lane, skampere1. Fresh frontier forecasts, train-only CE maps, historical E69C held-out tasks, task-clustered uncertainty and shuffle controls. See PREREG.md; no outcome scoring before preregistration and forecast-freeze pushes. Retain this requested folder for independent QA after Dec 7.
