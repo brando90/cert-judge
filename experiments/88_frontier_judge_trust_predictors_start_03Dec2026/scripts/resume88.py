@@ -36,7 +36,7 @@ for hhmm in ['12:42','13:05','13:30','14:00']:
  if chosen is None:continue
  log('Resuming Opus high through '+chosen+' included plan after verified reset.')
  with (E/'logs/opus_after_reset.log').open('a') as f:
-  p=subprocess.Popen(['python3','-u',str(run),'--run','--model','claude-opus-5-5','--lane',chosen,'--workers','5'],stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+  p=subprocess.Popen(['python3','-u',str(run),'--run','--model','claude-opus-5-5','--lane',chosen,'--workers','8'],stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
   try:p.wait(timeout=max(1,deadline-time.time()))
   except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGTERM);p.wait()
  # Continue the bounded schedule if a recovered lane runs out before completion.

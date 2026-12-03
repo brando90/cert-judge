@@ -32,3 +32,6 @@ The registered task-block shuffled control remains unchanged. A documented suppl
 
 ## 12-03-2026 10:06 PST — guarded recovery checkpoint
 Current idle scheduler PID805970; prior3770749 terminated after verifying no children. Per-launch meter88.py admitted neither Stanford nor Antigravity in two live tests (expected exhausted short windows); no forecast dispatched. Both completed875 arms immutable. Stanford12:40 reset, Antigravity12:53:45 reset; schedule12:42/13:05/13:30/14:00, cutoff14:10:42. Personal weekly exhausted. No human outcome scoring. Local job manifest and native meter transcripts retained. Updated reporter counts stream-json meter usage; forecasts unchanged.
+
+## 2026-12-03T11:46:27.584106-08:00 — final recovery schedule
+Current scheduler PID 1480306 replaces idle PID 805970, with eight workers for remaining Opus calls. Both included-plan routes are checked before every launch. Access probes remain 12:42, 13:05, 13:30 and 14:00; inference cutoff remains 14:10:42. Astra and Sol remain complete; Opus remains 453 valid samples. No freeze or human scoring yet. The outcome report now explicitly distinguishes within-old-pool cross-validation from native-to-old transfer.
