@@ -64,3 +64,21 @@ def test_verdict_branches():
     assert R.verdict(rep(1, 0.5, 2, 0.01, 0.01, 0.01))["verdict"] == "REFUTED"
     assert R.verdict(rep(-1, -2, 0.5, 0.6, 0.7, 0.8))["verdict"] == "INCONCLUSIVE"
     assert R.verdict(rep(-1, -2, 0.5, 0.99, 0.7, 0.8))["verdict"] == "REFUTED"
+
+
+def test_individual_rps_enumeration():
+    S = R.Scored(_FakeData(), np.arange(20))
+    F = np.random.default_rng(7).dirichlet(np.ones(6), size=20)
+    got = R.item_losses(F, S.P)["rps"]
+    for i in range(20):
+        expected = np.mean([np.mean([(sum(F[i, :k+1]) - int(y <= k))**2 for k in range(5)]) for y in S.ratings[i]])
+        assert abs(got[i] - expected) < 1e-14
+
+
+def test_const_task_mean_invariant_c1():
+    S = R.Scored(_FakeData(), np.arange(20))
+    F = np.tile(np.arange(1,7)/21, (20,1))
+    perm = R.c1_perms(S, 20, 801)
+    for p in perm:
+        for k in ("rps", "ce", "tvd"):
+            assert np.allclose(R.per_task(F,S)[k], R.per_task(F,S,S.P[p])[k])

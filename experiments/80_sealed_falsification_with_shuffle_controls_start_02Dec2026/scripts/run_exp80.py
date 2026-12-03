@@ -227,7 +227,7 @@ class Nulls:
         self.dir = np.random.default_rng(SEED_C4).dirichlet(np.ones(6), size=(n, S.n))
 
 
-def control_block(F: np.ndarray, Fc: np.ndarray, S: Scored, N: Nulls, obs: dict) -> dict:
+def control_block(F: np.ndarray, Fc: np.ndarray, S: Scored, N: Nulls, obs: dict, draws_out=None) -> dict:
     """Null distributions of (method - CONST) per metric under C1, C2, C3 and the C4 noise judge."""
     res = {}
     for name in ("C1_within_task_label_shuffle", "C2_cross_task_label_shuffle", "C3_permuted_rater", "C4_noise_dirichlet_judge"):
@@ -244,6 +244,8 @@ def control_block(F: np.ndarray, Fc: np.ndarray, S: Scored, N: Nulls, obs: dict)
         block = {}
         for k in ("rps", "ce", "tvd"):
             null = ((Lj[k] - Lc[k]) @ S.A).mean(1)
+            if draws_out is not None:
+                draws_out[name + "__" + k] = null
             block[k] = {"p_one_sided": perm_p(null, obs[k]), "p_upper": float((1 + np.sum(null >= obs[k] - 1e-15))/(len(null)+1)), "null_mean": float(null.mean()), "null_p05": float(np.percentile(null, 5)),
                         "null_p50": float(np.percentile(null, 50)), "null_p95": float(np.percentile(null, 95)),
                         "obs_below_p05": bool(obs[k] < np.percentile(null, 5)), "n": int(len(null))}
@@ -439,6 +441,8 @@ def run_snapshot(snap: str, synthetic: bool, controls: bool, log) -> dict:
     N = Nulls(S) if controls else None
     Fs = {k: v[S.idx] for k, v in F.items()}
     Fs.update(oracles(S))
+    if N is not None:
+        Fs["NOISE:dirichlet_seed804_first_draw"] = N.dir[0]
     Fc = const[S.idx]
     sealed = {"CONST": report(Fc, Fc, S, None)}
     for name in sorted(Fs):
@@ -450,6 +454,11 @@ def run_snapshot(snap: str, synthetic: bool, controls: bool, log) -> dict:
            "n_test_ratings": int(S.ncount.sum()), "selection": meta, "sealed": sealed}
     out["primary_minus_simple"] = report(Fs[PRIMARY], Fs["SEL:strong_simple_by_val_rps"], S, None)
     out["reconciliation_seed69"] = boot_ci(np.asarray(list(sealed[PRIMARY]["per_task_drps"].values())), seed=69, draws=2000)
+    if controls and not synthetic:
+        for label, key in (("primary", PRIMARY), ("frontier", "SEL:best_frontier_by_val_rps")):
+            draws = {}
+            control_block(Fs[key], Fc, S, N, {k: sealed[key]["d"+k]["mean"] for k in ("rps", "ce", "tvd")}, draws_out=draws)
+            np.savez_compressed(EXP / "results" / f"null_draws_{snap}_{label}.npz", **draws)
     # LOTO on all 25 tasks
     Fl, cl = loto_forecasts(data)
     SL = Scored(data, np.arange(data.n))
