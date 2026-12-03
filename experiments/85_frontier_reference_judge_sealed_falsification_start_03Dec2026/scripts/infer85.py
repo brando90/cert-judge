@@ -20,9 +20,9 @@ def call(lane,model,prompt):
  elif lane=='claude':
   env['CLAUDE_CODE_OAUTH_TOKEN']=(Path.home()/'keys/claude_su_oauth_token.txt').read_text().strip();env['CLAUDE_CONFIG_DIR']=str(Path.home()/'.claude-su-node')
   cmd=['claude','-p','--model',model,'--effort','high','--tools','','--max-turns','1','--output-format','json','--system-prompt','You are a single-call rating forecaster. Use only the supplied packet. Do not use tools, files, network, or external context.']
- else:cmd=['agy','--model',model,'--output-format','json','--print-timeout','480s','-p='+prompt]
+ else:cmd=['agy','--model',model,'--output-format','json','--print-timeout','900s','-p='+prompt]
  with tempfile.TemporaryDirectory(prefix='e85_forecast_') as d:
-  r=subprocess.run(cmd,input=prompt if lane!='agy' else '',capture_output=True,text=True,env=env,cwd=d,timeout=510)
+  r=subprocess.run(cmd,input=prompt if lane!='agy' else '',capture_output=True,text=True,env=env,cwd=d,timeout=930 if lane=='agy' else 510)
  # Retain model/API response only; stderr can contain service metadata and is not published.
  usage={};text='';tool_used=False;meta={'returncode':r.returncode}
  if lane=='codex':
@@ -70,7 +70,7 @@ def main():
  rows=[json.loads(l) for l in (E/a.requests).read_text().splitlines()]
  if a.limit:rows=rows[:a.limit]
  jobs=[(ref,r) for r in rows for ref in a.refs.split(',')]
- print(now(),'START',len(jobs),f'jobs, workers={a.workers}, max 3 attempts, 510 seconds each, included plan only',flush=True)
+ print(now(),'START',len(jobs),f'jobs, workers={a.workers}, max 3 attempts, Carbon timeout 930s / other CLI timeout 510s, included plan only',flush=True)
  with concurrent.futures.ThreadPoolExecutor(a.workers) as ex:
   counts={}
   for status in ex.map(one,jobs):counts[status]=counts.get(status,0)+1
