@@ -36,3 +36,9 @@ Paired comparisons (task bootstrap): best frontier arm vs best API arm vs best o
 
 ## Spend and safety
 Hard cap 25 USD per API lane, 60 USD total for Exp 77; token and dollar ledger per lane committed. Key read from file into memory only. No emails.
+
+## Amendment 1 (12-02-2026 ~23:05 PST, before any Exp 77 scoring)
+- Smoke tests (4 items: 2 `old`, 2 `native_main`) passed for all four API lanes, Qwen3-8B and gpt-oss-20b verbalized; gpt-5.4 native needed `top_logprobs` = 5 (API maximum) and mercury2's 16 GB RTX A4000 GPUs needed tensor parallel 4 and the non-FlashInfer sampler for vLLM.
+- **Grok lane blocked:** the Grok CLI returned "You've reached your free Grok Build usage limit" and xAI "resource-exhausted" after 19 of 175 items (6 errors). It is not included usage, so `grok_47` is reported as INCOMPLETE (counts only) unless a later retry tonight completes 175/175; it is never imputed.
+- **Added frontier arm (replacement):** `h4_codex_astra_rerun_1202`, a same-harness rerun of the primary judge (gpt-6-astra high, Codex CLI with the Vals ChatGPT plan, TTJ Exp 28 `run_h4_frontier.py` unchanged, same requests sha256). It is a test-retest check of the Exp 75 primary judge; it does not replace the frozen primary in any decision rule.
+- `gpt-oss-20b` native format is not run: its first generated token is a reasoning-channel token, not the answer digit, so first-token digit probabilities are undefined for it.
