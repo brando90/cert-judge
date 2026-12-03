@@ -1,0 +1,9 @@
+"""12-03-2026 Freeze inference and feature evidence before outcome scoring."""
+from pathlib import Path
+import json,hashlib,datetime
+E=Path(__file__).resolve().parents[1]
+p=E/'results/freeze.json'
+assert not p.exists(),'Existing freeze is immutable; use separately documented amendment for new evidence.'
+files=sorted((E/'results/cache').glob('*.json'))+sorted((E/'logs').glob('*.json'))+[E/'results/requests.jsonl',E/'results/structural_features.csv',E/'results/feature_inventory.json',E/'results/selected_lanes.json']
+p.write_text(json.dumps({'date':datetime.datetime.now().astimezone().isoformat(),'sha256':{str(f.relative_to(E)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}},indent=2)+'\n')
+print('Frozen',len(files),'files',hashlib.sha256(p.read_bytes()).hexdigest())

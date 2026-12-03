@@ -1,0 +1,79 @@
+"""12-03-2026 E88 included-plan frontier calls, bounded and resumable."""
+import os,json,time,hashlib,subprocess,tempfile,concurrent.futures,argparse,threading
+from pathlib import Path
+E=Path(__file__).resolve().parents[1]; LOCK=threading.Lock()
+DEADLINE=1796338242 # replaced below from explicit timezone timestamp
+from datetime import datetime
+DEADLINE=datetime.fromisoformat('2026-12-03T14:40:42-08:00').timestamp()
+SUFFIX=['Assess this case independently.','Make an independent assessment of this case.','Evaluate this case on its own merits.','Provide your independent evaluation of this case.','Judge this case independently using the stated rubric.']
+def sha(x):return hashlib.sha256(x.encode()).hexdigest()
+def parse(text):
+ try:
+  o,_=json.JSONDecoder().raw_decode(text[text.index('{'):]);v=o['final_score_0_5'];p=[float(o['score_distribution'][str(i)]) for i in range(6)]
+  import math
+  assert type(v) is int and 0<=v<=5 and all(math.isfinite(x) and x>=0 for x in p) and abs(sum(p)-1)<=.05+1e-9
+  return {'probs':[x/sum(p) for x in p],'score':v,'confidence':o.get('confidence')}
+ except (ValueError,KeyError,AssertionError,TypeError):return None
+
+def call(lane,model,prompt,tag,timeout=360):
+ env={k:v for k,v in os.environ.items() if k not in {'ANTHROPIC_API_KEY','OPENAI_API_KEY','GEMINI_API_KEY','XAI_API_KEY','ANTHROPIC_AUTH_TOKEN','ANTHROPIC_BASE_URL','CLAUDE_CODE_OAUTH_TOKEN'}}
+ with tempfile.TemporaryDirectory(prefix='e88-') as cwd:
+  if lane=='codex':
+   cmd=['codex','--ask-for-approval','never','exec','--json','--skip-git-repo-check','--dangerously-bypass-approvals-and-sandbox','--model',model,'--ignore-user-config','-c','forced_login_method="chatgpt"','-c','model_reasoning_effort="high"','-']
+  elif lane=='claude':
+   env['CLAUDE_CONFIG_DIR']=str(E.parents[2]/'claude_sessions88');Path(env['CLAUDE_CONFIG_DIR']).mkdir(exist_ok=True)
+   env['CLAUDE_CODE_OAUTH_TOKEN']=(Path.home()/'keys/claude_su_oauth_token.txt').read_text().strip()
+   cmd=['claude','-p','--model',model,'--effort','high','--tools','','--dangerously-skip-permissions','--output-format','json']
+  elif lane=='agy':cmd=['agy','--dangerously-skip-permissions','--model',model,'--print-timeout','360s','-p='+prompt]
+  else:cmd=['grok','-p',prompt,'--model',model,'--effort','high','--tools','']
+  try:
+   p=subprocess.run(cmd,input=prompt if lane in ('codex','claude') else '',capture_output=True,text=True,cwd=cwd,env=env,timeout=timeout)
+   raw=p.stdout;err=p.stderr;rc=p.returncode
+  except subprocess.TimeoutExpired as ex:raw=(ex.stdout or b'');err='timeout';rc=124;raw=raw.decode(errors='replace') if isinstance(raw,bytes) else raw
+ # redaction exact env secrets, token-shaped strings; no raw key-bearing environment written
+ import re
+ for k,v in os.environ.items():
+  if any(z in k.upper() for z in ['KEY','TOKEN','SECRET','PASSWORD']) and len(v)>10:raw=raw.replace(v,'[REDACTED]');err=err.replace(v,'[REDACTED]')
+ raw=re.sub(r'(?:sk-[A-Za-z0-9_-]{16,}|Bearer [A-Za-z0-9_.-]{16,})','[REDACTED]',raw)
+ err=re.sub(r'(?:sk-[A-Za-z0-9_-]{16,}|Bearer [A-Za-z0-9_.-]{16,})','[REDACTED]',err)
+ (E/'logs'/f'{tag}.json').write_text(json.dumps({'date':'12-03-2026','lane':lane,'model':model,'returncode':rc,'stdout':raw,'stderr':err}))
+ text=raw.strip();usage=None
+ if lane=='codex':
+  text=''
+  for l in raw.splitlines():
+   try:
+    v=json.loads(l)
+    if v.get('type')=='item.completed' and v['item'].get('type')=='agent_message':text=v['item'].get('text','')
+    if v.get('type')=='turn.completed':usage=v.get('usage')
+   except (ValueError,KeyError):pass
+ elif lane=='claude':
+  try:v=json.loads(raw);text=v.get('result','');usage=v.get('usage')
+  except ValueError:pass
+ return {'text':text,'usage':usage,'returncode':rc,'status':'ok' if rc==0 and text else 'failed'}
+
+LANES=[('codex','gpt-6-astra'),('claude','claude-opus-5-5'),('agy','gemini-4-carbon-high'),('codex','gpt-6.1-sol'),('claude','claude-fable-5-1'),('agy','gemini-4-argon-high'),('grok','grok-4.7')]
+def probe():
+ def one(pair):
+  lane,model=pair;r=call(lane,model,'Reply with only the single token OK. Do not use tools.',f'probe_{lane}_{model}',120);r.update(lane=lane,model=model);print(lane,model,r['status'],r['returncode'],flush=True);return r
+ with concurrent.futures.ThreadPoolExecutor(7) as p:rows=list(p.map(one,LANES))
+ (E/'results/probes.json').write_text(json.dumps(rows,indent=2))
+
+def run():
+ sel=json.loads((E/'results/selected_lanes.json').read_text());rows=[json.loads(l) for l in (E/'results/requests.jsonl').read_text().splitlines()]
+ jobs=[(lane,model,r,rep) for r in rows for rep in range(5) for lane,model in sel]
+ def one(job):
+  lane,model,r,rep=job;prompt=r['system']+'\n\n'+r['user']+'\n\n'+SUFFIX[rep]+f' Replicate seed label: {8800+rep}. Do not use tools.';h=sha(prompt);key=sha(model+h+str(8800+rep));path=E/'results/cache'/f'{key}.json'
+  if path.exists():return
+  for a in range(2):
+   if time.time()>DEADLINE:return
+   z=call(lane,model,prompt,key+f'_a{a}',360);z.update(model=model,lane=lane,id=r['id'],task=r['task'],set=r['set'],seed=8800+rep,prompt_sha256=h,attempt=a+1,date=datetime.now().astimezone().isoformat());z['parsed']=parse(z['text']);z['status']='ok' if z['status']=='ok' and z['parsed'] else 'failed'
+   if z['status']=='ok':break
+   time.sleep(2*(a+1))
+  path.write_text(json.dumps(z));
+  with LOCK:print(model,r['id'],rep,z['status'],flush=True)
+ (E/'results/cache').mkdir(exist_ok=True)
+ with concurrent.futures.ThreadPoolExecutor(16) as p:list(p.map(one,jobs))
+if __name__=='__main__':
+ a=argparse.ArgumentParser();a.add_argument('--probe',action='store_true');a.add_argument('--run',action='store_true');v=a.parse_args()
+ if v.probe:probe()
+ if v.run:run()
