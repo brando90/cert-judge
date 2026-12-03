@@ -19,6 +19,14 @@ check(x,y)
 # Check every formatted table number appears in the report generated from the summary.
 from report88 import f
 report=(E/'results.md').read_text()
+carbon=json.loads((E/'results/carbon_input_cost.json').read_text())
+assert f"{carbon['input_only_usd_five_replicates_approx']:.5f}" in report
+usage=json.loads((E/'results/usage.json').read_text());paid=sum(z['paid_usd'] for z in usage.values())
+ledger=sum(z['budget_charge_usd'] for z in json.loads((E/'results/sol_ledger.json').read_text()))+sum(z['budget_charge_usd'] for z in json.loads((E/'results/gateway_probes.json').read_text()))
+assert abs(paid-ledger)<1e-9 and paid<=25
+assert f"${paid:.6f} / $25" in report
+assert x['verdict'] in report
+
 for pool in x['pools'].values():
  for model in pool['models'].values():
   for k in ['rps','ce','tvd']:assert f(model['all_answer'][k]) in report
