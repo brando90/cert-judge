@@ -1,10 +1,6 @@
-# 12-03-2026 E87 checkpoint
-As of 2026-12-03T08:18:19.787761-08:00.
-Owner: Codex personal-codex; no subagents. Stop 14:55 PST.
-PREREG pushed 14eb4eeb before any scoring. Source checkout ./cert-judge; read-only TTJ clone ./ttj.
-Probes: forecast87.py --probe under setsid timeout650, logs/probes.log; not yet complete.
-prepare87.py matched157/175; six old references (18 items) need exact historical hashes. Current veribench object be287d9 exists; recover inputs/references/annotation from its Exp100. Never modify dirty cert-judge checkout.
-No human outcomes scored yet; no paid calls. Pending implement analyze87.py, tests, report, registry; freeze forecasts before scoring. Native N316 histogram E72; old195 TTJ E28. Rater identity may recover p1/p2/p3 in cert-judge archive44 inputs/items.jsonl (must compare histograms).
-Owned clone retained until artifacts committed/pushed. STATUS_E87.txt at parent at3866.
+# 12-03-2026 — E87 durable checkpoint
+As of 2026-12-03T08:44:58.473167-08:00
 
-2026-12-03T08:18:19.787815-08:00 All 175 matched (six refs recovered at 7d44faa22a). Tests6 pass. Pool audit complete. Astra fresh near completion (4 transient429 failures); needs resumable 18 recovered old files and bounded429 recovery. Carbon550s recovery running. Opus native22 successes then five-hour quota; gateway probes all3 successful; Opus gateway recovery launched under $25 cap. No judge outcomes scored. Analysis/report scripts drafted.
+2026-12-03T08:44:58.473167-08:00 fresh coverage {"gpt-6.1-sol": {"valid": 51}, "claude-opus-5-5": {"valid": 175}, "gpt-6-astra": {"valid": 175}, "gemini-4-carbon-high": {"valid": 38, "failed": 1}}; paid conservative charge $9.793893; no judge-outcome scoring
+
+PREREG 14eb4eeb is pushed. Latest prospective fallback 1be356b5 is pushed. Active jobs: Carbon included CLI and Sol Stanford gateway, both bounded, logs in logs/. One Carbon item exhausted three attempts, making this route ineligible for complete175 selection unless an already-authorized API recovery succeeds; two API pilots failed503 and no bulk recovery launched. Do not score before freezing all final forecasts. Do not modify sibling experiments. Scripts/evidence87.py --freeze then scripts/analyze87.py; rerun with verify87.py. Hard stop14:55 PST; final results.md commit also ends experiment. No results.md exists yet. No messages/emails/docs.

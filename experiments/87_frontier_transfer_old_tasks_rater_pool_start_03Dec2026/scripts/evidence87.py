@@ -17,16 +17,18 @@ def freeze():
   r=json.loads(p.read_text());key=(r['model'],r['id']);assert key not in seen;seen.add(key)
   assert r['prompt_sha256']==requests[r['id']]['prompt_sha256'];assert r['seed']==8703
   assert p.stem==hashlib.sha256((r['model']+r['prompt_sha256']+'8703').encode()).hexdigest()
-  counts[r['model']]['valid' if r.get('probs') is not None else 'failed']+=1
+  counts[r['model']]['valid' if r.get('probs') is not None else 'failed' if r.get('attempts') else 'unattempted']+=1
  external=[next((CJ/'experiments').glob('68_*'))/'scripts/metrics.py',next((CJ/'experiments').glob('77_*'))/'scripts/cj_lib.py',CJ/'experiments/69_proxy_target_proper_score/69b/scripts/common.py',next((CJ/'experiments/archive').glob('44_*'))/'inputs/items.jsonl',next((CJ/'experiments').glob('77_*'))/'forecasts/codex_astra_rerun_1202.jsonl']
  e28=next((TTJ/'experiments').glob('28_*'))
  external+=list(e28.joinpath('results').glob('h4_codex_astra*.jsonl'))+list(e28.joinpath('results').glob('h4_agy_opus*.jsonl'))+list(e28.joinpath('results').glob('h4_agy_argon*.jsonl'))
- external+=list(next((TTJ/'experiments').glob('09_*')).joinpath('ratings').glob('*native_main*.csv'))
+ identity_glob=str(next((TTJ/'experiments').glob('09_*')).joinpath('ratings').relative_to(ROOT))+'/*native_main*.csv'
+ identity_hashes=sorted(sha(p) for p in ROOT.glob(identity_glob))
  files += [E/'results/requests.jsonl',E/'results/input_audit.json',E/'results/input_freeze.json']
  for name in ['probes.json','gateway_ledger.jsonl','gemini_ledger.jsonl','gateway_prices.json']:
   p=E/'results'/name
   if p.exists():files.append(p)
  out={'date':'12-03-2026','as_of':stamp(),'purpose':'Frozen before first judge-outcome score; no model calls may change this manifest','coverage':dict(counts),'files':{str(p.relative_to(E)):sha(p) for p in files},'external_files':{str(p.relative_to(ROOT)):sha(p) for p in external},'scripts':{str(p.relative_to(E)):sha(p) for p in (E/'scripts').glob('*.py')},'cert_judge_commit':rev(CJ),'ttj_commit':rev(TTJ)}
+ out['external_glob_hashes']={identity_glob:identity_hashes}
  dump(target,out);print('Frozen',dict(counts),sha(target))
 def usage():
  native={};success=collections.defaultdict(collections.Counter)

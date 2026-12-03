@@ -142,12 +142,13 @@ def loadfresh(ds):
  freeze=json.loads((E/'results/forecast_freeze.json').read_text())
  for rel,h in freeze['files'].items():assert hashlib.sha256((E/rel).read_bytes()).hexdigest()==h,rel
  for rel,h in freeze['external_files'].items():assert hashlib.sha256((CJ.parent/rel).read_bytes()).hexdigest()==h,rel
+ for pattern,hashes in freeze['external_glob_hashes'].items():assert sorted(hashlib.sha256(p.read_bytes()).hexdigest() for p in CJ.parent.glob(pattern))==hashes,pattern
  by={};coverage={}
  for rel in freeze['files']:
   if not rel.startswith('results/cache/'):continue
-  r=json.loads((E/rel).read_text());coverage.setdefault(r['model'],{'ok':0,'failed':0})
+  r=json.loads((E/rel).read_text());coverage.setdefault(r['model'],{'ok':0,'failed':0,'unattempted':0})
   if r.get('probs') is not None:by.setdefault(r['model'],{})[r['id']]=r['probs'];coverage[r['model']]['ok']+=1
-  else:coverage[r['model']]['failed']+=1
+  else:coverage[r['model']]['failed' if r.get('attempts') else 'unattempted']+=1
  valid={m:{p:np.array([b[i] for i in d.ids]) for p,d in ds.items()} for m,b in by.items() if all(i in b for d in ds.values() for i in d.ids)}
  return valid,coverage
 
