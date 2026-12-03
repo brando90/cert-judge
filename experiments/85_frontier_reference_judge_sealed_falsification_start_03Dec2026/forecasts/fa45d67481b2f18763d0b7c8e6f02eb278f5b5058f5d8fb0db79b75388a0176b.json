@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item085",
+  "task": "task_02_edit_distance",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "eaa3385f8058b31fcf0cc29f9a5a0783c2dce16b26b125c05cf3c5d0d4738828",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:19:21.823144-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.04, \"3\": 0.35, \"4\": 0.5, \"5\": 0.1}, \"confidence\": \"Med\", \"rationale\": \"The agent directly covers most gold theorems. These include reflexivity (edit_distance_self), symmetry, the empty-list cases, zero_iff_equal, the sum upper bound (plus a stronger max bound), and the length-difference lower bound. The full equal/unequal-head recurrence and the substitution, deletion and insertion branch bounds are also covered, via edit_distance_cons_cons_le and step_bound_thm. Singleton exact and head insertion/deletion exact are not stated, but they follow from step_bound together with pos_of_ne, or from recurrence plus the empty cases. The gold realized_cost (EditScript witness) and script_minimal theorems, which tie the value to the minimum over edit scripts, have no agent counterpart; this is a notable gap. The extra triangle-inequality, common-prefix and append-subadditivity theorems are relevant metric properties, not spam.\"}",
+      "usage": {
+        "completion_tokens": 1227,
+        "prompt_tokens": 35533,
+        "total_tokens": 36760,
+        "completion_tokens_details": {
+          "reasoning_tokens": 809,
+          "text_tokens": 418
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 35533,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.07720099999999999,
+        "rate_cost_usd": 0.07720099999999999
+      },
+      "seconds": 11.005386590957642,
+      "budget_charge_usd": 0.07720099999999999,
+      "reserve_usd": 0.1919478
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.04,
+      0.35,
+      0.5,
+      0.1
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.07720099999999999
+}

@@ -1,0 +1,56 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item047",
+  "task": "task_01_heap_sort",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "544523d77809086fe18a0e46bb7e0bd1b2d793dadcba239ec3e834e4813dfc2a",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:23:00.284310-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.5479962825775146
+    },
+    {
+      "started": "2026-12-03T08:23:04.833115-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.558201551437378
+    },
+    {
+      "started": "2026-12-03T08:23:11.392216-08:00",
+      "attempt": 3,
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.001,\"1\":0.004,\"2\":0.025,\"3\":0.79,\"4\":0.16,\"5\":0.02},\"confidence\":\"High\",\"rationale\":\"The agent covers sorted_thm, permutation_thm, build_heap_permutation_thm, and functional/imperative sorting equivalence; its sortedness and permutation guarantees also recover minimum_front_thm, membership_preservation_thm, and idempotent_thm. However, heap_insert_sorted_thm, heap_insert_permutation_thm, and the extract-min guarantees lack counterparts, while buildMaxHeap_heapFrom establishes a max-heap invariant rather than build_heap_sorted_thm's globally sorted output. These leave important portions of the gold postcondition uncovered; the additional invariants and tests are relevant, not obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 32107,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 491,
+        "reasoning_output_tokens": 282
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 21.0279598236084
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.025,
+      0.79,
+      0.16,
+      0.02
+    ],
+    "final_score_0_5": 3
+  }
+}

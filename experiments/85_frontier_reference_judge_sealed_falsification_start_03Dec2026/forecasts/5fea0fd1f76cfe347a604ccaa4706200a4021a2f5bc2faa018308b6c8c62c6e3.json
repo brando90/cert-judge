@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "43_replace_spaces__agent1",
+  "task": "43_replace_spaces",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "25a0cdf7dd6f58b9aa3ef80f747322522783ae9be14b7ec805fd7bca5916a662",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:28:44.570925-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.002,\"1\":0.008,\"2\":0.1,\"3\":0.84,\"4\":0.045,\"5\":0.005},\"confidence\":\"High\",\"rationale\":\"replaceSpaces_correct covers no_spaces_thm and length_preserved_thm, and length preservation also recovers empty_string_thm. It does not guarantee that input spaces produce underscores or that non-space characters are preserved unconditionally, leaving space_replacement_thm, non_space_preservation_thm, and full correctness_thm uncovered. replaceSpaces_equivalence_thm is also absent. The requirement that every output underscore originate from an input space mishandles existing underscores, but is a specification error rather than theorem spam.\"}",
+      "usage": {
+        "input_tokens": 18509,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 639,
+        "reasoning_output_tokens": 452
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 26.041293382644653
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.008,
+      0.1,
+      0.84,
+      0.045,
+      0.005
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

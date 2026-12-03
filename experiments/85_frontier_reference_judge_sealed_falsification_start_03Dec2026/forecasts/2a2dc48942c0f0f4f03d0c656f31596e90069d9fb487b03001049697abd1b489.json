@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item047",
+  "task": "task_01_heap_sort",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "544523d77809086fe18a0e46bb7e0bd1b2d793dadcba239ec3e834e4813dfc2a",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:05:30.662801-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.001,\"1\":0.004,\"2\":0.025,\"3\":0.84,\"4\":0.12,\"5\":0.01},\"confidence\":\"High\",\"rationale\":\"The agent's sorted_thm and perm_thm cover gold sortedness and permutation, and together recover minimum_front_thm, membership_preservation_thm, and idempotent_thm. buildMaxHeap_perm and heap_sort_imp_eq_heap_sort also cover heap-building permutation and public implementation equivalence. However, the heap-insertion and extract-min theorems are uncovered, and buildMaxHeap_heapFrom establishes a max-heap invariant rather than build_heap_sorted_thm's sortedness guarantee, leaving substantial parts of the gold postcondition uncovered. There is no obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 715,
+        "prompt_tokens": 17015,
+        "total_tokens": 17730,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 512,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 17012,
+          "cache_creation_tokens": 17012
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.04610800000000001,
+        "rate_cost_usd": 0.02059
+      },
+      "seconds": 20.351090908050537,
+      "budget_charge_usd": 0.04610800000000001,
+      "reserve_usd": 0.0803297
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.025,
+      0.84,
+      0.12,
+      0.01
+    ],
+    "final_score_0_5": 3
+  },
+  "billed_usd": 0.04610800000000001
+}

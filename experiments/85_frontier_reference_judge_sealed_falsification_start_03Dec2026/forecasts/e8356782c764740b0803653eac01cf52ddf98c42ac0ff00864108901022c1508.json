@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "0_bisect_right__agent0",
+  "task": "0_bisect_right",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "affbd31dcb5683366f23e6f51723f4e4647ebfc192de0d3560d52017db201fdd",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:02:36.396142-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.01,\"1\":0.01,\"2\":0.12,\"3\":0.75,\"4\":0.10,\"5\":0.01},\"confidence\":\"High\",\"rationale\":\"bisect_right_correct covers the unkeyed instances of bisect_left_partition_thm, bisect_right_partition_thm, and correctness_thm, including result bounds. It provides no corresponding guarantees for arbitrary key functions, an important coverage gap, and omits bisect_equiv_thm. Sortedness and valid-bound preconditions are also missing; the related insort_right_correct theorem is not obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 20751,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 345,
+        "reasoning_output_tokens": 178
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 46.69002079963684
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.12,
+      0.75,
+      0.1,
+      0.01
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

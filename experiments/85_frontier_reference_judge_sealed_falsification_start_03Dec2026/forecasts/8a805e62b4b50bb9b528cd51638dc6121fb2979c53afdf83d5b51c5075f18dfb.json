@@ -1,0 +1,90 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "harness": "claude",
+  "id": "0_bisect_right__agent0",
+  "task": "0_bisect_right",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "936ebde22dea494f8be215c8bb74e2ae0c4d90595f39e4051e8297debe080de1",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:02:36.397526-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 3, \"final_score_0_5\": 3, \"score_distribution\": {\"0\": 0.03, \"1\": 0.07, \"2\": 0.17, \"3\": 0.4, \"4\": 0.28, \"5\": 0.05}, \"confidence\": \"Med\", \"rationale\": \"The agent's bisect_right_correct states the full gold Post: lo \u2264 result \u2264 hi, a left partition (\u2264 x) and a right partition (> x), so it covers correctness_thm, bisect_left_partition_thm and bisect_right_partition_thm for the no-key case. The gold sortedness and bounds preconditions (Pre) are omitted, so the agent theorem is false as stated, and the keyed case (key? = some k) is not covered at all. The gold equivalence theorem between the functional and imperative versions is also absent, which is a minor gap. The extra insort_right_correct theorem is a single off-scope item, not spam.\"}",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 8251,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 583,
+        "output_tokens_details": {
+          "thinking_tokens": 251
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 8251,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 583,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 8251,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 8251
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 583,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 8251,
+            "webSearchRequests": 0,
+            "costUSD": 0.077676,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 251,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 8251,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "num_turns": 1,
+        "list_price_usd": 0.077676
+      },
+      "seconds": 16.363924026489258
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.03,
+      0.07,
+      0.17,
+      0.4,
+      0.28,
+      0.05
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

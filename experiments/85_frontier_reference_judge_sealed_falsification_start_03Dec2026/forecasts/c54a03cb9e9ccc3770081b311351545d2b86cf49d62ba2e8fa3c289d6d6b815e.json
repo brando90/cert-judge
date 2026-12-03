@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item027",
+  "task": "task_17_heapsort_algorithm",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "a87fc36708c9454c7fc68c088c79870df6b7e978cca8980b5fceb34fb445dcb5",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:17:19.556269-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.03, \"3\": 0.12, \"4\": 0.5, \"5\": 0.34}, \"confidence\": \"Med\", \"rationale\": \"The agent covers the core gold guarantees: sorted_thm, permutation_thm, length_thm, and the functional/imperative equivalence. It also proves the stronger reference_sort_thm (heapsort a = a.mergeSort), which recovers the gold empty, singleton, pair_sorted, sorted_triple/four_fixed and triple_sorted_output theorems. build_heap_thm gives a full max-heap property, which recovers build_triple_root_max, and the helper lemmas at_swap and extraction_suffix cover the swap and extraction properties (extraction_root_to_boundary, extraction_root_replaced, boundary dominance) in a different form. The zero-fuel no-op lemmas for maxHeapify and extractLoop are not stated, which is a minor gap, and there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 833,
+        "prompt_tokens": 46678,
+        "total_tokens": 47511,
+        "completion_tokens_details": {
+          "reasoning_tokens": 442,
+          "text_tokens": 391
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 46678,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.097521,
+        "rate_cost_usd": 0.097521
+      },
+      "seconds": 7.7733705043792725,
+      "budget_charge_usd": 0.097521,
+      "reserve_usd": 0.2365924
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.03,
+      0.12,
+      0.5,
+      0.34
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.097521
+}

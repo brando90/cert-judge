@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item016",
+  "task": "task_25_maximum_list_element",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "d1b8de08bfdf68d7aaed93dc11f3521628512229bdef5989a12f56585f43df10",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:17.263312-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.05, \"4\": 0.25, \"5\": 0.68}, \"confidence\": \"High\", \"rationale\": \"The agent covers upper_bound_thm (via upper_bound_thm without needing the non-empty guard), membership_thm (via mem_thm), correctness_thm (via correctness with a stronger Post_prop), and max_element_equivalence_thm (via max_element_eq_imp). Although single_element_thm is not stated as a standalone lemma, it is immediately implied by the stronger theorems mem_thm, max?_thm, and unique_thm instantiated on a singleton list, leaving no uncovered gold guarantees. The extra theorems (max?_thm, unique_thm, perm_thm, and append_thm) express genuine mathematical specifications of list maximum alongside minimal proof helpers, so there is no obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 10403,
+        "output_tokens": 20323,
+        "thinking_tokens": 20053,
+        "cache_read_tokens": 8648,
+        "total_tokens": 30726
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 258.4647014141083
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.05,
+      0.25,
+      0.68
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

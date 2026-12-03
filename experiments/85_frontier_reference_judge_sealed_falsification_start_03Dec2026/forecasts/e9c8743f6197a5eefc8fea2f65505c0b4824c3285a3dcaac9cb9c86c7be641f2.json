@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "1_bisect_left__agent0",
+  "task": "1_bisect_left",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "ca463a7601559426a4ab328a58a0e16b853ebfa3e37cc00670640ac84eafe34a",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:11.191720-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.02, \"1\": 0.04, \"2\": 0.1, \"3\": 0.36, \"4\": 0.38, \"5\": 0.1}, \"confidence\": \"Med\", \"rationale\": \"The agent's bisect_left_correct and bisect_left_key_correct state the gold Post conclusions: lo \u2264 result \u2264 hi, a left partition with elements < x, and a right partition with \u00ac(elem < x). This covers the gold correctness_thm and both partition theorems, for both the plain and keyed versions. The agent omits the gold Pre precondition (sortedness, lo \u2264 hi, hi \u2264 size), so the statements are false in general; uses \u00ac(<) where gold uses \u2264 for the right partition; and has no analogue of the minor gold bisect_equiv_thm. The extra insort_left spec and theorem are a single relevant addition, not spam.\"}",
+      "usage": {
+        "completion_tokens": 627,
+        "prompt_tokens": 7866,
+        "total_tokens": 8493,
+        "completion_tokens_details": {
+          "reasoning_tokens": 283,
+          "text_tokens": 344
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 7866,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.018867,
+        "rate_cost_usd": 0.018867
+      },
+      "seconds": 6.631926536560059,
+      "budget_charge_usd": 0.018867,
+      "reserve_usd": 0.0652124
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.02,
+      0.04,
+      0.1,
+      0.36,
+      0.38,
+      0.1
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.018867
+}

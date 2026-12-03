@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item024",
+  "task": "task_16_certificate_hostname",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "37bebbbc6e2794f934086c9bbba1c235136249b1d8a58da0a4ac351cced2853e",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:38:04.161470-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.001, \"1\": 0.003, \"2\": 0.006, \"3\": 0.03, \"4\": 0.18, \"5\": 0.78}, \"confidence\": \"High\", \"rationale\": \"All six gold theorems are covered, with no uncovered gold theorems: hostname_ignored_thm directly implies both san_ignored_thm and host_ignored_thm, accepted_iff_thm (along with match_accepted_thm and mismatch_accepted_thm) recovers always_accepts_valid_thm, and mismatch_accepted_thm is logically equivalent to attack_witness_thm. In addition, correctness_thm strengthens main_correctness_thm under a weakened precondition (Pre = True), and imp_eq_functional_thm covers unsafeCertHostname_equivalence_thm. While result_spec_thm and the check_*_thm lemmas restate the implementation and test harness, the extra behavioral theorems (invalid_rejected_thm, expired_rejected_thm, accepts_all_safe_thm, mitm_witness_thm) capture explicit requirements from the Python source rather than constituting theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 11490,
+        "output_tokens": 13240,
+        "thinking_tokens": 12935,
+        "cache_read_tokens": 8484,
+        "total_tokens": 24730
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 154.69399762153625
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.003,
+      0.006,
+      0.03,
+      0.18,
+      0.78
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item050",
+  "task": "task_12_mean_absolute_deviation",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "3a5d120bded43a0384fa5b3122d796107362c64f54d18f8c8e59639c9b85320c",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:05:44.269168-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.015,\"4\":0.12,\"5\":0.86},\"confidence\":\"High\",\"rationale\":\"The agent's mad_nonneg_thm covers non_negative_thm, while mad_replicate_thm recovers both empty_list_thm and single_element_thm by taking replicate lengths zero and one. These unconditional results recover the gold correctness theorem despite the agent's narrower named Pre condition, and meanAbsoluteDeviationImp_eq covers functional\u2013imperative equivalence. No substantive gold guarantee is uncovered; the additional invariance, scaling, and bounds theorems are meaningful properties rather than spam.\"}",
+      "usage": {
+        "completion_tokens": 619,
+        "prompt_tokens": 11047,
+        "total_tokens": 11666,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 434,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 11044,
+          "cache_creation_tokens": 11044
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.030708000000000003,
+        "rate_cost_usd": 0.014142
+      },
+      "seconds": 17.901108264923096,
+      "budget_charge_usd": 0.030708000000000003,
+      "reserve_usd": 0.06400570000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.015,
+      0.12,
+      0.86
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.030708000000000003
+}

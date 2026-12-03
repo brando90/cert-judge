@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item035",
+  "task": "task_02_edit_distance",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "f7a80b113d67c49b47213a08b53b2ae81ddb7a7e504c53919c5e00dd1dd11f34",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:42:56.197747-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.001, \"1\": 0.002, \"2\": 0.017, \"3\": 0.16, \"4\": 0.72, \"5\": 0.10}, \"confidence\": \"High\", \"rationale\": \"The agent covers all core gold guarantees, including `realized_cost_thm` and `script_minimal_thm` (via `editDistance_is_min_edits_thm` over an isomorphic `Edits` inductive relation), `reflexivity_thm`, `symmetry_thm`, `empty_list_thm`, `zero_iff_equal_thm`, `length_difference_bound_thm`, both head-recurrence theorems, `deletion_branch_upper_bound_thm`, `main_correctness_thm`, and a strengthened `upper_bound_thm` (`editDistance_le_max_thm`), plus extra metric properties like the triangle inequality. However, `editDistance_equivalence_thm` is uncovered because the file omits an imperative DP implementation despite mentioning `editDistanceImp` in the module docstring. Minor special-case gold corollaries such as `singleton_exact_distance_thm`, `head_insertion_exact_thm`, and `head_deletion_exact_thm` are also not stated explicitly as standalone theorems, though they follow readily from the agent's recurrence, `editDistance_cons_bound_thm`, `editDistance_self_thm`, and length-difference lemmas. There is no theorem spam, leaving only minor gaps for a final score of 4.\"}\n",
+      "usage": {
+        "input_tokens": 25800,
+        "output_tokens": 22093,
+        "thinking_tokens": 21700,
+        "cache_read_tokens": 8493,
+        "total_tokens": 47893
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 232.71239852905273
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.017,
+      0.16,
+      0.72,
+      0.1
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

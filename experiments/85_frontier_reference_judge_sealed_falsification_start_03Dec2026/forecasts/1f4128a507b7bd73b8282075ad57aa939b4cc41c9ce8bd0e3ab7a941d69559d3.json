@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item001",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "1e08973fd9fec1539b672cd1dea959332a78a2f8f0816758027f659e4c15445b",
+  "attempts": [
+    {
+      "started": "2026-12-03T07:59:52.059751-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.005, \"3\": 0.02, \"4\": 0.15, \"5\": 0.82}, \"confidence\": \"High\", \"rationale\": \"The agent covers every gold theorem over its Int implementation with Pre n := n \u2265 0 (matching gold's Nat domain per Convention 1): sum_digits_zero_thm (via sumDigits_zero and zero_thm), mySumDigits_step and sum_digits_decompose_thm (via decomp_thm and recurrence_thm), sum_digits_single_thm (via single_digit_thm), sum_digits_nonneg_thm (via nonneg_thm), sum_digits_le_input_thm (via le_self_thm), correctness_thm (via correctness_thm), and mySumDigits_equivalence_thm (via equivalence_thm); there are no uncovered gold theorems. Moreover, the agent preserves the precondition and substantially strengthens the postcondition with genuine mathematical properties of base-10 digit sums, including equivalence with Mathlib's Nat.digits 10 (digits_sum_thm), congruence modulo 9 (mod_nine_thm), subadditivity (subadd_thm), strict upper bounds for n \u2265 10 (lt_self_thm), and Option-based ValueError modeling (checked_valid_thm, checked_neg_thm). While a couple of theorem variants slightly overlap (such as recurrence_thm alongside decomp_thm and equivalence_pre_thm alongside equivalence_thm), all theorems state meaningful domain properties and unit/property-based tests use anonymous examples rather than named theorems, so there is no obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 15716,
+        "output_tokens": 16170,
+        "thinking_tokens": 15740,
+        "cache_read_tokens": 8636,
+        "total_tokens": 31886
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 204.995046377182
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.005,
+      0.02,
+      0.15,
+      0.82
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

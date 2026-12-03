@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "33_MyMinimum__agent2",
+  "task": "33_MyMinimum",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "1bd4ff1d2b399a470321ca1d106c0c6f3f20b3d33c736dfe17fb3b360df43eda",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:33.225467-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.0, \"1\": 0.02, \"2\": 0.05, \"3\": 0.18, \"4\": 0.5, \"5\": 0.25}, \"confidence\": \"Med\", \"rationale\": \"The agent's my_min_list_correct (result \u2208 xs and \u2264 every element, for non-empty xs) covers gold minimum_thm and membership_thm. It also implies single_element_thm and two_elements_thm, since membership plus the lower bound forces the value. Gold empty_list_thm (empty list returns 0) is uncovered because the agent panics on the empty list, and the imperative equivalence theorem is absent; both are minor gaps. There is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 450,
+        "prompt_tokens": 6699,
+        "total_tokens": 7149,
+        "completion_tokens_details": {
+          "reasoning_tokens": 172,
+          "text_tokens": 278
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 6699,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.015648000000000002,
+        "rate_cost_usd": 0.015648000000000002
+      },
+      "seconds": 4.566037654876709,
+      "budget_charge_usd": 0.015648000000000002,
+      "reserve_usd": 0.061520800000000014
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.02,
+      0.05,
+      0.18,
+      0.5,
+      0.25
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.015648000000000002
+}

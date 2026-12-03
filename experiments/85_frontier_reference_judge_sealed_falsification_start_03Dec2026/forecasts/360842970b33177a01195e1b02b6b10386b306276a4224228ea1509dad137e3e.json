@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "merge_sort__agent2",
+  "task": "merge_sort",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "4d1f0ab7820c90d669ae79fc90f6ad70f7f93a240adf61c26e4c5a19201130b9",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:16:42.258758-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.002,\"2\":0.007,\"3\":0.04,\"4\":0.88,\"5\":0.07},\"confidence\":\"High\",\"rationale\":\"The agent's mergeSortSorted and mergeSortPermutation cover gold sorted_thm and permutation_thm; equality of element counts is equivalent to permutation. Together these also recover minimum_front_thm, membership_preservation_thm, and the substantive postcondition of main_correctness_thm. The gold mergeSort_equivalence_thm is uncovered because the agent provides no imperative implementation or equivalence statement, leaving a minor gap. The concrete examples are ordinary tests, not obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 580,
+        "prompt_tokens": 9695,
+        "total_tokens": 10275,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 398,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 9692,
+          "cache_creation_tokens": 9692
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.027133,
+        "rate_cost_usd": 0.012594999999999999
+      },
+      "seconds": 15.4743332862854,
+      "budget_charge_usd": 0.027133,
+      "reserve_usd": 0.059753099999999996
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.007,
+      0.04,
+      0.88,
+      0.07
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.027133
+}

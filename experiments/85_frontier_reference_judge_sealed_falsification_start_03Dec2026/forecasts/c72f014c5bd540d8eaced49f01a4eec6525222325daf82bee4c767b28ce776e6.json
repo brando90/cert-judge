@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "1_bisect_left__agent2",
+  "task": "1_bisect_left",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "3ede3144cc7476ffb9bbaee20ec80ff36f3be420b7575cc14f03f70c9a59e7fb",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:12:15.900831-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.002,\"1\":0.008,\"2\":0.04,\"3\":0.62,\"4\":0.30,\"5\":0.03},\"confidence\":\"Med\",\"rationale\":\"bisectLeft_all_lt and bisectLeft_all_ge cover the unkeyed instances of the gold partition theorems; together with bisectLeft_in_range, they recover unkeyed correctness_thm. However, no theorem establishes these guarantees for bisectLeftKey, leaving the gold arbitrary-key specifications incompletely covered, and bisect_equiv_thm is absent. The agent also omits the gold sortedness and valid-bounds assumptions; insortLeft_sorted is a relevant extension rather than obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 1221,
+        "prompt_tokens": 5125,
+        "total_tokens": 6346,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1023,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 5122,
+          "cache_creation_tokens": 5122
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.018913,
+        "rate_cost_usd": 0.01123
+      },
+      "seconds": 33.923957109451294,
+      "budget_charge_usd": 0.018913,
+      "reserve_usd": 0.04245560000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.002,
+      0.008,
+      0.04,
+      0.62,
+      0.3,
+      0.03
+    ],
+    "final_score_0_5": 3
+  },
+  "billed_usd": 0.018913
+}

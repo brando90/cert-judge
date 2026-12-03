@@ -1,0 +1,64 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item096",
+  "task": "task_19_string_prefixes",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "cc0fd543449cdd709b7b90f6efdaba2b6662e562cee9f82353bdfb3764480acb",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:26:59.367782-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.283885955810547
+    },
+    {
+      "started": "2026-12-03T08:27:03.652766-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.327824354171753
+    },
+    {
+      "started": "2026-12-03T08:27:09.981459-08:00",
+      "attempt": 3,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.643765449523926
+    },
+    {
+      "started": "2026-12-03T08:33:54.938245-08:00",
+      "attempt": 4,
+      "recovery": "pre-scoring infrastructure amendment",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.0,\"1\":0.0,\"2\":0.0,\"3\":0.005,\"4\":0.025,\"5\":0.97},\"confidence\":\"High\",\"rationale\":\"The agent covers empty_string_thm, length_thm, last_prefix_thm, and increasing_length_thm through empty_thm, length_thm, last_eq_thm, and prefix_lengths_thm together with length_thm. Its mem_iff_thm strengthens prefix_thm, and its correctness_thm and equivalence_thm cover the remaining gold guarantees with equivalent preconditions; no gold theorem is uncovered. Additional properties concerning ordering, uniqueness, and character appending are relevant, and the supporting lemmas and tests do not constitute obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 24644,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 276,
+        "reasoning_output_tokens": 80
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 12.402265310287476
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.0,
+      0.005,
+      0.025,
+      0.97
+    ],
+    "final_score_0_5": 5
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item081",
+  "task": "task_13_primality_testing",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "c276933ac0f0cbdc56c852400586831bfd5db1e48ac0c2fcf38624a86133cc2c",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:08:23.430645-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.015,\"4\":0.06,\"5\":0.92},\"confidence\":\"High\",\"rationale\":\"The agent's isPrimeNat_eq_true_iff and isPrime_eq_prime_thm cover gold soundness, base cases, composite rejection, and even-number rejection, including the corresponding specification-layer properties. Boolean-valuedness and correctness follow from these results together with isPrime_ok_thm, while isPrime_eq_isPrimeImp covers the functional\u2013imperative equivalence theorem. No gold guarantee is uncovered, and the additional tests and relevant auxiliary lemmas are not obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 486,
+        "prompt_tokens": 12934,
+        "total_tokens": 13420,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 303,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 12931,
+          "cache_creation_tokens": 12931
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.03476050000000001,
+        "rate_cost_usd": 0.015364
+      },
+      "seconds": 15.027877569198608,
+      "budget_charge_usd": 0.03476050000000001,
+      "reserve_usd": 0.0694606
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.015,
+      0.06,
+      0.92
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.03476050000000001
+}

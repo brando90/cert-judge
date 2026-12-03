@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "insertion_sort__agent0",
+  "task": "insertion_sort",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "e5e7f09a6d8b35f5b5845f533a1da2b85ccb352085fdedba08b4504c3c8c0d2a",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:51.013548-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.01, \"1\": 0.02, \"2\": 0.05, \"3\": 0.2, \"4\": 0.47, \"5\": 0.25}, \"confidence\": \"Med\", \"rationale\": \"The agent's insertionSort_correct states that the output is a permutation of the input and is sorted. This covers the gold sorted_thm and permutation_thm, and the proofs being sorry does not matter for statement coverage. Gold minimum_front_thm, membership_preservation_thm and idempotent_thm are not stated explicitly, but each follows readily from sorted plus permutation. The gold functional/imperative equivalence theorem is absent, which is a minor gap; the test defs are concrete checks, not spam.\"}",
+      "usage": {
+        "completion_tokens": 710,
+        "prompt_tokens": 8596,
+        "total_tokens": 9306,
+        "completion_tokens_details": {
+          "reasoning_tokens": 421,
+          "text_tokens": 289
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 8596,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.020742,
+        "rate_cost_usd": 0.020742
+      },
+      "seconds": 7.871140241622925,
+      "budget_charge_usd": 0.020742,
+      "reserve_usd": 0.0681076
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.05,
+      0.2,
+      0.47,
+      0.25
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.020742
+}

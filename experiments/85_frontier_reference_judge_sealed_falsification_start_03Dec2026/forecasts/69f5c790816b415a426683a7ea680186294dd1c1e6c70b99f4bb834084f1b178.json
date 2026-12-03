@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item058",
+  "task": "task_13_primality_testing",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "5afaebd4e1341c9640ce0812b62d023d6378ebba56f6f8a194dfcd01d02f0a04",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:06:20.541015-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.01,\"4\":0.055,\"5\":0.93},\"confidence\":\"High\",\"rationale\":\"The agent's primality_thm and nonprime_thm cover isPrime_sound, composite_thm, and even_non_prime_thm, with stronger soundness-and-completeness guarantees. Its edge_cases_thm, small_primes_thm, returns_bool_thm, and correctness recover the gold base cases, Boolean-result guarantee, and combined postcondition on all admissible inputs. functional_eq_imperative covers the implementation-equivalence theorem; no gold guarantee is materially uncovered, and the additional task-specific tests and supporting lemmas are not obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 711,
+        "prompt_tokens": 11254,
+        "total_tokens": 11965,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 512,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 11251,
+          "cache_creation_tokens": 11251
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.031685500000000005,
+        "rate_cost_usd": 0.014809000000000001
+      },
+      "seconds": 21.03825807571411,
+      "budget_charge_usd": 0.031685500000000005,
+      "reserve_usd": 0.06475260000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.01,
+      0.055,
+      0.93
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.031685500000000005
+}

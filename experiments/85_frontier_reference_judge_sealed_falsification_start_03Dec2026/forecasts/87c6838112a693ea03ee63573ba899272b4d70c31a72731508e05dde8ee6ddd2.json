@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item013",
+  "task": "task_20_integer_exponentiation",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "04f6dd15e53c0372f922ee337a4a3797532cbca1594da006704527fb02db25b4",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:01:53.126271-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.015,\"4\":0.16,\"5\":0.82},\"confidence\":\"High\",\"rationale\":\"All five gold power properties are covered by zero_exp_thm, one_exp_thm, zero_base_thm, one_base_thm, and succ_thm; reversing multiplication order is immaterial over Nat. These lemmas recover the gold correctness conjunction, while foldl_mul_nat and equiv_thm cover the loop helper and functional\u2013imperative equivalence. No gold guarantee is missing, and the additional algebraic laws, error-handling results, and associated tests are task-relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 702,
+        "prompt_tokens": 11786,
+        "total_tokens": 12488,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 512,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 11783,
+          "cache_creation_tokens": 11783
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.0329705,
+        "rate_cost_usd": 0.015296
+      },
+      "seconds": 22.15359902381897,
+      "budget_charge_usd": 0.0329705,
+      "reserve_usd": 0.0661969
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.015,
+      0.16,
+      0.82
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.0329705
+}

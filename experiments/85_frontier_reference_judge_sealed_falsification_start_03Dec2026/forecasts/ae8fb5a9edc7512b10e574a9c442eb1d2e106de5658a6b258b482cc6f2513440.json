@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item040",
+  "task": "task_06_counting_sort",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "1b38678c1f91c0d852be164d6c14b07f94cca9db34f39b854c4d9384b6ff90da",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:46:48.910702-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.05, \"4\": 0.25, \"5\": 0.68}, \"confidence\": \"High\", \"rationale\": \"The agent directly covers `sorted_thm` (strengthened via `List.Pairwise (\u00b7 \u2264 \u00b7)`), `permutation_thm`, `main_correctness_thm` (`correctness_thm`), and `countingSort_equivalence_thm` (`equivalence_thm`), while generalizing the domain from `List Nat` to signed `List Int` and adding input-validation specs (`validation_thm`, `dynamic_correctness_thm`). Although `membership_preservation_thm` and `minimum_front_thm` are not stated verbatim by name, no gold guarantee is uncovered: `membership_preservation_thm` is directly implied by the stronger `multiplicity_thm` (and `permutation_thm`), and `minimum_front_thm` is immediately recovered from `{sorted_thm, permutation_thm}` just as in the gold proof. Helper lemmas are properly scoped as `private`, concrete and property-based tests use `example`, and the additional sorting properties (`length_thm`, `empty_thm`, `idempotent_thm`) are concise, meaningful specifications rather than theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 18532,
+        "output_tokens": 21269,
+        "thinking_tokens": 20925,
+        "cache_read_tokens": 8648,
+        "total_tokens": 39801
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 237.563006401062
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.05,
+      0.25,
+      0.68
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

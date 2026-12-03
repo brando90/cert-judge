@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item039",
+  "task": "task_12_mean_absolute_deviation",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "a05eadf679d23a6dc1a4528ee75fd50f9457bd7c78b71bfc7fad5609a17adb19",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:46:45.909749-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.003, \"1\": 0.007, \"2\": 0.02, \"3\": 0.12, \"4\": 0.52, \"5\": 0.33}, \"confidence\": \"Med\", \"rationale\": \"The agent directly covers RealLayer.non_negative_thm (via nonneg_thm), RealLayer.single_element_thm (via singleton_thm), and FloatLayer.meanAbsoluteDeviation_equivalence_thm (via float_equivalence_thm and equivalence_thm), while substantially strengthening the nonempty postcondition with properties such as zero_iff_constant_thm, translation_invariance_thm, homogeneity_thm, and permutation_invariance_thm. However, RealLayer.empty_list_thm (and the empty-list case of RealLayer.correctness_thm under Pre := True) is not explicitly covered: the agent models Python's ZeroDivisionError by restricting Pre to numbers \u2260 [] in correctness_thm, omits empty_list_prop from Post_prop, and leaves mean_absolute_deviation_float [] as NaN rather than 0.0. Although mean_absolute_deviation [] = 0 on \u211d can technically be derived from the unconditional zero_iff_constant_thm via Mathlib's 0 / 0 = 0 convention, treating this omitted convention and restricted correctness_thm precondition as a single minor gap under the tie-break rule yields a score of 4 with no theorem spam deduction.\"}\n",
+      "usage": {
+        "input_tokens": 16417,
+        "output_tokens": 46591,
+        "thinking_tokens": 46216,
+        "cache_read_tokens": 8497,
+        "total_tokens": 63008
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 572.9197194576263
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.003,
+      0.007,
+      0.02,
+      0.12,
+      0.52,
+      0.33
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

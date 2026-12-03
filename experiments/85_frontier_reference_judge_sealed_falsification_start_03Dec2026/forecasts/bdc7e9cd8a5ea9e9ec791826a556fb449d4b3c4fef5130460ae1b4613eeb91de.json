@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item013",
+  "task": "task_20_integer_exponentiation",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "9ceafafb84e4e6bc01cc3b081854dcd63dbc738e090d75f5d9d496b8c75baf82",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:16:48.878340-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"Y\", \"D\": \"handful\", \"base_score\": 5, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.02, \"3\": 0.11, \"4\": 0.5, \"5\": 0.36}, \"confidence\": \"Med\", \"rationale\": \"All gold theorems are covered (none are uncovered): zero_exp_thm, one_exp_thm, zero_base_thm, one_base_thm, and succ_thm (up to Nat multiplication commutativity, and strengthened by pow_eq_thm) cover power_zero_thm, power_one_thm, power_zero_base_thm, power_one_base_thm, and power_succ_thm. Furthermore, correctness_thm (showing prog equals integer exponentiation under Pre, together with the individual property lemmas) covers gold correctness_thm, while iter_thm and equiv_thm cover foldl_range_pow_aux and myPower_equivalence_thm. Although many extra lemmas are genuine exponentiation and error-handling laws, the 27 public theorems include a handful of obvious spam\u2014such as bad_inputs_thm (restating two concrete test cases as a theorem), zero_zero_thm and prog_zero_zero_thm (single-point duplicates of zero_exp_thm and prog_zero_exp_thm), neg_base_thm and neg_exp_thm (trivial specializations of valueError_thm), and result_nonneg_thm\u2014reducing the score from 5 to 4.\"}\n",
+      "usage": {
+        "input_tokens": 14672,
+        "output_tokens": 32655,
+        "thinking_tokens": 32275,
+        "cache_read_tokens": 8491,
+        "total_tokens": 47327
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 408.8621361255646
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.02,
+      0.11,
+      0.5,
+      0.36
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

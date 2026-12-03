@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item019",
+  "task": "task_18_topological_sorting",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "2a5008562fc2cc1b5f50da533d11d33138f511c4d455bd2e86fae0ea70d51de4",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:28:34.866043-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.04, \"4\": 0.24, \"5\": 0.70}, \"confidence\": \"High\", \"rationale\": \"All gold guarantees are covered by the agent's theorem statements: `sound_thm` and `covers_thm` cover `returned_order_thm`, `vertex_permutation_thm`, `edge_order_thm`, `returned_nodup_thm`, `returned_length_thm`, and `returned_vertices_exact_thm`, while `complete_thm` and `none_iff_thm` cover `none_complete_thm`, `exists_iff_some_thm`, and `none_iff_no_order_thm`. The stronger `none_iff_cycle_thm` and `none_of_not_pre_thm` imply `cycle_blocks_order_thm`, `self_loop_blocks_order_thm`, and `invalid_edge_blocks_order_thm` (as well as concrete instances `two_cycle_none_thm` and `invalid_edge_none_thm`, which also appear as `example`s), `sound_thm` together with `idxOf_lt_of_transGen` directly recovers `path_order_thm`, `empty_thm` matches `empty_graph_thm`, and `topologicalSortImp_eq` states `topologicalSort_equivalence_thm`. No gold theorem is uncovered under statement-only scoring (with `sorry` appearing only in the proof of `topologicalSortImp_eq`), and the agent further strengthens the specification with `lexMin_thm` and `exists_of_acyclic_thm` without any theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 20262,
+        "output_tokens": 22546,
+        "thinking_tokens": 22104,
+        "cache_read_tokens": 8493,
+        "total_tokens": 42808
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 266.9634304046631
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.04,
+      0.24,
+      0.7
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

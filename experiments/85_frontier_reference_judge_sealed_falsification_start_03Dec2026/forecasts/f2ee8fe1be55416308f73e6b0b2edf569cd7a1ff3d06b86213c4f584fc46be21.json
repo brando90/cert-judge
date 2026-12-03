@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "0_bisect_right__agent1",
+  "task": "0_bisect_right",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "912ed1a3865b58926e86ce1380bea84a9045e794c9d2c5f358c0ebc296aa4aec",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:02:36.400777-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"Y\",\"D\":\"handful\",\"base_score\":4,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.01,\"1\":0.02,\"2\":0.24,\"3\":0.53,\"4\":0.19,\"5\":0.01},\"confidence\":\"Med\",\"rationale\":\"bisect_right_correct covers bisect_right_partition_thm and the index bounds in correctness_thm, and expresses the intended left partition using \u00ac(x < key(a[i])). That left partition needs an appropriate order assumption to match the gold \u2264 formulation, and the agent omits sortedness and valid-bound preconditions. bisect_equiv_thm is uncovered. The extra insort_right_correct merely restates its implementation, constituting a handful of spam and warranting a one-point deduction.\"}",
+      "usage": {
+        "input_tokens": 20737,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 857,
+        "reasoning_output_tokens": 673
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 64.97899127006531
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.24,
+      0.53,
+      0.19,
+      0.01
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

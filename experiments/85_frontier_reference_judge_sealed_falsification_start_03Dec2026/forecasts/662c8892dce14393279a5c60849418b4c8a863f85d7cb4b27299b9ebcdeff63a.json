@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "1_bisect_left__agent1",
+  "task": "1_bisect_left",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "057ddf581c19249c8129897395dc96021a91757dd1157e48478066a9b529eca9",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:13.714938-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 3, \"final_score_0_5\": 3, \"score_distribution\": {\"0\": 0.03, \"1\": 0.07, \"2\": 0.2, \"3\": 0.42, \"4\": 0.25, \"5\": 0.03}, \"confidence\": \"Med\", \"rationale\": \"The agent's bisect_left_correct states bounds lo \u2264 result \u2264 hi plus left (< x) and right (\u00ac < x) partition properties. This covers the gold correctness_thm and the left/right partition theorems in substance. However, the agent's precondition omits sortedness and lo \u2264 hi, so the stated theorem is false as written. There are also typing issues: in the no-key case it compares \u03b1 with \u03b2. The gold bisect_equiv_thm (functional vs imperative) is not covered, which is a minor gap. The extra insort_left theorem is a single theorem, not spam.\"}",
+      "usage": {
+        "completion_tokens": 703,
+        "prompt_tokens": 8443,
+        "total_tokens": 9146,
+        "completion_tokens_details": {
+          "reasoning_tokens": 392,
+          "text_tokens": 311
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 8443,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.020401,
+        "rate_cost_usd": 0.020401
+      },
+      "seconds": 6.766640663146973,
+      "budget_charge_usd": 0.020401,
+      "reserve_usd": 0.06858940000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.03,
+      0.07,
+      0.2,
+      0.42,
+      0.25,
+      0.03
+    ],
+    "final_score_0_5": 3
+  },
+  "billed_usd": 0.020401
+}

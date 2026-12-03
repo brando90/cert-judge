@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item004",
+  "task": "task_15_prime_fibonacci_search",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "56c7936b096e6699a58cbd13bd6afc1c73c31ecdce65d505010472b44c054b19",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:00:41.354475-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.001, \"1\": 0.002, \"2\": 0.007, \"3\": 0.04, \"4\": 0.25, \"5\": 0.70}, \"confidence\": \"High\", \"rationale\": \"The agent directly covers result_is_prime_thm (via prime_thm and isPrime_iff), result_is_fib_thm (fibonacci_thm), correctness_thm (primeFib_correct), and primeFib_equivalence_thm (primeFibImp_eq_primeFib), universally quantified over fuel. Although positivity_thm and monotone_thm are not stated as standalone theorems, positivity_thm is immediately implied by the stronger prime_thm (Nat.Prime v), and monotone_thm is clearly recovered from complete_thm and rank_thm (which fixes Nat.count PrimeFibNum at n - 1 vs. n), leaving no uncovered gold guarantees. Moreover, the agent substantially strengthens the gold specification with exact n-th prime Fibonacci characterizations (primeFib_spec, rank_thm, nth_thm) and fuel monotonicity (fuel_mono_thm), with all helper lemmas directly supporting the main proofs and no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 15174,
+        "output_tokens": 22847,
+        "thinking_tokens": 22534,
+        "cache_read_tokens": 8648,
+        "total_tokens": 38021
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 288.98464155197144
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.007,
+      0.04,
+      0.25,
+      0.7
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

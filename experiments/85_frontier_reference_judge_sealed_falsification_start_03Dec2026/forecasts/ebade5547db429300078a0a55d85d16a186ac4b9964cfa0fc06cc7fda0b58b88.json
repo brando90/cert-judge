@@ -1,0 +1,56 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item060",
+  "task": "task_22_shell_quoting",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "9517a4ed9240b628fdd1607b1ebb91aab3e084a5f735b99740d5dd834a8455da",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:24:01.352443-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.2048144340515137
+    },
+    {
+      "started": "2026-12-03T08:24:05.558089-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.3837456703186035
+    },
+    {
+      "started": "2026-12-03T08:24:11.942782-08:00",
+      "attempt": 3,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.015,\"4\":0.1,\"5\":0.88},\"confidence\":\"High\",\"rationale\":\"The agent's quote_safe_thm, quote_empty_thm, and quote_unsafe_thm cover safe_thm, empty_thm, and quoting_thm using the permitted alternative character-wise escaping implementation. quote_correct preserves the gold correctness guarantees, and quoteImp_eq_quote covers quote_equiv_thm; no gold guarantee is uncovered. Preconditions are equivalent, and the additional shell-reading, injectivity, and length properties and supporting lemmas are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 26530,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 301,
+        "reasoning_output_tokens": 122
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 13.583256959915161
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.015,
+      0.1,
+      0.88
+    ],
+    "final_score_0_5": 5
+  }
+}

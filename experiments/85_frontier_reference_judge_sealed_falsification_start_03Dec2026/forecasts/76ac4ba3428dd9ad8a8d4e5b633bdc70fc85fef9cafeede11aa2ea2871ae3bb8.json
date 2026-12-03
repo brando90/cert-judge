@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item002",
+  "task": "task_12_mean_absolute_deviation",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "c70f62b8a4a62e0da053ea27b6534cb11aa10e987aa83c1a0df2e124840d764c",
+  "attempts": [
+    {
+      "started": "2026-12-03T07:59:59.109790-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.015, \"3\": 0.06, \"4\": 0.6, \"5\": 0.32}, \"confidence\": \"High\", \"rationale\": \"The agent covers RealLayer.non_negative_thm via Exact.nonnegative_thm, RealLayer.single_element_thm via Exact.singleton_thm (strengthened by Exact.zero_iff_constant_thm), FloatLayer.meanAbsoluteDeviation_equivalence_thm via functional_eq_imperative, and RealLayer.correctness_thm on nonempty lists via Exact.correctness, alongside genuine invariance and range-bound properties with no theorem spam. However, RealLayer.empty_list_thm (meanAbsoluteDeviation_real [] = 0) and the unrestricted Pre := True precondition in RealLayer.correctness_thm are not directly covered as a zero-return guarantee, as the agent instead restricts Pre to numbers != [] and models Python's empty-list exception via checked_empty_thm. Because this difference on Gold's empty-list convention is only a single minor gap, the formalization merits a score of 4 under the rubric and tie-break rule.\"}\n",
+      "usage": {
+        "input_tokens": 21885,
+        "output_tokens": 24846,
+        "thinking_tokens": 24522,
+        "cache_read_tokens": 0,
+        "total_tokens": 46731
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 327.71821665763855
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.015,
+      0.06,
+      0.6,
+      0.32
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

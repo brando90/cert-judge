@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item015",
+  "task": "task_10_lower_median",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "ff195e5df95fe2aaf009afd53da25c06324204ae00e3577ee94fd272016223cf",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:07.543250-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 3, \"modelUsage\": null, \"status\": \"ERROR\", \"num_turns\": 1, \"list_price_usd\": null}",
+      "seconds": 486.8843586444855
+    },
+    {
+      "started": "2026-12-03T08:29:16.428356-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 3, \"modelUsage\": null, \"status\": \"ERROR\", \"num_turns\": 1, \"list_price_usd\": null}",
+      "seconds": 484.37439370155334
+    },
+    {
+      "started": "2026-12-03T08:38:04.127403-08:00",
+      "attempt": 3,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.02, \"3\": 0.11, \"4\": 0.51, \"5\": 0.35}, \"confidence\": \"Med\", \"rationale\": \"The agent covers and strengthens all four core gold property theorems\u2014odd_index_thm (via odd_length_thm and nonempty_isSome_thm), even_index_thm (via even_length_thm), permutation_invariance_thm (via perm_invariant_thm), and shift_invariance_thm (via shift_equivariant_thm)\u2014and recovers correctness_thm by combining benchmark_median_low_correct with perm_invariant_thm and shift_equivariant_thm. However, gold's median_low_equivalence_thm (and QSortProof.qsort_toList_eq_mergeSort), which equates the functional List.mergeSort implementation with an imperative array-loop and Array.qsort implementation, is not substantively covered because the agent's median_low_imp merely wraps the same List.mergeSort expression in Id.run do so benchmark_median_low_equiv holds by rfl, leaving one minor gap under Conventions 2 and 4. The agent's extra theorems (such as mem_thm, lower_half_thm, upper_half_thm, and scale_nonneg_equivariant_thm) express genuine order-statistic and equivariance properties rather than theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 23492,
+        "output_tokens": 32309,
+        "thinking_tokens": 31930,
+        "cache_read_tokens": 8495,
+        "total_tokens": 55801
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 389.2351279258728
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.02,
+      0.11,
+      0.51,
+      0.35
+    ],
+    "final_score_0_5": 4
+  }
+}

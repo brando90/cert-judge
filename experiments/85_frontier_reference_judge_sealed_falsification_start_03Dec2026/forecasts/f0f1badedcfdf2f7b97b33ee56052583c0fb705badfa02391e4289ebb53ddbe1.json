@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "binary_search__agent1",
+  "task": "binary_search",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "2265f24afb8bd8dd693c1e38ec9824a9a6b7d1856d49179fb60bc5b331f94077",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:30:02.487450-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.01,\"1\":0.01,\"2\":0.03,\"3\":0.60,\"4\":0.33,\"5\":0.02},\"confidence\":\"Med\",\"rationale\":\"binarySearchCorrect states the found-element, index-bounds, and not-found guarantees together; these recover exact_foundness_thm and empty_none_thm by case analysis. binarySearch_equivalence_thm is uncovered, a minor gap. The precondition is defective: the pairwise comparison uses lists of unequal lengths, excluding nonempty inputs under the usual forall\u2082 interpretation, and soundness is only conditional on this precondition. Applying the convention that precondition differences cost at most one point gives 3 rather than 4; there is no theorem spam.\"}",
+      "usage": {
+        "input_tokens": 24373,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 534,
+        "reasoning_output_tokens": 339
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 25.43986988067627
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.03,
+      0.6,
+      0.33,
+      0.02
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

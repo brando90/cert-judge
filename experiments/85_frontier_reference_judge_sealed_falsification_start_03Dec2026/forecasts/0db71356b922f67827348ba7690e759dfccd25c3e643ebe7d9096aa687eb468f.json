@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "0_bisect_right__agent2",
+  "task": "0_bisect_right",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "e1cda626f6bff2cd9ae46ff37ee20a7e728f59aa23565130bede56ca787b0dd4",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:02:52.762265-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.01,\"1\":0.01,\"2\":0.04,\"3\":0.35,\"4\":0.56,\"5\":0.03},\"confidence\":\"Med\",\"rationale\":\"bisectRight_correct and bisectRight_key_correct cover the conclusions of bisect_left_partition_thm, bisect_right_partition_thm, and correctness_thm, including both index bounds. They omit the required sortedness precondition, making their claims unjustifiably broad, although the stated conventions preserve credit for these properties. bisect_equiv_thm is uncovered, a minor gap; the additional insertion theorem is relevant and does not constitute obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 20740,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 473,
+        "reasoning_output_tokens": 297
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 51.04727911949158
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.04,
+      0.35,
+      0.56,
+      0.03
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

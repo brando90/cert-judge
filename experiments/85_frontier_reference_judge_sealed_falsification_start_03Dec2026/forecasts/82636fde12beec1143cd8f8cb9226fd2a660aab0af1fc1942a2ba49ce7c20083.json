@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item029",
+  "task": "task_25_maximum_list_element",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "af46b25a56a9520180ed8fa3f6b60707e0d54647eea025be3e3c88ac45249404",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:38:04.175204-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.04, \"4\": 0.26, \"5\": 0.68}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered and none are uncovered: `upper_bound_thm`, `membership_thm`, `single_element_thm`, and `max_element_equivalence_thm` are directly matched by `max_element_upper_bound_thm`, `max_element_mem_thm`, `max_element_singleton_thm`, and `max_element_equiv`, while `correctness_thm` is directly recovered by `max_element_correct` together with `max_element_singleton_thm`. The gold precondition `Pre l := l \u2260 []` (as well as unconditional functional-imperative equivalence) is preserved exactly, and `Post_prop` is strengthened with index-based formulations. Although the agent proves additional lemmas beyond the gold file (including `max_element_lub_thm`, `max_element_append_thm`, `max_element_perm_thm`, and simple corollaries like `max_element_ge_head_thm` and `max_element_reverse_thm`), these are genuine Mathlib-style mathematical properties rather than obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 13084,
+        "output_tokens": 30125,
+        "thinking_tokens": 29775,
+        "cache_read_tokens": 8741,
+        "total_tokens": 43209
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 445.5170876979828
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.04,
+      0.26,
+      0.68
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

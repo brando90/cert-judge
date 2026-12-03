@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item018",
+  "task": "task_02_edit_distance",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "dc44fe3bba6a4d166f72a7fa07004259255a212ead9d276306ed9b2be3e08d9f",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:25:35.728686-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"N\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 3, \"final_score_0_5\": 3, \"score_distribution\": {\"0\": 0.01, \"1\": 0.02, \"2\": 0.11, \"3\": 0.68, \"4\": 0.17, \"5\": 0.01}, \"confidence\": \"High\", \"rationale\": \"Via `editDistance_eq_lev` and its `lev_*` lemmas, the agent covers most algebraic, bound, and recurrence gold theorems, including `reflexivity_thm`, `symmetry_thm`, `empty_list_thm`, `zero_iff_equal_thm`, `upper_bound_thm`, `length_difference_bound_thm`, `equal_head_recurrence_thm`, `unequal_head_recurrence_thm`, `deletion_branch_upper_bound_thm`, and `insertion_branch_upper_bound_thm`. However, the file ends prematurely at `-- PLACEHOLDER_REST` and completely omits the core operational edit-script specification\u2014both `realized_cost_thm` (existence of a witnessing `EditScript`) and `script_minimal_thm` (optimality over all edit scripts)\u2014which constitutes an important specification gap. It also lacks `editDistance_equivalence_thm` (along with the imperative implementation), `main_correctness_thm`, and explicit statements for `singleton_exact_distance_thm`, `head_insertion_exact_thm`, and `head_deletion_exact_thm`, though the 1-edit head insertion/deletion distances follow from combining its one-step upper bounds with length-difference lower bounds. All auxiliary lemmas serve directly to prove DP equivalence or main properties rather than being theorem spam, yielding a score of 3 with no spam penalty.\"}\n",
+      "usage": {
+        "input_tokens": 20260,
+        "output_tokens": 27511,
+        "thinking_tokens": 27096,
+        "cache_read_tokens": 8636,
+        "total_tokens": 47771
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 344.2706952095032
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.11,
+      0.68,
+      0.17,
+      0.01
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "0_unsafeCopy_safe__agent0",
+  "task": "0_unsafeCopy_safe",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "26a86b4e7ceaa8216a40a430ef8abb7123b788c22c3fae5cf6cfa5cefc70c920",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:10:54.536314-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.005,\"4\":0.02,\"5\":0.97},\"confidence\":\"High\",\"rationale\":\"The sole gold theorem, SafeUnsafeCopy.correctness_thm, states only True \u2192 True. The agent's safeCopy_correct supplies a stronger, non-vacuous correctness specification, covering the gold guarantee with no uncovered gold theorems. The executable tests are not theorem claims and do not constitute theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 428,
+        "prompt_tokens": 2466,
+        "total_tokens": 2894,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 279,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 2463,
+          "cache_creation_tokens": 2463
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.008300500000000002,
+        "rate_cost_usd": 0.004606
+      },
+      "seconds": 10.127364873886108,
+      "budget_charge_usd": 0.008300500000000002,
+      "reserve_usd": 0.034700600000000005
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.005,
+      0.02,
+      0.97
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.008300500000000002
+}

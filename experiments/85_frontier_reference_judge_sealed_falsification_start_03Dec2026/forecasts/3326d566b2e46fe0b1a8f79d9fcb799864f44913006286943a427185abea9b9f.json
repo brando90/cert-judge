@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "humaneval_13__gcd__agent0",
+  "task": "humaneval_13__gcd",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "8273a234ad7bb0644f546fa9cab731f8bc2e1aa323f7ba7c49b2465eb90c0e61",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:15:09.123659-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.002,\"1\":0.003,\"2\":0.005,\"3\":0.05,\"4\":0.85,\"5\":0.09},\"confidence\":\"High\",\"rationale\":\"The agent covers gcd_self_thm, gcd_zero_thm, divisibility_thm, and maximality_thm, with absolute values appropriately accommodating integer inputs. Commutativity follows from divisibility and maximality by mutual inequalities, so the substantive postcondition and correctness theorem are recoverable. The functional\u2013imperative equivalence theorem gcd_equivalence_thm is missing, a minor gap; the additional nonnegativity and absolute-value properties are relevant, not spam.\"}",
+      "usage": {
+        "completion_tokens": 559,
+        "prompt_tokens": 4250,
+        "total_tokens": 4809,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 379,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 4247,
+          "cache_creation_tokens": 4247
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.0134155,
+        "rate_cost_usd": 0.007044999999999999
+      },
+      "seconds": 16.33477020263672,
+      "budget_charge_usd": 0.0134155,
+      "reserve_usd": 0.040249
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.005,
+      0.05,
+      0.85,
+      0.09
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.0134155
+}

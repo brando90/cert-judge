@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "binary_search__agent0",
+  "task": "binary_search",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "2e43c7f4ac151cf90954d37f07389d5fd69bc2a0b6768750f0736319a3cb42ce",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:14.042399-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.01, \"1\": 0.02, \"2\": 0.05, \"3\": 0.17, \"4\": 0.5, \"5\": 0.25}, \"confidence\": \"Med\", \"rationale\": \"The agent's single binarySearch_correct theorem states that a returned index is in bounds and holds the target, and that `none` means the target is absent. That covers found_element_thm, index_bounds_thm and not_found_by_get_thm, and from them exact_foundness_thm and empty_none_thm. However, found_element and index_bounds are proved only under the sortedness precondition, whereas gold states them unconditionally, so the guarantee is slightly weaker. The functional/imperative equivalence theorem is not covered (a minor gap), and there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 690,
+        "prompt_tokens": 13888,
+        "total_tokens": 14578,
+        "completion_tokens_details": {
+          "reasoning_tokens": 386,
+          "text_tokens": 304
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 13888,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.031225999999999997,
+        "rate_cost_usd": 0.031226
+      },
+      "seconds": 6.565223455429077,
+      "budget_charge_usd": 0.031226,
+      "reserve_usd": 0.09906380000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.05,
+      0.17,
+      0.5,
+      0.25
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.031226
+}

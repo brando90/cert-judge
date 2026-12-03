@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "humaneval_13__gcd__agent2",
+  "task": "humaneval_13__gcd",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "3cbda05201bac765cf427028ff2cd9637af45fca3ca1c6b994afd9d18c22a26f",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:15:20.163854-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.002,\"1\":0.008,\"2\":0.02,\"3\":0.22,\"4\":0.67,\"5\":0.08},\"confidence\":\"Med\",\"rationale\":\"greatestCommonDivisor_correct covers divisibility_thm and, through uniqueness of a nonnegative gcd, recovers gcd_self_thm, gcd_zero_thm, and commutativity_thm. Its common-divisor clause gives numerical maximality for nonzero inputs, but not gold's unrestricted maximality_thm at (0,0), where the gold statement is false; consequently, the full correctness_thm is not recovered literally. The minor gcd_equivalence_thm guarantee is also absent, and there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 1224,
+        "prompt_tokens": 4023,
+        "total_tokens": 5247,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1024,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 4020,
+          "cache_creation_tokens": 4020
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.016173,
+        "rate_cost_usd": 0.010143
+      },
+      "seconds": 33.08513903617859,
+      "budget_charge_usd": 0.016173,
+      "reserve_usd": 0.03943280000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.002,
+      0.008,
+      0.02,
+      0.22,
+      0.67,
+      0.08
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.016173
+}

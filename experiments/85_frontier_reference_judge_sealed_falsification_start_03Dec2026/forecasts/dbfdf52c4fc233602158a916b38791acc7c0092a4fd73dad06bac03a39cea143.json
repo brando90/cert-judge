@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "1_bisect_left__agent1",
+  "task": "1_bisect_left",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "6ab5207b51e5a94ec922a2bb6fd624db9f36136bc3d9d78f5b50f91435bc80ff",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:14.175698-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 3, \"final_score_0_5\": 3, \"score_distribution\": {\"0\": 0.02, \"1\": 0.05, \"2\": 0.15, \"3\": 0.42, \"4\": 0.3, \"5\": 0.06}, \"confidence\": \"Med\", \"rationale\": \"The agent's bisect_left_correct covers the gold correctness_thm and both partition theorems (bisect_left_left_partition_thm and bisect_left_right_partition_thm). Its postcondition has lo \u2264 result \u2264 hi', a left partition (< x) and a right partition (\u00ac(< x)). However, the agent's precondition drops the sortedness requirement and lo \u2264 hi, so the theorem as stated is false and weaker than gold's Pre. There is also an \u03b1/\u03b2 comparison typing issue. The gold equivalence theorem (bisect_equiv_thm) is not covered, a minor gap. The insort_left extras are off-task but too few to count as spam.\"}",
+      "usage": {
+        "completion_tokens": 760,
+        "prompt_tokens": 8443,
+        "total_tokens": 9203,
+        "completion_tokens_details": {
+          "reasoning_tokens": 419,
+          "text_tokens": 341
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 8443,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.020686,
+        "rate_cost_usd": 0.020686
+      },
+      "seconds": 7.1954567432403564,
+      "budget_charge_usd": 0.020686,
+      "reserve_usd": 0.06858500000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.02,
+      0.05,
+      0.15,
+      0.42,
+      0.3,
+      0.06
+    ],
+    "final_score_0_5": 3
+  },
+  "billed_usd": 0.020686
+}

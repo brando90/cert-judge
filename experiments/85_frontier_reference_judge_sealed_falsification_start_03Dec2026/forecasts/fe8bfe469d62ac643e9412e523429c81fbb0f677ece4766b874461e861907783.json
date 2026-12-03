@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "humaneval_13__gcd__agent1",
+  "task": "humaneval_13__gcd",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "63176366c33ba6b56d1c159f36618465bcf17f52118eb745513bc6ff6dd3587d",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:28.774977-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.02, \"1\": 0.04, \"2\": 0.1, \"3\": 0.27, \"4\": 0.4, \"5\": 0.17}, \"confidence\": \"Med\", \"rationale\": \"The agent's single correctness theorem `greatest_common_divisor_correct` (via `is_gcd`) directly covers the gold divisibility_thm and maximality_thm. Its maximality part is false at (0,0), exactly like the gold maximality_prop, so that is no extra weakness. The gold gcd_self_thm, gcd_zero_thm and commutativity_thm are not stated explicitly; they follow from the symmetric greatest-common-divisor characterization, but only by an extra argument. The gold imperative equivalence theorem is absent, a minor gap, and there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 946,
+        "prompt_tokens": 6248,
+        "total_tokens": 7194,
+        "completion_tokens_details": {
+          "reasoning_tokens": 627,
+          "text_tokens": 319
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 6248,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.017225999999999998,
+        "rate_cost_usd": 0.017226
+      },
+      "seconds": 12.763310670852661,
+      "budget_charge_usd": 0.017226,
+      "reserve_usd": 0.05718020000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.02,
+      0.04,
+      0.1,
+      0.27,
+      0.4,
+      0.17
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.017226
+}

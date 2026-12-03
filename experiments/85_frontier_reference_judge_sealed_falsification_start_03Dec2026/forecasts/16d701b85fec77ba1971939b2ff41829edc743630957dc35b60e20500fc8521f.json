@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item011",
+  "task": "task_15_prime_fibonacci_search",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "6971c461a84a876bff4e02d99ee58f08f39f298c4ad2aab6e86665813d1da50c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:16:17.060607-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.07, \"4\": 0.38, \"5\": 0.52}, \"confidence\": \"Med\", \"rationale\": \"The gold prime, Fibonacci and positivity properties are covered by stronger agent theorems. `prime_fib_is_prime_thm` proves `Nat.Prime` plus Bool primality, `prime_fib_is_fib_thm` gives an index k \u2265 3, and `prime_fib_ge_two_thm` implies positivity. The agent also adds an n-th-element characterization and an equivalence proof matching gold's `primeFib_equivalence_thm`. The one gap is monotonicity: `prime_fib_strict_mono_thm` is limited to m \u2264 10, whereas gold `monotone_thm` holds for every n where the search succeeds. This is a precondition-style restriction forced by the agent's small fuel, so it costs at most a point; there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 808,
+        "prompt_tokens": 16909,
+        "total_tokens": 17717,
+        "completion_tokens_details": {
+          "reasoning_tokens": 423,
+          "text_tokens": 385
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 16909,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.037858,
+        "rate_cost_usd": 0.037858
+      },
+      "seconds": 7.834954023361206,
+      "budget_charge_usd": 0.037858,
+      "reserve_usd": 0.10215039999999999
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.07,
+      0.38,
+      0.52
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.037858
+}

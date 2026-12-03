@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "0_bisect_right__agent1",
+  "task": "0_bisect_right",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "71757088a21a813b2c76bb3c76a621d20f89c531244e765ee79bfaafb1da3520",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:02:36.402480-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"Y\",\"D\":\"handful\",\"base_score\":4,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.01,\"1\":0.02,\"2\":0.17,\"3\":0.52,\"4\":0.26,\"5\":0.02},\"confidence\":\"Med\",\"rationale\":\"bisect_right_correct covers bisect_right_partition_thm and the index bounds in correctness_thm; its left partition corresponds to bisect_left_partition_thm under the intended linear-order interpretation. However, it omits sortedness and valid-bound preconditions, and states the left partition using negated < without assumptions connecting it to \u2264. bisect_equiv_thm is uncovered, a minor gap. insort_right_correct merely restates the additional insertion implementation and constitutes a handful of theorem spam, warranting a one-point deduction.\"}",
+      "usage": {
+        "input_tokens": 20736,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 580,
+        "reasoning_output_tokens": 389
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 32.672075510025024
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.17,
+      0.52,
+      0.26,
+      0.02
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

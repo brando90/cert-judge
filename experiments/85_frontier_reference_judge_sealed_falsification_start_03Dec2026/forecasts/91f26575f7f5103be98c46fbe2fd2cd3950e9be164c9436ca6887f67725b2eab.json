@@ -1,0 +1,64 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item071",
+  "task": "task_12_mean_absolute_deviation",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "c18207057f8a25c44dae3ae526090a345651addad7d6fa7c62daf5a1e0d4ca11",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:24:49.212592-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.556823492050171
+    },
+    {
+      "started": "2026-12-03T08:24:53.770189-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.3433377742767334
+    },
+    {
+      "started": "2026-12-03T08:25:00.114359-08:00",
+      "attempt": 3,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.3772220611572266
+    },
+    {
+      "started": "2026-12-03T08:33:58.586768-08:00",
+      "attempt": 4,
+      "recovery": "pre-scoring infrastructure amendment",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.008,\"3\":0.16,\"4\":0.79,\"5\":0.04},\"confidence\":\"High\",\"rationale\":\"singleton_thm covers gold single_element_thm, nonneg_thm covers non_negative_thm for nonempty inputs, and the agent supplies functional-imperative equivalence theorems. Gold empty_list_thm is not covered by an independent property theorem, and the agent's nonempty Pre restricts correctness relative to gold's unrestricted Pre. These constitute a limited empty-input coverage gap; the additional invariance, characterization, and bound theorems are relevant mathematical properties rather than obvious spam.\"}",
+      "usage": {
+        "input_tokens": 62034,
+        "cached_input_tokens": 44800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 574,
+        "reasoning_output_tokens": 321
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 30.565871000289917
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.008,
+      0.16,
+      0.79,
+      0.04
+    ],
+    "final_score_0_5": 4
+  }
+}

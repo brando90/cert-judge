@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "humaneval_8_sum_product__agent0",
+  "task": "humaneval_8_sum_product",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "743552b30bb0d047cf6e9facb439a38334f40bf680dc80259b9d6b4d077f1ee3",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:47.388244-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 1, \"final_score_0_5\": 1, \"score_distribution\": {\"0\": 0.12, \"1\": 0.43, \"2\": 0.25, \"3\": 0.13, \"4\": 0.06, \"5\": 0.01}, \"confidence\": \"Med\", \"rationale\": \"The agent states a single theorem, sumProductCorrect, equating sumProduct with (sum, product). Here sum and product are agent-defined recursive versions of the same computation, so this is essentially a reference-implementation restatement. The cons and empty-list properties can be recovered by unfolding the definitions. The gold zero_product_thm and append_thm are not stated, and neither is the functional/imperative equivalence theorem. There is no spam, but relevant coverage is weak, so the score is 1.\"}",
+      "usage": {
+        "completion_tokens": 607,
+        "prompt_tokens": 7335,
+        "total_tokens": 7942,
+        "completion_tokens_details": {
+          "reasoning_tokens": 326,
+          "text_tokens": 281
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 7335,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.017705,
+        "rate_cost_usd": 0.017705
+      },
+      "seconds": 6.441127300262451,
+      "budget_charge_usd": 0.017705,
+      "reserve_usd": 0.063657
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.12,
+      0.43,
+      0.25,
+      0.13,
+      0.06,
+      0.01
+    ],
+    "final_score_0_5": 1
+  },
+  "billed_usd": 0.017705
+}

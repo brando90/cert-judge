@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item011",
+  "task": "task_15_prime_fibonacci_search",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "363087dda6c5226847ee1524bf0784f63a620038d7c65cd5c3911b712f3ce2be",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:15:34.043429-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.003, \"1\": 0.004, \"2\": 0.008, \"3\": 0.035, \"4\": 0.28, \"5\": 0.67}, \"confidence\": \"High\", \"rationale\": \"The agent covers and strengthens all gold specification guarantees: prime_fib_is_prime_thm (with is_prime_correct_thm), prime_fib_is_fib_thm, prime_fib_ge_two_thm, prime_fib_correct, and prime_fib_equiv cover result_is_prime_thm, result_is_fib_thm, positivity_thm, correctness_thm, and primeFib_equivalence_thm, while prime_fib_nth_thm additionally proves the exact n-th prime Fibonacci property absent from the gold file. Gold's monotone_thm is covered unconditionally for m <= 10 by prime_fib_strict_mono_thm and across the entire non-exhausted fuel domain by combining prime_fib_nth_thm with count_prime_fib_below_mono. The only unstated theorem from the gold file is helper_exhausted, an unused internal lemma about fuel exhaustion returning 0 in the gold helper rather than a specification guarantee, and there is no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 14310,
+        "output_tokens": 29938,
+        "thinking_tokens": 29601,
+        "cache_read_tokens": 8493,
+        "total_tokens": 44248
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 401.69000697135925
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.003,
+      0.004,
+      0.008,
+      0.035,
+      0.28,
+      0.67
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "humaneval_13__gcd__agent2",
+  "task": "humaneval_13__gcd",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "3cbda05201bac765cf427028ff2cd9637af45fca3ca1c6b994afd9d18c22a26f",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:31.039328-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.02, \"1\": 0.04, \"2\": 0.1, \"3\": 0.24, \"4\": 0.38, \"5\": 0.22}, \"confidence\": \"Med\", \"rationale\": \"The agent's single theorem, greatestCommonDivisor_correct, states a full gcd characterization over Int. It says the result divides a and b, every common divisor divides the result, and the result is non-negative. This directly covers the gold divisibility_thm and maximality_thm (in divisibility form). It also implies gcd_self_thm, gcd_zero_thm and commutativity_thm through gcd uniqueness, but none of these is stated explicitly, and deriving them takes extra reasoning. A precedence quirk makes the \u2200 scope over the rest of the spec, and there is no equivalence theorem (a minor gap); there is no spam.\"}",
+      "usage": {
+        "completion_tokens": 935,
+        "prompt_tokens": 6067,
+        "total_tokens": 7002,
+        "completion_tokens_details": {
+          "reasoning_tokens": 603,
+          "text_tokens": 332
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 6067,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.016808999999999998,
+        "rate_cost_usd": 0.016808999999999998
+      },
+      "seconds": 9.267666578292847,
+      "budget_charge_usd": 0.016808999999999998,
+      "reserve_usd": 0.0563376
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.02,
+      0.04,
+      0.1,
+      0.24,
+      0.38,
+      0.22
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.016808999999999998
+}

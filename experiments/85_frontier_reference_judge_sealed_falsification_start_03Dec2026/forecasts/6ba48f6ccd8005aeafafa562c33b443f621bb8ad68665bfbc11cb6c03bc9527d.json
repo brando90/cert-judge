@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "binary_search__agent1",
+  "task": "binary_search",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "2265f24afb8bd8dd693c1e38ec9824a9a6b7d1856d49179fb60bc5b331f94077",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:14:37.364889-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.01,\"1\":0.02,\"2\":0.06,\"3\":0.58,\"4\":0.32,\"5\":0.01},\"confidence\":\"Med\",\"rationale\":\"binarySearchCorrect supplies found-element and index-bound guarantees, and its none case recovers not-found completeness and exact foundness under the agent's precondition. However, soundness and bounds are conditional rather than unconditional, and isSorted uses forall\u2082 on unequal-length lists instead of correctly expressing sortedness; these precondition discrepancies receive a limited penalty. The gold functional\u2013imperative equivalence theorem is also uncovered. There is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 1723,
+        "prompt_tokens": 9281,
+        "total_tokens": 11004,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1535,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 9278,
+          "cache_creation_tokens": 9278
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.031813,
+        "rate_cost_usd": 0.017896000000000002
+      },
+      "seconds": 47.55469036102295,
+      "budget_charge_usd": 0.031813,
+      "reserve_usd": 0.0598488
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.06,
+      0.58,
+      0.32,
+      0.01
+    ],
+    "final_score_0_5": 3
+  },
+  "billed_usd": 0.031813
+}

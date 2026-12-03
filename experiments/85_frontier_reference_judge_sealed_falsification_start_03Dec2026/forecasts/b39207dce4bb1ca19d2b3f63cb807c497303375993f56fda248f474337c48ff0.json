@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "3_heappop__agent1",
+  "task": "3_heappop",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "1a57e926579342c341773febeacd0d9a62196c3da4370b3632ba733aa3c93bd9",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:13:15.660178-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.005,\"1\":0.005,\"2\":0.03,\"3\":0.87,\"4\":0.085,\"5\":0.005},\"confidence\":\"High\",\"rationale\":\"The agent's heappop_spec covers heappop_invariant_thm and the size component of correctness_thm under corresponding nonempty-heap and heap-invariant assumptions. However, it omits prop_multiset, an important part of correctness_thm: returning a minimum and preserving size and heap order do not guarantee preservation of the remaining elements. The minor heappop_equiv_thm is also uncovered, and there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 450,
+        "prompt_tokens": 5405,
+        "total_tokens": 5855,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 273,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 5402,
+          "cache_creation_tokens": 5402
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.015758,
+        "rate_cost_usd": 0.007655
+      },
+      "seconds": 12.925422668457031,
+      "budget_charge_usd": 0.015758,
+      "reserve_usd": 0.045873300000000006
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.03,
+      0.87,
+      0.085,
+      0.005
+    ],
+    "final_score_0_5": 3
+  },
+  "billed_usd": 0.015758
+}

@@ -1,0 +1,53 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item001",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "3013f6957d1df2054a7e912a119bdeef6063a1f6b9fcb9854f296f05a7435d0d",
+  "attempts": [
+    {
+      "started": "2026-12-03T07:59:52.067021-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 3, \"modelUsage\": null, \"status\": \"ERROR\", \"num_turns\": 1, \"list_price_usd\": null}",
+      "seconds": 488.43552923202515
+    },
+    {
+      "started": "2026-12-03T08:10:33.555248-08:00",
+      "attempt": 2,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.005, \"3\": 0.03, \"4\": 0.18, \"5\": 0.78}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered and none are uncovered: sum_digits_zero_thm, sum_digits_single_thm, sum_digits_nonneg_thm, sum_digits_le_input_thm, sum_digits_decompose_thm (plus mySumDigits_step), correctness_thm, and mySumDigits_equivalence_thm are directly matched by sumDigits_zero/zero_thm, single_digit_thm, nonneg_thm, le_self_thm, recurrence_thm/decomp_thm, correctness_thm, and equivalence_thm. Using Int with Pre n := n >= 0 preserves the gold Nat domain under the rating conventions while additionally modeling Python's negative-input rejection via sumDigits? and checked_neg_thm. Beyond the gold guarantees, the extra theorems establish substantive mathematical properties of base-10 digit sums (such as digits_sum_thm against Mathlib's Nat.digits, mod_nine_thm, and subadd_thm) rather than theorem spam, with only minor corollary overlap.\"}\n",
+      "usage": {
+        "input_tokens": 15717,
+        "output_tokens": 18238,
+        "thinking_tokens": 17899,
+        "cache_read_tokens": 8632,
+        "total_tokens": 33955
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 262.34741497039795
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.005,
+      0.03,
+      0.18,
+      0.78
+    ],
+    "final_score_0_5": 5
+  }
+}

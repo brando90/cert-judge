@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "binary_search__agent0",
+  "task": "binary_search",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "2e43c7f4ac151cf90954d37f07389d5fd69bc2a0b6768750f0736319a3cb42ce",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:29:53.476068-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.005,\"1\":0.005,\"2\":0.01,\"3\":0.10,\"4\":0.85,\"5\":0.03},\"confidence\":\"High\",\"rationale\":\"binarySearch_correct covers not_found_by_get_thm and recovers exact_foundness_thm, empty_none_thm, and the sorted-input main_correctness_thm. It supplies found_element_thm and index_bounds_thm only under sortedness, whereas gold states these unconditionally; this is a minor precondition gap. binarySearch_equivalence_thm is also absent, a minor gap under the conventions, and there is no theorem spam.\"}",
+      "usage": {
+        "input_tokens": 24678,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 385,
+        "reasoning_output_tokens": 212
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 24.518470525741577
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.1,
+      0.85,
+      0.03
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

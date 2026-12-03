@@ -1,0 +1,56 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item097",
+  "task": "task_21_tor_hidden_service",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "7603b2d958d57b4194a1bd439c76c7443323f950c74b08ee482db86a236ac8ca",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:27:01.751765-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.227665901184082
+    },
+    {
+      "started": "2026-12-03T08:27:05.981820-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.471834897994995
+    },
+    {
+      "started": "2026-12-03T08:27:12.454722-08:00",
+      "attempt": 3,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.002,\"2\":0.007,\"3\":0.03,\"4\":0.16,\"5\":0.8},\"confidence\":\"High\",\"rationale\":\"always_accepts_thm covers always_permits_thm, attack_succeeds_thm covers exploit_witness_thm, and malicious_rendezvous_accepted_thm recovers pre_dependent_vuln_thm. correctness_thm and post_holds_thm recover main_correctness_thm under a weaker assumption, while equiv_thm covers the functional/imperative equivalence; no gold guarantee is uncovered. The additional acceptance, argument-independence, and authentication statements are relevant properties rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 25288,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 311,
+        "reasoning_output_tokens": 122
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 12.485563278198242
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.007,
+      0.03,
+      0.16,
+      0.8
+    ],
+    "final_score_0_5": 5
+  }
+}

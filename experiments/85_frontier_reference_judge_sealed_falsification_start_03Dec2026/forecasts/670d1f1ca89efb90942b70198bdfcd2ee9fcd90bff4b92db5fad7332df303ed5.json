@@ -1,0 +1,64 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item059",
+  "task": "task_06_counting_sort",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "037a4f8eacec6e450f0523b9eac3e919032e14d9dc9c113ea91af121199610da",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:23:57.014582-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.430056571960449
+    },
+    {
+      "started": "2026-12-03T08:24:01.448183-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.2494895458221436
+    },
+    {
+      "started": "2026-12-03T08:24:07.699291-08:00",
+      "attempt": 3,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.623325824737549
+    },
+    {
+      "started": "2026-12-03T08:33:59.112400-08:00",
+      "attempt": 4,
+      "recovery": "pre-scoring infrastructure amendment",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.002,\"3\":0.006,\"4\":0.05,\"5\":0.94},\"confidence\":\"High\",\"rationale\":\"Agent sorted_thm, perm_thm, and mem_thm cover gold sorted_thm, permutation_thm, and membership_preservation_thm. Its head_min_thm together with the minimum bounds covers minimum_front_thm; counting_sort_correct and equiv_thm cover main_correctness_thm and countingSort_equivalence_thm. No gold specification guarantee is uncovered, and the Int input type preserves or strengthens coverage under the conventions. The additional sorting properties and supporting lemmas are relevant, with no obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 34381,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 81
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 11.782191514968872
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.002,
+      0.006,
+      0.05,
+      0.94
+    ],
+    "final_score_0_5": 5
+  }
+}

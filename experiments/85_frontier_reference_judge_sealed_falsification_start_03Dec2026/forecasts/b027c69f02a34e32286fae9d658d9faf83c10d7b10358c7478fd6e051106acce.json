@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "43_replace_spaces__agent1",
+  "task": "43_replace_spaces",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "25a0cdf7dd6f58b9aa3ef80f747322522783ae9be14b7ec805fd7bca5916a662",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:13:28.638041-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.005,\"1\":0.005,\"2\":0.04,\"3\":0.88,\"4\":0.065,\"5\":0.005},\"confidence\":\"High\",\"rationale\":\"replaceSpaces_correct covers no_spaces_thm and length_preserved_thm, with length preservation also recovering empty_string_thm. Its predicate only constrains underscores already present in the output; it does not ensure that input spaces produce underscores or that all non-space characters survive, leaving space_replacement_thm and non_space_preservation_thm uncovered. The functional\u2013imperative equivalence theorem is also absent, and there is no obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 688,
+        "prompt_tokens": 3417,
+        "total_tokens": 4105,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 512,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 3414,
+          "cache_creation_tokens": 3414
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.011978,
+        "rate_cost_usd": 0.006857
+      },
+      "seconds": 20.58708143234253,
+      "budget_charge_usd": 0.011978,
+      "reserve_usd": 0.0391468
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.04,
+      0.88,
+      0.065,
+      0.005
+    ],
+    "final_score_0_5": 3
+  },
+  "billed_usd": 0.011978
+}

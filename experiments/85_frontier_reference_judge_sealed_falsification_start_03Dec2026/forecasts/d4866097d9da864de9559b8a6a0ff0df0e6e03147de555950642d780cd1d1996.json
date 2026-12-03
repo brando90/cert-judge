@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item072",
+  "task": "task_13_primality_testing",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "856b0bf38a3803c027f525a149b1ff1ee494eb150f4314cec11ee642d31f2d88",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:07:28.153671-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.01,\"4\":0.085,\"5\":0.9},\"confidence\":\"High\",\"rationale\":\"The agent\u2019s is_prime_eq_true_iff_nat_prime and prime_divisibility_thm recover the gold soundness, composite, and RealLayer primality guarantees. Its small-input and divisibility theorems cover the base and even-number cases, Boolean exhaustiveness follows from the result type, and is_prime_eq_is_prime_imp covers the implementation equivalence. No gold guarantee is missing; the additional examples and bounded tests are relevant testing rather than obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 692,
+        "prompt_tokens": 12206,
+        "total_tokens": 12898,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 512,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 12203,
+          "cache_creation_tokens": 12203
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.0339705,
+        "rate_cost_usd": 0.015666
+      },
+      "seconds": 19.842020750045776,
+      "budget_charge_usd": 0.0339705,
+      "reserve_usd": 0.0670285
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.01,
+      0.085,
+      0.9
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.0339705
+}

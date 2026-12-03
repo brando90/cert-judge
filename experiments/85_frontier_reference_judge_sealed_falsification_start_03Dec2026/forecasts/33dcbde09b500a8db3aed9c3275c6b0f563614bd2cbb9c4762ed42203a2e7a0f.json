@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item065",
+  "task": "task_01_heap_sort",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "cb8e863221eabbb1610747779eb01691086b6000c37cd777d15346951db0c1e7",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:18:41.823707-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 1, \"final_score_0_5\": 1, \"score_distribution\": {\"0\": 0.3, \"1\": 0.58, \"2\": 0.1, \"3\": 0.02, \"4\": 0.0, \"5\": 0.0}, \"confidence\": \"Med\", \"rationale\": \"The agent file appears truncated. It never defines heap_sort and states no theorem about its output, so the gold sorted_thm, permutation_thm, minimum_front_thm, membership_preservation_thm, idempotent_thm and the build/extract heap theorems are all uncovered. It does contain non-vacuous helper lemmas relevant to heap mechanics: swapList_perm (a swap preserves the multiset) and chooseLargest_le_children (heapify picks the largest of parent and children). That is relevant work with no gold coverage, giving a score of 1. The many index lemmas (inSubtree_*) are helpers, not test-style spam.\"}",
+      "usage": {
+        "completion_tokens": 578,
+        "prompt_tokens": 15302,
+        "total_tokens": 15880,
+        "completion_tokens_details": {
+          "reasoning_tokens": 246,
+          "text_tokens": 332
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 15302,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.033493999999999996,
+        "rate_cost_usd": 0.033493999999999996
+      },
+      "seconds": 5.525468826293945,
+      "budget_charge_usd": 0.033493999999999996,
+      "reserve_usd": 0.0977746
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.3,
+      0.58,
+      0.1,
+      0.02,
+      0.0,
+      0.0
+    ],
+    "final_score_0_5": 1
+  },
+  "billed_usd": 0.033493999999999996
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item011",
+  "task": "task_15_prime_fibonacci_search",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "6971c461a84a876bff4e02d99ee58f08f39f298c4ad2aab6e86665813d1da50c",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:01:42.669623-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.004,\"2\":0.025,\"3\":0.3,\"4\":0.65,\"5\":0.02},\"confidence\":\"Med\",\"rationale\":\"The agent's primality, Fibonacci-membership, and lower-bound theorems cover result_is_prime_thm, result_is_fib_thm, and positivity_thm with stronger conclusions; prime_fib_equiv also covers the implementation equivalence. However, monotone_thm is only matched for indices up to 10, not for all successful searches. The helper_exhausted zero-on-exhaustion guarantee is also absent, since the agent defaults to 2; the additional lemmas and tests are relevant rather than theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 1225,
+        "prompt_tokens": 11391,
+        "total_tokens": 12616,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1024,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 11388,
+          "cache_creation_tokens": 11388
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.034598000000000004,
+        "rate_cost_usd": 0.017516
+      },
+      "seconds": 36.069950103759766,
+      "budget_charge_usd": 0.034598000000000004,
+      "reserve_usd": 0.062339200000000004
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.025,
+      0.3,
+      0.65,
+      0.02
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.034598000000000004
+}

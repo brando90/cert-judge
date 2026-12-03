@@ -1,0 +1,90 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "harness": "claude",
+  "id": "13_MyUppercase__agent2",
+  "task": "13_MyUppercase",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "204a1c0b3bee3413d2b64623b6db580b7a140613f19b2a0fcf62a9de6d0ad27c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:04:51.568776-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 0, \"final_score_0_5\": 0, \"score_distribution\": {\"0\": 0.72, \"1\": 0.25, \"2\": 0.02, \"3\": 0.01, \"4\": 0.0, \"5\": 0.0}, \"confidence\": \"High\", \"rationale\": \"The agent's only theorem, progCorrect, states that prog s = s.toUpper, which merely restates the implementation, so under convention 2 it covers no independent property. None of the gold property theorems are covered: length_preservation_thm, idempotent_thm, single_char_thm, append_distributive_thm and empty_string_thm are all missing, as is the correctness theorem. The agent's runtime IO tests are not theorems, and there is no spam.\"}",
+      "usage": {
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 5660,
+        "cache_read_input_tokens": 0,
+        "output_tokens": 264,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 5660,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 264,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 5660,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 0,
+              "ephemeral_1h_input_tokens": 5660
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 2,
+            "outputTokens": 264,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 5660,
+            "webSearchRequests": 0,
+            "costUSD": 0.050568,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 0,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 5660,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "status": "success",
+        "num_turns": 1,
+        "list_price_usd": 0.050568
+      },
+      "seconds": 13.353249311447144
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.72,
+      0.25,
+      0.02,
+      0.01,
+      0.0,
+      0.0
+    ],
+    "final_score_0_5": 0
+  },
+  "status": "ok"
+}

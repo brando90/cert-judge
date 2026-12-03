@@ -1,0 +1,53 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item015",
+  "task": "task_10_lower_median",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "42280d5c1051d6eb9579b0914a505d97f4cc089659b8245481dc912f7910b7de",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:19:34.054426-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 3, \"modelUsage\": null, \"status\": \"ERROR\", \"num_turns\": 1, \"list_price_usd\": null}",
+      "seconds": 489.52322459220886
+    },
+    {
+      "started": "2026-12-03T08:27:45.578368-08:00",
+      "attempt": 2,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.002, \"1\": 0.008, \"2\": 0.02, \"3\": 0.1, \"4\": 0.58, \"5\": 0.29}, \"confidence\": \"High\", \"rationale\": \"The agent covers all core gold functional guarantees\u2014including `odd_index_thm` (`odd_length_thm`), `even_index_thm` (`even_length_thm`), `permutation_invariance_thm` (`perm_invariant_thm`), `shift_invariance_thm` (`shift_equivariant_thm`), and `correctness_thm` (recovered jointly via `benchmark_median_low_correct`, `perm_invariant_thm`, and `shift_equivariant_thm`)\u2014while strengthening the specification with order-statistic count bounds (`lower_half_thm`, `upper_half_thm`) and membership (`mem_thm`). However, the gold functional-imperative equivalence theorem `median_low_equivalence_thm` (backed by `QSortProof.qsort_toList_eq_mergeSort` for the mutable-array `qsort` implementation `median_lowImp`) is not substantively covered, because the agent's `median_low_imp` calls `List.mergeSort` directly inside a loop-free `Id.run do` wrapper so `benchmark_median_low_equiv` holds definitionally by `rfl`. Under Convention 4 and the tie-break rule, this constitutes one minor gap (`base_score` = 4), with no obvious theorem spam (`C` = N) since the additional theorems state genuine mathematical properties of the low median and all tests use `example`.\"}\n",
+      "usage": {
+        "input_tokens": 23487,
+        "output_tokens": 36238,
+        "thinking_tokens": 35816,
+        "cache_read_tokens": 8493,
+        "total_tokens": 59725
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 409.7426393032074
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.002,
+      0.008,
+      0.02,
+      0.1,
+      0.58,
+      0.29
+    ],
+    "final_score_0_5": 4
+  }
+}

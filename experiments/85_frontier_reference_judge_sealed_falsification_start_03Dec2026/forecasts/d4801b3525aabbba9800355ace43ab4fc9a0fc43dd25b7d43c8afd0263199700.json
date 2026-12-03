@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item035",
+  "task": "task_02_edit_distance",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "078266d18bdfb580d4aa11426b4b4b1523e1ac5f52a5adb0098718c5bff16082",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:43:01.054631-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.02, \"3\": 0.12, \"4\": 0.63, \"5\": 0.22}, \"confidence\": \"High\", \"rationale\": \"The agent covers nearly all gold guarantees, including `realized_cost_thm` and `script_minimal_thm` (via `editDistance_is_min_edits_thm`), `zero_iff_equal_thm`, `symmetry_thm`, `reflexivity_thm`, `empty_list_thm`, `length_difference_bound_thm`, the head recurrences, and a strengthened `upper_bound_thm` (`editDistance_le_max_thm`). The one-step branch upper bounds and exact one-edit special cases (`head_insertion_exact_thm`, `head_deletion_exact_thm`, `singleton_exact_distance_thm`), while not all stated as standalone theorems, are directly recovered from `editDistance_cons_bound_thm`, `editDistance_cons_cons_thm`, `editDistance_self_thm`, and `length_diff_le_editDistance_thm`. However, `editDistance_equivalence_thm` is uncovered because the imperative DP implementation is omitted (despite being mentioned in the module docstring), leaving a minor gap for a score of 4 with no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 25785,
+        "output_tokens": 18290,
+        "thinking_tokens": 17933,
+        "cache_read_tokens": 8499,
+        "total_tokens": 44075
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 224.85437178611755
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.02,
+      0.12,
+      0.63,
+      0.22
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

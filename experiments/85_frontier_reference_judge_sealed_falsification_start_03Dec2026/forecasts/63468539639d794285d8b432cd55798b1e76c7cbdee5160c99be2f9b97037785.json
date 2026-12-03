@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "0_bisect_right__agent2",
+  "task": "0_bisect_right",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "d6e2e3b203e166ac243b9f93f107d58cfe02e51721f7120f3c1f9725c2044fa7",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:10:45.095275-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.01,\"1\":0.01,\"2\":0.02,\"3\":0.17,\"4\":0.75,\"5\":0.04},\"confidence\":\"High\",\"rationale\":\"The agent's bisectRight_correct and bisectRight_key_correct cover bisect_left_partition_thm, bisect_right_partition_thm, and correctness_thm through their partition-and-bounds specifications. They omit the gold sortedness precondition, making their claims stronger than required, while retaining the relevant bounds assumptions. The minor bisect_equiv_thm guarantee is uncovered; the additional insertion theorem is relevant auxiliary material rather than obvious spam.\"}",
+      "usage": {
+        "completion_tokens": 858,
+        "prompt_tokens": 5649,
+        "total_tokens": 6507,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 677,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 5646,
+          "cache_creation_tokens": 5646
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.018408,
+        "rate_cost_usd": 0.009939
+      },
+      "seconds": 25.40530252456665,
+      "budget_charge_usd": 0.018408,
+      "reserve_usd": 0.045041700000000004
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.02,
+      0.17,
+      0.75,
+      0.04
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.018408
+}

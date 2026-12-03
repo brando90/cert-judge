@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "1_MyAdd__agent2",
+  "task": "1_MyAdd",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "b59b6ffaeedb761ad7d0e80631f929413dccdf487dfede6b6c79e6e82a963913",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:12:04.899021-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":1,\"final_score_0_5\":1,\"score_distribution\":{\"0\":0.22,\"1\":0.7,\"2\":0.025,\"3\":0.015,\"4\":0.03,\"5\":0.01},\"confidence\":\"Med\",\"rationale\":\"The agent's prog_correct preserves the nonnegativity precondition and states a relevant successful-return specification, but essentially restates the implementation's guarded addition computation. Under the restatement convention, no gold property theorem is covered: right_identity_thm, left_identity_thm, commutativity_thm, associativity_thm, and their conjunctive correctness_thm are absent, as is myAdd_equivalence. There is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 1068,
+        "prompt_tokens": 3553,
+        "total_tokens": 4621,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 887,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 3550,
+          "cache_creation_tokens": 3550
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.014218000000000001,
+        "rate_cost_usd": 0.008893
+      },
+      "seconds": 29.150314569473267,
+      "budget_charge_usd": 0.014218000000000001,
+      "reserve_usd": 0.037904900000000005
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.22,
+      0.7,
+      0.025,
+      0.015,
+      0.03,
+      0.01
+    ],
+    "final_score_0_5": 1
+  },
+  "billed_usd": 0.014218000000000001
+}

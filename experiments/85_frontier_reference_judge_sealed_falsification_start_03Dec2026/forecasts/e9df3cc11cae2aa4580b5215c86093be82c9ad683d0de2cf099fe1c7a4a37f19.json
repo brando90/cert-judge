@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "humaneval_8_sum_product__agent0",
+  "task": "humaneval_8_sum_product",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "743552b30bb0d047cf6e9facb439a38334f40bf680dc80259b9d6b4d077f1ee3",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:16:06.075745-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.004,\"2\":0.015,\"3\":0.08,\"4\":0.78,\"5\":0.12},\"confidence\":\"High\",\"rationale\":\"The agent's sumProductCorrect characterizes both outputs using independently defined recursive sum and product functions. This recovers empty_list_thm, singleton_thm, cons_thm, zero_product_thm, append_thm, and hence correctness_thm, with elementary list reasoning and no additional preconditions. The gold sumProduct_equivalence_thm is not covered because the agent provides no separate imperative implementation or equivalence statement; this is a minor gap. There is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 567,
+        "prompt_tokens": 5006,
+        "total_tokens": 5573,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 384,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 5003,
+          "cache_creation_tokens": 5003
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.015345500000000002,
+        "rate_cost_usd": 0.007841
+      },
+      "seconds": 15.013334274291992,
+      "budget_charge_usd": 0.015345500000000002,
+      "reserve_usd": 0.043092500000000006
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.015,
+      0.08,
+      0.78,
+      0.12
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.015345500000000002
+}

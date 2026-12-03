@@ -1,0 +1,49 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item029",
+  "task": "task_25_maximum_list_element",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "76e93de84441d9484eea222dda291b0f2368ee4810fcf17b4b69bdbf8e045c85",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:14:43.059695-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 7.526278734207153
+    },
+    {
+      "started": "2026-12-03T08:14:52.586765-08:00",
+      "attempt": 2,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.01,\"4\":0.075,\"5\":0.91},\"confidence\":\"High\",\"rationale\":\"The agent covers upper_bound_thm, membership_thm, and single_element_thm with corresponding general theorems under the same nonempty-list precondition where required. Together these recover correctness_thm, and max_element_equiv covers max_element_equivalence_thm; no gold specification theorem is uncovered. The additional maximum properties are relevant mathematical guarantees, not obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 25063,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 290,
+        "reasoning_output_tokens": 131
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 19.837809324264526
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.01,
+      0.075,
+      0.91
+    ],
+    "final_score_0_5": 5
+  }
+}

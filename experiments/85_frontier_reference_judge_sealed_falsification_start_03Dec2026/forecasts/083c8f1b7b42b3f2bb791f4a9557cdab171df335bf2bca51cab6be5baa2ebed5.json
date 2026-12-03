@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "0_unsafeCopy_safe__agent1",
+  "task": "0_unsafeCopy_safe",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "2673ce25eb36cccef4993cd0cca9578fb9f79de58e5336172b4571e29c0d7827",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:11:04.701107-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.002,\"1\":0.002,\"2\":0.002,\"3\":0.004,\"4\":0.02,\"5\":0.97},\"confidence\":\"High\",\"rationale\":\"The only gold theorem, correctness_thm, asserts True \u2192 True because both Pre and Post are True. The agent's safeCopy_correct states a stronger, substantive correctness property, so all gold guarantees are covered; there are no uncovered gold theorems or spam theorems.\"}",
+      "usage": {
+        "completion_tokens": 401,
+        "prompt_tokens": 2230,
+        "total_tokens": 2631,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 258,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 2227,
+          "cache_creation_tokens": 2227
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.007575500000000001,
+        "rate_cost_usd": 0.004235
+      },
+      "seconds": 9.410371780395508,
+      "budget_charge_usd": 0.007575500000000001,
+      "reserve_usd": 0.033818400000000005
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.002,
+      0.002,
+      0.002,
+      0.004,
+      0.02,
+      0.97
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.007575500000000001
+}

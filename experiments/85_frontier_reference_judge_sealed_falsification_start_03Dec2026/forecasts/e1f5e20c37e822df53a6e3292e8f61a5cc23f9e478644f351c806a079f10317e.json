@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "humaneval_31_is_prime__agent2",
+  "task": "humaneval_31_is_prime",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "8c8aaf517ac2ad05e2881a88de8a3a19aca27675ce1ea7c796c9dbc7d7e39d6d",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:39.557132-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.07, \"4\": 0.35, \"5\": 0.55}, \"confidence\": \"Med\", \"rationale\": \"The agent's single theorem `isPrime_spec` is an iff: isPrime n = true \u2194 n \u2265 2 \u2227 no k with 2 \u2264 k < n divides n. This statement directly implies all four gold properties: small_numbers_thm, two_is_prime_thm, composite_thm and prime_def_thm. The only gold item without a counterpart is isPrime_equivalence_thm (functional vs. imperative implementation), which the conventions treat as a minor gap. There is no theorem spam; the agent's test list is just an #eval, not a set of theorems.\"}",
+      "usage": {
+        "completion_tokens": 721,
+        "prompt_tokens": 4955,
+        "total_tokens": 5676,
+        "completion_tokens_details": {
+          "reasoning_tokens": 409,
+          "text_tokens": 312
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 4955,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.013515000000000001,
+        "rate_cost_usd": 0.013515000000000001
+      },
+      "seconds": 7.042736768722534,
+      "budget_charge_usd": 0.013515000000000001,
+      "reserve_usd": 0.05294080000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.07,
+      0.35,
+      0.55
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.013515000000000001
+}

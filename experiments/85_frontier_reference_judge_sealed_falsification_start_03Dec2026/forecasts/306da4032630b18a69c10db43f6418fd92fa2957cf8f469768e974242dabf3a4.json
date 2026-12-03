@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "33_MyMinimum__agent2",
+  "task": "33_MyMinimum",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "5445a90fd906a2b0061b5ce03acbce487e2b8044f6d3f0c0e4d933431a1142d7",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:33.300015-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.01, \"1\": 0.02, \"2\": 0.05, \"3\": 0.17, \"4\": 0.5, \"5\": 0.25}, \"confidence\": \"Med\", \"rationale\": \"The agent's single theorem `my_min_list_correct` states that for a non-empty list the result is a member and is \u2264 every element. This directly covers gold `minimum_thm` and `membership_thm`, and it implies `single_element_thm` and `two_elements_thm` as corollaries. Uncovered: gold `empty_list_thm` (the agent panics on empty input, a design difference) and the functional/imperative equivalence theorem, which is minor. There is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 499,
+        "prompt_tokens": 6699,
+        "total_tokens": 7198,
+        "completion_tokens_details": {
+          "reasoning_tokens": 221,
+          "text_tokens": 278
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 6699,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.015893,
+        "rate_cost_usd": 0.015893
+      },
+      "seconds": 5.486499547958374,
+      "budget_charge_usd": 0.015893,
+      "reserve_usd": 0.061516400000000006
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.05,
+      0.17,
+      0.5,
+      0.25
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.015893
+}

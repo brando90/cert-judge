@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item033",
+  "task": "task_17_heapsort_algorithm",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "3409725d003c3b6bf7f9471ad0131e9b776a6ebab4976f350c422eff716a0486",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:41:52.884557-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.01, \"3\": 0.035, \"4\": 0.31, \"5\": 0.64}, \"confidence\": \"High\", \"rationale\": \"The agent covers all core gold guarantees\u2014including `sorted_thm`, `permutation_thm`, `length_preserved_thm`, `buildMaxHeap_allSubtreesHeap_thm`, `maxHeapify_ge_heapSize_unchanged`, `main_correctness_thm`, and `heapsort_equivalence_thm`\u2014with preserved or strengthened pre/postconditions. Gold's specialized small-input, swap, and root-maximum properties (such as `sorted_triple_fixed_thm`, `sorted_four_fixed_thm`, `pair_sorted_thm`, `extraction_root_to_boundary_thm`, `extraction_boundary_dominates_prefix_thm`, and `build_triple_root_max_thm`) are implied or clearly recovered by the agent's general theorems (`heapsort_of_sorted`, `heapsort_eq_mergeSort`, `getElem!_swapIfInBounds`, and `buildMaxHeap_isMaxHeap` together with `isMaxHeap_le_root` and `buildMaxHeap_perm`). Only Gold's fuel-encoding artifacts (`maxHeapify_zero_fuel_thm` and `extractLoop_zero_fuel_thm`) have no direct standalone counterparts because the agent uses fuel-free well-founded recursion, and the file contains no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 39445,
+        "output_tokens": 35592,
+        "thinking_tokens": 35189,
+        "cache_read_tokens": 8499,
+        "total_tokens": 75037
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 433.0667850971222
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.01,
+      0.035,
+      0.31,
+      0.64
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "33_MyMinimum__agent2",
+  "task": "33_MyMinimum",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "1bd4ff1d2b399a470321ca1d106c0c6f3f20b3d33c736dfe17fb3b360df43eda",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:13:04.171098-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.004,\"2\":0.025,\"3\":0.23,\"4\":0.72,\"5\":0.02},\"confidence\":\"High\",\"rationale\":\"my_min_list_correct covers minimum_thm and membership_thm; its minimum specification also implies single_element_thm and two_elements_thm. The agent does not state empty_list_thm or myMinList_equivalence_thm. Its nonempty precondition also leaves the empty-input portion of the gold's unrestricted correctness_thm uncovered.\"}",
+      "usage": {
+        "completion_tokens": 577,
+        "prompt_tokens": 4544,
+        "total_tokens": 5121,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 423,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 4541,
+          "cache_creation_tokens": 4541
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.014240500000000001,
+        "rate_cost_usd": 0.007429
+      },
+      "seconds": 15.844075918197632,
+      "budget_charge_usd": 0.014240500000000001,
+      "reserve_usd": 0.0420244
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.025,
+      0.23,
+      0.72,
+      0.02
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.014240500000000001
+}

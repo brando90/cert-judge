@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "43_replace_spaces__agent0",
+  "task": "43_replace_spaces",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "30853c9c4b74fd0a08c2960d08da98d4ad302f5c31311a5057991b1e2bd5ab5b",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:28:44.238876-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":2,\"final_score_0_5\":2,\"score_distribution\":{\"0\":0.01,\"1\":0.04,\"2\":0.78,\"3\":0.16,\"4\":0.01,\"5\":0.0},\"confidence\":\"High\",\"rationale\":\"The agent's replaceSpaces_correct implies no_spaces_thm and empty_string_thm: every output character is a replacement or a preserved non-space, and output positions beyond the input are forbidden. However, its specification permits an empty output for any input, so it does not recover length_preserved_thm, space_replacement_thm, or non_space_preservation_thm. Consequently correctness_thm is not covered, and replaceSpaces_equivalence_thm is also absent; there is no theorem spam.\"}",
+      "usage": {
+        "input_tokens": 18493,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 435,
+        "reasoning_output_tokens": 251
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 19.97454857826233
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.04,
+      0.78,
+      0.16,
+      0.01,
+      0.0
+    ],
+    "final_score_0_5": 2
+  },
+  "status": "ok"
+}

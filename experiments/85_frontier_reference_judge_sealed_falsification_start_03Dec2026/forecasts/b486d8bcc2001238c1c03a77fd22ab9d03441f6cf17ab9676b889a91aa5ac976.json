@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item049",
+  "task": "task_20_integer_exponentiation",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "74759ca1f94983aa5f1fbce8b4914585bb3a0174896f1abee399db4047b28370",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:53:54.269295-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"Y\", \"D\": \"handful\", \"base_score\": 5, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.015, \"3\": 0.11, \"4\": 0.51, \"5\": 0.36}, \"confidence\": \"Med\", \"rationale\": \"All gold theorems are covered (leaving no uncovered gold theorems), as exp_zero_thm, exp_one_thm, zero_base_thm, one_base_thm, succ_exp_thm, myPower_correct, and myPower_equiv directly cover power_zero_thm, power_one_thm, power_zero_base_thm, power_one_base_thm, power_succ_thm, correctness_thm, and myPower_equivalence_thm. Gold preconditions and postconditions are preserved and strengthened since Pre on Nat is equivalent to True and Post_prop includes every gold property alongside additional guarantees. However, the 28-theorem file contains a handful of obvious theorem spam and padding\u2014such as nonneg_thm vacuously proving myPower base exponent >= 0 for Nat, eq_pow_thm duplicating myPower_eq_pow verbatim, zero_zero_thm quantifying unused variables over myPower 0 0 = 1 despite exp_zero_thm, redundant implication conjuncts in exp_zero_prop, and trivial Post_prop specializations like mul_base_prop base 1 exponent\u2014even though many other extra theorems express valid exponentiation laws and Int error handling. Applying the spam adjustment for a handful of spam and the tie-break rule between 4 and 5 lowers the score from 5 to 4.\"}\n",
+      "usage": {
+        "input_tokens": 13286,
+        "output_tokens": 40632,
+        "thinking_tokens": 40228,
+        "cache_read_tokens": 8637,
+        "total_tokens": 53918
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 512.1248712539673
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.015,
+      0.11,
+      0.51,
+      0.36
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "humaneval_13__gcd__agent1",
+  "task": "humaneval_13__gcd",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "63176366c33ba6b56d1c159f36618465bcf17f52118eb745513bc6ff6dd3587d",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:15:12.154602-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.055,\"4\":0.84,\"5\":0.1},\"confidence\":\"High\",\"rationale\":\"greatest_common_divisor_correct directly covers divisibility_thm and maximality_thm; its greatest-common-divisor characterization also implies gcd_self_thm, gcd_zero_thm, and commutativity_thm, recovering the functional correctness postcondition. The agent provides no second implementation or counterpart to gcd_equivalence_thm, a minor coverage gap. There is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 872,
+        "prompt_tokens": 4120,
+        "total_tokens": 4992,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 703,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 4117,
+          "cache_creation_tokens": 4117
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.014655500000000002,
+        "rate_cost_usd": 0.00848
+      },
+      "seconds": 23.23766016960144,
+      "budget_charge_usd": 0.014655500000000002,
+      "reserve_usd": 0.0398541
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.055,
+      0.84,
+      0.1
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.014655500000000002
+}

@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item006",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "13e8bbb99ff2ce9af38fcfadb9b7286aea1b85e3f406c69fd407d2a905a1e7ca",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:10:33.567826-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.02, \"4\": 0.14, \"5\": 0.82}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered, with no uncovered gold guarantees: `zero_thm` (`sumDigits n = 0 \u2194 n = 0`) strengthens `sum_digits_zero_thm`, `singleDigit_thm` matches `sum_digits_single_thm`, `bounds_thm` covers both `sum_digits_nonneg_thm` and `sum_digits_le_input_thm`, and `recurrence_thm` (`0 < n \u2192 sumDigits n = n % 10 + sumDigits (n / 10)`) strengthens `sum_digits_decompose_thm` while recovering `mySumDigits_step` together with `zero_thm`. The agent's `correctness_thm` covers the gold `correctness_thm` (`Pre \u2192 Post_prop`) while further strengthening the postcondition with an independent canonical specification (`digits_thm` proving `sumDigits n = (Nat.digits 10 n).sum`) and casting-out-nines (`modNine_thm`), alongside `rejection_thm` for invalid Python inputs. Finally, `digitLoop_invariant` and `sumDigits_equivalence_thm` (plus `equivalence_thm`) cover `sumDigits_loop_aux` and `mySumDigits_equivalence_thm`, and all theorem statements are concise and well-motivated with no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 10805,
+        "output_tokens": 19512,
+        "thinking_tokens": 19108,
+        "cache_read_tokens": 8632,
+        "total_tokens": 30317
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 295.8375608921051
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.02,
+      0.14,
+      0.82
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item045",
+  "task": "task_01_heap_sort",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "89099e3821963e26b2ae91ab6090f783312b6500b73d968c5d730724babe1a1f",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:50:24.237188-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.002, \"1\": 0.008, \"2\": 0.03, \"3\": 0.19, \"4\": 0.65, \"5\": 0.12}, \"confidence\": \"High\", \"rationale\": \"The agent covers all core sorting and top-level correctness guarantees\u2014including `sorted_thm`, `permutation_thm`, `idempotent_thm`, `membership_preservation_thm` (strengthened via `multiplicity_thm`), `main_correctness_thm`, and `heapSort_equivalence_thm`\u2014while generalizing from `List Nat` to `List Int` and adding Python runtime precondition validation. Although the agent implements a binary max-heap rather than the gold sorted-list min-heap, its private lemmas (`buildMaxHeap_ordered`, `buildMaxHeap_contents`, `siftDown_ordered`, `siftDown_contents`, `dropMax_ordered`, and `dropMax_contents`) cover the gold heap-construction and repair invariants (`build_heap_sorted_thm`, `build_heap_permutation_thm`, `heap_insert_sorted_thm`, and `heap_insert_permutation_thm`), and `sorted_thm` with `permutation_thm` directly implies `minimum_front_thm`. Only minor gaps remain: `buildHeap_equivalence_thm` is uncovered because `heapSortImperative` reuses the functional `buildMaxHeap`, and the gold single-step extraction theorems (`extract_min_front_thm` and `extract_min_minimum_thm`, as well as `minimum_front_thm`) lack standalone public equivalents.\"}\n",
+      "usage": {
+        "input_tokens": 17842,
+        "output_tokens": 22749,
+        "thinking_tokens": 22341,
+        "cache_read_tokens": 8589,
+        "total_tokens": 40591
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 307.7635440826416
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.008,
+      0.03,
+      0.19,
+      0.65,
+      0.12
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

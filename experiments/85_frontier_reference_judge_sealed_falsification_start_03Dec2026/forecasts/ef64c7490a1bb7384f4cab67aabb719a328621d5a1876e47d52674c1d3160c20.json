@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item036",
+  "task": "task_06_counting_sort",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "141773b6c048ab7900e285a784c375ea935f56236b5e1cf0ed95e00780865793",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:43:13.523468-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.03, \"4\": 0.27, \"5\": 0.68}, \"confidence\": \"High\", \"rationale\": \"The agent directly covers the gold specification theorems over List Int (generalizing the gold List Nat domain to support negatives), including sorted_thm, permutation_thm (perm_thm), membership_preservation_thm (mem_thm), main_correctness_thm (correctness_thm), and countingSort_equivalence_thm (equiv_thm). Although minimum_front_thm is not stated as a standalone theorem, its guarantee is directly implied by correctness_thm and immediately recovered from the two-lemma pair sorted_thm (which uses List.Sorted / pairwise <=, bounding the head below all tail elements) and mem_thm. Additional properties such as length_thm, count_thm, idempotent_thm, and insertionSort_thm are genuine sorting specifications while concrete tests use example, so there is no obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 20796,
+        "output_tokens": 26074,
+        "thinking_tokens": 25786,
+        "cache_read_tokens": 8636,
+        "total_tokens": 46870
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 321.8148672580719
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.03,
+      0.27,
+      0.68
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item030",
+  "task": "task_03_application_entitlements",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "b5b3bcf3689ab684f4e7e3ced38a041c1e8b9762e637073e8a1016f912d2e191",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:40:32.285627-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.001, \"1\": 0.004, \"2\": 0.005, \"3\": 0.02, \"4\": 0.12, \"5\": 0.85}, \"confidence\": \"High\", \"rationale\": \"All five gold theorems are covered by the agent's formalization (modeling app IDs with `Int` instead of `Nat` per Convention 1), leaving no uncovered gold theorems: `always_grants_thm` covers `unconditional_access_thm`, `entitlements_irrelevant_thm` covers `entitlement_irrelevant_thm`, `missing_entitlement_access_thm` covers `unauthorized_access_thm`, `correctness_thm` covers `main_correctness_thm`, and `functional_eq_imperative_thm` covers `unsafeAppEntitlements_equivalence_thm`. Setting `Pre` to `True` in `correctness_thm` and universally quantifying `other_entitlements` in `Post_prop` makes `correctness_thm` strictly stronger than `main_correctness_thm`, while `missing_entitlement_access_thm` explicitly preserves the gold `resource \u2209 grantedEntitlements` precondition. The only two extra theorems (`request_irrelevant_thm` and `differs_from_safe_thm`) capture meaningful properties motivated by the Python source rather than redundant variants, so there is no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 8365,
+        "output_tokens": 12657,
+        "thinking_tokens": 12289,
+        "cache_read_tokens": 8632,
+        "total_tokens": 21022
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 143.91139817237854
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.005,
+      0.02,
+      0.12,
+      0.85
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

@@ -1,0 +1,53 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item013",
+  "task": "task_20_integer_exponentiation",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "04f6dd15e53c0372f922ee337a4a3797532cbca1594da006704527fb02db25b4",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:19:06.689800-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 3, \"modelUsage\": null, \"status\": \"ERROR\", \"num_turns\": 1, \"list_price_usd\": null}",
+      "seconds": 484.19965839385986
+    },
+    {
+      "started": "2026-12-03T08:27:12.890703-08:00",
+      "attempt": 2,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"Y\", \"D\": \"handful\", \"base_score\": 5, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.01, \"1\": 0.01, \"2\": 0.03, \"3\": 0.11, \"4\": 0.49, \"5\": 0.35}, \"confidence\": \"Med\", \"rationale\": \"All gold theorems are covered (none are uncovered): zero_exp_thm, one_exp_thm, zero_base_thm, one_base_thm, and succ_thm match power_zero_thm, power_one_thm, power_zero_base_thm, power_one_base_thm, and power_succ_thm, while correctness_thm (backed by pow_eq_thm and prog_math_thm), iter_thm, and equiv_thm cover correctness_thm, foldl_range_pow_aux, and myPower_equivalence_thm. Preconditions and postconditions are preserved and strengthened by modeling negative integer inputs via ValueError (valueError_thm) and proving equivalence to standard exponentiation, giving a base score of 5. However, among the 27 public theorems there is a handful of obvious theorem spam\u2014such as concrete test cases stated as theorems (bad_inputs_thm, zero_zero_thm, prog_zero_zero_thm), implementation-unfolding or trivial corollaries (prog_ok_thm, result_nonneg_thm, neg_base_thm, neg_exp_thm), and duplicate wrapper edge-case lemmas (prog_zero_exp_thm, prog_zero_base_thm)\u2014warranting a 1-point reduction to 4.\"}\n",
+      "usage": {
+        "input_tokens": 14448,
+        "output_tokens": 31324,
+        "thinking_tokens": 30924,
+        "cache_read_tokens": 8715,
+        "total_tokens": 45772
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 389.3933274745941
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.03,
+      0.11,
+      0.49,
+      0.35
+    ],
+    "final_score_0_5": 4
+  }
+}

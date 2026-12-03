@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item037",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "e53ab0724526a3afa17c6a2ad16b73d27d30af14544b66fdf68c32cdf93ca6b3",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:45:29.692939-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.01, \"1\": 0.01, \"2\": 0.02, \"3\": 0.05, \"4\": 0.23, \"5\": 0.68}, \"confidence\": \"High\", \"rationale\": \"The agent formalizes the full three-argument Python hash check (rather than the gold file's single-argument abstraction) and covers all five gold theorems: accepts_correct_thm covers correct_pcr_grants_thm, rejects_forged_thm covers forged_pcr_denies_thm, check_iff_thm covers correct_iff_valid_pcr_thm, correctness covers main_correctness_thm, and imp_equiv covers safeTPMHashCheck_equivalence_thm, leaving no gold theorem uncovered. Pre- and postconditions are preserved and strengthened, as Pre is weakened from claimedCorrect = 1 to True while Post_prop includes all three gold guarantees alongside additional valid properties. Although a few lemmas have mild corollary overlap (such as hash_eq_mod_thm wrapping simulatedHash_eq_mod and contrapositive 32-bit bound lemmas), the extra theorems substantively characterize the concrete 32-bit LCG/XOR hash from source.py\u2014including modular reduction, uniqueness of accepted PCRs, and collision conditions\u2014rather than constituting obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 12370,
+        "output_tokens": 32286,
+        "thinking_tokens": 31941,
+        "cache_read_tokens": 8499,
+        "total_tokens": 44656
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 405.80373764038086
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.02,
+      0.05,
+      0.23,
+      0.68
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

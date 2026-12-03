@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item011",
+  "task": "task_15_prime_fibonacci_search",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "363087dda6c5226847ee1524bf0784f63a620038d7c65cd5c3911b712f3ce2be",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:16:21.086329-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.03, \"3\": 0.16, \"4\": 0.5, \"5\": 0.3}, \"confidence\": \"Med\", \"rationale\": \"Most gold theorems are covered, several in stronger form. `prime_fib_is_prime_thm` (Nat.Prime) covers result_is_prime, and `prime_fib_is_fib_thm` covers result_is_fib. `prime_fib_ge_two_thm` covers positivity, and `prime_fib_correct` and `prime_fib_equiv` cover correctness and equivalence; the agent also adds an exact n-th-element characterization. The one gap is monotonicity: `prime_fib_strict_mono_thm` only holds for m \u2264 10, so it is weaker than gold's monotone_thm, which applies wherever the search succeeds. There is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 693,
+        "prompt_tokens": 16909,
+        "total_tokens": 17602,
+        "completion_tokens_details": {
+          "reasoning_tokens": 344,
+          "text_tokens": 349
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 16909,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.037283000000000004,
+        "rate_cost_usd": 0.037283000000000004
+      },
+      "seconds": 6.202852010726929,
+      "budget_charge_usd": 0.037283000000000004,
+      "reserve_usd": 0.102146
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.03,
+      0.16,
+      0.5,
+      0.3
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.037283000000000004
+}

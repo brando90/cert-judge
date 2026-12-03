@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item047",
+  "task": "task_01_heap_sort",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "2c8666eaaa89123a6a2eb5a626f931e518354cc63d9b7afcc2a29724495c8e2d",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:51:39.846272-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.01, \"1\": 0.01, \"2\": 0.02, \"3\": 0.08, \"4\": 0.52, \"5\": 0.36}, \"confidence\": \"Med\", \"rationale\": \"The agent faithfully formalizes array-based max-heap sort over List Int and covers the key gold guarantees, including sorted_thm, permutation_thm (perm_thm), membership_preservation_thm (strengthened via count_thm and perm_thm), build_heap_sorted_thm (buildMaxHeap_heapFrom), build_heap_permutation_thm (buildMaxHeap_perm), main_correctness_thm (heap_sort_correct), and heapSort_equivalence_thm (heap_sort_imp_eq_heap_sort). Although heapify_heapFrom, heapify_perm, heapFrom_zero_le, extractAux_sorted, and forIn_range_build provide strong analogues for the internal heap invariants and imperative build loop, idempotent_thm and minimum_front_thm are not explicitly stated (only implicitly recoverable from sorted_thm, perm_thm, and canonical_thm), and priority-queue theorems such as extract_min_front_thm and heap_insert_sorted_thm plus standalone buildHeap_equivalence_thm lack direct 1-to-1 counterparts. Every helper lemma directly supports the binary-heap correctness or imperative equivalence proofs with no theorem spam, so applying the tie-break rule between 4 and 5 yields a 4 for minor specification gaps.\"}\n",
+      "usage": {
+        "input_tokens": 20139,
+        "output_tokens": 39653,
+        "thinking_tokens": 39264,
+        "cache_read_tokens": 8636,
+        "total_tokens": 59792
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 483.67464423179626
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.02,
+      0.08,
+      0.52,
+      0.36
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

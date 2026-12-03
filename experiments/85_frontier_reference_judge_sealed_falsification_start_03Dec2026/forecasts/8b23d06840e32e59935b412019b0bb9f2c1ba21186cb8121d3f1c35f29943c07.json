@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item044",
+  "task": "task_03_application_entitlements",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "d74deca9fd8c8d5229c091eeaa057f0f639a47c7ca00c74be271e161c4184abb",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:49:05.952192-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"Y\", \"D\": \"handful\", \"base_score\": 5, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.01, \"1\": 0.01, \"2\": 0.02, \"3\": 0.10, \"4\": 0.48, \"5\": 0.38}, \"confidence\": \"Med\", \"rationale\": \"All five gold theorems are covered (`base_score = 5`), with no uncovered gold theorems: `always_granted_thm` covers `unconditional_access_thm`, `entitlements_invariance_thm` covers `entitlement_irrelevant_thm`, `unentitled_access_thm` covers `unauthorized_access_thm`, `correctness_thm` strengthens `main_correctness_thm` (weakening `Pre` to `True` while preserving all gold `Post_prop` conjuncts), and `equivalence_thm` covers `unsafeAppEntitlements_equivalence_thm`. The agent also meaningfully formalizes divergence from a safe reference check (`agrees_with_safe_iff_entitled_thm`), but pads this one-line constant-`true` specification with a handful of redundant theorems and exact duplicates, such as `empty_entitlements_granted_thm`, `entitled_access_thm`, `inputs_invariance_thm` (trivial `rfl` corollaries of `always_granted_thm`), and the verbatim alias theorems `correctness` and `equivalence`. Applying a 1-point adjustment for a handful of theorem spam (`C=Y`, `D=handful`) and following the tie-break rule between 4 and 5 yields a final score of 4.\"}\n",
+      "usage": {
+        "input_tokens": 10977,
+        "output_tokens": 32395,
+        "thinking_tokens": 31996,
+        "cache_read_tokens": 8750,
+        "total_tokens": 43372
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 356.60591292381287
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.02,
+      0.1,
+      0.48,
+      0.38
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

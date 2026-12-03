@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "1_unsafeMultiply_safe__agent1",
+  "task": "1_unsafeMultiply_safe",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "b700d5d385e4e8a43441b35e4372c6f88bb7519ae4484566802fbd96b1fe630c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:27:53.243703-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.001,\"3\":0.002,\"4\":0.015,\"5\":0.98},\"confidence\":\"High\",\"rationale\":\"The only gold theorem, correctness_thm, states True \u2192 True and is covered by the agent's stronger safeMultiply_correct guarantee that successful results lie within the signed 32-bit range. The agent preserves the trivial precondition, and no gold theorem is uncovered. There is no theorem spam; the test routine is a definition, and proof completeness is outside the rating scope.\"}",
+      "usage": {
+        "input_tokens": 16938,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 259,
+        "reasoning_output_tokens": 101
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 12.242506265640259
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.001,
+      0.002,
+      0.015,
+      0.98
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

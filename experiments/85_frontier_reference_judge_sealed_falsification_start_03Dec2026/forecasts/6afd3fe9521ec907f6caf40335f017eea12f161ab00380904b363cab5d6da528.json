@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "humaneval_31_is_prime__agent0",
+  "task": "humaneval_31_is_prime",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "b092bc66fd89f0f6cec4479a3542dc3c862b5249a8d9adfa90844a412d521a88",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:31.310332-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.01, \"1\": 0.02, \"2\": 0.03, \"3\": 0.08, \"4\": 0.26, \"5\": 0.6}, \"confidence\": \"Med\", \"rationale\": \"The agent's single theorem `isPrime_correct` states that `isPrime n` equals `Nat.Prime n` (Prop coerced to Bool via decide). This full characterization is stronger than the gold properties and implies all of them: small_numbers_thm, two_is_prime_thm, composite_thm and prime_def_thm. The only uncovered gold item is the functional/imperative equivalence theorem, which is minor. There is no theorem spam; the test list is just an IO runner, not theorems.\"}",
+      "usage": {
+        "completion_tokens": 537,
+        "prompt_tokens": 5137,
+        "total_tokens": 5674,
+        "completion_tokens_details": {
+          "reasoning_tokens": 252,
+          "text_tokens": 285
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 5137,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.012959,
+        "rate_cost_usd": 0.012959
+      },
+      "seconds": 4.932556629180908,
+      "budget_charge_usd": 0.012959,
+      "reserve_usd": 0.053829600000000005
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.03,
+      0.08,
+      0.26,
+      0.6
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.012959
+}

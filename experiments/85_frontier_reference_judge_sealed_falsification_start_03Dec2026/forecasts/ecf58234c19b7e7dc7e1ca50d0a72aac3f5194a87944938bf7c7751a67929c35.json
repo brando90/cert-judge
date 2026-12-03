@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item006",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "9192e39bfb78f11ee5e5ebdcdace8879b02ee90a0195023076dcee092ce839f1",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:10:33.568609-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.005, \"3\": 0.03, \"4\": 0.14, \"5\": 0.82}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered: zero_thm strengthens sum_digits_zero_thm, singleDigit_thm matches sum_digits_single_thm, bounds_thm covers both sum_digits_nonneg_thm and sum_digits_le_input_thm, and recurrence_thm strengthens sum_digits_decompose_thm (and together with zero_thm recovers mySumDigits_step). Furthermore, correctness_thm covers and strengthens the gold correctness_thm over a full PythonInput model, while digitLoop_invariant and sumDigits_equivalence_thm cover sumDigits_loop_aux and mySumDigits_equivalence_thm (using a tail-recursive do-block with mutable state rather than a bounded for-loop), leaving no gold theorem uncovered. Additional agent theorems such as digits_thm (equating sumDigits to Mathlib's decimal digit sum), modNine_thm, and rejection_thm add genuine specification strength rather than theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 10944,
+        "output_tokens": 14116,
+        "thinking_tokens": 13801,
+        "cache_read_tokens": 8485,
+        "total_tokens": 25060
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 201.30963325500488
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.005,
+      0.03,
+      0.14,
+      0.82
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

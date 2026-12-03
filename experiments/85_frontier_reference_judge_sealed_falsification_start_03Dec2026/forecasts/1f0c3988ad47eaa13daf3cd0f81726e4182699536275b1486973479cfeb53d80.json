@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item038",
+  "task": "task_03_application_entitlements",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "9ad5b58897f689a43e71fd5bd8e4c436ed01f7954eb90d91be0656b69bf50c65",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:45:33.236066-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.001, \"1\": 0.002, \"2\": 0.007, \"3\": 0.03, \"4\": 0.16, \"5\": 0.8}, \"confidence\": \"High\", \"rationale\": \"All five gold theorems are fully covered by the agent's formalization (modulo using Int instead of Nat for appId, matching the Python type annotation): alwaysGranted_thm covers unconditional_access_thm, entitlementsIrrelevant_thm covers entitlement_irrelevant_thm, grantsWithoutEntitlement_thm covers unauthorized_access_thm, correctness_thm covers main_correctness_thm, and unsafeAppEntitlements_imp_equiv_thm covers unsafeAppEntitlements_equivalence_thm, leaving no gold theorem uncovered. Preconditions and postconditions are preserved or strengthened, as grantsWithoutEntitlement_thm retains the exact resource \u2209 grantedEntitlements hypothesis while correctness_thm weakens Pre to True and strengthens Post_prop with additional valid conjuncts to strictly imply main_correctness_thm. The four extra named theorems (inputsIrrelevant_thm and three comparisons against safeAppEntitlements) are concise, domain-relevant properties directly motivated by the Python docstring and safe-version test comment rather than theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 10271,
+        "output_tokens": 14770,
+        "thinking_tokens": 14447,
+        "cache_read_tokens": 8636,
+        "total_tokens": 25041
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 200.34819149971008
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.007,
+      0.03,
+      0.16,
+      0.8
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

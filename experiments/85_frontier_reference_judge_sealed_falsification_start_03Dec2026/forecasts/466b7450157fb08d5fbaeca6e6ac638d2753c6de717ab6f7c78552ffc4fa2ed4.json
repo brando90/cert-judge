@@ -1,0 +1,64 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item057",
+  "task": "task_05_factorial",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "c7e2cfb8d2bcfa34727bdce70e1fc9e59de4af475fd196d1ad8d3bb435e5632c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:23:47.404967-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.357862710952759
+    },
+    {
+      "started": "2026-12-03T08:23:51.763688-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.7724649906158447
+    },
+    {
+      "started": "2026-12-03T08:23:58.537073-08:00",
+      "attempt": 3,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.542184829711914
+    },
+    {
+      "started": "2026-12-03T08:33:59.199097-08:00",
+      "attempt": 4,
+      "recovery": "pre-scoring infrastructure amendment",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.0,\"1\":0.0,\"2\":0.0,\"3\":0.01,\"4\":0.08,\"5\":0.91},\"confidence\":\"High\",\"rationale\":\"The agent covers factorial_zero_thm, factorial_one_thm, factorial_succ_thm, factorial_positive_thm, the accumulator lemma, and functional\u2013imperative equivalence. Although factorial_growth_thm is not stated explicitly, the successor recurrence and myFactorial_self_le_thm recover strict growth for n > 2, so the gold correctness conjunction is also recoverable and no gold guarantee remains uncovered. The additional properties and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 24898,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 358,
+        "reasoning_output_tokens": 179
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 14.798044919967651
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.0,
+      0.01,
+      0.08,
+      0.91
+    ],
+    "final_score_0_5": 5
+  }
+}

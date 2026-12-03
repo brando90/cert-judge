@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item069",
+  "task": "task_17_heapsort_algorithm",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "57064c2419800e4b29a0d585ae7eb119c9f4acdfac5baef7626743001325241c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:18:49.006791-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 1, \"final_score_0_5\": 1, \"score_distribution\": {\"0\": 0.12, \"1\": 0.55, \"2\": 0.28, \"3\": 0.05, \"4\": 0.0, \"5\": 0.0}, \"confidence\": \"Med\", \"rationale\": \"The agent file stops after maxHeapify: it never defines buildMaxHeap or heapsort. So none of the main gold properties is covered, including length_preserved_thm, permutation_thm, sorted_thm, the small-input theorems and main_correctness_thm. The agent does state relevant, non-vacuous heapify lemmas that match gold auxiliaries: maxHeapify_size, maxHeapify_perm (\u2248 maxHeapify_perm_valid), maxHeapify_suffix (\u2248 maxHeapify_ge_heapSize_unchanged) and maxHeapify_le_bound (\u2248 maxHeapify_root_le_of_prefix_bound). This gives minimal relevant coverage, fitting a score of 1; the many inSubtree helper lemmas support the proofs and are not spam.\"}",
+      "usage": {
+        "completion_tokens": 699,
+        "prompt_tokens": 45351,
+        "total_tokens": 46050,
+        "completion_tokens_details": {
+          "reasoning_tokens": 309,
+          "text_tokens": 390
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 45351,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.09419699999999999,
+        "rate_cost_usd": 0.09419699999999999
+      },
+      "seconds": 7.714440107345581,
+      "budget_charge_usd": 0.09419699999999999,
+      "reserve_usd": 0.230604
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.12,
+      0.55,
+      0.28,
+      0.05,
+      0.0,
+      0.0
+    ],
+    "final_score_0_5": 1
+  },
+  "billed_usd": 0.09419699999999999
+}

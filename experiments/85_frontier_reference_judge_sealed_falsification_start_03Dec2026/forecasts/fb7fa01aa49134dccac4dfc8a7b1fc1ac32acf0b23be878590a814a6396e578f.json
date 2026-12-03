@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item021",
+  "task": "task_23_duplicate_characters",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "0b147a3add47d5dd0d6d2e4809e5816b640fea65c8d9942671d2a650f2d07280",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:02:55.921612-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.01,\"4\":0.065,\"5\":0.92},\"confidence\":\"High\",\"rationale\":\"All gold guarantees are covered: empty_thm covers empty_string_thm, length_thm covers double_length_thm and implies even_length_thm, and count_thm implies char_preservation_thm. The indexed-position and length theorems together recover single_char_thm, while duplicate_chars_equiv covers the functional\u2013imperative equivalence theorem. The correctness statements preserve these guarantees and additionally handle invalid inputs; no gold theorem remains uncovered, and the additional properties and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 462,
+        "prompt_tokens": 7051,
+        "total_tokens": 7513,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 272,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 7048,
+          "cache_creation_tokens": 7048
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.019933,
+        "rate_cost_usd": 0.009361
+      },
+      "seconds": 12.561188459396362,
+      "budget_charge_usd": 0.019933,
+      "reserve_usd": 0.05344020000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.01,
+      0.065,
+      0.92
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.019933
+}

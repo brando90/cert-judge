@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item019",
+  "task": "task_18_topological_sorting",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "f1bf680a9c548ac7507e15c7eb3a48b5f33c40424b8da4a123a3174d66bbddbc",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:31:20.000150-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.03, \"4\": 0.23, \"5\": 0.72}, \"confidence\": \"High\", \"rationale\": \"All gold guarantees are covered: sound_thm, covers_thm, complete_thm, none_iff_thm, none_of_not_pre_thm, empty_thm, correctness, and topologicalSortImp_eq directly cover returned_order_thm, vertex_permutation_thm, returned_length_thm, returned_vertices_exact_thm, returned_nodup_thm, edge_order_thm, exists_iff_some_thm, none_iff_no_order_thm, invalid_edge_blocks_order_thm, empty_graph_thm, main_correctness_thm, and topologicalSort_equivalence_thm (whose sorry proof does not affect statement-only coverage). The remaining gold theorems have no substantive gaps either, as path_order_thm is immediately recovered from sound_thm plus idxOf_lt_of_transGen, while cycle_blocks_order_thm, self_loop_blocks_order_thm, two_cycle_none_thm, and invalid_edge_none_thm are implied by the stronger none_iff_cycle_thm and none_of_not_pre_thm (with the concrete instances also included as examples). Moreover, the agent strengthens the gold specification with lexicographic minimality (lexMin_thm), DAG topological-order existence (exists_of_acyclic_thm and none_iff_cycle_thm), and post_unconditional, with clean supporting lemmas and no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 20262,
+        "output_tokens": 20813,
+        "thinking_tokens": 20388,
+        "cache_read_tokens": 8493,
+        "total_tokens": 41075
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 239.9679832458496
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.03,
+      0.23,
+      0.72
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

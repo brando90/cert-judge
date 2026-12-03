@@ -1,0 +1,56 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item086",
+  "task": "task_04_integer_string_sequence",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "884845008a1c218c3f2a2d390c6109118753f4380a6433430e5a98a33518e5e8",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:26:05.187743-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.0857512950897217
+    },
+    {
+      "started": "2026-12-03T08:26:09.274282-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.282136917114258
+    },
+    {
+      "started": "2026-12-03T08:26:15.557524-08:00",
+      "attempt": 3,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.0,\"1\":0.0,\"2\":0.0,\"3\":0.005,\"4\":0.045,\"5\":0.95},\"confidence\":\"High\",\"rationale\":\"The agent covers zero_case_thm, starts_with_zero_thm, and non_empty_thm directly, while space_count_thm strengthens space_separated_thm. Its ends_with_last_thm together with extends_thm recovers contains_all_numbers_thm; the combined statements recover correctness_thm, and equivalence_thm covers the implementation equivalence. Nonnegative Int inputs preserve the gold Nat domain, leaving no uncovered gold guarantees; the additional properties, supporting lemmas, and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 30021,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 428,
+        "reasoning_output_tokens": 239
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 20.68867564201355
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.0,
+      0.005,
+      0.045,
+      0.95
+    ],
+    "final_score_0_5": 5
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item001",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "3013f6957d1df2054a7e912a119bdeef6063a1f6b9fcb9854f296f05a7435d0d",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:59:43.320499-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.025,\"4\":0.55,\"5\":0.42},\"confidence\":\"Med\",\"rationale\":\"The agent covers all five principal properties, including `sum_digits_le_input_thm` through `le_self_thm`, together with correctness and functional\u2013imperative equivalence. The minor gap is `sumDigits_loop_aux`: the agent's `loop_invariant` establishes only the accumulator result under a linear iteration-budget condition, not the final remainder being zero under the gold exponential-budget condition. The additional digit-sum properties are substantive and relevant, not obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 969,
+        "prompt_tokens": 12624,
+        "total_tokens": 13593,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 782,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 12621,
+          "cache_creation_tokens": 12621
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.03640050000000001,
+        "rate_cost_usd": 0.017469
+      },
+      "seconds": 26.993963956832886,
+      "budget_charge_usd": 0.03640050000000001,
+      "reserve_usd": 0.06875440000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.025,
+      0.55,
+      0.42
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.03640050000000001
+}

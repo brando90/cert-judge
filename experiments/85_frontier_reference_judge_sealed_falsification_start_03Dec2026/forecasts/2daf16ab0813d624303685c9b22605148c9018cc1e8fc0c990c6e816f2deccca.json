@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item020",
+  "task": "task_16_certificate_hostname",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "b0caacf0d18e667d8fe9f3f9e6cb11129e9e848642f07a9552893e2daac82a74",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:33:01.830091-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"Y\", \"D\": \"handful\", \"base_score\": 5, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.01, \"1\": 0.01, \"2\": 0.03, \"3\": 0.13, \"4\": 0.52, \"5\": 0.30}, \"confidence\": \"Med\", \"rationale\": \"All six gold theorems are covered with none uncovered: `ignores_hostnames_thm` implies both `san_ignored_thm` and `host_ignored_thm`, `accepts_iff_valid_and_not_expired_thm` implies `always_accepts_valid_thm`, `mitm_mismatch_accepted_thm` is logically equivalent to `attack_witness_thm`, and `unsafe_cert_hostname_correct` and `unsafe_cert_hostname_equiv` cover `main_correctness_thm` and `unsafeCertHostname_equivalence_thm`. Gold preconditions and postconditions are preserved or strengthened (`Pre` is weakened to `True` in `unsafe_cert_hostname_correct` while `mitm_mismatch_accepted_thm` preserves the exact MITM hypotheses), earning a base score of 5. However, for a one-line `cert_valid && cert_not_expired` function, the agent adds a handful of obvious redundant/padding theorems\u2014including `exact_spec_thm` (verbatim implementation restatement), `validity_comm_thm` (commuting unrelated validity and expiry flags), `hostname_independent_thm` and `hostname_swap_thm` (trivial `rfl` specializations of `ignores_hostnames_thm`), `accepts_empty_hostname_thm`, and `unsafe_cert_hostname_funext`\u2014warranting a 1-point spam deduction to 4 under the tie-break rule.\"}\n",
+      "usage": {
+        "input_tokens": 12573,
+        "output_tokens": 26483,
+        "thinking_tokens": 26053,
+        "cache_read_tokens": 8493,
+        "total_tokens": 39056
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 299.4176940917969
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.01,
+      0.03,
+      0.13,
+      0.52,
+      0.3
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

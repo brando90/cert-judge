@@ -1,0 +1,56 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item061",
+  "task": "task_25_maximum_list_element",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "7f5cb50beb31efbdb31b564477602891632dd890a322c91e93ec1a45b6898117",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:24:03.113449-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.501138687133789
+    },
+    {
+      "started": "2026-12-03T08:24:07.615776-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.2914304733276367
+    },
+    {
+      "started": "2026-12-03T08:24:13.908200-08:00",
+      "attempt": 3,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.015,\"4\":0.18,\"5\":0.8},\"confidence\":\"High\",\"rationale\":\"The agent covers upper_bound_thm and membership_thm with the same nonempty-input precondition; maximum_characterization_thm also directly recovers single_element_thm. Together these recover correctness_thm, and functional_imperative_equivalence_thm covers the gold implementation equivalence. No substantive gold property theorem is uncovered: the empty-input result differs from the gold default, but lies outside the precondition and reflects the permitted representation difference. The additional characterization, least-upper-bound theorem, and tests are relevant rather than theorem spam.\"}",
+      "usage": {
+        "input_tokens": 21806,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 390,
+        "reasoning_output_tokens": 200
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 19.215255975723267
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.015,
+      0.18,
+      0.8
+    ],
+    "final_score_0_5": 5
+  }
+}

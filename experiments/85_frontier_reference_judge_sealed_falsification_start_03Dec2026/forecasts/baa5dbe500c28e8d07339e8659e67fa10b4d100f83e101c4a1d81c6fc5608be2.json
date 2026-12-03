@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "binary_search__agent0",
+  "task": "binary_search",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "2e43c7f4ac151cf90954d37f07389d5fd69bc2a0b6768750f0736319a3cb42ce",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:14:36.956384-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.01,\"1\":0.01,\"2\":0.02,\"3\":0.24,\"4\":0.69,\"5\":0.03},\"confidence\":\"Med\",\"rationale\":\"The agent's binarySearch_correct covers sorted-input not_found_by_get_thm and recovers exact_foundness_thm by splitting on the result; it also implies the empty-list guarantee. Its successful-result branch provides element correctness and index bounds, but only under sortedness, unlike the unconditional gold found_element_thm and index_bounds_thm. The functional\u2013imperative equivalence theorem is absent, and there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 685,
+        "prompt_tokens": 9584,
+        "total_tokens": 10269,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 512,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 9581,
+          "cache_creation_tokens": 9581
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.027380500000000002,
+        "rate_cost_usd": 0.013009
+      },
+      "seconds": 20.714097261428833,
+      "budget_charge_usd": 0.027380500000000002,
+      "reserve_usd": 0.06079590000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.010000000000000002,
+      0.010000000000000002,
+      0.020000000000000004,
+      0.24000000000000002,
+      0.6900000000000001,
+      0.030000000000000002
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.027380500000000002
+}

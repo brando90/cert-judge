@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item060",
+  "task": "task_22_shell_quoting",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "2256dfb746306a6ff8860ced086e7eb092cbd632055bc9d94e6baee970b70719",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:06:29.819144-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.01,\"4\":0.105,\"5\":0.88},\"confidence\":\"High\",\"rationale\":\"The agent\u2019s quote_empty_thm, quote_safe_thm, and quote_unsafe_thm cover empty_thm, safe_thm, and quoting_thm, using character-wise expansion to model single-quote replacement. quote_correct combines these guarantees into a stronger postcondition, and quoteImp_eq_quote covers quote_equiv_thm. No gold guarantee is missing; the additional semantic properties, supporting lemmas, and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 822,
+        "prompt_tokens": 11437,
+        "total_tokens": 12259,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 637,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 11434,
+          "cache_creation_tokens": 11434
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.032698000000000005,
+        "rate_cost_usd": 0.015546999999999998
+      },
+      "seconds": 24.879717350006104,
+      "budget_charge_usd": 0.032698000000000005,
+      "reserve_usd": 0.0663487
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.01,
+      0.105,
+      0.88
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.032698000000000005
+}

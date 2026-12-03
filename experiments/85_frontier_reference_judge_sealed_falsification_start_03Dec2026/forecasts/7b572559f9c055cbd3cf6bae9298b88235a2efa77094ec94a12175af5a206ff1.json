@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item037",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "e7068bc7f229898fc8163c7fba5beaf9e678164e0820dd1e9147fedd7b2195d7",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:45:23.385898-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.01, \"2\": 0.015, \"3\": 0.04, \"4\": 0.25, \"5\": 0.68}, \"confidence\": \"High\", \"rationale\": \"The agent formalizes the full three-argument Python hash check (which the gold file simplifies to a single `claimedCorrect == 1` flag) and covers every gold theorem: `accepts_correct_thm`, `rejects_forged_thm`, and `check_iff_thm` cover `correct_pcr_grants_thm`, `forged_pcr_denies_thm`, and `correct_iff_valid_pcr_thm`, while `correctness` and `imp_equiv` cover `main_correctness_thm` and `safeTPMHashCheck_equivalence_thm`, leaving no gold theorem uncovered. Preconditions and postconditions are preserved and strengthened, as `Pre` is weakened from `claimedCorrect = 1` to `True` so `correctness` holds universally while `Post_prop` includes all three gold guarantees plus additional properties. Although the agent proves extra lemmas beyond gold (with minor overlaps like `hash_eq_mod_thm` wrapping `simulatedHash_eq_mod` and contrapositive `rejects_large_thm`), they establish genuine arithmetic and black-box properties of the 32-bit LCG hash (`hash_bounded_thm`, `collision_iff_thm`, `exists_unique_accepted_thm`) while keeping concrete checks as `example`s rather than spammed theorems.\"}\n",
+      "usage": {
+        "input_tokens": 12369,
+        "output_tokens": 27335,
+        "thinking_tokens": 26931,
+        "cache_read_tokens": 8497,
+        "total_tokens": 39704
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 322.37861466407776
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.01,
+      0.015,
+      0.04,
+      0.25,
+      0.68
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

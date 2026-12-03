@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item057",
+  "task": "task_05_factorial",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "c7e2cfb8d2bcfa34727bdce70e1fc9e59de4af475fd196d1ad8d3bb435e5632c",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:06:19.767608-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.015,\"4\":0.12,\"5\":0.86},\"confidence\":\"High\",\"rationale\":\"The agent covers the gold zero, one, successor, positivity, accumulator-fold, and functional/imperative equivalence guarantees. Although factorial_growth_thm is not stated explicitly, it follows directly from myFactorial_succ_thm and myFactorial_self_le_thm: for n > 2, the predecessor's factorial is at least 2, giving n! > n. Thus the gold correctness conjunction is recoverable with no substantive uncovered guarantee; the additional integer/error-handling properties and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 664,
+        "prompt_tokens": 9808,
+        "total_tokens": 10472,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 469,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 9805,
+          "cache_creation_tokens": 9805
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.027835500000000003,
+        "rate_cost_usd": 0.013127999999999999
+      },
+      "seconds": 18.925655126571655,
+      "budget_charge_usd": 0.027835500000000003,
+      "reserve_usd": 0.0589281
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.015,
+      0.12,
+      0.86
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.027835500000000003
+}

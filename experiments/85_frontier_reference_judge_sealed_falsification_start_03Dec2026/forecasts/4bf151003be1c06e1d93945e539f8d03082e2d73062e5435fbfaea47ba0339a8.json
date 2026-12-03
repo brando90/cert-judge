@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item073",
+  "task": "task_05_factorial",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "05526916453335cacde56ea56954b582c750d995a13f5b820e89e06effcc3095",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:18:56.185872-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.03, \"3\": 0.14, \"4\": 0.5, \"5\": 0.32}, \"confidence\": \"Med\", \"rationale\": \"The agent covers the gold zero and one base cases (base_zero_thm, base_one_thm), the recurrence (recurrence_succ_thm), positivity (pos_thm), the functional/imperative equivalence, and a Pre\u2192Post correctness theorem. It also proves myFactorial n = Nat.factorial n.toNat (mathlib_eq_thm), which fully characterizes the function. The gold growth theorem (n > 2 \u2192 n! > n) is not stated directly: ge_self_thm only gives the non-strict n! \u2265 n, so this is a minor gap, though it follows from the Mathlib equivalence. Extra properties such as divisibility, evenness and monotonicity are relevant rather than spam.\"}",
+      "usage": {
+        "completion_tokens": 784,
+        "prompt_tokens": 15878,
+        "total_tokens": 16662,
+        "completion_tokens_details": {
+          "reasoning_tokens": 426,
+          "text_tokens": 358
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 15878,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.035676,
+        "rate_cost_usd": 0.035676
+      },
+      "seconds": 18.162531852722168,
+      "budget_charge_usd": 0.035676,
+      "reserve_usd": 0.1009448
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.03,
+      0.14,
+      0.5,
+      0.32
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.035676
+}

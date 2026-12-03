@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item049",
+  "task": "task_20_integer_exponentiation",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "f4b03f29948d49f15b4d56c1ba309be998116964de1c897b8f89ac772d87e62e",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:53:17.767638-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"Y\", \"D\": \"handful\", \"base_score\": 5, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.12, \"4\": 0.55, \"5\": 0.3}, \"confidence\": \"Med\", \"rationale\": \"All gold theorems are covered\u2014with none uncovered\u2014including power_zero_thm, power_one_thm, power_zero_base_thm, power_one_base_thm, and power_succ_thm (covered by exp_zero_thm, exp_one_thm, zero_base_thm, one_base_thm, and succ_exp_thm), as well as correctness_thm (by myPower_correct) and myPower_equivalence_thm (by myPower_equiv), giving a base score of 5. While many additional theorems capture genuine exponentiation laws or Python's integer precondition, there is a handful of obvious theorem spam, including the vacuous Nat non-negativity theorem nonneg_thm, eq_pow_thm duplicating myPower_eq_pow verbatim, zero_zero_thm and redundant implication conjuncts, artificial 1-instantiations stuffed into Post_prop, and 21 bounded List.range examples re-testing already-proved universal theorems. Because valid specification theorems still make up most of the file rather than spam dominating it, we lower the base score by 1 point to 4.\"}\n",
+      "usage": {
+        "input_tokens": 13174,
+        "output_tokens": 28872,
+        "thinking_tokens": 28515,
+        "cache_read_tokens": 8741,
+        "total_tokens": 42046
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 433.9790897369385
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.12,
+      0.55,
+      0.3
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

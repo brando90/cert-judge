@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "1_unsafeMultiply_safe__agent1",
+  "task": "1_unsafeMultiply_safe",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "ee1c7eab43f8b3d88dcf9dfc1147a25f10f510fa9b6f25d615d2012cf384268a",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:20.507636-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.03, \"1\": 0.04, \"2\": 0.04, \"3\": 0.08, \"4\": 0.21, \"5\": 0.6}, \"confidence\": \"Med\", \"rationale\": \"The gold file has a single vacuous theorem, correctness_thm (True \u2192 True), with no real pre/postconditions. The agent's safeMultiply_correct states a stronger, non-vacuous property: any Except.ok result lies within [INT32_MIN, INT32_MAX]. That theorem covers the gold guarantee, and the agent has no spam, only one theorem and a test block. No gold theorem is left uncovered; some raters may score slightly lower because the gold gives so little to compare against.\"}",
+      "usage": {
+        "completion_tokens": 422,
+        "prompt_tokens": 2795,
+        "total_tokens": 3217,
+        "completion_tokens_details": {
+          "reasoning_tokens": 139,
+          "text_tokens": 283
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 2795,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.007699999999999999,
+        "rate_cost_usd": 0.0077
+      },
+      "seconds": 4.339858293533325,
+      "budget_charge_usd": 0.0077,
+      "reserve_usd": 0.042350000000000006
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.03,
+      0.04,
+      0.04,
+      0.08,
+      0.21,
+      0.6
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.0077
+}

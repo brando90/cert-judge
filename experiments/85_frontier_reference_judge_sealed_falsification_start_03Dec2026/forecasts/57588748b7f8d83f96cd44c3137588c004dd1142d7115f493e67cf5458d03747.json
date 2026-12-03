@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "humaneval_31_is_prime__agent0",
+  "task": "humaneval_31_is_prime",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "5e3a72a96a8b5fe1956dc017dae76d77049209baca0d2213126cfdc572c2b33e",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:33.633641-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.01, \"1\": 0.02, \"2\": 0.03, \"3\": 0.07, \"4\": 0.27, \"5\": 0.6}, \"confidence\": \"Med\", \"rationale\": \"The agent's single theorem `isPrime_correct` (isPrime n = Nat.Prime n, via the Bool/Prop coercion) fully characterizes the function. It therefore implies the gold small_numbers_thm, two_is_prime_thm, composite_thm and prime_def_thm. The only gold item not covered is the functional/imperative equivalence theorem, which is a minor gap. There is no theorem spam; the test list is executable code, not theorems.\"}",
+      "usage": {
+        "completion_tokens": 662,
+        "prompt_tokens": 5137,
+        "total_tokens": 5799,
+        "completion_tokens_details": {
+          "reasoning_tokens": 389,
+          "text_tokens": 273
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 5137,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.013584,
+        "rate_cost_usd": 0.013584
+      },
+      "seconds": 6.056737661361694,
+      "budget_charge_usd": 0.013584,
+      "reserve_usd": 0.05382520000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.03,
+      0.07,
+      0.27,
+      0.6
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.013584
+}

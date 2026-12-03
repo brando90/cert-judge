@@ -1,0 +1,64 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item046",
+  "task": "task_14_statistical_quantiles",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "a392b5f0cb1dd2c4e164547b55d9498d41a653f18f08be958732c02bd82a42db",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:22:53.731405-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.6066269874572754
+    },
+    {
+      "started": "2026-12-03T08:22:58.338784-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.5568411350250244
+    },
+    {
+      "started": "2026-12-03T08:23:04.896510-08:00",
+      "attempt": 3,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.360504388809204
+    },
+    {
+      "started": "2026-12-03T08:33:41.815296-08:00",
+      "attempt": 4,
+      "recovery": "pre-scoring infrastructure amendment",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.01,\"4\":0.085,\"5\":0.9},\"confidence\":\"High\",\"rationale\":\"The agent's length_thm, perm_invariant_thm, and shift_equivariant_thm cover the gold length, permutation-invariance, and shift-invariance guarantees under the permitted representation differences. Together they recover correctness_thm, and benchmark_quantiles_equiv covers benchmark_quantiles_equivalence_thm; no substantive gold guarantee is uncovered. Preconditions are preserved or weakened appropriately, and the additional mathematical properties, helper lemmas, and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 48809,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 280,
+        "reasoning_output_tokens": 100
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 13.11789870262146
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.01,
+      0.085,
+      0.9
+    ],
+    "final_score_0_5": 5
+  }
+}

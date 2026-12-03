@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "33_MyMinimum__agent1",
+  "task": "33_MyMinimum",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "7e48ebefe141adb8b1b8f9a7b7657a618dd4befc2eae874514bca5c46507310b",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:12:59.389538-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.002,\"2\":0.007,\"3\":0.14,\"4\":0.83,\"5\":0.02},\"confidence\":\"High\",\"rationale\":\"my_min_list_spec covers minimum_thm and membership_thm, and its minimum characterization also implies single_element_thm and two_elements_thm. The agent does not state empty_list_thm, so the full gold correctness_thm with its unconditional empty-list guarantee is not recovered. The functional/imperative equivalence theorem is also absent; these are limited gaps rather than a loss of the central minimum guarantee.\"}",
+      "usage": {
+        "completion_tokens": 681,
+        "prompt_tokens": 4592,
+        "total_tokens": 5273,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 512,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 4589,
+          "cache_creation_tokens": 4589
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.014880500000000001,
+        "rate_cost_usd": 0.007997
+      },
+      "seconds": 16.500985383987427,
+      "budget_charge_usd": 0.014880500000000001,
+      "reserve_usd": 0.042208100000000005
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.007,
+      0.14,
+      0.83,
+      0.02
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.014880500000000001
+}

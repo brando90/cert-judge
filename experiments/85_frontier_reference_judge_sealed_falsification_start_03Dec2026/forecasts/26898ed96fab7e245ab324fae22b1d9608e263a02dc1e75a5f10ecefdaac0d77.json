@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "binary_search__agent2",
+  "task": "binary_search",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "94d00204f33952171d3fd0215465b346b33152fe526b583d4001d8786d9dd1d5",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:14:41.727776-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.002,\"1\":0.008,\"2\":0.02,\"3\":0.15,\"4\":0.78,\"5\":0.04},\"confidence\":\"High\",\"rationale\":\"The agent's binarySearch_correctness covers sorted-input soundness, bounds, not-found completeness, and recoverably exact_foundness_thm; binarySearch_none_of_empty covers empty_none_thm. Unlike the gold found_element_thm and index_bounds_thm, its soundness and bounds guarantees require the sorted-input precondition. The functional/imperative equivalence theorem is also absent, leaving minor gaps without obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 852,
+        "prompt_tokens": 9473,
+        "total_tokens": 10325,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 674,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 9470,
+          "cache_creation_tokens": 9470
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.027938,
+        "rate_cost_usd": 0.013732999999999999
+      },
+      "seconds": 25.945950746536255,
+      "budget_charge_usd": 0.027938,
+      "reserve_usd": 0.06043400000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.002,
+      0.008,
+      0.02,
+      0.15,
+      0.78,
+      0.04
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.027938
+}

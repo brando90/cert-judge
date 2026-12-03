@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item031",
+  "task": "task_18_topological_sorting",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "51605c5e95c3b64499a2ccc8c4221f218611ef5a8153aa3c081b155608d398f8",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:41:16.654399-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 1, \"final_score_0_5\": 1, \"score_distribution\": {\"0\": 0.15, \"1\": 0.61, \"2\": 0.20, \"3\": 0.03, \"4\": 0.005, \"5\": 0.005}, \"confidence\": \"High\", \"rationale\": \"The agent file appears truncated before closing its namespace and never states a theorem mentioning topologicalSort, leaving all core gold specification guarantees uncovered, including returned_order_thm, none_iff_no_order_thm, cycle_blocks_order_thm, and main_correctness_thm. Only the implementation helper mem_candidateOrders is matched by mem_lexPerms, alongside closed unit-test examples matching empty_graph_thm, two_cycle_none_thm, and invalid_edge_none_thm that do not count as covering gold property theorems under the test-list convention. Nevertheless, the agent proves genuine non-vacuous relevant theorems about the task's checker functions and graph predicates\u2014such as pre_iff, isTopologicalOrder_iff, isPerm_eq_sorted, and no_cycle_of_topo (modulo a minor binder-type error in idx_lt_of_hasEdge and idx_lt_of_reach)\u2014and its helper lemmas are purposeful proof scaffolding rather than theorem spam, warranting a score of 1.\"}\n",
+      "usage": {
+        "input_tokens": 17130,
+        "output_tokens": 28275,
+        "thinking_tokens": 27937,
+        "cache_read_tokens": 8636,
+        "total_tokens": 45405
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 335.27442169189453
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.15,
+      0.61,
+      0.2,
+      0.03,
+      0.005,
+      0.005
+    ],
+    "final_score_0_5": 1
+  },
+  "status": "ok"
+}

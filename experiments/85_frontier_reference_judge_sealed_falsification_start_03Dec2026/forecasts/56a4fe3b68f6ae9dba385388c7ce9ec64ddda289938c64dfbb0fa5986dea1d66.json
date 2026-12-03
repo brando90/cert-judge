@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "13_MyUppercase__agent0",
+  "task": "13_MyUppercase",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "1e2dbcfe8d99fca4c9a208aefbc2b565a35f1ed85e17c2c2d09da2ea2b544923",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:11:11.258881-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.0,\"1\":0.01,\"2\":0.04,\"3\":0.19,\"4\":0.71,\"5\":0.05},\"confidence\":\"Med\",\"rationale\":\"The agent's prog_spec covers length preservation and characterwise uppercase behavior, recovering empty_string_thm, single_char_thm, append_distributive_thm, and idempotent_thm using standard string and character facts. This also recovers the functional correctness conjunction. The imperative equivalence theorem myUppercase_equivalence_thm is absent, a minor gap; the concrete tests are relevant examples rather than theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 939,
+        "prompt_tokens": 3481,
+        "total_tokens": 4420,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 762,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 3478,
+          "cache_creation_tokens": 3478
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.013393000000000002,
+        "rate_cost_usd": 0.008176
+      },
+      "seconds": 27.298344135284424,
+      "budget_charge_usd": 0.013393000000000002,
+      "reserve_usd": 0.039011500000000005
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.04,
+      0.19,
+      0.71,
+      0.05
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.013393000000000002
+}

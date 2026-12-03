@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "1_MyAdd__agent2",
+  "task": "1_MyAdd",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "a2f05d3d8034c8e97815749157ad62b39c3081d45dde13c80087e62d2bee69fa",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:12:00.359040-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":1,\"final_score_0_5\":1,\"score_distribution\":{\"0\":0.25,\"1\":0.65,\"2\":0.04,\"3\":0.03,\"4\":0.02,\"5\":0.01},\"confidence\":\"Med\",\"rationale\":\"The agent's `prog_correct` gives a relevant valid-input sum specification, but merely exposes the successful branch's addition, so the implementation-restatement convention prevents crediting it as coverage of the gold algebraic properties. No gold property theorem is independently covered: `right_identity_thm`, `left_identity_thm`, `commutativity_thm`, `associativity_thm`, and their combined `correctness_thm` are missing, as is `myAdd_equivalence`. This supports a score of 1 for a non-vacuous relevant specification, with no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 1032,
+        "prompt_tokens": 3552,
+        "total_tokens": 4584,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 822,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 3549,
+          "cache_creation_tokens": 3549
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.0140355,
+        "rate_cost_usd": 0.008712000000000001
+      },
+      "seconds": 26.63582754135132,
+      "budget_charge_usd": 0.0140355,
+      "reserve_usd": 0.0379071
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.25,
+      0.65,
+      0.04,
+      0.03,
+      0.02,
+      0.01
+    ],
+    "final_score_0_5": 1
+  },
+  "billed_usd": 0.0140355
+}

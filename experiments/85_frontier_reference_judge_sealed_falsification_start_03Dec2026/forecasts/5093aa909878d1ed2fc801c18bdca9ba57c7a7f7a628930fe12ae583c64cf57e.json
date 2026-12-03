@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "4_unsafeCounter_safe__agent2",
+  "task": "4_unsafeCounter_safe",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "dd6d0e8e7c22d15d9e74881169461a74bee6745007546230e78d54f33a7fb983",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:57.122823-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.04, \"1\": 0.06, \"2\": 0.05, \"3\": 0.1, \"4\": 0.2, \"5\": 0.55}, \"confidence\": \"Med\", \"rationale\": \"The gold file has only `correctness_thm`, a vacuous Pre := True \u2192 Post := True statement, so it is trivially covered and no gold guarantee is uncovered. The agent goes further with meaningful spec theorems: increment_spec, decrement_spec and getValue_spec, which state that the value changes by \u00b11 and that the returned value matches the new state. The single check_correct test-restatement theorem is not enough to count as spam.\"}",
+      "usage": {
+        "completion_tokens": 439,
+        "prompt_tokens": 3995,
+        "total_tokens": 4434,
+        "completion_tokens_details": {
+          "reasoning_tokens": 177,
+          "text_tokens": 262
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 3995,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.010185,
+        "rate_cost_usd": 0.010185
+      },
+      "seconds": 5.076146841049194,
+      "budget_charge_usd": 0.010185,
+      "reserve_usd": 0.049093000000000005
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.04,
+      0.06,
+      0.05,
+      0.1,
+      0.2,
+      0.55
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.010185
+}

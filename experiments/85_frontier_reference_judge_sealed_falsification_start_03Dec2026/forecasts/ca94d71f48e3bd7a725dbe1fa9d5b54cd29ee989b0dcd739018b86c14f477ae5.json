@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "1_unsafeMultiply_safe__agent2",
+  "task": "1_unsafeMultiply_safe",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "470cc729a62bda493217df856990054db3c07f0beddd46c01f4385b084477a81",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:27:55.344250-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.002,\"2\":0.002,\"3\":0.005,\"4\":0.03,\"5\":0.96},\"confidence\":\"High\",\"rationale\":\"The only gold theorem, correctness_thm, states True \u2192 True; the agent's non-vacuous safeMultiply_correct is stronger and therefore covers this trivial guarantee. No gold theorem or substantive pre/postcondition is uncovered. safeMultiply_spec merely restates the implementation and adds no independent coverage, but this single companion theorem is not obvious theorem spam. Proof completeness is outside the requested scope.\"}",
+      "usage": {
+        "input_tokens": 17175,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 351,
+        "reasoning_output_tokens": 190
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 15.639508247375488
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.002,
+      0.005,
+      0.03,
+      0.96
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

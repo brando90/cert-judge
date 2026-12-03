@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item026",
+  "task": "task_08_base32_encoding",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "4fb01e0d9cdabaa91b6c7036604744c940cc2120b44e3a655d3d33b4368dc360",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:38:04.155781-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.005, \"3\": 0.02, \"4\": 0.12, \"5\": 0.85}, \"confidence\": \"High\", \"rationale\": \"All gold guarantees in reference.lean are covered, with no uncovered gold theorems: length_thm is covered and strengthened by encoded_size_thm, correctness_thm is covered both unconditionally on byte lists by encoded_size_thm and on typed inputs by correctness_thm, and encode_equiv_thm is covered by encode_equivalence_thm (and equivalence_thm). Although the agent represents byte sequences as List (Fin 256) rather than List UInt8 or ByteArray and returns encoded bytes rather than String, its theorems express the same guarantees and strengthen the postcondition without restricting valid byte inputs. The additional public theorems (roundtrip_thm, encoded_format_thm, and the b32decode specifications) capture genuine properties of the Python encoder and decoder while keeping helper lemmas private and tests as examples, so there is no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 20938,
+        "output_tokens": 11585,
+        "thinking_tokens": 11290,
+        "cache_read_tokens": 8495,
+        "total_tokens": 32523
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 148.12920236587524
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.005,
+      0.02,
+      0.12,
+      0.85
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

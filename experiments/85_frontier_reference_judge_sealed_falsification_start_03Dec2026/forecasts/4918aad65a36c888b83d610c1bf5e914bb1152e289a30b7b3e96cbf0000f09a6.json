@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item058",
+  "task": "task_13_primality_testing",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "5afaebd4e1341c9640ce0812b62d023d6378ebba56f6f8a194dfcd01d02f0a04",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:18:29.726808-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.0, \"2\": 0.01, \"3\": 0.03, \"4\": 0.16, \"5\": 0.8}, \"confidence\": \"High\", \"rationale\": \"Base cases are covered by edge_cases_thm (n \u2264 1 \u2192 false) and small_primes_thm (2, 3 \u2192 true). Even-non-prime follows from small_divisors_thm, since even n > 2 means n \u2265 4. Composite and soundness follow from primality_thm, which states isPrime = true iff Nat.Prime, a stronger result; boolean_result and the functional/imperative equivalence are also covered. No gold theorem is uncovered, and the extra helper lemmas (pairPasses_iff, remaining_residues, referencePrime_correct) support the main results rather than being spam.\"}",
+      "usage": {
+        "completion_tokens": 579,
+        "prompt_tokens": 16923,
+        "total_tokens": 17502,
+        "completion_tokens_details": {
+          "reasoning_tokens": 257,
+          "text_tokens": 322
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 16923,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.036741,
+        "rate_cost_usd": 0.036741
+      },
+      "seconds": 9.77690601348877,
+      "budget_charge_usd": 0.036741,
+      "reserve_usd": 0.1069772
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.01,
+      0.03,
+      0.16,
+      0.8
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.036741
+}

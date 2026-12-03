@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item023",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "63ca86dbd3dad57dd22e275465cce84da0c5b4f882aab7c15502b479e79600cc",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:02:59.949850-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.005,\"4\":0.04,\"5\":0.95},\"confidence\":\"High\",\"rationale\":\"The agent's acceptance_thm, rejection_thm, and correct_pcr_thm cover correct_iff_valid_pcr_thm, forged_pcr_denies_thm, and correct_pcr_grants_thm using equality with the computed hash as the correctness condition. correctness_thm supplies the corresponding postconditions under the weaker True precondition, and functional_eq_imperative_thm covers the gold equivalence theorem. No gold guarantees are missing; the additional range properties and tests are relevant rather than theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 557,
+        "prompt_tokens": 6163,
+        "total_tokens": 6720,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 367,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 6160,
+          "cache_creation_tokens": 6160
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.018188,
+        "rate_cost_usd": 0.008948000000000001
+      },
+      "seconds": 14.335573673248291,
+      "budget_charge_usd": 0.018188,
+      "reserve_usd": 0.04849680000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.005,
+      0.04,
+      0.95
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.018188
+}

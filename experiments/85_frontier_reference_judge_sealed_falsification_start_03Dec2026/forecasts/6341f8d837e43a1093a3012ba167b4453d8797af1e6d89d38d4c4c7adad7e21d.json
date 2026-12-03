@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item033",
+  "task": "task_17_heapsort_algorithm",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "1c19a647ed98ebdffa4aa6d6f6dc40a74c9d92ee1ef9d11611ac9c281b01b4fc",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:42:19.140010-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.03, \"4\": 0.27, \"5\": 0.68}, \"confidence\": \"High\", \"rationale\": \"The agent covers all core gold guarantees, including `length_preserved_thm`, `permutation_thm`, `sorted_thm`, `main_correctness_thm`, and `heapsort_equivalence_thm` (via `length_thm`, `perm_thm`, `sorted_thm`, `correctness_thm`, and `equiv_thm`), along with the full `maxHeapify`, `buildMaxHeap`, and extraction-loop invariants (`maxHeapify_frame`, `maxHeapify_bounded`, `buildMaxHeap_isMaxHeap`, `extractLoop_inv`). Gold's small-input and fixed-point theorems (`empty_input_thm`, `singleton_input_thm`, `pair_sorted_thm`, `sorted_triple_fixed_thm`, `sorted_four_fixed_thm`, `triple_sorted_output_thm`) are directly implied by the stronger general theorems `heapsort_of_sorted`, `heapsort_eq_mergeSort`, and `heapsortArray_sorted`. Likewise, gold's swap and three-element root lemmas (`extraction_root_to_boundary_thm`, `extraction_root_replaced_thm`, `extraction_boundary_dominates_prefix_thm`, `build_triple_root_max_thm`) are clearly recovered from `getElem!_swapIfInBounds` together with `buildMaxHeap_isMaxHeap`, `isMaxHeap_le_root`, `buildMaxHeap_perm`, and `buildMaxHeap_size`, whereas `maxHeapify_zero_fuel_thm` and `extractLoop_zero_fuel_thm` only restate `rfl` base cases of gold's fuel encoding (unneeded in the agent's well-founded recursion, with `largestOf_of_ge` and `maxHeapify_loop` covering the zero-step boundary). There is no theorem spam, as every lemma supports the heap invariants, sorting specification, checked-input wrapper, or imperative equivalence proof.\"}\n",
+      "usage": {
+        "input_tokens": 39312,
+        "output_tokens": 30462,
+        "thinking_tokens": 29920,
+        "cache_read_tokens": 8636,
+        "total_tokens": 69774
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 357.22347259521484
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.03,
+      0.27,
+      0.68
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item091",
+  "task": "task_10_lower_median",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "e6e05f78942017dbecf0886292d1db4fc6fb460aaae39319b08eb923fb7a77d2",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:09:21.527139-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.008,\"3\":0.18,\"4\":0.21,\"5\":0.60},\"confidence\":\"Med\",\"rationale\":\"The agent's odd_middle_thm, even_low_middle_thm, perm_invariance_thm, and benchmark_median_low_equiv_thm cover the corresponding gold indexing, permutation, and implementation-equivalence guarantees. Although shift_invariance_thm has no direct counterpart, lower_count_le, upper_count_ge, and low_median_unique clearly recover it: translation preserves both rank-count bounds, and uniqueness identifies the translated median. Thus the gold correctness conjunction is recoverable with the nonempty precondition preserved; the additional median properties and supporting lemmas are relevant rather than obvious spam.\"}",
+      "usage": {
+        "completion_tokens": 1624,
+        "prompt_tokens": 23739,
+        "total_tokens": 25363,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1409,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 23736,
+          "cache_creation_tokens": 23736
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.06746300000000001,
+        "rate_cost_usd": 0.031859
+      },
+      "seconds": 47.76192903518677,
+      "budget_charge_usd": 0.06746300000000001,
+      "reserve_usd": 0.1070751
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.008,
+      0.18,
+      0.21,
+      0.6
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.06746300000000001
+}

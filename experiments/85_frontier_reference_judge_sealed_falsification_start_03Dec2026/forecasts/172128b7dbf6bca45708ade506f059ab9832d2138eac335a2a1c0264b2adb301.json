@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item038",
+  "task": "task_03_application_entitlements",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "f983501a1856edc51f5aefef50a8e027ae9cfd1d0f693436db8dbe61f1cf74b2",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:46:29.033382-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.05, \"4\": 0.18, \"5\": 0.75}, \"confidence\": \"High\", \"rationale\": \"All five gold theorems are fully covered: `unconditional_access_thm`, `entitlement_irrelevant_thm`, `unauthorized_access_thm`, and `unsafeAppEntitlements_equivalence_thm` are matched directly by `alwaysGranted_thm`, `entitlementsIrrelevant_thm`, `grantsWithoutEntitlement_thm`, and `unsafeAppEntitlements_imp_equiv_thm` (generalizing `appId` from `Nat` to `Int`), leaving no uncovered gold theorems. Gold's `main_correctness_thm` is strengthened by `correctness_thm`, which weakens the top-level precondition to `True` while preserving `resource \u2209 grantedEntitlements` inside `grantsWithoutEntitlement_prop` and strengthening the postcondition conjuncts. The four extra theorems (`inputsIrrelevant_thm` and three comparisons against `safeAppEntitlements` motivated by the Python test suite's safe-version comment) express coherent domain specifications rather than obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 10418,
+        "output_tokens": 16649,
+        "thinking_tokens": 16325,
+        "cache_read_tokens": 8493,
+        "total_tokens": 27067
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 198.58256196975708
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.05,
+      0.18,
+      0.75
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

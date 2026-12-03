@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item050",
+  "task": "task_12_mean_absolute_deviation",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "15d7d9bb84b1a7b835a9f8b1d318bb6346379697cca52eb9cbf0e9cd08925c21",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:54:20.195147-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.002, \"1\": 0.008, \"2\": 0.02, \"3\": 0.07, \"4\": 0.53, \"5\": 0.37}, \"confidence\": \"Med\", \"rationale\": \"The agent covers all core gold theorems: `non_negative_thm` is directly covered by `mad_nonneg_thm`, `single_element_thm` is implied by the stronger constant-list theorem `mad_replicate_thm` (at `n = 1`) and `mad_eq_zero_iff_thm`, `meanAbsoluteDeviation_equivalence_thm` is covered by `FloatLayer.meanAbsoluteDeviationImp_eq` (and `madImp_eq_mad`), and `correctness_thm` is covered on non-empty lists by `correctness` with a much stronger postcondition. The only minor gap is `empty_list_thm` (and gold's unrestricted `Pre := True` on `correctness_thm`), because the agent restricts `Pre` to `xs \u2260 []` to match Python's `ZeroDivisionError` (`FloatLayer.meanAbsoluteDeviation []` yields `NaN` and `meanAbsoluteDeviation?_eq_none_iff` returns `none`), even though `mad_replicate_thm` at `n = 0` technically yields `mad [] = 0` on the field model via Lean's `0 / 0 = 0` convention. Under the tie-break rule and precondition convention, this single minor edge-case discrepancy warrants a score of 4, with no spam adjustment needed since the additional theorems state genuine mathematical properties of MAD (such as shift/scale/permutation invariance and deviation bounds).\"}\n",
+      "usage": {
+        "input_tokens": 13975,
+        "output_tokens": 40780,
+        "thinking_tokens": 40351,
+        "cache_read_tokens": 8494,
+        "total_tokens": 54755
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 328.67633056640625
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.008,
+      0.02,
+      0.07,
+      0.53,
+      0.37
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

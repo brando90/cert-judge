@@ -21,6 +21,8 @@ def old():
  rows=sorted(csv.DictReader(p.open()),key=lambda r:r['item'])
  return SimpleNamespace(ids=[r['item'] for r in rows],tasks=[r['task'] for r in rows],rl=[[int(x) for x in r['ratings_sorted_0to5_rater_identity_removed'].split()] for r in rows],n=len(rows),all_tasks=sorted({r['task'] for r in rows}))
 def verify_freeze():
+ receipt=json.loads((E/'FORECAST_PUSHED.json').read_text());assert receipt['pushed'] is True
+ assert hashlib.sha256((E/'FORECAST_FREEZE.json').read_bytes()).hexdigest()==receipt['freeze_sha256']
  freeze=json.loads((E/'FORECAST_FREEZE.json').read_text())
  for p,h in freeze['files'].items():assert hashlib.sha256((E/p).read_bytes()).hexdigest()==h,p
  for p,h in freeze['external'].items():assert hashlib.sha256((CJ.parent/p).read_bytes()).hexdigest()==h,p

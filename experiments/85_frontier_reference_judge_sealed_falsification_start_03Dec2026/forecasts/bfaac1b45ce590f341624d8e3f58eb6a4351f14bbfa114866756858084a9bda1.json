@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "1_MyAdd__agent1",
+  "task": "1_MyAdd",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "2fac33597de8d441c2860c6aad74a0f0f9a14c9e7dcbd0ac2ce8f54a92e2cfba",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:11:51.058054-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":1,\"final_score_0_5\":1,\"score_distribution\":{\"0\":0.18,\"1\":0.72,\"2\":0.06,\"3\":0.02,\"4\":0.015,\"5\":0.005},\"confidence\":\"Med\",\"rationale\":\"The concrete examples cover gold test statements such as `myAdd 1 2 = 3` and `myAdd 0 0 = 0`, allowing for the different implementation. However, `sum_nat_correct` only restates the implementation's guarded addition, which does not count as covering the gold property theorems under the conventions. The general `right_identity_thm`, `left_identity_thm`, `commutativity_thm`, `associativity_thm`, and combined `correctness_thm` are uncovered; `myAdd_equivalence` is also absent.\"}",
+      "usage": {
+        "completion_tokens": 1055,
+        "prompt_tokens": 3540,
+        "total_tokens": 4595,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 843,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 3537,
+          "cache_creation_tokens": 3537
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.014120500000000001,
+        "rate_cost_usd": 0.008815
+      },
+      "seconds": 22.534814834594727,
+      "budget_charge_usd": 0.014120500000000001,
+      "reserve_usd": 0.0379082
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.18,
+      0.72,
+      0.06,
+      0.02,
+      0.015,
+      0.005
+    ],
+    "final_score_0_5": 1
+  },
+  "billed_usd": 0.014120500000000001
+}

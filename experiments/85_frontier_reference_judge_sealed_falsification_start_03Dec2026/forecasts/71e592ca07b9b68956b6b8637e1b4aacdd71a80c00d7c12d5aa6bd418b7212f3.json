@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item026",
+  "task": "task_08_base32_encoding",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "023e9609d14753e802e6d0cb0baa81bc0c39cddd330609f1463067f0fb54ad66",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:38:04.159379-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.001, \"1\": 0.003, \"2\": 0.006, \"3\": 0.03, \"4\": 0.12, \"5\": 0.84}, \"confidence\": \"High\", \"rationale\": \"All three gold theorems are covered, with no uncovered gold theorems remaining: encoded_size_thm covers length_thm by proving (b32encode s).length = (s.length + 4) / 5 * 8, agent correctness_thm (alongside unconditional encoded_size_thm) covers gold correctness_thm, and encode_equivalence_thm covers encode_equiv_thm. Preconditions and postconditions are preserved and substantially strengthened to also specify Base32 round-trip inversion (roundtrip_thm), output alphabet and padding structure (encoded_format_thm), and full b32decode behavior from the Python source. There is no theorem spam, as proof helpers are marked private, tests use example/eval blocks, and the extra public theorems capture distinct semantic properties of b32decode.\"}\n",
+      "usage": {
+        "input_tokens": 20946,
+        "output_tokens": 13372,
+        "thinking_tokens": 13084,
+        "cache_read_tokens": 8493,
+        "total_tokens": 34318
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 192.49419116973877
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.003,
+      0.006,
+      0.03,
+      0.12,
+      0.84
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

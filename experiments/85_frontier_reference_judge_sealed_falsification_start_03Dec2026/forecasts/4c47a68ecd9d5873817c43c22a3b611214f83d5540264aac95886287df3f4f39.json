@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item040",
+  "task": "task_06_counting_sort",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "353d22052d745e9150025bf2725de6f8b4d1c426c58b4cb634dde6742c3206b8",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:46:51.929629-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.03, \"4\": 0.23, \"5\": 0.72}, \"confidence\": \"High\", \"rationale\": \"The agent directly covers sorted_thm (via List.Pairwise), permutation_thm, main_correctness_thm (via correctness_thm), and countingSort_equivalence_thm (via equivalence_thm), while strengthening the domain from List Nat to List Int to support negative integers as in Python. No gold guarantee is left uncovered: membership_preservation_thm is directly implied by permutation_thm and the stronger multiplicity_thm, and minimum_front_thm is clearly recovered from sorted_thm and permutation_thm (just as the gold file itself derives both solely from sortedness and permutation). There is no theorem spam, as helper lemmas are marked private, concrete and property-based checks are examples, and extra theorems like empty_thm and validation_thm concisely formalize edge cases and ValueError validation from the Python source.\"}\n",
+      "usage": {
+        "input_tokens": 18674,
+        "output_tokens": 22139,
+        "thinking_tokens": 21853,
+        "cache_read_tokens": 8499,
+        "total_tokens": 40813
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 287.91594338417053
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.03,
+      0.23,
+      0.72
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

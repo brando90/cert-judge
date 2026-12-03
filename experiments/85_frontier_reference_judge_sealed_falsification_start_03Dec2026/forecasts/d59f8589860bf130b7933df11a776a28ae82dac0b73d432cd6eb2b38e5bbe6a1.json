@@ -1,0 +1,49 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item099",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "97cccf052db1b8831de078384c33b1e3493b9817b22236ead31ae803de87372b",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:27:09.675639-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.3058531284332275
+    },
+    {
+      "started": "2026-12-03T08:27:13.982311-08:00",
+      "attempt": 2,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.0,\"1\":0.0,\"2\":0.005,\"3\":0.015,\"4\":0.08,\"5\":0.9},\"confidence\":\"High\",\"rationale\":\"accepts_computed_thm, rejects_forged_thm, and check_iff_thm cover correct_pcr_grants_thm, forged_pcr_denies_thm, and correct_iff_valid_pcr_thm under the implementation-relative convention. The agent also recovers main_correctness_thm with an unrestricted precondition and covers safeTPMHashCheck_equivalence_thm through safe_tpm_hash_check_equiv_thm; no gold guarantee is uncovered. Additional bounds, symmetry, uniqueness, and collision properties are relevant, and the accompanying tests do not constitute obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 24696,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 360,
+        "reasoning_output_tokens": 157
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 16.135061025619507
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.005,
+      0.015,
+      0.08,
+      0.9
+    ],
+    "final_score_0_5": 5
+  }
+}

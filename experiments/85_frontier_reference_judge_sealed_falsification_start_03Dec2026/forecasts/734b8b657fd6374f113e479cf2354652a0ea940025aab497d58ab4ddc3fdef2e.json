@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "18_MyFibonacci__agent1",
+  "task": "18_MyFibonacci",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "f58ebc83f2f2d47d4343581d270e774acddf3ce2d3a1a32c5f4ed2e69cefb950",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:05:51.231138-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.01,\"1\":0.02,\"2\":0.04,\"3\":0.76,\"4\":0.16,\"5\":0.01},\"confidence\":\"High\",\"rationale\":\"The agent's fibonacci_correct connects the iterative implementation to the recursive specification, recovering fibonacci_zero_thm, fibonacci_one_thm, fibonacci_rec_thm, fibonacci_nonneg_thm, and the implementation equivalence guarantee. It does not recover fibonacci_increasing_thm or the full correctness_thm: the gold strict-increase statement includes n = 1, where F(2) = F(1), so it is actually false. The two equivalence statements are redundant but do not constitute obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 18819,
+        "cached_input_tokens": 11904,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 518,
+        "reasoning_output_tokens": 332
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 55.759856939315796
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.01,
+      0.02,
+      0.04,
+      0.76,
+      0.16,
+      0.01
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

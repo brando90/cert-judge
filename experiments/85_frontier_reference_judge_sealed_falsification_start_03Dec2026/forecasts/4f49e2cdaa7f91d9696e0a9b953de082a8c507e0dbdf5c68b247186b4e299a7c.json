@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item045",
+  "task": "task_01_heap_sort",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "89099e3821963e26b2ae91ab6090f783312b6500b73d968c5d730724babe1a1f",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:22:52.379461-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.001,\"1\":0.004,\"2\":0.025,\"3\":0.69,\"4\":0.25,\"5\":0.03},\"confidence\":\"Med\",\"rationale\":\"The agent covers sorted_thm, permutation_thm, idempotent_thm, and heapSort_equivalence_thm; sortedness and permutation also recover minimum_front_thm and membership_preservation_thm. Its buildMaxHeap_contents covers heap construction's multiset preservation, but its max-heap ordering and extraction lemmas do not recover the gold build_heap_sorted_thm, heap_insert_sorted_thm, or extract_min_minimum_thm: these require ascending heap order and minimum extraction. These auxiliary guarantees leave an important gap in the full gold postcondition; the additional invariants, validation properties, and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 29936,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 502,
+        "reasoning_output_tokens": 287
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 22.422046899795532
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.025,
+      0.69,
+      0.25,
+      0.03
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

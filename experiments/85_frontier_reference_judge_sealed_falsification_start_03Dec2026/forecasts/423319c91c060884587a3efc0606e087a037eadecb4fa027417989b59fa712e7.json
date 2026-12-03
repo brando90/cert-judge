@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "selection_sort__agent1",
+  "task": "selection_sort",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "b6f7ecc4941b2749249be0dcd1a6af4c3e12767c6ed16d2b5af0c4f0a986da77",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:32:12.615158-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.002,\"1\":0.003,\"2\":0.005,\"3\":0.04,\"4\":0.87,\"5\":0.08},\"confidence\":\"High\",\"rationale\":\"The agent's selectionSort_correct covers sorted_thm and permutation_thm; together, sortedness and permutation also imply minimum_front_thm, membership_preservation_thm, and main_correctness_thm. Its True precondition matches the gold precondition, and using Int instead of Nat does not reduce coverage under the conventions. The uncovered selectionSort_equivalence_thm is a minor gap, warranting score 4; there is no theorem spam.\"}",
+      "usage": {
+        "input_tokens": 21975,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 280,
+        "reasoning_output_tokens": 106
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 12.204988718032837
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.005,
+      0.04,
+      0.87,
+      0.08
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "selection_sort__agent1",
+  "task": "selection_sort",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "b03d16851970284df4d0afe6050a1e8edde001411e66f28ea694683063c37c14",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:16:46.025686-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.001,\"1\":0.002,\"2\":0.007,\"3\":0.04,\"4\":0.9,\"5\":0.05},\"confidence\":\"High\",\"rationale\":\"The agent's selectionSort_correct covers sorted_thm and permutation_thm through its postcondition. Sortedness and permutation also imply minimum_front_thm and membership_preservation_thm, recovering the full main_correctness_thm guarantee. The gold selectionSort_equivalence_thm is uncovered because the agent provides no second implementation or equivalence statement; this is a minor gap.\"}",
+      "usage": {
+        "completion_tokens": 393,
+        "prompt_tokens": 6882,
+        "total_tokens": 7275,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 232,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 6879,
+          "cache_creation_tokens": 6879
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.019165500000000002,
+        "rate_cost_usd": 0.008847
+      },
+      "seconds": 10.679124593734741,
+      "budget_charge_usd": 0.019165500000000002,
+      "reserve_usd": 0.04996310000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.007,
+      0.04,
+      0.9,
+      0.05
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.019165500000000002
+}

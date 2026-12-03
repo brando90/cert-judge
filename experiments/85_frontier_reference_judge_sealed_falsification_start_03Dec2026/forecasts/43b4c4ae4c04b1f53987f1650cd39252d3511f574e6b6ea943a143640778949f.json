@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "18_MyFibonacci__agent1",
+  "task": "18_MyFibonacci",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "f58ebc83f2f2d47d4343581d270e774acddf3ce2d3a1a32c5f4ed2e69cefb950",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:02.305952-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 1, \"final_score_0_5\": 1, \"score_distribution\": {\"0\": 0.2, \"1\": 0.5, \"2\": 0.25, \"3\": 0.05, \"4\": 0.0, \"5\": 0.0}, \"confidence\": \"Med\", \"rationale\": \"The agent's only theorems, `fibonacci_correct` and `fibonacci_eq_fibRec`, say the iterative implementation equals the recursive definition `fibRec`. That is a restatement of the same computation, roughly matching the gold equivalence theorem `myFibonacci_equivalence_thm`. None of the gold property theorems is stated as an independent property: `fibonacci_zero_thm`, `fibonacci_one_thm`, `fibonacci_rec_thm`, `fibonacci_nonneg_thm` and `fibonacci_increasing_thm` are all missing. There is no theorem spam, but coverage of the gold properties is essentially absent.\"}",
+      "usage": {
+        "completion_tokens": 825,
+        "prompt_tokens": 5819,
+        "total_tokens": 6644,
+        "completion_tokens_details": {
+          "reasoning_tokens": 482,
+          "text_tokens": 343
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 5819,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.015763,
+        "rate_cost_usd": 0.015763
+      },
+      "seconds": 7.942411184310913,
+      "budget_charge_usd": 0.015763,
+      "reserve_usd": 0.0556468
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.2,
+      0.5,
+      0.25,
+      0.05,
+      0.0,
+      0.0
+    ],
+    "final_score_0_5": 1
+  },
+  "billed_usd": 0.015763
+}

@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item005",
+  "task": "task_22_shell_quoting",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "2d37155c2bc98710c985ce767e9ac4a37a46e3ef33cfc08442e7047bc08568f3",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:10:33.560288-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.001, \"1\": 0.002, \"2\": 0.007, \"3\": 0.04, \"4\": 0.21, \"5\": 0.74}, \"confidence\": \"High\", \"rationale\": \"All exported gold theorems are covered, leaving none uncovered: `safe_thm`, `empty_thm`, and `quoting_thm` are matched by `raw_id_thm`, `empty_thm` (with `algorithm_thm`), and `unsafe_wrap_thm` (whose `List.flatMap escapeChar` formulation is logically equivalent to Gold's `String.replace` escaping), while `correctness_thm` and `quote_equiv_thm` are covered by the agent's `correctness_thm` and `quote_equiv_thm`. Moreover, the agent substantially strengthens Gold's `Post` specification with genuine semantic properties including a POSIX shell-word decoder round-trip (`roundtrip_thm`), injectivity (`injective_thm`), exact output length (`length_thm`), non-empty output (`nonempty_result_thm`), and quote boundaries (`boundary_thm`). All auxiliary lemmas directly support these proofs rather than acting as theorem spam, though a minority of raters might deduct one point for not explicitly bridging `escape` to `String.replace` or leaving helper lemmas public.\"}\n",
+      "usage": {
+        "input_tokens": 14574,
+        "output_tokens": 21840,
+        "thinking_tokens": 21489,
+        "cache_read_tokens": 8491,
+        "total_tokens": 36414
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 319.2891163825989
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.007,
+      0.04,
+      0.21,
+      0.74
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

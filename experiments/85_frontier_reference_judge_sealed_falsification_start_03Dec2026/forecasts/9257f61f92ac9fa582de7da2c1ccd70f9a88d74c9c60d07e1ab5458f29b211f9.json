@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item045",
+  "task": "task_01_heap_sort",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "4968ed35c94c65602e141a334f79ab94c3591bfe2c474541e57e6da7bd783aad",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:49:47.616610-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.02, \"3\": 0.2, \"4\": 0.62, \"5\": 0.15}, \"confidence\": \"Med\", \"rationale\": \"The agent covers all core gold sorting specifications on List Int (strengthening List Nat), directly proving sorted_thm, permutation_thm, idempotent_thm, main_correctness_thm (via typed_correctness_thm and correctness_thm), and heapSort_equivalence_thm (via equivalence_thm), while membership_preservation_thm and minimum_front_thm follow immediately from permutation_thm, multiplicity_thm, and sorted_thm. For the internal heap operations, the agent proves analogous binary max-heap invariants (siftDown_ordered, siftDown_contents, buildMaxHeap_ordered, buildMaxHeap_contents, dropMax_ordered, and dropMax_contents) as private lemmas covering the heap_insert_sorted_thm, heap_insert_permutation_thm, build_heap_sorted_thm, and build_heap_permutation_thm guarantees, though they are not exported in Post_prop and there is no standalone public theorem matching extract_min_front_thm or extract_min_minimum_thm. The clearest uncovered gold theorem is buildHeap_equivalence_thm because heapSortImperative calls the purely functional buildMaxHeap directly rather than defining an imperative heap builder, leaving only minor gaps overall with no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 17938,
+        "output_tokens": 21895,
+        "thinking_tokens": 21519,
+        "cache_read_tokens": 8499,
+        "total_tokens": 39833
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 272.5777690410614
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.02,
+      0.2,
+      0.62,
+      0.15
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

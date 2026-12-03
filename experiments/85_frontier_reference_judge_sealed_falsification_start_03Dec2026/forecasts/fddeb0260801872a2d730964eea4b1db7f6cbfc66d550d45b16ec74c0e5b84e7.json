@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "selection_sort__agent1",
+  "task": "selection_sort",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "b6f7ecc4941b2749249be0dcd1a6af4c3e12767c6ed16d2b5af0c4f0a986da77",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:22:02.829274-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.02, \"1\": 0.04, \"2\": 0.08, \"3\": 0.2, \"4\": 0.44, \"5\": 0.22}, \"confidence\": \"Med\", \"rationale\": \"The agent's single theorem `selectionSort_correct` states sortedness and permutation of the output. This directly covers the gold `sorted_thm` and `permutation_thm`. It also implies `membership_preservation_thm` (via the permutation) and `minimum_front_thm` (head of a sorted permutation is at most every element). Not covered is the gold functional/imperative `selectionSort_equivalence_thm`, a minor gap. There are also elaboration concerns (`isSorted`, lowercase `perm`), and there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 581,
+        "prompt_tokens": 10221,
+        "total_tokens": 10802,
+        "completion_tokens_details": {
+          "reasoning_tokens": 280,
+          "text_tokens": 301
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 10221,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.023347,
+        "rate_cost_usd": 0.023347
+      },
+      "seconds": 5.8452088832855225,
+      "budget_charge_usd": 0.023347,
+      "reserve_usd": 0.07739380000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.02,
+      0.04,
+      0.08,
+      0.2,
+      0.44,
+      0.22
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.023347
+}

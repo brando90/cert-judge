@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item043",
+  "task": "task_23_duplicate_characters",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "f566c59edc92fbda97fe03bd5006d08617875c44828ef97ad617568470cfda78",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:18:02.952517-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.07, \"4\": 0.3, \"5\": 0.6}, \"confidence\": \"Med\", \"rationale\": \"The agent covers the gold empty_string_thm (empty_thm and the stronger isEmpty_iff_thm), double_length_thm (length_thm), even_length_thm, and char_preservation_thm (mem_thm, a stronger iff). It also covers the Pre\u2192Post correctness theorem and the functional/imperative equivalence theorem. The gold single_char_thm has no direct statement, but flatMap_thm and getElem_dup_thm clearly recover it for String.mk [c]. The extra theorems (count, reverse, append, injective) are meaningful properties rather than spam.\"}",
+      "usage": {
+        "completion_tokens": 568,
+        "prompt_tokens": 13860,
+        "total_tokens": 14428,
+        "completion_tokens_details": {
+          "reasoning_tokens": 253,
+          "text_tokens": 315
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 13860,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.030559999999999997,
+        "rate_cost_usd": 0.030559999999999997
+      },
+      "seconds": 5.690270662307739,
+      "budget_charge_usd": 0.030559999999999997,
+      "reserve_usd": 0.0949322
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.07,
+      0.3,
+      0.6
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.030559999999999997
+}

@@ -1,0 +1,42 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "1_bisect_left__agent1",
+  "task": "1_bisect_left",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "6ab5207b51e5a94ec922a2bb6fd624db9f36136bc3d9d78f5b50f91435bc80ff",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:27:31.960345-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":3,\"final_score_0_5\":3,\"score_distribution\":{\"0\":0.002,\"1\":0.008,\"2\":0.04,\"3\":0.65,\"4\":0.28,\"5\":0.02},\"confidence\":\"Med\",\"rationale\":\"bisect_left_correct covers bisect_left_left_partition_thm and the result bounds in correctness_thm. Its right partition states \u00ac(value < x), which does not recover x \u2264 value under the declared unconstrained LT instances, leaving bisect_left_right_partition_thm and full correctness incompletely covered. The precondition omits sortedness and lo \u2264 hi, and bisect_equiv_thm is absent. The additional insort theorem is relevant related functionality rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 21090,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 342,
+        "reasoning_output_tokens": 159
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 16.068097829818726
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.008,
+      0.04,
+      0.65,
+      0.28,
+      0.02
+    ],
+    "final_score_0_5": 3
+  },
+  "status": "ok"
+}

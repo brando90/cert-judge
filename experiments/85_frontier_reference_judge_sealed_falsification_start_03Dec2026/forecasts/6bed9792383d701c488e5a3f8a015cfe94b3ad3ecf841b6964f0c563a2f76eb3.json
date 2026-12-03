@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item060",
+  "task": "task_22_shell_quoting",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "9517a4ed9240b628fdd1607b1ebb91aab3e084a5f735b99740d5dd834a8455da",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:18:33.770631-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.05, \"4\": 0.2, \"5\": 0.72}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered. Gold empty_thm maps to quote_empty_thm, and gold safe_thm maps to quote_safe_thm (s \u2260 \\\"\\\" and every character safe implies quote s = s). Gold quoting_thm maps to quote_unsafe_thm, which uses the agent's escapeQuotes model of String.replace; that is acceptable under the agent-implementation convention. The functional/imperative equivalence is covered by quoteImp_eq_quote, and correctness by quote_correct. The agent also proves stronger properties such as shell round-trip and injectivity. The helper lemmas are supporting infrastructure, not spam.\"}",
+      "usage": {
+        "completion_tokens": 677,
+        "prompt_tokens": 17457,
+        "total_tokens": 18134,
+        "completion_tokens_details": {
+          "reasoning_tokens": 339,
+          "text_tokens": 338
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 17457,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.038299,
+        "rate_cost_usd": 0.038299
+      },
+      "seconds": 6.08130669593811,
+      "budget_charge_usd": 0.038299,
+      "reserve_usd": 0.110165
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.2,
+      0.72
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.038299
+}

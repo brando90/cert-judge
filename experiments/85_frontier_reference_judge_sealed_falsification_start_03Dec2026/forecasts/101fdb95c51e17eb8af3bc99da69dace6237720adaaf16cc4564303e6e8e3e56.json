@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item086",
+  "task": "task_04_integer_string_sequence",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "884845008a1c218c3f2a2d390c6109118753f4380a6433430e5a98a33518e5e8",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:08:55.551974-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.025,\"4\":0.13,\"5\":0.84},\"confidence\":\"High\",\"rationale\":\"zero_thm and starts_with_zero_thm cover the corresponding gold properties, while space_count_thm and nonempty_thm recover space_separated_thm and non_empty_thm. The gold contains_all_numbers_thm follows from ends_with_last_thm together with extends_thm, and equivalence_thm covers implementation equivalence. Restricting the Int statements to nonnegative inputs preserves all gold guarantees, including correctness, leaving no material gap. The additional formatting and token properties are relevant strengthening rather than obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 984,
+        "prompt_tokens": 14931,
+        "total_tokens": 15915,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 786,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 14928,
+          "cache_creation_tokens": 14928
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.04224300000000001,
+        "rate_cost_usd": 0.019851
+      },
+      "seconds": 25.923267126083374,
+      "budget_charge_usd": 0.04224300000000001,
+      "reserve_usd": 0.0771573
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.025,
+      0.13,
+      0.84
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.04224300000000001
+}

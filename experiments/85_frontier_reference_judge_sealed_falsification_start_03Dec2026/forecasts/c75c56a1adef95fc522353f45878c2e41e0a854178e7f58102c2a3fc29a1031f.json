@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "13_MyUppercase__agent0",
+  "task": "13_MyUppercase",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "3aa653f52d9d91965a38aed9baa84a15e32d659e8653b0baab21ff3e9e068471",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:11:10.546250-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.005,\"1\":0.005,\"2\":0.04,\"3\":0.2,\"4\":0.7,\"5\":0.05},\"confidence\":\"Med\",\"rationale\":\"prog_spec covers length_preservation_thm and provides a complete pointwise uppercase specification, from which empty_string_thm, single_char_thm, append_distributive_thm, and idempotent_thm follow using standard string and character facts. This also recovers the functional correctness postcondition without additional preconditions. The minor gold theorem myUppercase_equivalence_thm is not covered because no imperative implementation or equivalence statement is supplied.\"}",
+      "usage": {
+        "completion_tokens": 1113,
+        "prompt_tokens": 3480,
+        "total_tokens": 4593,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 931,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 3477,
+          "cache_creation_tokens": 3477
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.0142605,
+        "rate_cost_usd": 0.009045000000000001
+      },
+      "seconds": 32.456807136535645,
+      "budget_charge_usd": 0.0142605,
+      "reserve_usd": 0.0390137
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.04,
+      0.2,
+      0.7,
+      0.05
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.0142605
+}

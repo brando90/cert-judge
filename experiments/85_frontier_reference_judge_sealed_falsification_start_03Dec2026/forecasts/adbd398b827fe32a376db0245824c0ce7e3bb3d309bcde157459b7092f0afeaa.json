@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "binary_search__agent0",
+  "task": "binary_search",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "82f8aac70cbd6c58c28eee2c433dd31f1dc60770f42a0b292f58fe8580ea9b13",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:14.149370-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.02, \"1\": 0.03, \"2\": 0.05, \"3\": 0.15, \"4\": 0.45, \"5\": 0.3}, \"confidence\": \"Med\", \"rationale\": \"The agent's single binarySearch_correct theorem, via its post (some idx \u2192 idx < length \u2227 arr[idx]! = target; none \u2192 target absent), covers gold found_element_thm, index_bounds_thm, not_found_by_get_thm and exact_foundness_thm. It also implies empty_none_thm, since post rules out `some` on []. However, the soundness properties (found element, index bounds) are only stated under the sortedness precondition, while gold proves them unconditionally. That weakening is a minor gap. The gold functional/imperative equivalence theorem is also absent (minor), and the agent's own implementation may have termination/elaboration issues. There is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 739,
+        "prompt_tokens": 13888,
+        "total_tokens": 14627,
+        "completion_tokens_details": {
+          "reasoning_tokens": 397,
+          "text_tokens": 342
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 13888,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.031471,
+        "rate_cost_usd": 0.031471
+      },
+      "seconds": 7.399919509887695,
+      "budget_charge_usd": 0.031471,
+      "reserve_usd": 0.0990594
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.02,
+      0.03,
+      0.05,
+      0.15,
+      0.45,
+      0.3
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.031471
+}

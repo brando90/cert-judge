@@ -1,0 +1,64 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item084",
+  "task": "task_22_shell_quoting",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "cce1a9291efb1ebfc48444511e2a89834236ccc70febeae56bc7350b1506ff28",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:25:51.599892-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 3.4316954612731934
+    },
+    {
+      "started": "2026-12-03T08:25:57.032734-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 3.291996717453003
+    },
+    {
+      "started": "2026-12-03T08:26:04.325500-08:00",
+      "attempt": 3,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.314607620239258
+    },
+    {
+      "started": "2026-12-03T08:33:41.857988-08:00",
+      "attempt": 4,
+      "recovery": "pre-scoring infrastructure amendment",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.002,\"3\":0.006,\"4\":0.05,\"5\":0.94},\"confidence\":\"High\",\"rationale\":\"The agent's empty_thm, safe_thm, and unsafe_thm cover the gold empty_thm, safe_thm, and quoting_thm, with character-wise apostrophe replacement expressing the same quoting behavior. Its correctness_thm combines these guarantees, and quote_equivalence_thm covers the gold quote_equiv_thm with the equality reversed; no gold guarantee is uncovered. The additional roundtrip, length, exception, and supporting lemmas are relevant, and the bounded tests do not constitute obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 23786,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 376,
+        "reasoning_output_tokens": 189
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 17.336263418197632
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.002,
+      0.006,
+      0.05,
+      0.94
+    ],
+    "final_score_0_5": 5
+  }
+}

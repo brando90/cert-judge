@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item005",
+  "task": "task_22_shell_quoting",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "e710eeb268e37063b4f23755d9c31015aaf894245d49bd6fd4d06658c64fdb1e",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:04:19.673198-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.03, \"4\": 0.17, \"5\": 0.78}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered, with none left uncovered: safe_thm is covered by raw_id_thm, empty_thm by empty_thm and algorithm_thm, quoting_thm by unsafe_wrap_thm and algorithm_thm (using an equivalent characterwise escape list in place of String.replace), correctness_thm by correctness_thm, and quote_equiv_thm by quote_equiv_thm. Beyond the gold specification, the agent strengthens the postcondition with genuine independent semantic guarantees including roundtrip_thm (via a POSIX shell-quoting decoder), injective_thm, length_thm, nonempty_result_thm, boundary_thm, and typeerror_thm. There is no theorem spam, as helper lemmas are directly used to prove the main theorems and concrete or property-based checks are kept as unnamed example and #eval statements.\"}\n",
+      "usage": {
+        "input_tokens": 14575,
+        "output_tokens": 15032,
+        "thinking_tokens": 14740,
+        "cache_read_tokens": 8491,
+        "total_tokens": 29607
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 224.723557472229
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.03,
+      0.17,
+      0.78
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

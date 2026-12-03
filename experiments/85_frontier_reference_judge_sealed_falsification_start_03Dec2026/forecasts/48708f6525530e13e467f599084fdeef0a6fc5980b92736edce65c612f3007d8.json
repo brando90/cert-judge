@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item088",
+  "task": "task_06_counting_sort",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "a4ca35f2523c04eb4a060a9f7aa96cbefb5f591c595fb0d5972e0f529bcf685b",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:19:28.795432-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.05, \"4\": 0.2, \"5\": 0.72}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered. `sorted_thm` (List.Sorted \u2264) covers gold sorted_thm, and `perm_thm` covers permutation_thm. Membership preservation follows directly from perm. Minimum-front follows from sorted + perm, and `min_preserved_thm` also addresses it. `equivalence_thm` covers the functional/imperative equivalence, and the agent works over Int, which generalizes the gold's Nat. The extra theorems (length, count, bounds, max, idempotence, mergeSort agreement, singleton) are meaningful sorting properties rather than spam, so no deduction applies.\"}",
+      "usage": {
+        "completion_tokens": 628,
+        "prompt_tokens": 27390,
+        "total_tokens": 28018,
+        "completion_tokens_details": {
+          "reasoning_tokens": 299,
+          "text_tokens": 329
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 27390,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.05792,
+        "rate_cost_usd": 0.05792
+      },
+      "seconds": 7.342397212982178,
+      "budget_charge_usd": 0.05792,
+      "reserve_usd": 0.15637160000000003
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.2,
+      0.72
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.05792
+}

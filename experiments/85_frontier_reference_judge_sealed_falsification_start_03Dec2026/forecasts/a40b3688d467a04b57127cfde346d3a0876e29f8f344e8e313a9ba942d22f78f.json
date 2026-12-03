@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item034",
+  "task": "task_08_base32_encoding",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "b4d3bed0c4140e2a2f3338cf01df7ee0636e60ecbd00a5835ebdd05a70017283",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:42:56.165384-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.01, \"3\": 0.04, \"4\": 0.22, \"5\": 0.72}, \"confidence\": \"High\", \"rationale\": \"All public gold theorems\u2014`length_thm`, `correctness_thm`, and `encode_equiv_thm`\u2014are covered by the agent's `encode_length_thm`, `correctness_thm`, and `encode_equiv_thm`, leaving no uncovered gold theorems. The agent preserves the gold preconditions (`encode_length_thm` and `encode_equiv_thm` hold unconditionally on `List Nat`, while `Pre` captures the `UInt8` byte bound `< 256` for `correctness_thm`) and substantially strengthens `Post` via `Post_prop` to include Base32 decode round-trip, padding structure, output alphabet, case-folding, and `map01` guarantees. The additional decode theorems (`roundtrip_thm`, `invalid_digit_thm`, `decode_equiv_thm`, etc.) and bit/base-conversion lemmas formalize genuine `b32decode` behavior from the Python source and supporting proof infrastructure rather than theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 21836,
+        "output_tokens": 18195,
+        "thinking_tokens": 17867,
+        "cache_read_tokens": 8636,
+        "total_tokens": 40031
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 219.988383769989
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.04,
+      0.22,
+      0.72
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

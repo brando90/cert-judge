@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item042",
+  "task": "task_11_html_escaping",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "e08a1d73559d0f56690d62b21dd2488884ef5f85f60116a952a50c218f94364c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:48:01.628255-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.01, \"2\": 0.015, \"3\": 0.05, \"4\": 0.27, \"5\": 0.65}, \"confidence\": \"High\", \"rationale\": \"All gold specification theorems are covered: `replacement_thm` is covered (and strengthened beyond `rfl`) by `single_pass_thm`, `ordering_thm` is immediately recovered from `append_thm` and `special_chars_thm`, `correctness_thm` is covered by `escape_correct`, and `escape_equiv_thm` is covered by `escape_eq_escapeSinglePassImp` and `escape_eq_escapeImp`. No gold guarantee is uncovered, as gold's `foldl_append_init` is merely an internal `List.foldl` proof helper for `ordering_thm` whose string-level concatenation property is captured directly by `append_thm`. Although the file is lengthy and includes minor boilerplate such as the wrapper bridge `benchmark_escape_eq_thm` and trivial unary instantiations of `append_prop` and `injective_prop` inside `Post_prop`, its extra theorems (`no_angle_brackets_thm`, `no_quotes_when_quote_true_thm`, `unchanged_iff_no_special_thm`, `injective_thm`) establish substantive safety and structural properties rather than obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 15952,
+        "output_tokens": 27558,
+        "thinking_tokens": 27189,
+        "cache_read_tokens": 8632,
+        "total_tokens": 43510
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 312.39611983299255
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.01,
+      0.015,
+      0.05,
+      0.27,
+      0.65
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

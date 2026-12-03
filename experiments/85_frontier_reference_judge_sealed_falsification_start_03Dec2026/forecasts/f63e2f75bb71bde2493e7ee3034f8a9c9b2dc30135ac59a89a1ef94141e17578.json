@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item049",
+  "task": "task_20_integer_exponentiation",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "f4b03f29948d49f15b4d56c1ba309be998116964de1c897b8f89ac772d87e62e",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:05:36.301196-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.002,\"2\":0.007,\"3\":0.06,\"4\":0.24,\"5\":0.69},\"confidence\":\"Med\",\"rationale\":\"The agent covers all five gold power properties through exp_zero_thm, exp_one_thm, zero_base_thm, one_base_thm, and succ_exp_thm, and myPower_correct supplies a stronger postcondition. myPower_equiv covers the imperative equivalence, while foldl_mul_base together with myPower_eq_pow recovers foldl_range_pow_aux; no gold guarantee is missing. The additional algebraic properties and integer-input specifications are relevant, and the extensive testing does not clearly constitute theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 1138,
+        "prompt_tokens": 10538,
+        "total_tokens": 11676,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 942,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.016228,
+        "rate_cost_usd": 0.016228
+      },
+      "seconds": 36.53214359283447,
+      "budget_charge_usd": 0.016228,
+      "reserve_usd": 0.06253940000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0010000000000000002,
+      0.0020000000000000005,
+      0.007000000000000001,
+      0.060000000000000005,
+      0.24000000000000002,
+      0.6900000000000001
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.016228
+}

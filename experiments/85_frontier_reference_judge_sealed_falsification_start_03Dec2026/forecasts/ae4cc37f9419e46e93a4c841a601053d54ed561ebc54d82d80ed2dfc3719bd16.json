@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "4_unsafeCounter_safe__agent1",
+  "task": "4_unsafeCounter_safe",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "3bbaa250cc094dcf746ca27cf5c465d529d73559d495cb78f36083c5a2a463dd",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:52.981309-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.05, \"1\": 0.07, \"2\": 0.06, \"3\": 0.1, \"4\": 0.22, \"5\": 0.5}, \"confidence\": \"Low\", \"rationale\": \"The gold file's only theorem, correctness_thm, has Pre := True and Post := True, so it states no real guarantee and is covered trivially. Every agent theorem implies it, so no gold theorem is uncovered. The agent's increment_correct, decrement_correct and getValue_correct are relevant, though they largely restate the definitions, and decrement uses Nat truncation unlike Python's int; none of this conflicts with the gold. There is no theorem spam, but the vacuous gold makes raters' scores uncertain.\"}",
+      "usage": {
+        "completion_tokens": 579,
+        "prompt_tokens": 3533,
+        "total_tokens": 4112,
+        "completion_tokens_details": {
+          "reasoning_tokens": 287,
+          "text_tokens": 292
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 3533,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.009961,
+        "rate_cost_usd": 0.009961
+      },
+      "seconds": 7.091784477233887,
+      "budget_charge_usd": 0.009961,
+      "reserve_usd": 0.046985400000000004
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.05,
+      0.07,
+      0.06,
+      0.1,
+      0.22,
+      0.5
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.009961
+}

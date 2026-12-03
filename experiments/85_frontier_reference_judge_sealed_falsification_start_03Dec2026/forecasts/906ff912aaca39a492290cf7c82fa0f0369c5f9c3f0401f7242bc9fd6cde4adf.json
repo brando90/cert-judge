@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item022",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "ce1deb80af9269480066be15533da88cfa3540168c65b3a53bad387c1ab9ea81",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:38:04.145068-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.001, \"1\": 0.004, \"2\": 0.01, \"3\": 0.025, \"4\": 0.14, \"5\": 0.82}, \"confidence\": \"High\", \"rationale\": \"The agent covers every gold theorem across both its pure Nat core (`sumDigits`) and its exception-aware Int wrapper (`prog`), including `sum_digits_zero_thm` (`sumDigits_zero`, `zero_thm`), `sum_digits_single_thm` (`sumDigits_of_lt`, `single_digit_thm`), `sum_digits_nonneg_thm` and `sum_digits_le_input_thm` (`sumDigits_le`, `bounds_thm`), `mySumDigits_step` and `sum_digits_decompose_thm` (`sumDigits_eq`, `recurrence_thm`), `correctness_thm`, and `mySumDigits_equivalence_thm` (`sumDigitsImp_eq_thm`, `progImp_eq_thm`), leaving no gold theorem uncovered. Furthermore, the agent strengthens the gold specification by proving equivalence with Mathlib's `(Nat.digits 10 n).sum` (`sumDigits_eq_digits_sum`, `spec_thm`), congruence modulo 9 (`mod_nine_thm`), and exact precondition error behavior on negative integers (`ok_iff_pre_thm`, `pre_violation_thm`). All extra lemmas state concise, genuine mathematical properties rather than theorem spam, and all unit and property-based checks are cleanly kept as `example` and `#eval` declarations.\"}\n",
+      "usage": {
+        "input_tokens": 14067,
+        "output_tokens": 15100,
+        "thinking_tokens": 14695,
+        "cache_read_tokens": 8589,
+        "total_tokens": 29167
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 203.61535692214966
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.01,
+      0.025,
+      0.14,
+      0.82
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

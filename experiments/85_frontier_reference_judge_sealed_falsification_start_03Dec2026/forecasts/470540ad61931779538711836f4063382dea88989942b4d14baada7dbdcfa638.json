@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "2_heappush__agent1",
+  "task": "2_heappush",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "56cd2b9b3a3b699656247fcf4a1b8212d1e7e52839b6133c69df0d7447666b1b",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:20:24.082023-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.02, \"1\": 0.03, \"2\": 0.08, \"3\": 0.2, \"4\": 0.47, \"5\": 0.2}, \"confidence\": \"Med\", \"rationale\": \"The gold invariant theorem is covered by `heappush_preserves_heap` (IsHeap \u2192 IsHeap). The multiset part of `correctness_thm` is covered by the count-based `heappush_is_permutation`. The size postcondition (+1) is not stated explicitly; it follows from the permutation only under lawful BEq. The gold equivalence theorem has no counterpart, which is a minor gap. The extra root-is-min theorem is relevant to the task rather than spam, and the Ord-vs-LT/LE elaboration issues count as minor.\"}",
+      "usage": {
+        "completion_tokens": 534,
+        "prompt_tokens": 6557,
+        "total_tokens": 7091,
+        "completion_tokens_details": {
+          "reasoning_tokens": 230,
+          "text_tokens": 304
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 6557,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.015784,
+        "rate_cost_usd": 0.015784
+      },
+      "seconds": 9.194555282592773,
+      "budget_charge_usd": 0.015784,
+      "reserve_usd": 0.061930000000000006
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.02,
+      0.03,
+      0.08,
+      0.2,
+      0.47,
+      0.2
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.015784
+}

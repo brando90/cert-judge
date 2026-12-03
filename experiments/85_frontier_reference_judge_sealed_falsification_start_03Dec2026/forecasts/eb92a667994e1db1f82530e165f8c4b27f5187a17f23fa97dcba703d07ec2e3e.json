@@ -1,0 +1,56 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item059",
+  "task": "task_06_counting_sort",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "70c0441ac2e24cb09e8ce0d514ff52f92e145ad5b55279f5dc169f6eb255d87b",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:23:57.216476-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.97011661529541
+    },
+    {
+      "started": "2026-12-03T08:24:02.187411-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.41597318649292
+    },
+    {
+      "started": "2026-12-03T08:24:08.604257-08:00",
+      "attempt": 3,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.0,\"1\":0.0,\"2\":0.001,\"3\":0.009,\"4\":0.08,\"5\":0.91},\"confidence\":\"High\",\"rationale\":\"The agent's sorted_thm, perm_thm, and mem_thm cover gold sortedness, permutation, and membership preservation; head_min_thm together with the minimum-bound lemmas covers minimum_front_thm. counting_sort_correct covers main_correctness_thm with a stronger postcondition, and equiv_thm covers countingSort_equivalence_thm, leaving no uncovered gold task guarantee. The additional sorting properties are meaningful, and the few theorem aliases do not constitute obvious spam.\"}",
+      "usage": {
+        "input_tokens": 34386,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 264,
+        "reasoning_output_tokens": 85
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 12.559509754180908
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.001,
+      0.009,
+      0.08,
+      0.91
+    ],
+    "final_score_0_5": 5
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item050",
+  "task": "task_12_mean_absolute_deviation",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "15d7d9bb84b1a7b835a9f8b1d318bb6346379697cca52eb9cbf0e9cd08925c21",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:18:17.219540-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.07, \"4\": 0.3, \"5\": 0.6}, \"confidence\": \"Med\", \"rationale\": \"Gold non_negative_thm is covered directly and unconditionally by mad_nonneg_thm. Gold empty_list_thm and single_element_thm have no dedicated agent theorem, but mad_replicate_thm (no precondition) recovers both: replicate 0 c = [] gives mad [] = 0, and replicate 1 x = [x] gives mad [x] = 0. The equivalence theorem is covered by madImp_eq_mad and meanAbsoluteDeviationImp_eq, and the correctness theorem has an analogue. Extra theorems (shift, scale, permutation, bounds, pair) are meaningful MAD properties rather than spam.\"}",
+      "usage": {
+        "completion_tokens": 658,
+        "prompt_tokens": 17188,
+        "total_tokens": 17846,
+        "completion_tokens_details": {
+          "reasoning_tokens": 316,
+          "text_tokens": 342
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 17188,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.037666,
+        "rate_cost_usd": 0.037666
+      },
+      "seconds": 5.871869802474976,
+      "budget_charge_usd": 0.037666,
+      "reserve_usd": 0.105479
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.07,
+      0.3,
+      0.6
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.037666
+}

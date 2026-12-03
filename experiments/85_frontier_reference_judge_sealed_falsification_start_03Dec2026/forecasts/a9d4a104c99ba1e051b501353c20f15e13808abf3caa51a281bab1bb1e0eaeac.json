@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item081",
+  "task": "task_13_primality_testing",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "2adc2463df6c68be5941fb0d8f037fd0aba782934a5b2d15b1b986a756907346",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:19:15.511216-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.06, \"4\": 0.26, \"5\": 0.65}, \"confidence\": \"High\", \"rationale\": \"The agent proves full functional correctness, `isPrime_eq_prime_thm` (on n \u2265 0 the result is `.ok (decide (Nat.Prime n))`), which is stronger than and implies every gold property. Gold `composite_thm` is covered directly by `isPrime_false_iff_thm`, and gold `boolean_result_thm` by `isPrime_ok_thm`; the gold equivalence theorem is matched by `isPrime_eq_isPrimeImp`. Gold `base_cases_thm` (isPrime 2 = true) and `even_non_prime_thm` are not stated explicitly, but both follow immediately from the main theorem, and 0/1 are stated in `isPrime_zero_one_thm`. There is no theorem spam: the auxiliary lemmas are genuine proof infrastructure.\"}",
+      "usage": {
+        "completion_tokens": 674,
+        "prompt_tokens": 19401,
+        "total_tokens": 20075,
+        "completion_tokens_details": {
+          "reasoning_tokens": 276,
+          "text_tokens": 398
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 19401,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.042171999999999994,
+        "rate_cost_usd": 0.042171999999999994
+      },
+      "seconds": 6.294261693954468,
+      "budget_charge_usd": 0.042171999999999994,
+      "reserve_usd": 0.11638880000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.06,
+      0.26,
+      0.65
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.042171999999999994
+}

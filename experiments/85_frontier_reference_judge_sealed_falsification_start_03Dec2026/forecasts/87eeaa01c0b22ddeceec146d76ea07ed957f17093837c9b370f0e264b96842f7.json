@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item043",
+  "task": "task_23_duplicate_characters",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "9a6089f65bf910f94567e391269d4372318c512d564f4ce7f40becfcf8f4a9a9",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:48:35.339032-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.0, \"2\": 0.01, \"3\": 0.04, \"4\": 0.20, \"5\": 0.75}, \"confidence\": \"High\", \"rationale\": \"All gold guarantees are covered: empty_string_thm, double_length_thm, even_length_thm, correctness_thm, and duplicateChars_equivalence_thm are directly matched by empty_thm (and isEmpty_iff_thm), length_thm, even_length_thm, correctness_thm, and equivalence_thm, while char_preservation_thm is strengthened to a bidirectional equivalence in mem_thm. Although single_char_thm is not stated as a standalone lemma on singleton strings, it is clearly recovered from length_thm together with getElem_dup_thm (or even_index_thm and odd_index_thm) specialized to length-1 strings, leaving no gold theorem uncovered. The additional theorems consist of used list-level helper lemmas on dupList and substantive specification properties (such as count_thm, append_thm, reverse_thm, and injective_thm), with concrete tests and PBTs written as examples rather than obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 11751,
+        "output_tokens": 20464,
+        "thinking_tokens": 20148,
+        "cache_read_tokens": 8636,
+        "total_tokens": 32215
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 250.93646264076233
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.01,
+      0.04,
+      0.2,
+      0.75
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

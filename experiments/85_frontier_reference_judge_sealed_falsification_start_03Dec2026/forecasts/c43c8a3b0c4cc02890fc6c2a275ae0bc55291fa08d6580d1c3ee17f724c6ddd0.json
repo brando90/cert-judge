@@ -1,0 +1,91 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "harness": "Stanford gateway API",
+  "id": "1_MyAdd__agent1",
+  "task": "1_MyAdd",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "2fac33597de8d441c2860c6aad74a0f0f9a14c9e7dcbd0ac2ce8f54a92e2cfba",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:08:26.938807-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"modelUsage\": {}, \"status\": \"success\", \"num_turns\": 1, \"list_price_usd\": 0, \"provider_error\": \"You've hit your 5-hour limit \\u00b7 resets 12:40pm (America/Los_Angeles)\"}",
+      "seconds": 17.369629859924316,
+      "harness": "claude"
+    },
+    {
+      "started": "2026-12-03T08:08:46.309031-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"modelUsage\": {}, \"status\": \"success\", \"num_turns\": 1, \"list_price_usd\": 0, \"provider_error\": \"You've hit your 5-hour limit \\u00b7 resets 12:40pm (America/Los_Angeles)\"}",
+      "seconds": 7.3234663009643555,
+      "harness": "claude"
+    },
+    {
+      "started": "2026-12-03T08:08:57.633098-08:00",
+      "attempt": 3,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"modelUsage\": {}, \"status\": \"success\", \"num_turns\": 1, \"list_price_usd\": 0, \"provider_error\": \"You've hit your 5-hour limit \\u00b7 resets 12:40pm (America/Los_Angeles)\"}",
+      "seconds": 19.199267387390137,
+      "harness": "claude"
+    },
+    {
+      "started": "2026-12-03T08:20:03.858402-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 1, \"final_score_0_5\": 1, \"score_distribution\": {\"0\": 0.15, \"1\": 0.5, \"2\": 0.25, \"3\": 0.08, \"4\": 0.02, \"5\": 0.0}, \"confidence\": \"Med\", \"rationale\": \"The agent's only theorem, sum_nat_correct, says that under the precondition the result equals a + b. That restates the implementation, which uses exactly a + b, so it is not an independent property statement. None of the gold property theorems (right_identity_thm, left_identity_thm, commutativity_thm, associativity_thm) or the imperative equivalence myAdd_equivalence are stated; only concrete examples such as sum_nat 0 5 = 5 touch identity behaviour. The theorem is relevant and non-vacuous but covers no gold theorem, so it scores 1, and there is no spam.\"}",
+      "usage": {
+        "completion_tokens": 626,
+        "prompt_tokens": 5223,
+        "total_tokens": 5849,
+        "completion_tokens_details": {
+          "reasoning_tokens": 311,
+          "text_tokens": 315
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 5223,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.013576,
+        "rate_cost_usd": 0.013576
+      },
+      "seconds": 7.309040784835815,
+      "budget_charge_usd": 0.013576,
+      "reserve_usd": 0.05328840000000001
+    }
+  ],
+  "billed_usd": 0.013576,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.15,
+      0.5,
+      0.25,
+      0.08,
+      0.02,
+      0.0
+    ],
+    "final_score_0_5": 1
+  }
+}

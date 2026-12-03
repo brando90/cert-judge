@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "humaneval_13__gcd__agent0",
+  "task": "humaneval_13__gcd",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "0fa11fcaa86d8e96d6eec1ca78645fc42d473059b67dc97ce21667f97e5b407f",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:25.591015-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.0, \"1\": 0.02, \"2\": 0.05, \"3\": 0.25, \"4\": 0.55, \"5\": 0.13}, \"confidence\": \"Med\", \"rationale\": \"The agent covers most gold properties for its Int-based implementation. greatest_common_divisor_self, _zero and _zero_left together cover gcd_self and gcd_zero. greatest_common_divisor_divides covers divisibility, and greatest_common_divisor_largest covers maximality. Commutativity (commutativity_thm) is missing, and so is the minor imperative equivalence theorem; the extra nonneg and abs lemmas are relevant rather than spam.\"}",
+      "usage": {
+        "completion_tokens": 560,
+        "prompt_tokens": 6402,
+        "total_tokens": 6962,
+        "completion_tokens_details": {
+          "reasoning_tokens": 284,
+          "text_tokens": 276
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 6402,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.015604,
+        "rate_cost_usd": 0.015604
+      },
+      "seconds": 5.68421745300293,
+      "budget_charge_usd": 0.015604,
+      "reserve_usd": 0.05796560000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.02,
+      0.05,
+      0.25,
+      0.55,
+      0.13
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.015604
+}

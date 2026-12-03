@@ -1,0 +1,49 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item087",
+  "task": "task_05_factorial",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "8d6eebe1339f6a09abc8b4eadb8242d8bf7d740e8cdbeb47e000ee95aa6bbc7a",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:26:06.782136-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.262920618057251
+    },
+    {
+      "started": "2026-12-03T08:26:11.049121-08:00",
+      "attempt": 2,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.015,\"4\":0.1,\"5\":0.88},\"confidence\":\"High\",\"rationale\":\"The agent covers factorial_zero_thm, factorial_one_thm, factorial_succ_thm, and factorial_positive_thm directly, and covers myFactorial_equivalence_thm through factorial_equiv_thm. Although factorial_growth_thm is not explicitly named, the recurrence and factorial_eq_one_thm recover it: for n > 2, the predecessor's factorial exceeds 1, so factorial n > n. The correctness statement preserves the gold guarantees on natural inputs; no gold guarantee remains substantively uncovered, and the additional factorial laws and input-validation results are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 24111,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 414,
+        "reasoning_output_tokens": 211
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 17.73870611190796
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.015,
+      0.1,
+      0.88
+    ],
+    "final_score_0_5": 5
+  }
+}

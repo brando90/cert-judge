@@ -1,0 +1,75 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "harness": "Stanford gateway API",
+  "id": "18_MyFibonacci__agent1",
+  "task": "18_MyFibonacci",
+  "set": "old",
+  "seed": 8501,
+  "prompt_sha256": "ed35de5b8d2e099bdb788b865cbde3ad0a2ebcf56f7af6c0539995b4a04b1383",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:06:23.284554-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"modelUsage\": {}, \"status\": \"success\", \"num_turns\": 1, \"list_price_usd\": 0, \"provider_error\": \"You've hit your 5-hour limit \\u00b7 resets 12:40pm (America/Los_Angeles)\"}",
+      "seconds": 158.46985960006714,
+      "harness": "claude"
+    },
+    {
+      "started": "2026-12-03T08:20:02.520522-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 1, \"final_score_0_5\": 1, \"score_distribution\": {\"0\": 0.25, \"1\": 0.55, \"2\": 0.15, \"3\": 0.04, \"4\": 0.01, \"5\": 0.0}, \"confidence\": \"Med\", \"rationale\": \"The agent's only theorems, fibonacci_correct and the duplicate fibonacci_eq_fibRec, state that the iterative implementation equals a recursive definition. That corresponds only to the gold myFibonacci_equivalence_thm, which is a minor item and restates the implementation rather than giving an independent property. None of the gold property theorems is stated: fibonacci_zero_thm, fibonacci_one_thm, fibonacci_rec_thm, fibonacci_nonneg_thm and fibonacci_increasing_thm are all uncovered, as is a correctness theorem over a Post conjunction. The duplicate theorem is trivial repetition, not real spam, and the agent's loop appears buggy (it returns 1 for n=3), but the score is 1 for having only an implementation-restating theorem.\"}",
+      "usage": {
+        "completion_tokens": 796,
+        "prompt_tokens": 5819,
+        "total_tokens": 6615,
+        "completion_tokens_details": {
+          "reasoning_tokens": 408,
+          "text_tokens": 388
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 5819,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.015618,
+        "rate_cost_usd": 0.015618
+      },
+      "seconds": 11.63343858718872,
+      "budget_charge_usd": 0.015618,
+      "reserve_usd": 0.05564240000000001
+    }
+  ],
+  "billed_usd": 0.015618,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.25,
+      0.55,
+      0.15,
+      0.04,
+      0.01,
+      0.0
+    ],
+    "final_score_0_5": 1
+  }
+}

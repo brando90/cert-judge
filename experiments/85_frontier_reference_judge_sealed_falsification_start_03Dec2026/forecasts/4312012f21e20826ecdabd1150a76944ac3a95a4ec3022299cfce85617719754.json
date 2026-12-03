@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item031",
+  "task": "task_18_topological_sorting",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "3390b62a8220b8731ca349ca4eeb55f4c90c0067bd2fd8723b90b74af24fe562",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:40:38.856254-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 1, \"final_score_0_5\": 1, \"score_distribution\": {\"0\": 0.07, \"1\": 0.68, \"2\": 0.2, \"3\": 0.04, \"4\": 0.008, \"5\": 0.002}, \"confidence\": \"High\", \"rationale\": \"The agent file is truncated before stating any theorem about `topologicalSort` itself (omitting `end topological_sort` and leaving an ill-typed `order : Nat` binder in `idx_lt_of_hasEdge` and `idx_lt_of_reach`), so none of the gold property theorems\u2014such as `returned_order_thm`, `exists_iff_some_thm`, `none_iff_no_order_thm`, `path_order_thm`, or `cycle_blocks_order_thm`\u2014nor `main_correctness_thm` are covered. The only statements mentioning `topologicalSort` are closed unit-test `example`s (matching concrete cases like `empty_graph_thm`, `two_cycle_none_thm`, and `invalid_edge_none_thm`, which do not cover gold property theorems under Convention 2), while `mem_lexPerms` matches only the implementation helper `mem_candidateOrders`. Nevertheless, the agent states several non-vacuous relevant theorems about its checker functions and graph predicates (`pre_iff`, `isTopologicalOrder_iff`, `lexPerms_pairwise`, and `no_cycle_of_topo`), warranting a score of 1 with no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 17282,
+        "output_tokens": 30725,
+        "thinking_tokens": 30341,
+        "cache_read_tokens": 8495,
+        "total_tokens": 48007
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 376.13247513771057
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.07,
+      0.68,
+      0.2,
+      0.04,
+      0.008,
+      0.002
+    ],
+    "final_score_0_5": 1
+  },
+  "status": "ok"
+}

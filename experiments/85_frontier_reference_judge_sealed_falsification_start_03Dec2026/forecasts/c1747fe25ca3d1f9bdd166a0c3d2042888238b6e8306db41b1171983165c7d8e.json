@@ -1,0 +1,64 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item058",
+  "task": "task_13_primality_testing",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "5afaebd4e1341c9640ce0812b62d023d6378ebba56f6f8a194dfcd01d02f0a04",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:23:52.343342-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.8195691108703613
+    },
+    {
+      "started": "2026-12-03T08:23:57.163685-08:00",
+      "attempt": 2,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.778963804244995
+    },
+    {
+      "started": "2026-12-03T08:24:03.944095-08:00",
+      "attempt": 3,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.2760608196258545
+    },
+    {
+      "started": "2026-12-03T08:33:41.877086-08:00",
+      "attempt": 4,
+      "recovery": "pre-scoring infrastructure amendment",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.002,\"3\":0.006,\"4\":0.04,\"5\":0.95},\"confidence\":\"High\",\"rationale\":\"The agent's trialDivision_correct, primality_thm, and nonprime_thm cover gold soundness, composite rejection, and even-number rejection, including the corresponding specification-layer properties. edge_cases_thm and small_primes_thm recover base_cases_thm; returns_bool_thm recovers boolean_result_thm, and these guarantees recover correctness_thm under the corresponding nonnegative-input precondition. functional_eq_imperative covers isPrime_equivalence_thm, leaving no uncovered gold guarantees; the additional lemmas and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 26346,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 309,
+        "reasoning_output_tokens": 112
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 14.114605188369751
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.002,
+      0.006,
+      0.04,
+      0.95
+    ],
+    "final_score_0_5": 5
+  }
+}

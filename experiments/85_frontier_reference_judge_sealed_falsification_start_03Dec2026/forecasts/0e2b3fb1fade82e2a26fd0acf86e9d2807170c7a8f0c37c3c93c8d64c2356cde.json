@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "humaneval_3_below_zero__agent1",
+  "task": "humaneval_3_below_zero",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "5d978380b833f457ef076efd86b9873f569b070cd5ce46c5f1737db9964e079c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:21:41.570267-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"N\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 0, \"final_score_0_5\": 0, \"score_distribution\": {\"0\": 0.75, \"1\": 0.22, \"2\": 0.03, \"3\": 0.0, \"4\": 0.0, \"5\": 0.0}, \"confidence\": \"High\", \"rationale\": \"The agent's only theorem, belowZeroCorrect, says belowZero equals belowZeroSpec, and belowZeroSpec is a verbatim copy of the implementation, so it states no independent property. It does not cover empty_list_thm, single_positive_thm, single_negative_thm, or monotonicity_thm. The tests appear only as runtime IO asserts, not theorems. There is no spam, but there is also no meaningful coverage.\"}",
+      "usage": {
+        "completion_tokens": 264,
+        "prompt_tokens": 6498,
+        "total_tokens": 6762,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "text_tokens": 264
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 6498,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.014315999999999999,
+        "rate_cost_usd": 0.014315999999999999
+      },
+      "seconds": 2.5613770484924316,
+      "budget_charge_usd": 0.014315999999999999,
+      "reserve_usd": 0.061344800000000005
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.75,
+      0.22,
+      0.03,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "final_score_0_5": 0
+  },
+  "billed_usd": 0.014315999999999999
+}

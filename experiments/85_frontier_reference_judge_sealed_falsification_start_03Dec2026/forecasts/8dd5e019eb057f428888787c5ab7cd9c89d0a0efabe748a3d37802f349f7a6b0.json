@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item052",
+  "task": "task_08_base32_encoding",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "f34ae33cae1782dba6f1e30ee92839707f986562ddc991ccac501ada74577e9c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:55:06.651738-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.01, \"3\": 0.035, \"4\": 0.15, \"5\": 0.8}, \"confidence\": \"High\", \"rationale\": \"All gold theorem statements are covered, with none left uncovered: length_thm is directly matched by encode_length_thm, correctness_thm is strengthened by the agent's correctness_thm (whose Post_prop includes encode_length_prop alongside round-trip, injectivity, padding, and decoder specifications while preserving the trivial Pre), and encode_equiv_thm is matched by b32encode_imp_eq. Although b32encode_imp_eq leaves a trailing sorry after proving the loop invariant forIn_encode, it states the exact imperative-functional equivalence guarantee on List UInt8 and fully counts under statement-only coverage and Convention 1. There is no theorem spam: unit tests are written as examples, the extra specification theorems capture genuine properties of both b32encode and b32decode from the Python source (such as encode_decode_thm), and the preceding lemmas are legitimate helpers used in those proofs.\"}\n",
+      "usage": {
+        "input_tokens": 29614,
+        "output_tokens": 15693,
+        "thinking_tokens": 15381,
+        "cache_read_tokens": 8637,
+        "total_tokens": 45307
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 201.35062456130981
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.01,
+      0.035,
+      0.15,
+      0.8
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

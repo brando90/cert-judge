@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item022",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "8f0a6ca06e045fb22b1c9062956eca28861a9ef5ab4f2cae328d6f8a3cdd05b6",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:38:04.146173-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.001, \"1\": 0.002, \"2\": 0.007, \"3\": 0.02, \"4\": 0.12, \"5\": 0.85}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered and none are uncovered: sum_digits_zero_thm is covered by sumDigits_zero and zero_thm, sum_digits_single_thm by sumDigits_of_lt and single_digit_thm, sum_digits_nonneg_thm and sum_digits_le_input_thm by sumDigits_le and bounds_thm, mySumDigits_step and sum_digits_decompose_thm by sumDigits_eq and recurrence_thm, correctness_thm by correctness_thm, and mySumDigits_equivalence_thm by sumDigitsImp_eq_thm and progImp_eq_thm. The agent preserves the non-negative integer precondition via Pre and strengthens Post_prop with full functional equivalence to Mathlib's base-10 digit list sum via sumDigits_eq_digits_sum and spec_thm, alongside explicit negative-input error guarantees in ok_iff_pre_thm and pre_violation_thm. Additional theorems like sumDigits_mod_nine, sumDigits_eq_zero_iff, and sumDigits_ten_mul_add capture substantive mathematical properties and clean lifting lemmas rather than theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 14160,
+        "output_tokens": 12771,
+        "thinking_tokens": 12408,
+        "cache_read_tokens": 8495,
+        "total_tokens": 26931
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 154.6379997730255
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.002,
+      0.007,
+      0.02,
+      0.12,
+      0.85
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "insertion_sort__agent1",
+  "task": "insertion_sort",
+  "set": "old",
+  "seed": 8500,
+  "prompt_sha256": "e0abdd8c8b8b8a4ab90bc13a93a970442685a1fd7bfcdebc652f6827fa4f4219",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:16:18.714759-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":4,\"final_score_0_5\":4,\"score_distribution\":{\"0\":0.005,\"1\":0.005,\"2\":0.01,\"3\":0.15,\"4\":0.8,\"5\":0.03},\"confidence\":\"High\",\"rationale\":\"The agent's insertionSort_correct covers sorted_thm and permutation_thm, using integer lists and an equivalent index-based sortedness predicate. These guarantees also recover membership_preservation_thm, minimum_front_thm, and idempotent_thm, the last by uniqueness of sorted permutations. The functional\u2013imperative equivalence theorem is uncovered, which is a minor gap under the conventions; there is no theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 545,
+        "prompt_tokens": 6030,
+        "total_tokens": 6575,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 375,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 6027,
+          "cache_creation_tokens": 6027
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.0177955,
+        "rate_cost_usd": 0.008755
+      },
+      "seconds": 12.602245092391968,
+      "budget_charge_usd": 0.0177955,
+      "reserve_usd": 0.04555650000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.01,
+      0.15,
+      0.8,
+      0.03
+    ],
+    "final_score_0_5": 4
+  },
+  "billed_usd": 0.0177955
+}

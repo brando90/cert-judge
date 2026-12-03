@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item028",
+  "task": "task_20_integer_exponentiation",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "5e01f14cc7c2fb84d4dd425ac1308d737355fd8f295293efdd385b071efe5afd",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:38:04.168826-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.005, \"1\": 0.005, \"2\": 0.02, \"3\": 0.08, \"4\": 0.55, \"5\": 0.34}, \"confidence\": \"Med\", \"rationale\": \"The agent directly covers power_zero_thm (via zero_exponent_thm), power_zero_base_thm (via zero_base_thm), power_succ_thm (via successor_thm, up to multiplication commutativity), correctness_thm, and myPower_equivalence_thm (via equivalence_thm), while accurately modeling the Int precondition and negative-input ValueError (invalid_input_thm). However, it omits explicit counterparts to power_one_base_thm (1^e = 1) and power_one_thm (b^1 = b); although power_one_thm follows in one step from zero_exponent_thm and successor_thm, recovering power_one_base_thm without induction relies on power_thm (prog base exponent = .ok (base ^ exponent.toNat)), which equates the agent's recursive power helper to Lean's identically structured power definition (Convention 2). Counting power_one_base_thm and the unstated power_one_thm as 1-2 minor gaps and applying the tie-break rule between 4 and 5 yields a score of 4, with no theorem spam present.\"}\n",
+      "usage": {
+        "input_tokens": 8795,
+        "output_tokens": 48040,
+        "thinking_tokens": 47677,
+        "cache_read_tokens": 8741,
+        "total_tokens": 56835
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 740.0671854019165
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.005,
+      0.02,
+      0.08,
+      0.55,
+      0.34
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

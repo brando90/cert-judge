@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item011",
+  "task": "task_15_prime_fibonacci_search",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "6971c461a84a876bff4e02d99ee58f08f39f298c4ad2aab6e86665813d1da50c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:15:29.406494-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.0, \"2\": 0.01, \"3\": 0.04, \"4\": 0.25, \"5\": 0.7}, \"confidence\": \"High\", \"rationale\": \"All gold specification guarantees are covered and largely strengthened: `prime_fib_is_prime_thm` (with `is_prime_correct_thm`), `prime_fib_is_fib_thm`, and `prime_fib_ge_two_thm` cover and strengthen `result_is_prime_thm`, `result_is_fib_thm`, and `positivity_thm`, while `prime_fib_correct` and `prime_fib_equiv` directly cover `correctness_thm` and `primeFib_equivalence_thm`. Gold's `monotone_thm` (conditioned on fuel non-exhaustion `primeFib (n + 1) \u2260 0`) is covered unconditionally for `m \u2264 10` by `prime_fib_strict_mono_thm` and recovered across the agent's full in-fuel range (`n \u2264 count_prime_fib_below (2 + default_fuel)`) via `prime_fib_nth_thm` and `count_prime_fib_below_mono`. No gold property theorem is uncovered (only unused implementation-specific helpers like `helper_exhausted` lack a direct counterpart since fuel exhaustion returns `2` instead of `0`), and the agent additionally proves exact `n`-thness and `Nat.Prime` equivalence with no theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 14318,
+        "output_tokens": 28744,
+        "thinking_tokens": 28349,
+        "cache_read_tokens": 8487,
+        "total_tokens": 43062
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 338.13601779937744
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.01,
+      0.04,
+      0.25,
+      0.7
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

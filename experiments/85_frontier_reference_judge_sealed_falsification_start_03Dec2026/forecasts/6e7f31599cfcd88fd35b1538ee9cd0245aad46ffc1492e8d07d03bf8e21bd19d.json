@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item006",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "13e8bbb99ff2ce9af38fcfadb9b7286aea1b85e3f406c69fd407d2a905a1e7ca",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:01:19.389788-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.0,\"1\":0.0,\"2\":0.0,\"3\":0.01,\"4\":0.06,\"5\":0.93},\"confidence\":\"High\",\"rationale\":\"The agent's zero_thm, singleDigit_thm, and bounds_thm cover the gold zero, single-digit, nonnegativity, and upper-bound guarantees. Its digits_thm independently characterizes the digit sum, while recurrence_thm together with zero_thm recovers the gold step and decomposition properties. The correctness and functional/imperative equivalence guarantees are also covered, leaving no substantive gold guarantee uncovered; the additional rejection and modulo-nine properties and relevant tests are not obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 567,
+        "prompt_tokens": 8137,
+        "total_tokens": 8704,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 381,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 8134,
+          "cache_creation_tokens": 8134
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.023173000000000003,
+        "rate_cost_usd": 0.010972
+      },
+      "seconds": 18.056195497512817,
+      "budget_charge_usd": 0.023173000000000003,
+      "reserve_usd": 0.055300300000000004
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.0,
+      0.0,
+      0.01,
+      0.06,
+      0.93
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.023173000000000003
+}

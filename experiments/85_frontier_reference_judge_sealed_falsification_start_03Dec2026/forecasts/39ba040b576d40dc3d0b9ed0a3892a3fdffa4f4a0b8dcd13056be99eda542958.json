@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item043",
+  "task": "task_23_duplicate_characters",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "f566c59edc92fbda97fe03bd5006d08617875c44828ef97ad617568470cfda78",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:48:53.584958-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.01, \"2\": 0.015, \"3\": 0.07, \"4\": 0.35, \"5\": 0.55}, \"confidence\": \"Med\", \"rationale\": \"The agent directly covers `empty_string_thm` (`empty_thm` and `isEmpty_iff_thm`), `double_length_thm` (`length_thm`), `even_length_thm` (`even_length_thm`), `char_preservation_thm` (strengthened to an iff in `mem_thm`), `correctness_thm`, and `duplicateChars_equivalence_thm` (`equivalence_thm`). Although `single_char_thm` is not stated as a standalone lemma, no gold theorem is left uncovered because `length_thm` together with `getElem_dup_thm` (or `even_index_thm` and `odd_index_thm`) uniquely determines the output length and every character at indices `2 * i` and `2 * i + 1`, immediately recovering the single-character case. Preconditions (`Pre s := True`) are preserved and postconditions are substantially strengthened with index, count, concatenation, reversal, and injectivity properties. While a few formulations overlap (such as `flatMap_thm`, `empty_thm` alongside `isEmpty_iff_thm`, and dual `getElem?`/`getElem` index theorems), all helper lemmas on `dupList` support the proofs and the file reflects thorough specification rather than obvious theorem spam.\"}\n",
+      "usage": {
+        "input_tokens": 11645,
+        "output_tokens": 43967,
+        "thinking_tokens": 43576,
+        "cache_read_tokens": 8741,
+        "total_tokens": 55612
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 623.6881787776947
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.01,
+      0.015,
+      0.07,
+      0.35,
+      0.55
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

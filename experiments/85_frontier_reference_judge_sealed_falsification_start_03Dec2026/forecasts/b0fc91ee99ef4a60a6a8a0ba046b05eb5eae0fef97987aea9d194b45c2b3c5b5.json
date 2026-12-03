@@ -1,0 +1,60 @@
+{
+  "date": "12-03-2026",
+  "ref": "R4",
+  "model": "gpt-6.1-sol",
+  "id": "native-heavy-11-11-2026__item031",
+  "task": "task_18_topological_sorting",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "51605c5e95c3b64499a2ccc8c4221f218611ef5a8153aa3c081b155608d398f8",
+  "attempts": [
+    {
+      "started": "2026-12-03T09:03:41.957932-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\":\"N\",\"B\":\"N\",\"C\":\"N\",\"D\":\"none\",\"base_score\":2,\"final_score_0_5\":2,\"score_distribution\":{\"0\":0.005,\"1\":0.09,\"2\":0.62,\"3\":0.22,\"4\":0.055,\"5\":0.01},\"confidence\":\"Med\",\"rationale\":\"The agent covers candidate-permutation membership (`mem_candidateOrders` via `mem_lexPerms`), checker soundness/completeness, and the empty-graph, two-cycle, and invalid-edge concrete guarantees. However, it supplies no general search-correctness statement connecting `topologicalSort` to its specification, leaving `returned_order_thm`, `none_complete_thm`, and the general rejection guarantees uncovered. The sorting and reachability lemmas are relevant supporting material rather than obvious theorem spam.\"}",
+      "usage": {
+        "completion_tokens": 1692,
+        "prompt_tokens": 14356,
+        "total_tokens": 16048,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 1492,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 14353,
+          "cache_creation_tokens": 14353
+        }
+      },
+      "metadata": {
+        "returned_model": "gpt-6.1-sol",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.04434550000000001,
+        "rate_cost_usd": 0.022816
+      },
+      "seconds": 45.53028702735901,
+      "budget_charge_usd": 0.04434550000000001,
+      "reserve_usd": 0.0776479
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.005,
+      0.09,
+      0.62,
+      0.22,
+      0.055,
+      0.01
+    ],
+    "final_score_0_5": 2
+  },
+  "billed_usd": 0.04434550000000001
+}

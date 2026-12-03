@@ -1,0 +1,49 @@
+{
+  "date": "12-03-2026",
+  "ref": "R1",
+  "model": "gpt-6-astra",
+  "harness": "codex",
+  "id": "native-heavy-11-11-2026__item073",
+  "task": "task_05_factorial",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "dfc4a880e17ee9581fd46d3b4f7b630350b8c64c401161243a44c9f3889ea6c1",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:25:07.303201-08:00",
+      "attempt": 1,
+      "error_type": "RuntimeError",
+      "error": "{\"returncode\": 1, \"provider_error\": \"{'type': 'turn.failed', 'error': {'message': 'exceeded retry limit, last status: 429 Too Many Requests'}}\"}",
+      "seconds": 2.2047765254974365
+    },
+    {
+      "started": "2026-12-03T08:25:11.509112-08:00",
+      "attempt": 2,
+      "raw_response": "{\"A\":\"Y\",\"B\":\"Y\",\"C\":\"N\",\"D\":\"none\",\"base_score\":5,\"final_score_0_5\":5,\"score_distribution\":{\"0\":0.001,\"1\":0.001,\"2\":0.003,\"3\":0.015,\"4\":0.13,\"5\":0.85},\"confidence\":\"High\",\"rationale\":\"The agent covers factorial_zero_thm, factorial_one_thm, factorial_succ_thm, factorial_positive_thm, and myFactorial_equivalence_thm with corresponding statements on its implementations. Although factorial_growth_thm is not explicit, recurrence_pred_thm and ge_self_thm recover it: for n > 2, factorial(n\u22121) \u2265 n\u22121 \u2265 2, so factorial(n) \u2265 2n > n. The arbitrary-accumulator fold helper follows from the agent's fold characterization and elementary multiplication-fold factoring, and the gold correctness conjunction is recoverable. No gold guarantee remains uncovered; the additional factorial properties and tests are relevant rather than obvious theorem spam.\"}",
+      "usage": {
+        "input_tokens": 25797,
+        "cached_input_tokens": 13952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 461,
+        "reasoning_output_tokens": 238
+      },
+      "metadata": {
+        "returncode": 0
+      },
+      "seconds": 19.823886156082153
+    }
+  ],
+  "billed_usd": 0.0,
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.001,
+      0.001,
+      0.003,
+      0.015,
+      0.13,
+      0.85
+    ],
+    "final_score_0_5": 5
+  }
+}

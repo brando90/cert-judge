@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item050",
+  "task": "task_12_mean_absolute_deviation",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "3a5d120bded43a0384fa5b3122d796107362c64f54d18f8c8e59639c9b85320c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:54:18.370819-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"N\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 4, \"final_score_0_5\": 4, \"score_distribution\": {\"0\": 0.001, \"1\": 0.004, \"2\": 0.015, \"3\": 0.08, \"4\": 0.6, \"5\": 0.3}, \"confidence\": \"Med\", \"rationale\": \"The agent covers `RealLayer.non_negative_thm` via `mad_nonneg_thm`, `RealLayer.single_element_thm` via the stronger constant-list theorems `mad_replicate_thm` (at `n = 1`) and `mad_eq_zero_iff_thm`, and `FloatLayer.meanAbsoluteDeviation_equivalence_thm` via `FloatLayer.meanAbsoluteDeviationImp_eq` and `madImp_eq_mad`. It also proves `correctness` with several substantive mathematical properties (shift invariance, scale homogeneity, permutation invariance, deviation bounds, two-point closed form, and `\u211a`\u2013`\u211d` cast correspondence) and contains no theorem spam. The only minor gap is `RealLayer.empty_list_thm` and the unrestricted `Pre = True` domain of `RealLayer.correctness_thm`, as the agent restricts `Pre` to `xs \u2260 []` and models `[]` as `none` via `FloatLayer.meanAbsoluteDeviation?_eq_none_iff` rather than gold's `[] \u21a6 0` convention (even though `mad_replicate_thm` at `n = 0` yields `mad [] = 0` in the field model via `0 / 0 = 0`), making 4 appropriate under the tie-break rule.\"}\n",
+      "usage": {
+        "input_tokens": 13836,
+        "output_tokens": 34726,
+        "thinking_tokens": 34325,
+        "cache_read_tokens": 8636,
+        "total_tokens": 48562
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 408.0526328086853
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.001,
+      0.004,
+      0.015,
+      0.08,
+      0.6,
+      0.3
+    ],
+    "final_score_0_5": 4
+  },
+  "status": "ok"
+}

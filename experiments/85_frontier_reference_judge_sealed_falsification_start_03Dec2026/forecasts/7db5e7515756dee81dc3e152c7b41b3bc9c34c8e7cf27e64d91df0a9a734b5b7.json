@@ -1,0 +1,67 @@
+{
+  "date": "12-03-2026",
+  "ref": "R2",
+  "model": "claude-opus-5-5",
+  "id": "native-heavy-11-11-2026__item090",
+  "task": "task_09_sum_of_digits",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "d2a1ccc8f669dc5bb7185bac4424e15e67430d590980f9ee92507ea16d1b7e2c",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:19:33.272214-08:00",
+      "gateway": true,
+      "harness": "Stanford gateway API",
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.0, \"1\": 0.01, \"2\": 0.02, \"3\": 0.05, \"4\": 0.2, \"5\": 0.72}, \"confidence\": \"High\", \"rationale\": \"The agent covers every key gold theorem. It has zero_thm (sum of 0 is 0), single_digit_thm (n < 10 gives n), le_self_thm (sum \u2264 n), and recurrence_thm, which holds for all n and so implies the gold decompose theorem for n \u2265 10. It also proves functional/imperative equivalence via equiv_thm and sumDigitsImp_eq_sumDigits. The gold non-negativity theorem is not stated separately but is trivial on Nat. The extra theorems (mod_nine, digits_sum, split, eq_zero_iff, the error cases) are meaningful digit-sum properties, not spam.\"}",
+      "usage": {
+        "completion_tokens": 598,
+        "prompt_tokens": 18466,
+        "total_tokens": 19064,
+        "completion_tokens_details": {
+          "reasoning_tokens": 258,
+          "text_tokens": 340
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 18466,
+          "cache_write_tokens": 0,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "us",
+        "speed": "standard",
+        "service_tier": "standard"
+      },
+      "metadata": {
+        "returned_model": "claude-opus-5-5",
+        "finish_reason": "stop",
+        "effort": "high",
+        "max_tokens": 4096,
+        "header_cost_usd": 0.039922,
+        "rate_cost_usd": 0.039922
+      },
+      "seconds": 5.260594606399536,
+      "budget_charge_usd": 0.039922,
+      "reserve_usd": 0.10985700000000001
+    }
+  ],
+  "harness": "Stanford gateway API",
+  "status": "ok",
+  "parsed": {
+    "probs": [
+      0.0,
+      0.01,
+      0.02,
+      0.05,
+      0.2,
+      0.72
+    ],
+    "final_score_0_5": 5
+  },
+  "billed_usd": 0.039922
+}

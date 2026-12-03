@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item003",
+  "task": "task_19_string_prefixes",
+  "set": "native_main",
+  "seed": 8501,
+  "prompt_sha256": "87a0ef4c665ed938807768b8c5cc8c472ea06d49115c9884508e5a69e1bd7f67",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:00:27.651125-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.002, \"1\": 0.003, \"2\": 0.005, \"3\": 0.03, \"4\": 0.18, \"5\": 0.78}, \"confidence\": \"High\", \"rationale\": \"All gold theorems are covered with no uncovered gaps, including direct matches for `length_thm` (`count_thm`), `last_prefix_thm` (`last_thm`), `correctness_thm` (`correctness`), and `allPrefixes_equivalence_thm` (`functional_eq_imperative`). The remaining gold properties follow from stronger or logically equivalent agent theorems: `lengths_thm` covers `increasing_length_thm` by equating the mapped prefix lengths to `1` through `s.length`, `membership_thm` strengthens `prefix_thm` into a biconditional characterization of nonempty character-list prefixes, and `empty_string_thm` follows immediately from `count_thm` on the empty string (and is also verified as an `example`). Preconditions and postconditions are preserved and strengthened (including pairwise length and prefix ordering in `ordered_thm`), and there is no theorem spam, as bounded property checks and helpers are cleanly scoped as `example` and `private` declarations.\"}\n",
+      "usage": {
+        "input_tokens": 9414,
+        "output_tokens": 15121,
+        "thinking_tokens": 14793,
+        "cache_read_tokens": 8636,
+        "total_tokens": 24535
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 205.52931785583496
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.002,
+      0.003,
+      0.005,
+      0.03,
+      0.18,
+      0.78
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}

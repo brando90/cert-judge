@@ -1,0 +1,46 @@
+{
+  "date": "12-03-2026",
+  "ref": "R3",
+  "model": "gemini-4-carbon-high",
+  "harness": "agy",
+  "id": "native-heavy-11-11-2026__item023",
+  "task": "task_24_trusted_platform_module_hash_safe",
+  "set": "native_main",
+  "seed": 8500,
+  "prompt_sha256": "63ca86dbd3dad57dd22e275465cce84da0c5b4f882aab7c15502b479e79600cc",
+  "attempts": [
+    {
+      "started": "2026-12-03T08:38:04.160418-08:00",
+      "attempt": 1,
+      "raw_response": "{\"A\": \"Y\", \"B\": \"Y\", \"C\": \"N\", \"D\": \"none\", \"base_score\": 5, \"final_score_0_5\": 5, \"score_distribution\": {\"0\": 0.005, \"1\": 0.015, \"2\": 0.01, \"3\": 0.03, \"4\": 0.14, \"5\": 0.8}, \"confidence\": \"High\", \"rationale\": \"Under Convention 1, the agent's 3-argument `Int` formalization covers every gold theorem, with no gold theorem left uncovered: `acceptance_thm` covers `correct_iff_valid_pcr_thm`, `rejection_thm` covers (and strengthens to a biconditional) `forged_pcr_denies_thm`, `correct_pcr_thm` (along with `acceptance_thm`) covers `correct_pcr_grants_thm`, `correctness_thm` covers `main_correctness_thm`, and `functional_eq_imperative_thm` covers `safeTPMHashCheck_equivalence_thm`. Gold pre/postconditions are preserved and strengthened, as `correctness_thm` relaxes the unused gold precondition `Pre` to `True` so the specification holds across all integer inputs while extending `Post_prop` with additional postconditions. There is no theorem spam: the only two extra public theorems (`hash_range_thm` and `out_of_range_thm`) establish genuine 32-bit range and non-truncation rejection properties of the Python `& 0xFFFFFFFF` mask.\"}\n",
+      "usage": {
+        "input_tokens": 8949,
+        "output_tokens": 19103,
+        "thinking_tokens": 18741,
+        "cache_read_tokens": 8750,
+        "total_tokens": 28052
+      },
+      "metadata": {
+        "returncode": 0,
+        "modelUsage": null,
+        "status": "SUCCESS",
+        "num_turns": 1,
+        "list_price_usd": null
+      },
+      "seconds": 228.7235357761383
+    }
+  ],
+  "billed_usd": 0.0,
+  "parsed": {
+    "probs": [
+      0.005,
+      0.015,
+      0.01,
+      0.03,
+      0.14,
+      0.8
+    ],
+    "final_score_0_5": 5
+  },
+  "status": "ok"
+}
