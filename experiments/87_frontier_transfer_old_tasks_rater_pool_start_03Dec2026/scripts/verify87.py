@@ -34,6 +34,16 @@ def main():
   h1='REFUTED' if d['rps'][1]>0 else 'SUPPORTED' if d['rps'][2]<0 and d['ce'][0]<0 and d['tvd'][0]<0 else 'NOT SUPPORTED'
   assert a['H1']==h1
   g=a['gap'];h2='SUPPORTED' if g['raw'][0]>0 and g['half_gap_test'][2]<0 else 'REFUTED' if g['raw'][0]>0 and g['half_gap_test'][1]>0 else 'NOT SUPPORTED';assert a['H2']==h2
+  def vals(pool,frame,arm,metric='rps'):
+   return np.array([float(r[metric]) for r in sorted(rows,key=lambda r:r['task']) if r['pool']==pool and r['frame']==frame and r['arm']==arm])
+  raw=a['selected']['model']+'__T0';o0=vals('old','loto25',raw);o1=vals('old','loto25',n);n0=vals('native_main','sealed10',raw);n1=vals('native_main','sealed10',n)
+  rng=np.random.default_rng(87);oi=rng.integers(0,len(o0),(10000,len(o0)));ni=rng.integers(0,len(n0),(10000,len(n0)))
+  rawgap=o0[oi].mean(1)-n0[ni].mean(1);adjustedgap=o1[oi].mean(1)-n1[ni].mean(1)
+  for k,v,point in [('raw',rawgap,o0.mean()-n0.mean()),('adjusted',adjustedgap,o1.mean()-n1.mean()),('shrinkage',rawgap-adjustedgap,(o0-o1).mean()-(n0-n1).mean()),('half_gap_test',adjustedgap-.5*rawgap,(o1-.5*o0).mean()-(n1-.5*n0).mean())]:
+   assert np.allclose([point,*np.quantile(v,[.025,.975])],g[k],rtol=0,atol=1e-12),k
+  for metric in ['rps','ce','tvd']:
+   v=vals('old','loto25',n,metric)-vals('old','loto25','STRONG_length_CE',metric)
+   assert np.allclose([v.mean(),*np.quantile(v[oi].mean(1),[.025,.975])],a['selected_vs_strong'][metric],rtol=0,atol=1e-12),metric
  dump(E/'results/verification.json',{'date':'12-03-2026','as_of':stamp(),'source_commit':rev(CJ),'exact_rerun_match':True,'output_sha256':after,'independent_score_and_delta_interval_checks':checks,'absolute_tolerance':1e-12,'unit_tests':6,'selection_and_literal_decisions_verified':True,'independent_model_QA':'Not run; deferred until after 12-07-2026 by user','no_Lean_or_DT':True})
  print('Exact rerun verified;',checks,'independent score/interval checks',flush=True)
 if __name__=='__main__':main()

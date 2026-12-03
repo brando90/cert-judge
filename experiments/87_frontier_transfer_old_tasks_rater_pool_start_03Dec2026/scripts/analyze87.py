@@ -257,6 +257,8 @@ def analyze():
   sel=selection[0];name=sel['model']+'__'+sel['handling'];out['selected']=sel
   row=out['tables']['old__loto25'][name];out['H1']=verdict(row['delta'])
   oq=predictions['old__loto25'];nq=predictions['native_main__sealed10'];nt=native.subset(np.where(native.split=='test')[0]);raw=sel['model']+'__T0'
+  selected_loss=loss(oq[name],old);strong_loss=loss(oq['STRONG_length_CE'],old)
+  out['selected_vs_strong']={k:ci(taskvals(selected_loss[k]-strong_loss[k],old)) for k in ['rps','ce','tvd']}
   o0=taskvals(loss(oq[raw],old)['rps'],old);o1=taskvals(loss(oq[name],old)['rps'],old);n0=taskvals(loss(nq[raw],nt)['rps'],nt);n1=taskvals(loss(nq[name],nt)['rps'],nt)
   rng=np.random.default_rng(87);oi=rng.integers(0,len(o0),(NBOOT,len(o0)));ni=rng.integers(0,len(n0),(NBOOT,len(n0)))
   g0=o0.mean()-n0.mean();g1=o1.mean()-n1.mean();b0=o0[oi].mean(1)-n0[ni].mean(1);b1=o1[oi].mean(1)-n1[ni].mean(1)
