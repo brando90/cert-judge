@@ -1,6 +1,6 @@
 # 12-03-2026 — Frontier judges of witnessed formal-spec defects
 
-As of 2026-12-03T12:12:38.637409-08:00. Lane: personal-codex; host: skampere1.
+As of 2026-12-03T12:20:21.875519-08:00. Lane: personal-codex; host: skampere1.
 
 ## Bottom line
 
@@ -265,7 +265,7 @@ Reference-free: constant, spec length, lexical nesting, parsed spec syntax-tree 
 | claude-opus-5-5 high | Claude Code 2.1.284 via clauded; OAuth; full permissions; text-only | 2 | 0 | 0/0 | 0 | 0; $0 |
 | claude-opus-5-5 high | Claude Code Stanford OAuth; 2.1.278 failed preflight, 2.1.318 recovery; full permissions; text-only | 3 | 0 | 0/0 | 0 | 0; $0 |
 
-Token columns show the CLI input_tokens/output_tokens fields; separately reported cache counters are retained in call_accounting.json and are not silently added across incompatible CLI usage schemas. Included-plan authentication only; paid allocation and actual paid calls are zero against the $15 ceiling. Requested Codex model is explicitly pinned; its JSON does not independently identify backend model version. agy returned model metadata when available; quota errors have no model response. Fixed supplied prompts do not establish identical CLI system context: Codex reported skill-description budget warnings, while the added Claude Code lane uses safe mode. Harness-context differences remain a comparison limitation. Deterministic Python constructed/scored the bank; Lean 4.22.0 with Mathlib v4.22.0 checked labels and syntax, no model calls. No GPU, no Vals, no Llama 4, no GPT-4.1. No model-reviewer pass was requested or run. The experiment coordinator used the personal-codex harness; its runtime model identifier was not exposed in CODEX_MODEL, OPENAI_MODEL, MODEL_ID or CODEX_REASONING_EFFORT, so no coordinator model name is inferred.
+Token columns show the CLI input_tokens/output_tokens fields; separately reported cache counters are retained in call_accounting.json and are not silently added across incompatible CLI usage schemas. Included-plan authentication only; paid allocation and actual paid calls are zero against the $15 ceiling. Requested Codex model is explicitly pinned; its JSON does not independently identify backend model version. agy returned model metadata when available; quota errors have no model response. Fixed supplied prompts do not establish identical CLI system context: Codex reported skill-description budget warnings, while the added Claude Code lane uses safe mode. Harness-context differences remain a comparison limitation. agy exposes no listed no-tools switch: the prompt prohibits tools and returned tool-call fields are checked, but those fields are not an independent audit of its backend execution. Deterministic Python constructed/scored the bank; Lean 4.22.0 with Mathlib v4.22.0 checked labels and syntax, no model calls. No GPU, no Vals, no Llama 4, no GPT-4.1. No model-reviewer pass was requested or run. The experiment coordinator used the personal-codex harness; its runtime model identifier was not exposed in CODEX_MODEL, OPENAI_MODEL, MODEL_ID or CODEX_REASONING_EFFORT, so no coordinator model name is inferred.
 
 ## Controls, limitations and what failed
 
@@ -293,7 +293,7 @@ Token columns show the CLI input_tokens/output_tokens fields; separately reporte
 
 - Natural-spec condition: NOT_BUILT. The 100 Exp09 model-written Lean candidates exist, but general candidate-to-wrong-program/correct-alternative labels were not constructed. Exp92 is untouched. Human formal-specification-coverage ratings are not labels for seeded items; human ranked-probability score, CE and total variation distance are not applicable here.
 
-- Power simulation concerns marginal rate gates, not joint certification or AUROC power. At task correlation 0.2, simulated certification was 373/1000 for catch probability .85 and 983/1000 for .95; at false-alarm probability .02 it was 450/1000. The conservative gates often yield INCONCLUSIVE.
+- Power simulation concerns marginal rate gates, not joint certification or AUROC power. It uses three catch items and four rewrite controls per task; single-item family and identity-arm power was not separately simulated. At task correlation 0.2, simulated certification was 373/1000 for catch probability .85 and 983/1000 for .95; at false-alarm probability .02 it was 450/1000. The conservative gates often yield INCONCLUSIVE.
 
 - Repository layout check has unrelated unregistered Exp89/92 directories; owned Exp90/91 entries are registered. Raw source snapshots retain 99 whitespace warnings for byte fidelity; generated candidates/prompts are normalized. Shared DFS was full; dedicated LFS artifacts and CLI state were usable.
 
