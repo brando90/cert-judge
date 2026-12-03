@@ -44,7 +44,12 @@ def collect(data):
     try:
      text=r['text'].strip()
      if text.startswith('```'):text=text.split('\n',1)[1].rsplit('```',1)[0].strip()
-     obj=json.loads(text);pp=np.array([obj['score_distribution'][str(i)] for i in range(6)],float);sc=obj['final_score_0_5']
+     obj=json.loads(text);sc=obj['final_score_0_5']
+     if isinstance(sc,(int,float)) and not isinstance(sc,bool) and int(sc)==sc and 0<=sc<=5:
+      one=np.eye(6)[int(sc)];gauss=np.exp(-.5*((np.arange(6)-sc)/.75)**2);gauss/=gauss.sum()
+      for suffix,pr in [('F3_onehot',one),('F3_gauss075',gauss)]:
+       rows.setdefault(name[:-2]+suffix,{})[r['item_id']]=r|{'probs':pr.tolist(),'score':int(sc)}
+     pp=np.array([obj['score_distribution'][str(i)] for i in range(6)],float)
      if np.isfinite(pp).all() and min(pp)>=0 and pp.sum()>0 and isinstance(sc,(int,float)) and int(sc)==sc and 0<=sc<=5:
       rows.setdefault(name+'_renorm',{})[r['item_id']]=r|{'probs':(pp/pp.sum()).tolist(),'score':int(sc)}
     except (ValueError,KeyError,TypeError):pass
@@ -57,10 +62,15 @@ def collect(data):
   panel[name]={'probs':p,'judge05':p@np.arange(6),'scalar_fit':p@np.arange(6)/5}
   meta[name]={'harness_model':rr[0]['harness']+', '+rr[0]['model'],'origin':'local' if rr[0]['harness']=='vLLM' else 'API','family':rr[0]['condition'].split('_')[0],'format':rr[0]['condition'].split('_')[1],'full_support':all(r.get('digit_support',6)==6 for r in rr)}
   if name.endswith('_renorm'):meta[name]['format']='F2_renorm_sensitivity'
-  if name.endswith('F2'):
-   scores=np.array([r['score'] for r in rr]);one=np.eye(6)[scores];gauss=np.exp(-.5*((np.arange(6)[None,:]-scores[:,None])/.75)**2);gauss/=gauss.sum(1,keepdims=True)
-   for suffix,pr in [('F3_onehot',one),('F3_gauss075',gauss)]:
-    n=name[:-2]+suffix;panel[n]={'probs':pr,'judge05':pr@np.arange(6),'scalar_fit':scores/5};meta[n]=meta[name]|{'format':suffix}
+  if '__PH4_F3_' in name:
+   panel[name]['scalar_fit']=np.array([r['score'] for r in rr])/5
+   meta[name]['format']=name.split('__PH4_')[1]
+ # Cached H4 scalar outputs also support F3, without another model call.
+ for name in [k for k in panel if k.startswith('h4_')]:
+  scores=panel[name]['scalar_fit']*5;assert np.allclose(scores,np.rint(scores));scores=np.rint(scores).astype(int)
+  one=np.eye(6)[scores];gauss=np.exp(-.5*((np.arange(6)[None,:]-scores[:,None])/.75)**2);gauss/=gauss.sum(1,keepdims=True)
+  for suffix,pr in [('F3_onehot',one),('F3_gauss075',gauss)]:
+   n=name+'__'+suffix;panel[n]={'probs':pr,'judge05':pr@np.arange(6),'scalar_fit':scores/5};meta[n]=meta[name]|{'format':suffix}
  # deterministic negative control; shuffle at item level, not human labels
  rng=np.random.default_rng(SEED);base=panel['h4_codex_astra']['probs'];pr=base[rng.permutation(data.n)]
  panel['shuffled_H4']={'probs':pr,'judge05':pr@np.arange(6),'scalar_fit':pr@np.arange(6)/5};meta['shuffled_H4']={'harness_model':'deterministic CPU, no model call','origin':'control','family':'control','format':'shuffle'}
@@ -96,7 +106,7 @@ def main():
  panel,meta,coverage,logs,inputs=collect(data);assert all(np.isfinite(v['probs']).all() for v in panel.values())
  mats=prediction_matrices(panel,data)
  # Validation-only selection, fixed before test loss evaluation.
- frontier=[k for k in panel if k.startswith('h4_')];local=[m+'__PH4_F1' for m in PRIMARY if m+'__PH4_F1' in panel]
+ frontier=[k for k in E.H4_FILES if k in panel];local=[m+'__PH4_F1' for m in PRIMARY if m+'__PH4_F1' in panel]
  paired=[k for k in local if k[:-2]+'F2' in panel]
  def select(names,idx):return min(names,key=lambda k:(float(losses(panel[k]['probs'][idx],[data.rl[i] for i in idx])['rps'].mean()),k)) if names else None
  selection={'frontier':select(frontier,data.idx('val')),'local_F1':select(local,data.idx('val')),'paired_local':select(paired,data.idx('val')),'primary_complete':len(local),'primary_expected':len(PRIMARY),'all_local_F1':local,'paired_local_F1':paired}
