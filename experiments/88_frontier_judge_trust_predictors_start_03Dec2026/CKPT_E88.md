@@ -1,19 +1,28 @@
 # 12-03-2026 — Exp 88 checkpoint
-Date: 12-03-2026. As of 2026-12-03T08:41:13.146646-08:00.
+Date: 12-03-2026. As of 2026-12-03T09:24:41.454885-08:00.
 
-## State
-Personal-codex on skampere1. PREREG pushed 8abdbe0f; implementation and availability amendment pushed 7f1f44a9. No human-outcome scoring has occurred; no freeze.json or results.md exists. Hard stop 14:50:42 PST; inference cutoff 14:10:42.
+## Current state
+Personal-codex, skampere1, alone. PREREG pushed 8abdbe0f; latest analysis/report implementation pushed 131cb07c. No human outcomes scored. No final freeze.json or results.md exists. Hard stop 14:50:42 PST; all inference cutoff 14:10:42.
 
-Forecast counts: {"gpt-6-astra/ok": 389, "claude-opus-5-5/ok": 453, "gpt-6.1-sol/ok": 151, "gemini-4-carbon-high/ok": 4, "gemini-4-carbon-high/failed": 6, "gpt-6-astra/failed": 15, "claude-opus-5-5/failed": 9}. Paid actuals plus in-flight reservations at this snapshot: $4.489303/$25, from sol_ledger.json plus gateway_probes.json.
+Astra and Sol each complete: 875 valid fresh samples, 175 complete-five files, all 25 tasks in both pools. All paid calls and probes settled at $24.783411/$25. No further paid calls planned. Their immutable completion SHA snapshot is results/completed_arms_sha256.json.
 
-## Running writers
-Original included driver PID 4139364 owns Astra. Sol API driver scripts/sol88.py owns Sol, eight concurrent files, five serial independent requests each, capped ledger reservations including cache-creation cost. scripts/resume88.py waits for Astra to finish, retries missing samples at three workers, then resumes Stanford Opus high at 12:42 after advertised reset, five workers. Do not start another writer for these cache keys. Check ps for exact current PIDs; all jobs use setsid/nohup with logs. Carbon circuit-stopped; $36.80446 input-only API cost exceeded cap, so preregistered fallback Sol replaced the third slot. Personal and two other Claude credentials report weekly reset Dec 7; Stanford reset remains eligible.
+Opus: 453 valid samples, 90 complete-five files, nine failed samples. Needs 422 more valid samples. Personal and two other existing Claude credentials hit the Dec 7 weekly limit. Carbon included lane failed repeatedly; uncached API input-only estimate $36.80446 exceeded cap, so fixed preregistered fallback Sol occupies the third model slot. Carbon partial responses retained, not scored as a fourth arm.
+
+## Remaining live job
+Recovery scheduler PID 3770749, scripts/resume88.py, logs/resume_scheduler.log. Astra first pass and three-worker retry both finished; Sol full batch and one-worker tail both finished. Scheduler is waiting for Opus availability probes at 12:42, 13:05, 13:30, 14:00: Stanford Claude first, same-model Antigravity also after 13:00. It launches five workers only after an OK response; continues the bounded schedule if incomplete, preserving four-attempt ceiling. Check useful output in logs/opus_after_reset.log. Do not create a second cache writer.
 
 ## Next steps
-[10/10] Monitor logs/forecast_recovered2.log, sol_full.log, resume_scheduler.log and opus_after_reset.log. Verify useful output after reset. All seven requested frontier IDs were probed through available existing lanes; Fable gateway one-token probe replied, Sol one-token cap was empty but full forecasts now work.
-[10/10] Before scoring: commit any analysis changes; rerun audit_forecasts88.py after all forecast writers end, then freeze88.py exactly once. Run test88.py, analyze88.py into scored and reproduced, report88.py, verify88.py. Use OPENBLAS_NUM_THREADS=1. No outcomes before freeze.
-[10/10] Inspect figures and every reported number; finish HANDOFF.md; force-add sanitized logs (root gitignore excludes them), add requests/cache/input receipts. Own folder and own registry row only. Pull --rebase before push. Commit results.md only in final commit, then finish required push/status; no more experiments.
-[9/10] Report partial/missing results honestly and preserve Holm family42. Certified-property per-file index is missing. Existing native compile/test features available, old absent. Source hashes in input_sources.json guard original labels/helper code, including TTJ input clone.
+[10/10] Monitor scheduled recovery. Do not score while forecasts are mutable. If an eligible route fails, inspect receipts and recover within deadline/budget without changing scientific pins. No subagents or messages.
+[10/10] After writers stop, rerun scripts/audit_forecasts88.py, verify completed-arm hashes, then scripts/freeze88.py exactly once. All analysis implementations must be committed before scoring. Run analyze88.py --out results/scored and again --out results/reproduced, with OPENBLAS_NUM_THREADS=1. Then report88.py, verify88.py, inspect plots, and handoff88.py. Seven synthetic tests already pass, including full nested outer-label perturbation invariance.
+[10/10] Check report numbers and credential/rater privacy; force-add new sanitized logs (root gitignore excludes them). Register only own README/layout rows. Pull --rebase before every push and retry rejection. Commit results.md only in final commit, then finish required push and DONE status. No new experiments after that commit.
+
+## Scientific details to preserve
+Seven predictor families, three requested slots (Sol fallback), two rater pools, Holm42; missing comparisons p=1. Five outer task folds x20 repeats, five inner folds; alpha .1/1/10; training median cutoff; 2,000 task bootstraps. The per-file certified-property index is unavailable, so global negative H1 is INCONCLUSIVE under immutable PREREG, unless a measured comparison passes SUPPORTED. Report every per-comparison verdict literally.
+Shared complete-task support must retain >=20 tasks per pool. The sealed supplement requires the exact original 10/5/10 support, otherwise unavailable. Reports include proper scores first, paired CONST/strong-baseline differences, random/oracle/shuffled controls, risk-coverage grids and descriptive empirical-noise decomposition. No new Lean checks, no DT.
+Input hashes cover E72 labels, E82 compile features, E68 metrics, E77 helpers and TTJ old labels. Read-only input clone ../ttj commit 00a001f3503dbeb66496c51f64c5336b48dc7bb0. All 525 source/reference/candidate hashes matched; 175 distinct base prompts; all structural features finite. See input_audit.json and feature_inventory.json.
+
+## Publication constraints
+Only own experiment folder plus own registry rows. No email, external message, Google Doc, PR, issue, Sherlock or FarmShare. Independent review is after Dec 7; HANDOFF lists attacks and suggested models/harnesses. Preserve this designated checkout and input/session evidence for review; do not touch dirty canonical cert-judge.
 
 ## Brando to-do
-None. No outside messages, email, Google Docs or PRs. User explicitly excludes them.
+None.

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/lfs/skampere1/0/brando9/at3866/work_E88/cert-judge/experiments/88_frontier_judge_trust_predictors_start_03Dec2026/scripts/run88.py", line 98, in <module>
+    if v.run:run()
+             ^^^^^
+  File "/lfs/skampere1/0/brando9/at3866/work_E88/cert-judge/experiments/88_frontier_judge_trust_predictors_start_03Dec2026/scripts/run88.py", line 62, in run
+    sel=json.loads((E/'results/selected_lanes.json').read_text());rows=[json.loads(l) for l in (E/'results/requests.jsonl').read_text().splitlines()]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 2 column 1 (char 100)
