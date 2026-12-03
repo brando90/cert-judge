@@ -31,6 +31,17 @@ class Checks(unittest.TestCase):
   r['dce']['mean']=.1;self.assertEqual(X.decide(r),'NOT SUPPORTED')
   r['drps']['hi']=.1;self.assertEqual(X.decide(r),'INCONCLUSIVE')
   r['drps']['lo']=.01;self.assertEqual(X.decide(r),'REFUTED');self.assertEqual(X.decide(None),'INCONCLUSIVE')
+ def test_training_exclusion(self):
+  from unittest.mock import patch
+  data=SimpleNamespace(ids=['a','b','c','d'],tasks=['t1','t1','t2','t2'],rl=[[0],[1],[4],[5]],n=4)
+  seen=[]
+  def fit(scores,labels):
+   seen.append(list(labels));return lambda x:np.tile(np.ones(6)/6,(len(x),1))
+  q=np.array([[1,0,0,0,0,0],[0,1,0,0,0,0],[0,0,0,0,1,0],[0,0,0,0,0,1]],dtype=float)
+  with patch.object(X,'load_q',return_value=({'R1:raw':q},{})),patch.object(X,'historical',return_value={}),patch.object(X,'simple',return_value=np.arange(4)/4),patch.object(X.M,'fit_ce_ordinal',side_effect=fit):
+   P,_,fits=X.predict(data,loto=True)
+  self.assertEqual(seen,[[[4],[5]],[[4],[5]],[[0],[1]],[[0],[1]]])
+  self.assertTrue(all(f['fold'] not in f['train_tasks'] for f in fits))
  def test_oracle(self):
   p=np.asarray([[.2,.3,.1,.2,.1,.1]]);q=X.A.item_losses(p,p)
   self.assertEqual(q['tvd'][0],0);self.assertAlmostEqual(q['ce'][0],float(-(p*np.log(p)).sum()))

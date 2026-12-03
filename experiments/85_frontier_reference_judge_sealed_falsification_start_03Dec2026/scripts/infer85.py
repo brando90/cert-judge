@@ -53,7 +53,7 @@ def one(job):
   if d.get('status')=='ok' or len(d.get('attempts',[]))>=3:return d['status']
  else:d={'date':'12-03-2026','ref':ref,'model':model,'harness':lane,'id':row['id'],'task':row['task'],'set':row['set'],'seed':row['seed'],'prompt_sha256':row['prompt_sha256'],'attempts':[],'billed_usd':0.0}
  for attempt in range(len(d['attempts']),3):
-  if STOP.is_set():break
+  if STOP.is_set() or (E/('STOP_'+ref)).exists():break
   t=time.time();rec={'started':now(),'attempt':attempt+1}
   try:
    text,u,meta=call(lane,model,row['system']+'\n\n'+row['user']);rec.update(raw_response=text,usage=u,metadata=meta);d['parsed']=parse(text);d['status']='ok'
@@ -61,7 +61,7 @@ def one(job):
   rec['seconds']=time.time()-t;d['attempts'].append(rec);path.write_text(json.dumps(d,indent=2)+'\n')
   with LOCK:print(now(),ref,row['id'],row['seed'],d['status'],'attempt',attempt+1,flush=True)
   if d['status']=='ok':break
-  if any(x in str(rec).lower() for x in ['usage limit','resource_exhausted','credit_fallback','rate limit','quota']):STOP.set();break
+  if any(x in str(rec).lower() for x in ['usage limit','5-hour limit','resource_exhausted','credit_fallback','rate limit','quota']):STOP.set();break
   time.sleep(2**attempt*2)
  return d.get('status','stopped')
 def main():
