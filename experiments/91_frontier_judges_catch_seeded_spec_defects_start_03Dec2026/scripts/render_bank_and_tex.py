@@ -36,6 +36,7 @@ def main():
  t=header('Frontier formal-specification screening',E.name,'Fixed-gold verdicts are conditional on contract interpretation and source validity')
  t+=r'\subsection*{Bottom line}'+'\n'+esc('The following literal screening verdicts use fixed formal-gold labels. They do not certify native Python specification correctness. Thresholds are provisional screening values, not trust boundaries. M2 includes gold; M1 is reference-free.')+'\n\n'
  t+=table(['Judge/mode','Verdict','Forecasts'],[[k,v['verdict'],str(v['observed'])+'/'+str(len(valid))] for k,v in d['judges'].items()])
+ t+=esc('Model and harness key: astra = gpt-6-astra high, Codex CLI 0.154.0; opus = claude-opus-5-5-high, agy CLI; carbon = gemini-4-carbon-high, agy CLI; opus_cc = claude-opus-5-5 high, personal Claude Code OAuth; opus_cc_su = the same requested model through Stanford Claude Code OAuth, current CLI 2.1.318 after old-version failures. Included plans only, USD 0 paid. Harnesses remain separate conditions; backend model metadata is unavailable in the retained Codex JSON.')+'\n\n'
  for key,v in d['judges'].items():
   if not v['observed']:continue
   t+='\n\\clearpage\n\\subsection*{'+esc(key)+'}\n';rr=[]
@@ -50,6 +51,37 @@ def main():
  t+='\n\\clearpage\n\\subsection*{Interpretation and execution}\n'+esc('Astra M2 flags 7/24 complete deletions despite observed AUROC 0.998 [0.993,1.000]. All 17 below-threshold explanations credit retained exact definitions as a sufficient spec; seven require separate assertions. Astra M1 has 11/25 identity and 47/100 rewrite alerts under gold labels. A targeted diagnostic found seven literal code/model discrepancies, one refuted partition counterexample, and three scope/abstraction questions among identity alerts. This is not a corrected false-alarm estimate.')+'\n\n'
  t+=esc('The prompt retains general failure-concept cues. Three Astra M2 forecasts were lost to the initial CLI-warning rejection bug and remain missing. Opus/Carbon availability and distinct Claude Code recovery harnesses are recorded separately; no failed condition is silently dropped. No paid calls were allocated or made. See the full record for counts, tokens, quota transcripts, fixed baselines and missingness bounds.')+'\n\n'
  t+=r'\href{https://github.com/brando90/cert-judge/blob/main/experiments/'+E.name+r'/results.md}{Full judge record and metric definitions}. '+r'\href{https://github.com/brando90/cert-judge/commit/f291beda}{Verified pre-call push receipt}. No external document was created.\par'+'\n'
+ t+=r'''
+\clearpage
+\subsection*{Unscored illustration for a future contract interface}
+This illustration was written after judging. It is not a bank item, a new
+forecast, or a repair of any current label. Its four claims were checked by
+Lean 4.22.0 without sorry axioms; no model was called.
+
+Fix the mathematical reference $r(n)=n+1$ on natural numbers and let the
+implementation $h:\mathbb{N}\to\mathbb{N}$ be an explicit parameter. Define
+the gold and candidate contracts by
+\[
+ G(h)\;\equiv\;\forall n\in\mathbb{N},\ h(n)=r(n),\qquad
+ V(h)\;\equiv\;\forall n\in\mathbb{N},\ h(n)=h(n).
+\]
+For the wrong implementation $b(n)=0$, reflexivity proves $V(b)$. If $G(b)$
+held, its instance at $n=0$ would give $0=1$, a contradiction. Thus
+\[
+ V(b)\;\land\;\neg G(b).
+\]
+The reference satisfies $G(r)$ by reflexivity. The different implementation
+$a(n)=1+n$ also satisfies $G(a)$, because commutativity of natural-number
+addition gives $1+n=n+1=r(n)$ for every $n$.
+
+The reference remains fixed in all four checks. Only the explicit
+implementation parameter is instantiated. This makes the whole declared
+contract, rather than an implicit replacement convention, the object of
+the witness test. Extending this interface to the real tasks and validating
+their native input domains remain future work.
+\par\medskip
+Evidence: results/contract\_interface\_diagnostic.lean and its log.
+'''
  for fig in sorted((E/'figures').glob('*_scores_12-03-2026.pdf')):t+='\n\\clearpage\n\\includegraphics[width=\\linewidth]{../figures/'+fig.name+'}\n'
  (latex/'91_frontier_spec_screening.tex').write_text(t)
  print(out,'and two scoped LaTeX fragments')

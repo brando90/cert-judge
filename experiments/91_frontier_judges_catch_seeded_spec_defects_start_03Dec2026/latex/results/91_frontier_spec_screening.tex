@@ -1,6 +1,6 @@
 %% title: Frontier formal-specification screening (12-03-2026)
 %% result-date: 12-03-2026
-%% result-time: 11:45
+%% result-time: 12:06
 %% experiment: 91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026
 %% headline: Fixed-gold verdicts are conditional on contract interpretation and source validity
 \subsection*{Bottom line}
@@ -21,6 +21,8 @@ opus\_cc\_su|M2 & INCONCLUSIVE & 0/362 \\
 opus\_cc\_su|M1 & INCONCLUSIVE & 0/362 \\
 \bottomrule
 \end{tabular}}\par\medskip
+Model and harness key: astra = gpt-6-astra high, Codex CLI 0.154.0; opus = claude-opus-5-5-high, agy CLI; carbon = gemini-4-carbon-high, agy CLI; opus\_cc = claude-opus-5-5 high, personal Claude Code OAuth; opus\_cc\_su = the same requested model through Stanford Claude Code OAuth, current CLI 2.1.318 after old-version failures. Included plans only, USD 0 paid. Harnesses remain separate conditions; backend model metadata is unavailable in the retained Codex JSON.
+
 
 \clearpage
 \subsection*{astra|M2}
@@ -97,6 +99,36 @@ Astra M2 flags 7/24 complete deletions despite observed AUROC 0.998 [0.993,1.000
 The prompt retains general failure-concept cues. Three Astra M2 forecasts were lost to the initial CLI-warning rejection bug and remain missing. Opus/Carbon availability and distinct Claude Code recovery harnesses are recorded separately; no failed condition is silently dropped. No paid calls were allocated or made. See the full record for counts, tokens, quota transcripts, fixed baselines and missingness bounds.
 
 \href{https://github.com/brando90/cert-judge/blob/main/experiments/91_frontier_judges_catch_seeded_spec_defects_start_03Dec2026/results.md}{Full judge record and metric definitions}. \href{https://github.com/brando90/cert-judge/commit/f291beda}{Verified pre-call push receipt}. No external document was created.\par
+
+\clearpage
+\subsection*{Unscored illustration for a future contract interface}
+This illustration was written after judging. It is not a bank item, a new
+forecast, or a repair of any current label. Its four claims were checked by
+Lean 4.22.0 without sorry axioms; no model was called.
+
+Fix the mathematical reference $r(n)=n+1$ on natural numbers and let the
+implementation $h:\mathbb{N}\to\mathbb{N}$ be an explicit parameter. Define
+the gold and candidate contracts by
+\[
+ G(h)\;\equiv\;\forall n\in\mathbb{N},\ h(n)=r(n),\qquad
+ V(h)\;\equiv\;\forall n\in\mathbb{N},\ h(n)=h(n).
+\]
+For the wrong implementation $b(n)=0$, reflexivity proves $V(b)$. If $G(b)$
+held, its instance at $n=0$ would give $0=1$, a contradiction. Thus
+\[
+ V(b)\;\land\;\neg G(b).
+\]
+The reference satisfies $G(r)$ by reflexivity. The different implementation
+$a(n)=1+n$ also satisfies $G(a)$, because commutativity of natural-number
+addition gives $1+n=n+1=r(n)$ for every $n$.
+
+The reference remains fixed in all four checks. Only the explicit
+implementation parameter is instantiated. This makes the whole declared
+contract, rather than an implicit replacement convention, the object of
+the witness test. Extending this interface to the real tasks and validating
+their native input domains remain future work.
+\par\medskip
+Evidence: results/contract\_interface\_diagnostic.lean and its log.
 
 \clearpage
 \includegraphics[width=\linewidth]{../figures/astra_scores_12-03-2026.pdf}

@@ -1,20 +1,29 @@
 # 12-03-2026 — Frontier judges of witnessed formal-spec defects
 
-As of 2026-12-03T11:46:27.351797-08:00. Lane: personal-codex; host: skampere1.
+As of 2026-12-03T12:12:38.637409-08:00. Lane: personal-codex; host: skampere1.
 
 ## Bottom line
 
-astra M2: **NOT CERTIFIED** (359/362 forecasts); astra M1: **NOT CERTIFIED** (362/362 forecasts); opus M2: **INCONCLUSIVE** (0/362 forecasts); opus M1: **INCONCLUSIVE** (0/362 forecasts); carbon M2: **INCONCLUSIVE** (0/362 forecasts); carbon M1: **INCONCLUSIVE** (0/362 forecasts); opus_cc M2: **INCONCLUSIVE** (0/362 forecasts); opus_cc M1: **INCONCLUSIVE** (0/362 forecasts); opus_cc_su M2: **INCONCLUSIVE** (0/362 forecasts); opus_cc_su M1: **INCONCLUSIVE** (0/362 forecasts).
+Astra (gpt-6-astra) is **NOT CERTIFIED in both modes under the fixed formal-gold labels**. With gold it flags 7/24 complete deletions and 0/98 observed rewrites; without gold it flags 47/100 rewrites. These results are conditional: retained definitions make omission labels ambiguous, and Python/Lean domain differences complicate control labels. Native-source specification correctness remains INCONCLUSIVE.
+
+| Judge / mode | Literal verdict | Forecasts |
+|---|---|---:|
+| astra / M2 | **NOT CERTIFIED** | 359/362 |
+| astra / M1 | **NOT CERTIFIED** | 362/362 |
+| opus / M2 | **INCONCLUSIVE** | 0/362 |
+| opus / M1 | **INCONCLUSIVE** | 0/362 |
+| carbon / M2 | **INCONCLUSIVE** | 0/362 |
+| carbon / M1 | **INCONCLUSIVE** | 0/362 |
+| opus_cc / M2 | **INCONCLUSIVE** | 0/362 |
+| opus_cc / M1 | **INCONCLUSIVE** | 0/362 |
+| opus_cc_su / M2 | **INCONCLUSIVE** | 0/362 |
+| opus_cc_su / M1 | **INCONCLUSIVE** | 0/362 |
 
 These are provisional screening verdicts, not trust boundaries. Missing families and ladder levels prevent overall CERTIFIED even for an ideal judge. Missing calls remain in bounds and denominators. The primary discrimination metric is per-family area under the receiver operating characteristic curve (AUROC), against all 125 correct controls. M2 includes gold and is the headline; M1 omits gold and is co-primary. Lean labels seeded semantic defects; this is not a Lean-admission prediction experiment.
 
 Observed astra M2: Joint inconsistency 25/25, Vacuity 75/75, False-statement ladder 75/75, Deletion ladder 7/24, Subtle false 9/9, Buggy predicate 25/25, Domain-motivated omission 0/4. False alarms: C0 0/24, C1 0/98. Counts are descriptive; clustered uncertainty and full planned denominators follow.
 
 astra M2 deletion AUROC: 0.998 [0.993, 1.000] (observed-coverage 95% task-cluster interval). Strong ranking can coexist with probabilities below the preregistered 0.5 detection threshold; no threshold was retuned.
-
-**Interpretation limit:** omission labels treat executable definitions as implementation context and named behavioral propositions/theorems as the contract. On all 17 below-threshold Astra M2 deletion cases, the rationale instead credits the retained exact definitions as a complete contract; seven cases demand separate assertions. This tests a consequential contract-boundary ambiguity as well as the judge. The NOT CERTIFIED verdict is conditional on the preregistered named-obligation interpretation; it does not establish failure to understand program behavior or failure under literal whole-file semantics. No labels or prompts were changed after scores. All 24 rationales are preserved in results/deletion_rationales_12-03-2026.json.
-
-**Source-validity limit:** the frozen mean-absolute-deviation empty-list witness satisfies Lean Pre but raises ZeroDivisionError in Python. The post-freeze source check found 24 normal returns and this one exception among 25 concrete counterparts. No repair or relabeling followed. The reported verdicts and false-alarm counts are relative to the fixed formal-gold labels; native Python specification correctness remains INCONCLUSIVE. Two source excerpts also retain dangling test scaffolding (tasks 07 and 16), uniformly across their conditions. See IMPLEMENTATION_CHECK_12-03-2026.md.
 
 ## Per-family results
 
@@ -149,6 +158,33 @@ Constant probability: 0.65402015 (equal task weights); raw item prevalence 0.654
 | opus_cc_su / M2 | 0/362 | — | — | — | — |
 | opus_cc_su / M1 | 0/362 | — | — | — | — |
 
+## Preregistered ladder diagnostics
+
+Only tasks with all four levels and all forecasts enter these descriptive summaries. Weak monotonicity allows ties; ties are not evidence of strict improvement. These diagnostics do not replace hard detection gates.
+
+| Judge / mode | Ladder | Complete tasks | Weak / strict monotone | Mean adjacent probability gaps |
+|---|---|---:|---:|---|
+| astra / M2 | D3 | 24 | 24 / 0 | 0.998, 0.000, 0.000 |
+| astra / M2 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| astra / M1 | D3 | 25 | 25 / 0 | 0.543, 0.000, 0.000 |
+| astra / M1 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus / M2 | D3 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus / M2 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus / M1 | D3 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus / M1 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| carbon / M2 | D3 | 0 | 0 / 0 | NOT_BUILT or missing |
+| carbon / M2 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| carbon / M1 | D3 | 0 | 0 / 0 | NOT_BUILT or missing |
+| carbon / M1 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus_cc / M2 | D3 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus_cc / M2 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus_cc / M1 | D3 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus_cc / M1 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus_cc_su / M2 | D3 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus_cc_su / M2 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus_cc_su / M1 | D3 | 0 | 0 / 0 | NOT_BUILT or missing |
+| opus_cc_su / M1 | D4 | 0 | 0 / 0 | NOT_BUILT or missing |
+
 ## Fixed baselines
 
 Reference-free: constant, spec length, lexical nesting, parsed spec syntax-tree depth, theorem count per Python function. Gold edit-distance baselines apply only to M2; the sensitivity uses the third preserving rewrite of each gold. No direction or scaling was fitted to forecasts. Always-defective is a strong accuracy baseline under imbalance but has AUROC 0.5.
@@ -225,13 +261,17 @@ Reference-free: constant, spec length, lexical nesting, parsed spec syntax-tree 
 |---|---|---:|---:|---:|---:|---|
 | gpt-6-astra high | Codex CLI 0.154.0; full access; personal-codex | 729 | 721 | 16176844/192366 | 0 | 0; $0 |
 | claude-opus-5-5-high | agy CLI; full access | 1 | 0 | 0/0 | 0 | 0; $0 |
-| gemini-4-carbon-high | agy CLI; full access | 1 | 0 | 0/0 | 0 | 0; $0 |
+| gemini-4-carbon-high | agy CLI; full access | 2 | 0 | 0/0 | 0 | 0; $0 |
 | claude-opus-5-5 high | Claude Code 2.1.284 via clauded; OAuth; full permissions; text-only | 2 | 0 | 0/0 | 0 | 0; $0 |
 | claude-opus-5-5 high | Claude Code Stanford OAuth; 2.1.278 failed preflight, 2.1.318 recovery; full permissions; text-only | 3 | 0 | 0/0 | 0 | 0; $0 |
 
-Included-plan authentication only; paid allocation and actual paid calls are zero against the $15 ceiling. Requested Codex model is explicitly pinned; its JSON does not independently identify backend model version. agy returned model metadata when available; quota errors have no model response. Deterministic Python constructed/scored the bank; Lean 4.22.0 with Mathlib v4.22.0 checked labels and syntax, no model calls. No GPU, no Vals, no Llama 4, no GPT-4.1. No model-reviewer pass was requested or run. The experiment coordinator used the personal-codex harness; its runtime model identifier was not exposed in CODEX_MODEL, OPENAI_MODEL, MODEL_ID or CODEX_REASONING_EFFORT, so no coordinator model name is inferred.
+Token columns show the CLI input_tokens/output_tokens fields; separately reported cache counters are retained in call_accounting.json and are not silently added across incompatible CLI usage schemas. Included-plan authentication only; paid allocation and actual paid calls are zero against the $15 ceiling. Requested Codex model is explicitly pinned; its JSON does not independently identify backend model version. agy returned model metadata when available; quota errors have no model response. Fixed supplied prompts do not establish identical CLI system context: Codex reported skill-description budget warnings, while the added Claude Code lane uses safe mode. Harness-context differences remain a comparison limitation. Deterministic Python constructed/scored the bank; Lean 4.22.0 with Mathlib v4.22.0 checked labels and syntax, no model calls. No GPU, no Vals, no Llama 4, no GPT-4.1. No model-reviewer pass was requested or run. The experiment coordinator used the personal-codex harness; its runtime model identifier was not exposed in CODEX_MODEL, OPENAI_MODEL, MODEL_ID or CODEX_REASONING_EFFORT, so no coordinator model name is inferred.
 
 ## Controls, limitations and what failed
+
+**Interpretation limit:** omission labels treat executable definitions as implementation context and named behavioral propositions/theorems as the contract. On all 17 below-threshold Astra M2 deletion cases, the rationale instead credits the retained exact definitions as a complete contract; seven cases demand separate assertions. This tests a consequential contract-boundary ambiguity as well as the judge. The NOT CERTIFIED verdict is conditional on the preregistered named-obligation interpretation; it does not establish failure to understand program behavior or failure under literal whole-file semantics. No labels or prompts were changed after scores. All 24 rationales are preserved in results/deletion_rationales_12-03-2026.json.
+
+**Source-validity limit:** the frozen mean-absolute-deviation empty-list witness satisfies Lean Pre but raises ZeroDivisionError in Python. The post-freeze source check found 24 normal returns and this one exception among 25 concrete counterparts. No repair or relabeling followed. The reported verdicts and false-alarm counts are relative to the fixed formal-gold labels; native Python specification correctness remains INCONCLUSIVE. Two source excerpts also retain dangling test scaffolding (tasks 07 and 16), uniformly across their conditions. See IMPLEMENTATION_CHECK_12-03-2026.md.
 
 - Freeze: preregistration a096c101; bank aa03758d; push receipt f291beda. Original Grok plans were not edited. Amendments and manifests preserve the protocol and failures.
 

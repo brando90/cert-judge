@@ -84,7 +84,7 @@ def evaluate(rows,ps,base):
    rr=sorted([r for r in rows if r['task']==t and r['family'] in ['C0',fam]],key=lambda r:r['level']);levels=[r['level'] for r in rr]
    if levels!=[0,1,2,3] or any(ps.get(r['id']) is None for r in rr):continue
    v=[ps[r['id']] for r in rr];tau=kendalltau(levels,v).statistic
-   stat.append({'task':t,'probabilities':v,'weak_monotone':all(v[i]<=v[i+1] for i in range(3)),'strict_monotone':all(v[i]<v[i+1] for i in range(3)),'kendall_tau':None if not np.isfinite(tau) else float(tau)})
+   stat.append({'task':t,'probabilities':v,'adjacent_gaps':[v[i+1]-v[i] for i in range(3)],'weak_monotone':all(v[i]<=v[i+1] for i in range(3)),'strict_monotone':all(v[i]<v[i+1] for i in range(3)),'kendall_tau':None if not np.isfinite(tau) else float(tau)})
   ladders[fam]=stat
  return {'verdict':overall,'declared_admitted_items':len(rows),'observed':sum(ps.get(r['id']) is not None for r in rows),'false_alarms':false,'families':families,'proper_scores':proper(rows,ps,base),'ladders':ladders}
 
