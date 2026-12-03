@@ -19,3 +19,9 @@ The first ten Sol calls all parsed successfully. Response headers exposed $2.50/
 
 ## 12-03-2026 08:38 PST — bounded recovery schedule
 Two distinct existing Claude OAuth credentials also reported the Dec 7 weekly limit; no paid Claude calls were made. resume88.py waits for the original Astra writer to finish, retries missing Astra samples with three workers under the four-attempt ceiling, then resumes Opus through Stanford at 12:42 PST after the advertised reset, five workers. It has a fixed 14:10:42 cutoff and transcript logs. No outcome scoring while forecasts remain mutable. Sealed supplement now includes train-fit CONST and edit-similarity forecast baselines under the exact selection masks; this completes the registered comparison without changing H1.
+
+## 12-03-2026 08:49 PST — protect forecast retry budget at quota reset
+The waiting recovery scheduler now probes Opus availability at 12:42, 13:05, 13:30 and 14:00 (bounded schedule) before consuming remaining per-sample retries. Prefer Stanford Claude; after 13:00 also permit the existing Antigravity same-model plan after its advertised reset. Launch the five-worker resume only after an OK response. Child forecast groups are separately sessioned for deadline termination. Replacing the idle scheduler interrupts no forecast calls.
+
+## 12-03-2026 08:52 PST — implement registered empirical-noise diagnostic
+Extend the preregistered descriptive excess-RPS output to the selective comparison: decompose selective-minus-all RPS into change in empirical human-rating disagreement and change in RPS excess over each empirical histogram. Use the same task bootstrap and masks. This diagnostic does not change the registered predictors, thresholds, Holm family or H1 verdict; it distinguishes selecting less ambiguous files from reducing avoidable distribution error. No human outcomes have been scored.

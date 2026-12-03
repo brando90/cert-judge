@@ -43,7 +43,7 @@ def main():
  lines=['# 12-03-2026 — Exp 88: when can a frontier forecast be trusted?',
  'Date: 12-03-2026, America/Los_Angeles. Lane: personal-codex; host skampere1. Authoring: Codex, gpt-6-astra, configured ultra. Analysis: deterministic CPU Python, no model call. Judge forecasts: model readings, no new Lean verification, no differential testing (no DT).',
  f"**H1: {s['verdict']}.** This is the literal preregistered global verdict. Fresh five-sample frontier forecasts were evaluated using task-nested reliability prediction. Missing certified-property indices preclude a fully evaluable negative global test; they do not invalidate a positive comparison that passes the registered gate. A successful selective forecast is not a semantic correctness certificate.",
- 'Ranked probability score (RPS), cross-entropy (CE, nats) and total variation distance (TVD) are lower-is-better. RPS is expected individual-rating RPS, including empirical rater disagreement; TVD is a distribution distance, not a strictly proper individual-rating score. Every displayed interval is a 95% task-cluster percentile bootstrap, 2,000 draws, seed 880088, conditional on fitted cross-validation models and the observed rater pools. Repeats and files are not independent task samples.',
+ 'Ranked probability score (RPS), cross-entropy (CE, nats) and total variation distance (TVD) are lower-is-better. RPS is expected individual-rating RPS, including empirical rater disagreement; TVD is a distribution distance, not a strictly proper individual-rating score. Every displayed interval is a 95% task-cluster percentile bootstrap, 2,000 draws, seed 880088, conditional on fitted cross-validation models and the observed rater pools. Repeats and files are not independent task samples. Bootstrap draws with zero accepted coverage have undefined selective risk and are omitted from percentile limits; finite-draw counts are retained in summary.json.',
  'The historical E69C 10/5/10 task split is retained for the supplemental table. Primary analysis uses five outer task folds, 20 repeats, and five inner task folds; ridge alpha is selected from 0.1, 1, 10 using inner training outcomes. A training-derived median cutoff targets 50% coverage; actual held-out coverage can differ. Deployment features are label-free; fitting the loss predictor uses training-task human labels.',
  '## Fresh frontier forecast quality']
  decisions=[]
@@ -67,6 +67,10 @@ def main():
    for bn,bb in p['baselines'].items():ax.axhline(bb['rps']['mean'],linestyle=':',label=bn+' all-answer')
    ax.axhline(mr['all_answer']['rps']['mean'],color='black',linestyle='--',label='answer all');ax.set(xlabel='Observed held-out coverage',ylabel='RPS',title=f'{name}: {m}');ax.grid(True);ax.legend(fontsize=7);fig.tight_layout();fp=f'{name}_{m}_risk_coverage.png';fig.savefig(E/'results/scored'/fp,dpi=150);plt.close(fig)
    lines +=[table(rr),f'![Risk versus coverage](results/scored/{fp})']
+   nr=[['Predictor','RPS difference vs all','Empirical-noise-floor difference','Excess-RPS difference'],['---']*4]
+   for pn,z in mr['predictors'].items():
+    if 'noise_floor_diagnostic' in z:nr.append([pn,f(z['difference']['rps']),f(z['noise_floor_diagnostic']['difference_empirical_noise_floor']),f(z['noise_floor_diagnostic']['difference_excess_rps'])])
+   lines +=['Descriptive RPS decomposition: selecting files with less observed human disagreement can lower RPS even without lowering forecast error relative to their empirical rating distributions. These components do not alter H1.',table(nr)]
    br=[['Selection predictor / forecast baseline','Selective RPS','Selective CE','Selective TVD','Frontier minus baseline RPS','CE','TVD'],['---']*7]
    for pn,z in mr['predictors'].items():
     for bn,bb in z.get('baselines',{}).items():br.append([pn+' / '+bn]+[f(bb['selected'][k]) for k in ['rps','ce','tvd']]+[f(bb['judge_minus_baseline_selected'][k]) for k in ['rps','ce','tvd']])

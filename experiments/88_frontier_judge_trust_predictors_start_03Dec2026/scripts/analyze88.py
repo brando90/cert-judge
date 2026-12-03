@@ -146,6 +146,10 @@ def main(out):
     delta={k:stat(sel[k]['mean']-base[k]['mean'],sd[k]-base_draw[k]) for k in ll}
     pc=bootstrap_p(cd['spearman'],co['spearman']['mean'],.2,'greater');pd=bootstrap_p(sd['rps']-base_draw['rps'],delta['rps']['mean'],0,'less')
     r={'all_answer':{k:base[k] for k in ll},'selected':sel,'difference':delta,'coverage':stat(taskavg(mask,ds.tasks).mean(),taskavg(mask,ds.tasks).mean(0)[ix].mean(1)),'loss_association':co,'ranking_error_association':assoc(pred.mean(0),rankerr,ds.tasks,ix)[0],'p_spearman':pc,'p_selectivity':pd,'p_joint':max(pc,pd),'alpha_counts':{str(a):aa.count(a) for a in sorted(set(aa))},'curves':[],'baselines':{}}
+    ep,eb=risk(ll['rps']-noise,one,ds.tasks,ix);sp,sb=risk(ll['rps']-noise,mask,ds.tasks,ix)
+    np0,nb0=risk(noise,one,ds.tasks,ix);np1,nb1=risk(noise,mask,ds.tasks,ix)
+    r['noise_floor_diagnostic']={'all_excess_rps':stat(ep,eb),'selected_excess_rps':stat(sp,sb),'difference_excess_rps':stat(sp-ep,sb-eb),'difference_empirical_noise_floor':stat(np1-np0,nb1-nb0)}
+    if np.isfinite(delta['rps']['mean']):assert abs((sp-ep)+(np1-np0)-delta['rps']['mean'])<1e-12
     for k in bl:
      bs,bds=metrics(bl[k],mask,ds.tasks,ix);ba,bad=metrics(bl[k],one,ds.tasks,ix)
      r['baselines'][k]={'all_answer':ba,'selected':bs,'judge_minus_baseline_selected':{kk:stat(sel[kk]['mean']-bs[kk]['mean'],sd[kk]-bds[kk]) for kk in ll},'judge_minus_baseline_all':{kk:stat(base[kk]['mean']-ba[kk]['mean'],base_draw[kk]-bad[kk]) for kk in ll}}
