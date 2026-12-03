@@ -1,5 +1,5 @@
 """12-03-2026 Per-launch included-plan admission, no billing mutations."""
-import subprocess,json,datetime,re
+import subprocess,json,datetime,re,time
 from pathlib import Path
 E=Path(__file__).resolve().parents[1]
 def preflight(lane,model,env,cwd,tag):
@@ -51,5 +51,7 @@ def preflight(lane,model,env,cwd,tag):
   allowed=rc==0 and remaining is not None and remaining>20 and short is not None and short>0
   reason='native remaining-percentage gate'
  receipt={'date':datetime.datetime.now().astimezone().isoformat(),'lane':lane,'model':model,'returncode':rc,'stdout':raw,'stderr':err,'admitted':allowed,'weekly_utilization':weekly,'reason':reason}
- (E/'logs'/f'{tag}_meter.json').write_text(json.dumps(receipt))
+ path=E/'logs'/f'{tag}_meter.json'
+ if path.exists():path=E/'logs'/f'{tag}_{time.time_ns()}_meter.json'
+ path.write_text(json.dumps(receipt))
  return allowed,reason
