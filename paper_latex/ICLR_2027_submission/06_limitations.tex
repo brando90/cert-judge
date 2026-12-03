@@ -13,6 +13,14 @@ Its largest absolute Spearman association was $-0.39$ with Holm-adjusted permuta
 These negative results do not demonstrate transfer under the original criterion, nor can the pool serve as a test set for that criterion.
 Appendix~\ref{app:negative-results} records the corresponding negative-control evidence.
 
+\paragraph{Proper-score tests after the validation set.}\label{sec:limitations-fresh-task}
+Later pre-registered tests scored judges' forecasts of the human rating distribution with the ranked probability score first, and cross-entropy and total variation distance second, on 25 development and 25 task-disjoint tasks (Appendix~\ref{app:fresh-task-test}).
+Frontier judges beat a leave-one-task-out constant forecaster on development tasks, and shuffle controls rule out a label artifact, but on task-disjoint tasks no judge beat it with a 95\% interval excluding zero.
+This failure to show transfer is confounded with a change of rater pool: 73\% of development-task ratings are the top rating, against 11\% on the task-disjoint tasks.
+No proxy metric met the pre-registered rule, and Spearman correlation cannot pick the calibration: a raw forecast and its monotone recalibration share ranks, yet only the recalibrated one beat the constant.
+A related 13-judge property gate ($\rho=0.460$ against a $0.45$ bar) fails when any one of four judges is removed.
+We claim only file-level ranking signal; neither the gate nor calibrated forecasts that transfer to new tasks are established.
+
 \paragraph{What the screen covers.}\label{sec:limitations-finite}
 The probes do not establish sensitivity to vacuity, subtle weakening, over-constraint, or formatting-only edits beyond the four rewrites studied here.
 Constructing probes with known directions for these failures is the next methodological step; we claim no result for them.
@@ -36,4 +44,5 @@ A decisive test would first freeze the rubric, property generators, score extrac
 Independent raters would then label new candidate--gold pairs under that rubric, with new judge configurations fixed before their labels are examined.
 The analysis would report both artifact-level agreement and judge-level association, including uncertainty and property-specific failures.
 A separate distribution-shift test would be needed for new domains.
+New raters should come from the development pool, with a second pool as a separate arm, to separate task shift from rater shift.
 Because the original rubric text is unavailable, recovering it or validating an explicitly reconstructed criterion is a prerequisite to claiming a matched-rubric test.

@@ -1,0 +1,57 @@
+% !TEX root = main.tex
+\section{Pre-Registered Proper-Score Tests}\label{app:fresh-task-test}
+These tests were run after the validation-set analysis and were pre-registered in repository experiments 75--84.
+Each judge received the same zero-demonstration rubric prompt and returned a probability distribution over the six rating levels for 175 candidate files.
+The files are 100 on 25 development tasks with 316 ratings, and 75 on 25 task-disjoint tasks with 195 expert ratings.
+No selection step in these tests used the task-disjoint tasks, but earlier analyses had seen them, so they are task-disjoint rather than never inspected.
+We report the ranked probability score (RPS), lower is better, against the leave-one-task-out constant forecaster (CONST), with 95\% task-cluster bootstrap intervals (2{,}000 draws).
+Cross-entropy and total variation distance are secondary; correlations are diagnostics only.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Judge (harness) & Development tasks: $\Delta$RPS & Task-disjoint tasks: $\Delta$RPS \\
+\midrule
+GPT-6 Astra, high (Codex CLI) & $-0.036$ [$-0.057$, $-0.018$] & $+0.002$ [$-0.065$, $+0.067$] \\
+Gemini 4 Argon, high (Antigravity CLI) & $-0.036$ [$-0.062$, $-0.014$] & $-0.050$ [$-0.105$, $+0.008$] \\
+Claude Opus 5.5, high (Antigravity CLI) & $-0.032$ [$-0.059$, $-0.009$] & $-0.052$ [$-0.105$, $+0.003$] \\
+GPT-5.4, medium (OpenAI API) & $-0.015$ [$-0.044$, $+0.011$] & $-0.030$ [$-0.085$, $+0.026$] \\
+GPT-4.1 (OpenAI API) & $-0.001$ [$-0.013$, $+0.011$] & $+0.149$ [$+0.057$, $+0.237$] \\
+gpt-oss-20b (vLLM) & $+0.073$ [$+0.015$, $+0.141$] & $-0.001$ [$-0.070$, $+0.071$] \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Judge minus CONST RPS} (negative favors the judge), verbalized forecasts, same prompt and files (experiment 77).
+CONST RPS is 0.074 on development tasks and 0.183 on task-disjoint tasks.}
+\label{tab:fresh-task-test}
+\end{table}
+
+\paragraph{File-level signal.}
+Global label-shuffle controls (2{,}000 permutations) give $p=0.0005$ for every frontier judge on both task sets, and within-task shuffles give $p\le 0.007$, so the judges' ranking of files is not a label artifact (experiment 75).
+
+\paragraph{Transfer and the rater-pool confound.}
+On task-disjoint tasks no judge beats CONST with an interval excluding zero.
+Every judge there loses to an oracle that knows each task's rating distribution, so the remaining error is mostly task-level calibration.
+The two task sets also differ in raters: 73.1\% of development-task ratings are the top rating (mean 4.55 on the 0--5 scale) against 11.3\% on task-disjoint tasks (mean 2.63), and frontier judges are lenient there (signed bias $+0.30$ to $+0.40$).
+Task shift and rater shift are therefore confounded.
+
+\paragraph{Proxy selection.}
+Selecting among 53 candidate forecasters by normalized validation RPS on a sealed 10/5/10 task split picked Claude Opus 5.5, which beat CONST on the sealed test ($-0.022$ [$-0.050$, $-0.006$]) but not on task-disjoint tasks ($-0.052$ [$-0.103$, $+0.005$]), so the pre-registered good-proxy rule failed (experiment 78).
+A nested task cross-validation without a task-disjoint clause found the rule supported within the development tasks ($-0.037$ [$-0.061$, $-0.016$]; experiment 82), which agrees with experiment 78 on everything both tested.
+Spearman correlation cannot pick the calibration: the best validation Spearman ($0.826$) is shared by a raw forecast and its monotone recalibration, which have identical ranks, yet on the sealed test the raw forecast lost to CONST ($+0.030$ [$+0.003$, $+0.050$]) and the recalibrated one beat it ($-0.020$ [$-0.029$, $-0.011$]).
+Used as a selector, a certified-property index picked a forecaster worse than nested RPS selection by $0.009$ [$0.003$, $0.017$] RPS, and when deterministic controls were allowed it picked edit similarity, which did not beat CONST (experiment 82).
+A single-token GPT-4.1 reference with a fitted ordinal map lost to CONST under 25-task leave-one-task-out ($+0.005$ [$+0.001$, $+0.011$]; experiments 75 and 83).
+
+\paragraph{Gate stability.}
+The 13-judge open-weight gate correlates a related property index with a held-out human criterion and passes at $\rho=0.460$ against a $0.45$ bar.
+Removing any one of four judges drops it to $0.39$--$0.44$, and 36 of 78 two-judge removals also fail (experiments 76 and 81, separate code on the same cached data).
+
+\paragraph{Formats and model classes.}
+Frontier command-line judges beat the open-weight gpt-oss-20b judge on both task sets (experiment 77), and a selected open-weight judge was not shown non-inferior to the selected frontier judge (experiment 84).
+Native digit probabilities beat verbalized distributions for open-weight Qwen3 models (experiments 77 and 84), tie for GPT-4.1, and lose for GPT-5.4, whose two arms also differ in reasoning effort, so we draw no general format conclusion.
+
+\paragraph{Tasks versus raters.}
+Resampling the existing ratings, the interval width falls with the number of tasks (log--log slope $-0.34$ for GPT-6 Astra and $-0.35$ for Gemini 4 Argon) and changes by at most about 8\% between one rating per file and all ratings.
+At an equal budget of about 100 ratings, 25 tasks with one rating per file gave interval width $0.041$ against $0.060$ for 8 tasks with all ratings (experiment 79).
+A separate power analysis estimates that frontier judges' development-task effect is detectable at 80\% power with 17 to 24 tasks (experiment 83).
+These results subsample existing ratings from one pool and cannot show that new raters or a new pool would not help.
