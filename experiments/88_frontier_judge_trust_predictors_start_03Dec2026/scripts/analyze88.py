@@ -199,6 +199,13 @@ def main(out):
   else:r['verdict']='NOT SUPPORTED'
  verdicts=[r['verdict'] for p in summary['pools'].values() for m in p['models'].values() for r in m['predictors'].values()]
  summary['verdict']='SUPPORTED' if 'SUPPORTED' in verdicts else 'INCONCLUSIVE' if 'INCONCLUSIVE' in verdicts or len(verdicts)<42 else 'NOT SUPPORTED'
+ summary['planned_hypotheses']=[]
+ for pool_name,pool in summary['pools'].items():
+  for model in models:
+   for family in FAMILIES:
+    row=pool['models'].get(model,{}).get('predictors',{}).get(family,{})
+    summary['planned_hypotheses'].append({'pool':pool_name,'model':model,'predictor':family,'evaluated':'selected' in row,'verdict':row.get('verdict','INCONCLUSIVE'),'p_joint':row.get('p_joint',1.),'p_holm':row.get('p_holm',1.),'reason':row.get('reason',pool['missing'].get(model,''))})
+ assert len(summary['planned_hypotheses'])==42
  save(out/'summary.json',summary)
 if __name__=='__main__':
  ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();main(a.out)

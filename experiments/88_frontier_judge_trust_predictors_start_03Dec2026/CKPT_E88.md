@@ -38,3 +38,6 @@ Current scheduler PID 1480306 replaces idle PID 805970, with eight workers for r
 
 ## 2026-12-03T12:50:44.962427-08:00 — Stanford recovery exhausted, Antigravity next
 Opus now has 688 valid forecasts; Stanford added 235 before its shared short-window limit stopped calls, with overage rejected. Its next reset is 17:40. Current idle scheduler PID 2768854 will probe the existing Antigravity same-model route at 12:55, 13:05, 13:30 and 14:00; eight workers, per-call weekly quota guard, inference cutoff 14:10:42. Antigravity reports 50% weekly remaining and reset 12:53:45. Both GPT arms remain complete, all 1,750 original cache hashes unchanged. No outcomes scored and no freeze/results.md yet.
+
+## 2026-12-03T13:03:24.218029-08:00 — collection closed, before first outcome scoring
+All model jobs and scheduler are stopped. Final valid samples: Astra875, Sol875, Opus752; Carbon4 partial and excluded. Opus complete support is six native tasks/78 files and24 old tasks/72 files, so native Opus and native three-judge disagreement are unavailable under the unchanged minimum20-task gate. Native GPT comparisons retain25 tasks; old common support is24 tasks. Paid total remains $24.783411. Preparing a committed forecast freeze, then scored/reproduced runs. No freeze/results.md yet at this checkpoint.

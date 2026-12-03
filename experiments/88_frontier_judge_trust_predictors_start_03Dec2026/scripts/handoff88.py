@@ -27,7 +27,7 @@ The frozen requests/cache/logs and feature manifest are checked before scoring. 
 
 ## Unfinished and limitations
 - File-level certified-property index unavailable for these exact fresh judge/file pairs; historical judge-level constants do not replace it.
-- Any failed/missing forecasts remain unmeasured, reported in coverage. Native and old use different rater pools and earlier H4 convention development saw human information.
+- Opus stopped at 752/875 valid forecasts because the remaining included-plan routes exceeded their applicable allowance gates. Native Opus has only six complete tasks and is excluded by the registered minimum; old Opus has 24. Native three-judge disagreement is unavailable; old comparisons use shared support. Any failed/missing forecasts remain unmeasured, reported in coverage. Native and old use different rater pools and earlier H4 convention development saw human information.
 - Task-bootstrap intervals are conditional on fitted overlapping cross-validation models and fixed observed rating distributions; they do not reproduce all training uncertainty or represent unseen rater pools.
 - No outside-repository report, email, Google Doc, message, pull request or issue was created. Only E88 files and its registry entries were edited.
 
