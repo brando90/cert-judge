@@ -1,0 +1,35 @@
+%% title: Rater depth vs task count, 3-level variance split, and statistical power (12-02-2026)
+%% result-date: 12-02-2026
+%% result-time: 23:16
+%% experiment: 83_more_data_help_tasks_vs_raters_power_start_02Dec2026
+%% headline: INCONCLUSIVE (NOT SUPPORTED) on H1 (C1/C3 pass, C2 fails on calibrated GPT-4.1 b=-0.2322); 65 new ratings gave no measurable help; K80=181 tasks (up to 366) for |dRPS|=0.0029 vs 17-24 tasks for frontier judges.
+\subsection*{Bottom line}
+\textbf{INCONCLUSIVE (NOT SUPPORTED)} under the pre-registered three-clause rule (\texttt{PREREG.md}, commits \texttt{6b9e088} and \texttt{d38195b}): Gate G0 passes (16/16 checks), C1 passes (non-rater dRPS variance share 97.6\% for \texttt{ref\_gpt41\_cemap} and 97.3\% for \texttt{best\_frontier}), and C3 passes (\texttt{Ratio(3->all)} = 1.0034 and 1.0205), whereas C2 fails because \texttt{ref\_gpt41\_cemap} has task-curve exponent $b = -0.2322\ [-0.4100, -0.1518]$ (upper bound $\ge -0.20$), while \texttt{best\_frontier} (\texttt{h4\_agy\_argon:raw}) passes at $b = -0.3606\ [-0.4214, -0.2634]$; falsifier F1 does not fire.
+The 65-rating increment ($N=251 \to N=316$) provided \textbf{no measurable help} (0/12 named comparisons meet both favourable paired $\Delta$ CI $< 0$ and dRPS CI width ratio $\le 0.95$).
+On 25-task LOTO, \texttt{ref\_gpt41\_cemap} loses to \texttt{CONST} ($+0.0050\ [+0.0004, +0.0109]$), and on 10-task sealed test it flipped from \texttt{beats} ($-0.0025$) to \texttt{tie} ($-0.0029\ [-0.0090, +0.0014]$), whereas judge-free \texttt{lev\_cemap} ($-0.0030\ [-0.0060, -0.0003]$) and \texttt{length\_ratio\_capped:ce\_map} ($-0.0041\ [-0.0060, -0.0020]$) beat \texttt{CONST}.
+\subsection*{Paired proper scores and Secondary Correlations ($N=316$, $B=2,000$ task draws, seed 83)}
+\FitWidth{\begin{tabular}{@{}l l r r r l l l r r@{}}
+\toprule Frame & Configuration & RPS & CE & TVD & dRPS vs CONST [95\% CI] & dCE [95\% CI] & dTVD [95\% CI] & Sp. & Pear. \\ \midrule
+LOTO25 & CONST (24-task marginal) & 0.0740 & 0.904 & 0.361 & reference & reference & reference & n/a & n/a \\
+LOTO25 & lev\_cemap (judge-free) & 0.0740 & 0.904 & 0.358 & -0.0001 [-0.0008, +0.0007] & -0.000 [-0.009, +0.010] & -0.004 [-0.007, -0.000] & -0.531 & -0.478 \\
+LOTO25 & ref\_gpt41\_cemap & 0.0790 & 0.958 & 0.371 & +0.0050 [+0.0004, +0.0109] & +0.054 [+0.006, +0.124] & +0.010 [-0.005, +0.032] & -0.644 & -0.407 \\
+LOTO25 & best\_frontier (h4\_agy\_argon:raw) & 0.0379 & 0.580 & 0.232 & -0.0362 [-0.0615, -0.0141] & -0.324 [-0.518, -0.141] & -0.129 [-0.194, -0.064] & +0.571 & +0.904 \\
+TEST10 & CONST (10-train-task marginal) & 0.0558 & 0.734 & 0.385 & reference & reference & reference & n/a & n/a \\
+TEST10 & lev\_cemap (judge-free) & 0.0528 & 0.738 & 0.364 & -0.0030 [-0.0060, -0.0003] & +0.004 [-0.049, +0.082] & -0.020 [-0.036, -0.007] & +0.153 & +0.103 \\
+TEST10 & ref\_gpt41\_cemap & 0.0529 & 0.736 & 0.362 & -0.0029 [-0.0090, +0.0014] & +0.002 [-0.085, +0.091] & -0.022 [-0.067, +0.008] & +0.250 & +0.194 \\
+TEST10 & best\_frontier (h4\_agy\_argon:raw) & 0.0220 & 0.382 & 0.202 & -0.0338 [-0.0550, -0.0206] & -0.352 [-0.517, -0.236] & -0.182 [-0.235, -0.129] & +0.439 & +0.926 \\
+\bottomrule\end{tabular}}
+\subsection*{Three-level variance split, MDE (80\% power, $f=4$), and tasks needed ($N=316$, LOTO25)}
+\FitWidth{\begin{tabular}{@{}l l r r r r r r@{}}
+\toprule Configuration & Task / File / Rater share & $r$ & MDE $K=25$ & MDE $K=60$ & MDE $K=100$ & $K_{80}$ at 0.0029 & $K_{80}$ at own dRPS \\ \midrule
+ref\_gpt41\_cemap & 93.5\% / 3.7\% / 2.8\% & 3 & 0.00779 & 0.00503 & 0.00390 & 181 & never (+0.0050) \\
+ref\_gpt41\_cemap & 93.5\% / 3.7\% / 2.8\% & 5 & 0.00775 & 0.00500 & 0.00388 & 179 & never (+0.0050) \\
+best\_frontier (h4\_agy\_argon:raw) & 27.6\% / 69.5\% / 2.9\% & 3 & 0.03477 & 0.02244 & 0.01738 & 3,594 & 24 \\
+h4\_codex\_astra:raw & 0.0\% / 82.7\% / 17.3\% & 3 & 0.02925 & 0.01888 & 0.01462 & 2,543 & 17 \\
+H3\_astra\_native\_probs:raw & 7.9\% / 78.6\% / 13.5\% & 3 & 0.03071 & 0.01982 & 0.01535 & 2,803 & 21 \\
+\bottomrule\end{tabular}}
+\subsection*{Recommendation, caveats, and provenance}
+Stop adding raters to the existing 100 files; add $+35$ non-ceiling tasks (60 total) at $r=2$ raters/file ($18.7$--$28.0$ rater hours at median $4.0$ min/rating, mean $4.24$ min across 103 recorded rows).
+Lean entailment provers disagree on natural files (Spearman $-0.126$ in Exp 66 R2), whereas kernel-checked counterexamples and differential testing (\texttt{DT}) can supply non-5 refutations cheaply.
+Harness: Stage 1 PREREG in Claude Code (\texttt{claude-opus-5-5}, Stanford lane); Stage 2 execution and report in Antigravity CLI (\texttt{Gemini 4 Carbon high}, \texttt{agy-gemini}) on \texttt{skampere1}; deterministic CPU Python, \$0.00 API spend, zero model calls, no Lean run, no DT, no internet.
+\href{https://github.com/brando90/cert-judge/blob/main/experiments/83_more_data_help_tasks_vs_raters_power_start_02Dec2026/results.md}{Full results.md, PREREG.md, HANDOFF.md, and scripts.}
