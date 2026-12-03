@@ -64,9 +64,9 @@ def call_cli(model, harness, prompt, timeout):
     usage = None
     with tempfile.TemporaryDirectory() as empty:
         if harness == "codex":
-            env["CODEX_HOME"] = str(Path.home() / ".codex-stanford")
+            env["CODEX_HOME"] = os.environ.get("E86_CODEX_HOME", str(Path.home() / ".codex"))
             cmd = ["codex", "--ask-for-approval", "never", "exec", "--json", "--skip-git-repo-check", "--sandbox", "read-only",
-                   "--model", model, "-c", 'model_reasoning_effort="high"', "-"]
+                   "--model", model, "-c", 'web_search="disabled"', "-c", 'forced_login_method="chatgpt"', "-c", 'model_reasoning_effort="high"', "-"]
             r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=empty, env=env, timeout=timeout)
             text = ""
             for line in r.stdout.splitlines():
@@ -79,8 +79,8 @@ def call_cli(model, harness, prompt, timeout):
                 elif ev.get("type") == "turn.completed":
                     usage = ev.get("usage")
         elif harness == "claude":
-            env["CLAUDE_CODE_OAUTH_TOKEN"] = (Path.home() / "keys/claude_su_oauth_token.txt").read_text().strip()
-            cmd = ["claude", "-p", "--model", model, "--effort", "high", "--tools", "", "--output-format", "json"]
+            env.pop("CLAUDE_CODE_OAUTH_TOKEN", None)
+            cmd = ["claude-personal-318", "-p", "--model", model, "--effort", "high", "--tools", "", "--output-format", "json"]
             r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=empty, env=env, timeout=timeout)
             text = ""
             try:
@@ -94,6 +94,7 @@ def call_cli(model, harness, prompt, timeout):
             if "usage credits" in (r.stdout + r.stderr).lower():
                 raise RuntimeError("STOP: claude CLI asks for usage credits; refusing to continue")
         elif harness == "agy":
+            raise RuntimeError("STOP: Antigravity lane disabled by re-lane instruction")
             if len(prompt.encode()) > 131000:
                 raise RuntimeError("prompt exceeds single-argv limit for agy")
             cmd = ["agy", "--dangerously-skip-permissions", "--model", model, f"-p={prompt}"]
@@ -170,7 +171,7 @@ def run(cfg, rows, workers, retries, timeout, cap):
                 if parsed is not None:
                     rec = {"config": cfg, "model": model, "harness": harness, "style": style, "item_id": row["item_id"], "task": row["task"],
                            "prompt_sha256": row["prompt_sha256"], "seed": SEED, "status": "ok", "parsed": parsed, "raw_response": text[:30000],
-                           "usage": usage, "attempt": a + 1, "elapsed_seconds": round(time.time() - t0, 1),
+                           "lane": ("personal-codex" if harness == "codex" else "personal-claude" if harness == "claude" else harness), "usage": usage, "attempt": a + 1, "elapsed_seconds": round(time.time() - t0, 1),
                            "date": datetime.now(ZoneInfo("America/Los_Angeles")).isoformat(timespec="seconds")}
                     with LOCK, out.open("a") as f:
                         f.write(json.dumps(rec) + "\n")
