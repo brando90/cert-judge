@@ -28,7 +28,9 @@ def preflight(lane,model,env,cwd,tag):
   for info in events:
    if info.get('isUsingOverage') is not False or info.get('overageStatus')!='rejected':allowed=False
    if info.get('status') not in ['allowed','allowed_warning']:allowed=False
-   windows=info.get('unifiedWindows',{})
+   windows=dict(info.get('unifiedWindows',{}))
+   kind=info.get('rateLimitType',info.get('rate_limit_type'))
+   if kind and isinstance(info.get('utilization'),(int,float)):windows[kind]={'utilization':info['utilization']}
    for kind,w in windows.items():
     u=w.get('utilization')
     if 'seven_day' in kind and isinstance(u,(int,float)):
