@@ -160,7 +160,7 @@ def main(out):
     for a,b in enumerate(perm):ys[gg[a]]=ll['rps'][gg[b]]
     sp,sm,_=nested(X,ys,ds.tasks,ds.ids,repeats=1);r['shuffled_control']={'shuffled_target':assoc(sp.mean(0),ys,ds.tasks,ix)[0],'true_target':assoc(sp.mean(0),ll['rps'],ds.tasks,ix)[0]}
     # Historical native sealed supplement.
-    if ds.split is not None:
+    if ds.split is not None and all(len(set(ds.tasks[ds.split==sp]))==nt for sp,nt in [('train',10),('val',5),('test',10)]):
      tr=np.flatnonzero(ds.split=='train');va=np.flatnonzero(ds.split=='val');te=np.flatnonzero(ds.split=='test');choices=[]
      for alpha in [.1,1.,10.]:pv=ridge(X,ll['rps'],tr,va,alpha,ds.tasks);choices.append((taskavg((pv-ll['rps'][va])**2,ds.tasks[va]).mean(),-alpha))
      alpha=-min(choices)[1];pr=ridge(X,ll['rps'],tr,te,alpha,ds.tasks);cut=np.median(ridge(X,ll['rps'],tr,tr,alpha,ds.tasks));ms=(pr<=cut)[None,:];ti=ds.tasks[te];bi=np.random.default_rng(SEED).integers(len(set(ti)),size=(B,len(set(ti))));sl={k:v[te] for k,v in ll.items()};sb,sbd=metrics(sl,np.ones_like(ms),ti,bi);ss,ssd=metrics(sl,ms,ti,bi)
@@ -170,6 +170,7 @@ def main(out):
      for bn,bqq in sealed_q.items():
       bll=L.item_losses(bqq,ds.counts[te]);bs,bd=metrics(bll,ms,ti,bi)
       r['sealed']['baselines'][bn]={'selected':bs,'judge_minus_baseline':{k:stat(ss[k]['mean']-bs[k]['mean'],ssd[k]-bd[k]) for k in ll}}
+    elif ds.split is not None:r['sealed_unavailable_reason']='Complete-five support does not retain all historical 10 train / 5 validation / 10 test tasks; no reduced sealed split substituted.'
     mr['predictors'][name]=r;summary['hypotheses'].append({'pool':ds.name,'model':m,'predictor':name,'p_joint':r['p_joint']})
     np.savez_compressed(out/f'{ds.name}_{m}_{name}.npz',pred=pred,masks=masks,loss_rps=ll['rps'],tasks=ds.tasks,ids=np.array(ds.ids))
     print(ds.name,m,name,'computed',flush=True)

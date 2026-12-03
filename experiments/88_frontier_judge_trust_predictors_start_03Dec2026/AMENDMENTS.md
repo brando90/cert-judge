@@ -25,3 +25,6 @@ The waiting recovery scheduler now probes Opus availability at 12:42, 13:05, 13:
 
 ## 12-03-2026 08:52 PST — implement registered empirical-noise diagnostic
 Extend the preregistered descriptive excess-RPS output to the selective comparison: decompose selective-minus-all RPS into change in empirical human-rating disagreement and change in RPS excess over each empirical histogram. Use the same task bootstrap and masks. This diagnostic does not change the registered predictors, thresholds, Holm family or H1 verdict; it distinguishes selecting less ambiguous files from reducing avoidable distribution error. No human outcomes have been scored.
+
+## 12-03-2026 — complete-support safeguard (before any outcome scoring)
+The supplemental historical sealed analysis is computed only when shared complete-five support retains the original 10 training, 5 validation and 10 test tasks. Otherwise it is explicitly unavailable; do not silently substitute a reduced historical split. Primary task-nested evaluation retains its previously declared >=20 complete-task gate.

@@ -15,7 +15,7 @@ Coverage: `{json.dumps(s['coverage'])}`.
 Tokens and new spending: results/usage.json and results/gateway_probes.json. Included-plan counts are lower bounds: initial probe logs were overwritten, and at most 24 in-flight requests were interrupted during two infrastructure restarts. Gateway probes and Sol forecasts are counted in gateway_probes.json and sol_ledger.json; no Vals Claude. No credits bought or extra plan usage enabled.
 
 ## Reproduce
-From this folder, with the fresh read-only TTJ input clone at ../../../ttj:
+From this folder, with the read-only trustworthy-theorem-judges input clone at ../../../ttj, pinned to commit 00a001f3503dbeb66496c51f64c5336b48dc7bb0 (verified in input_audit.json):
 ```
 OPENBLAS_NUM_THREADS=1 python3 scripts/test88.py
 OPENBLAS_NUM_THREADS=1 python3 scripts/analyze88.py --out results/scored
