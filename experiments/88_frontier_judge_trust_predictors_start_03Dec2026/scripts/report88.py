@@ -19,7 +19,7 @@ def usage():
   try:
    if d['lane']=='codex':
     es=[json.loads(l) for l in d['stdout'].splitlines() if l.startswith('{')];u=next((x['usage'] for x in es if x.get('type')=='turn.completed'),None)
-   elif d['lane']=='claude':u=json.loads(d['stdout']).get('usage')
+   elif d['lane'] in ('claude','claude_personal'):u=json.loads(d['stdout']).get('usage')
    else:u=None
    if u:
     v['usage_receipts']+=1
@@ -52,7 +52,7 @@ def main():
    for pn,r in mr['predictors'].items():
     if 'selected' not in r:rr.append([pn]+['unavailable']*7+[r['verdict']]);continue
     rr.append([pn]+[f(r['selected'][k]) for k in ['rps','ce','tvd']]+[f(r['difference']['rps']),f(r['coverage']),f(r['loss_association']['spearman']),f"{r['p_holm']:.6g}",r['verdict']]);decisions.append((name,m,pn,r['verdict']))
-    c=r['curves'];x=[a['actual_coverage'] for a in c];y=[a['rps']['mean'] for a in c];ax.plot(x,y,marker='.',label=pn)
+    c=r['curves'];x=[a['actual_coverage'] for a in c];y=[a['rps']['mean'] for a in c];ax.plot(x,y,marker='.',label=pn);ax.fill_between(x,[a['rps']['lo'] for a in c],[a['rps']['hi'] for a in c],alpha=.08)
    ax.axhline(mr['all_answer']['rps']['mean'],color='black',linestyle='--',label='answer all');ax.set(xlabel='Observed held-out coverage',ylabel='RPS',title=f'{name}: {m}');ax.grid(True);ax.legend(fontsize=7);fig.tight_layout();fp=f'{name}_{m}_risk_coverage.png';fig.savefig(E/'results/scored'/fp,dpi=150);plt.close(fig)
    lines +=[table(rr),f'![Risk versus coverage](results/scored/{fp})']
    br=[['Selection predictor / forecast baseline','Selective RPS','Selective CE','Selective TVD'],['---']*4]
@@ -74,7 +74,7 @@ def main():
  'Per-comparison verdict counts: '+json.dumps(dict(collections.Counter(x[3] for x in decisions))),
  'Complete-five coverage and failed forecasts: `'+json.dumps(s['coverage'])+'`.',
  '## Harness, tokens and cost',
- 'Astra: Codex CLI, gpt-6-astra high reasoning, personal ChatGPT included plan. Opus: Claude Code, claude-opus-5-5 high, Stanford OAuth included plan. Carbon: Antigravity CLI, gemini-4-carbon-high. Each call uses a fresh process, the same matched H4 packet and one of five preregistered paraphrases. No pay-per-call API inference was used: **$0 / $25**. No purchased credits or overflow was authorised. Counts include retained probes and attempts; provider usage absent from a response is unavailable rather than zero.',
+ 'Astra: Codex CLI, gpt-6-astra high reasoning, personal ChatGPT included plan. Opus: Claude Code, claude-opus-5-5 high, initially Stanford and then personal OAuth included plans; same-model Antigravity fallback only for plan-limit failures. Carbon: Antigravity CLI, gemini-4-carbon-high. Each call uses a fresh process, the same matched H4 packet and one of five preregistered paraphrases. No pay-per-call API inference was used: **$0 / $25**. No purchased credits or overflow was authorised. Counts include retained probes and attempts, but omit the overwritten initial seven-probe round and interrupted in-flight attempts (at most 24 across two restarts). They are lower bounds on included-plan consumption; provider usage absent from a response is unavailable rather than zero.',
  table([['Model','Retained attempts','Usage receipts','Input tokens','Output tokens','Cached input tokens','Cache write tokens','New paid USD'],['---']*8]+[[m,z['attempts'],z['usage_receipts'],z['input_tokens'] if z['usage_receipts'] else 'unavailable',z['output_tokens'] if z['usage_receipts'] else 'unavailable',z['cached_input_tokens'] if z['usage_receipts'] else 'unavailable',z['cache_write_input_tokens'] if z['usage_receipts'] else 'unavailable','0'] for m,z in u.items()]),
  '## Limits and failures',
  '- Fresh calls do not create fresh task labels. E75–E84 outcomes and H4 rater-derived conventions were already public. Nested fitting prevents outer-label access during predictor fitting, not historical prompt-development exposure.',

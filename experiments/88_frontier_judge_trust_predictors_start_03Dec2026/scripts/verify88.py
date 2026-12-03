@@ -16,6 +16,16 @@ def check(x,y):
  elif isinstance(x,float):assert x==y or np.isnan(x) and np.isnan(y);n+=1
  else:assert x==y
 check(x,y)
+# Check every formatted table number appears in the report generated from the summary.
+from report88 import f
+report=(E/'results.md').read_text()
+for pool in x['pools'].values():
+ for model in pool['models'].values():
+  for k in ['rps','ce','tvd']:assert f(model['all_answer'][k]) in report
+  for pred in model['predictors'].values():
+   if 'selected' in pred:
+    for k in ['rps','ce','tvd']:assert f(pred['selected'][k]) in report
+    assert f(pred['difference']['rps']) in report
 for p in a.glob('*.npz'):
  u=np.load(p);v=np.load(b/p.name);assert u.files==v.files
  for k in u.files:np.testing.assert_array_equal(u[k],v[k])
