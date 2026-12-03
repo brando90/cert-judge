@@ -31,6 +31,19 @@ def main():
  for frame in ['sealed','loto']:
   rr=d['frames'][frame];lines.append(f"### {frame}: native minus verbalized\n\n| Model | dRPS [95% CI] | dCE [95% CI] | dTVD [95% CI] |\n|---|---|---|---|\n")
   for n,v in rr['format_differences'].items():lines.append('| '+n+' | '+' | '.join(fmt(v[k]) for k in ['rps','ce','tvd'])+' |\n')
+ lines.append('\n### Each primary local F1 versus validation-selected frontier\n\n| Local minus frontier | dRPS [95% CI] | dCE [95% CI] | dTVD [95% CI] |\n|---|---|---|---|\n')
+ for name in s['all_local_F1']:
+  v=sealed['comparisons'][name+'::raw']['selected_frontier'];lines.append('| '+name+' | '+' | '.join(fmt(v[k]) for k in ['rps','ce','tvd'])+' |\n')
+ # Preregistered descriptive average across complete primary paired models.
+ from score84 import boot
+ import numpy as np
+ lines.append('\n### Descriptive mean format difference across complete primary paired models\n\n| Split | dRPS [95% CI] | dCE [95% CI] | dTVD [95% CI] |\n|---|---|---|---|\n')
+ for frame in ['sealed','loto']:
+  rr=d['frames'][frame]['methods'];vals={}
+  for metric in ['rps','ce','tvd']:
+   paired=[np.array(rr[n+'::raw']['task_losses'][metric])-np.array(rr[n[:-2]+'F2::raw']['task_losses'][metric]) for n in s['paired_local_F1']]
+   vals[metric]=boot(np.mean(paired,axis=0))
+  lines.append('| '+frame+' | '+' | '.join(fmt(vals[k]) for k in ['rps','ce','tvd'])+' |\n')
  lines.append('\n### Sealed selected methods versus baselines\n\n| Method minus reference | dRPS [95% CI] | dCE [95% CI] | dTVD [95% CI] |\n|---|---|---|---|\n')
  for n in ['selected_open_F1','selected_paired_F2','selected_frontier']:
   for ref,v in sealed['comparisons'].get(n,{}).items():lines.append('| '+n+' minus '+ref+' | '+' | '.join(fmt(v[k]) for k in ['rps','ce','tvd'])+' |\n')
