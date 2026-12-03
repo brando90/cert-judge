@@ -1,4 +1,4 @@
-"""12-03-2026 Exp 86 scoring (deterministic CPU code, no model call). Implements PREREG.md exactly.
+"""12-03-2026 Exp 86 scoring (deterministic CPU code, no model call). Implements PREREG.md with the pre-scoring AMENDMENTS.md.
 
 Run: ../../../../venv86/bin/python score86.py [--out DIR]   (needs Levenshtein for the E72 judge-free baselines)
 Asserts the SHA-256 of every forecast file against results/frozen_forecasts.json before reading any rating.
@@ -96,7 +96,7 @@ class Frame:
     def corr(self, x, y):
         """file-level Spearman/Pearson on eval files with task-cluster bootstrap (4 files per task)."""
         g = np.array(self.tmask); assert len(set(map(len, self.tmask))) == 1
-        ix = g[self.draws[:2000]].reshape(2000, -1)  # 2,000 draws for correlations (secondary)
+        ix = g[self.draws].reshape(B, -1)  # preregistered task draws
         out = {}
         for name, rank in (("spearman", True), ("pearson", False)):
             def c(a, b):
@@ -122,6 +122,8 @@ def load_configs(data, frozen):
             else:
                 raw[c] = {i: {"scalar": float(rng.uniform())} for i in data.ids}
         return raw
+    from prompts86 import build_all
+    expected = build_all()
     raw = {}
     for c in PANEL + ["X_fable_PF"]:
         p = EXP / "forecasts" / f"{c}.jsonl"
@@ -129,9 +131,11 @@ def load_configs(data, frozen):
             continue
         assert sha_file(p) == frozen["files"][c]["sha256"], f"frozen hash mismatch {c}"
         got = {}
+        style = "PF" if c == "X_fable_PF" else STYLE_OF[c]
+        want = {r["item_id"]: r["prompt_sha256"] for r in expected[style]}
         for line in p.read_text().splitlines():
             r = json.loads(line)
-            if r["status"] == "ok" and r["item_id"] not in got:
+            if r["status"] == "ok" and r["item_id"] not in got and r.get("seed") == 86 and want.get(r["item_id"]) == r.get("prompt_sha256"):
                 got[r["item_id"]] = r["parsed"]
         raw[c] = got
     return raw
@@ -149,6 +153,9 @@ def main():
     out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
     synth = __import__("os").environ.get("E86_SYNTH") == "1"
     frozen = None if synth else json.loads((EXP / "results/frozen_forecasts.json").read_text())
+    if not synth:
+        for c, info in frozen["files"].items():
+            assert sha_file(EXP / "forecasts" / f"{c}.jsonl") == info["sha256"], c
     hist = next((REPO / "experiments").glob("72_*")) / "results/ratings_item_hist_N_live.csv"
     data = E.Data(E.items_from_hist(hist), "N316")
     assert data.n == 100 and data.n_ratings == 316 and len(data.all_tasks) == 25
@@ -160,8 +167,9 @@ def main():
     frames = {f: Frame(f, data) for f in ("sealed", "loto")}
     R = {"date": "12-03-2026", "complete_configs": complete, "excluded_configs": excluded, "models": models,
          "bootstrap": {"draws": B, "seed": SEED, "unit": "task"}, "frames": {}}
-    if len(models) < 5:
-        R["verdict"] = "INCONCLUSIVE"; R["reason"] = f"only {len(models)} distinct complete models"; write(out / "summary86.json", R); print(R); return
+    if len(complete) < 3:
+        R["verdict"] = "INCONCLUSIVE"; R["reason"] = "fewer than 3 complete configurations"; write(out / "summary86.json", R); print(R); return
+    agg_name = f"AGG ({len(complete)}-config linear pool)"
     label_free = {}
     for c in complete:
         if STYLE_OF[c] in ("PF", "COT"):
@@ -193,12 +201,21 @@ def main():
             pick = min(complete, key=lambda c: (vr[c], c)); best = preds[pick]; sel = {"picked": pick, "validation_rps": vr}
         else:
             best = np.zeros((data.n, 6)); sel = {"picked": {}}
-            per_file = {c: losses(preds[c], fr.Cnt)["rps"] for c in complete}
             for t in data.all_tasks:
                 o = data.t_arr != t
-                tl = {c: np.mean([per_file[c][(data.t_arr == u)].mean() for u in data.all_tasks if u != t]) for c in complete}
+                tr = np.where(o)[0]
+                # Train selection and all fitted maps exclude this outer held-out task.
+                tl = {}
+                for c in complete:
+                    if STYLE_OF[c] in ("PF", "COT"):
+                        ptrain = preds[c][tr]
+                    else:
+                        scalar = np.array([raw[c][i]["scalar"] for i in data.ids])
+                        ptrain = M.fit_ce_ordinal(scalar[tr], [data.rl[i] for i in tr])(scalar[tr])
+                    ll = losses(ptrain, fr.Cnt[tr])["rps"]
+                    tl[c] = float(np.mean([ll[data.t_arr[tr] == u].mean() for u in data.all_tasks if u != t]))
                 pk = min(complete, key=lambda c: (tl[c], c)); best[data.t_arr == t] = preds[pk][data.t_arr == t]; sel["picked"][t] = pk
-        methods = {"AGG (13-config linear pool)": pool(complete), "AGG logit pool [sensitivity]": logit_pool(complete),
+        methods = {agg_name: pool(complete), "AGG logit pool [sensitivity]": logit_pool(complete),
                    "AGG PF/COT-only pool [sensitivity]": pool([c for c in complete if STYLE_OF[c] in ("PF", "COT")]),
                    "best single frontier config (selected)": best, **base}
         for c in complete:
@@ -210,13 +227,18 @@ def main():
                 for i in te:
                     Pf[i] = raw["X_fable_PF"][data.ids[i]]["probs"]
                 methods["X_fable_PF [EXTRA, gateway, not in gate]"] = Pf
+        # Diagnostic controls; no model selection or gate threshold depends on these.
+        oracle = fr.Cnt / fr.Cnt.sum(1, keepdims=True)
+        methods["ORACLE histogram [diagnostic]"] = oracle
+        methods["UNIFORM [diagnostic]"] = np.full_like(oracle, 1 / 6)
+        methods["SHUFFLED aggregate [diagnostic]"] = pool(complete)[np.random.default_rng(SEED).permutation(data.n)]
         mt = {}
         tl_c = fr.task_losses(Pc)
         for k, P in methods.items():
             a = fr.task_losses(P)
             mt[k] = {"abs": {m: fr.boot(a[m]) for m in a}, "d_const": {m: fr.boot(a[m] - tl_c[m]) for m in a},
-                     "corr": fr.corr(P @ ARANGE, data.human05), "task_losses": {m: a[m].tolist() for m in a}}
-        agg_tl = fr.task_losses(methods["AGG (13-config linear pool)"])
+                     "corr": fr.corr(P @ ARANGE, data.human05), "bias": fr.boot(np.array([(P @ ARANGE - data.human05)[m].mean() for m in fr.tmask])), "human_mean": float(data.human05[fr.eval].mean()), "judge_mean": float((P @ ARANGE)[fr.eval].mean()), "task_losses": {m: a[m].tolist() for m in a}}
+        agg_tl = fr.task_losses(methods[agg_name])
         paired = {}
         for k in methods:
             if k.startswith("AGG ("):
@@ -224,7 +246,7 @@ def main():
             a = fr.task_losses(methods[k])
             paired[k] = {m: fr.boot(agg_tl[m] - a[m]) for m in a}  # negative favours AGG
         full = gate(fr, pool(complete), Pc)
-        full["spearman"] = mt["AGG (13-config linear pool)"]["corr"]["spearman"]
+        full["spearman"] = mt[agg_name]["corr"]["spearman"]
         drops = {}
         for c in complete:
             g = gate(fr, pool([x for x in complete if x != c]), Pc); drops[("judge", c)] = g
@@ -243,14 +265,20 @@ def main():
             g = gate(fr, pool([x for x in complete if x not in (a_, b_)]), Pc)
             rows_pair.append({"frame": fname, "drop1": a_, "drop2": b_, "pass": g["pass"],
                               **{f"d{m}_{s}": g["d"][m][s] for m in ("rps", "ce", "tvd") for s in ("mean", "lo", "hi")}})
+        from functools import lru_cache
+        @lru_cache(maxsize=None)
+        def subset_gate(S):
+            return gate(fr, pool(S), Pc)
         rng = np.random.default_rng(SEED); subs = {}
         for k in (3, 5, 8):
+            if k > len(complete):
+                continue
             res = []
             for _ in range(N_SUB):
-                S = list(rng.choice(complete, size=k, replace=False)); g = gate(fr, pool(S), Pc)
+                S = tuple(sorted(rng.choice(complete, size=k, replace=False))); g = subset_gate(S)
                 res.append((g["pass"], g["d"]["rps"]["mean"], g["d"]["rps"]["hi"]))
             arr = np.array([[r[1], r[2]] for r in res])
-            subs[k] = {"n_subsets": N_SUB, "pass_fraction": float(np.mean([r[0] for r in res])),
+            subs[k] = {"passes_all": [bool(r[0]) for r in res], "n_subsets": N_SUB, "pass_fraction": float(np.mean([r[0] for r in res])),
                        "drps_mean_quantiles_2.5_50_97.5": np.quantile(arr[:, 0], [0.025, 0.5, 0.975]).tolist(),
                        "drps_hi_quantiles_2.5_50_97.5": np.quantile(arr[:, 1], [0.025, 0.5, 0.975]).tolist(),
                        "drps_mean_all": arr[:, 0].tolist()}
@@ -266,7 +294,9 @@ def main():
     n_single, n_model = len(complete), len(models)
     f1 = (n_single - single_keep) >= 2 or model_keep < n_model
     harm = S["full_gate"]["d"]["rps"]["lo"] > 0 or L["full_gate"]["d"]["rps"]["lo"] > 0
-    if full_pass and not f1 and single_keep >= n_single - 1:
+    if len(models) < 5:
+        verdict = "INCONCLUSIVE"
+    elif full_pass and not f1 and single_keep >= n_single - 1:
         verdict = "SUPPORTED"
     elif full_pass and f1:
         verdict = "REFUTED"
@@ -283,6 +313,7 @@ def main():
                      "single_drops_keeping_pass": f"{single_keep}/{n_single}", "model_drops_keeping_pass": f"{model_keep}/{n_model}",
                      "F1_fires": bool(f1), "harm": bool(harm), "pairs_keeping_pass_both_frames": f"{both_pairs}/{len(list(itertools.combinations(complete, 2)))}",
                      "pairs_keeping_pass_by_frame": pair_keep}
+    R["joint_subsets"] = {k: {"n_subsets": N_SUB, "pass_fraction_both_frames": float(np.mean(np.logical_and(S["subsets"][k]["passes_all"], L["subsets"][k]["passes_all"])))} for k in S["subsets"]}
     # ---- secondary: label-free peer-agreement proxy vs criterion across configurations (E58-shaped, exploratory)
     crit = {c: -S["methods"][c]["abs"]["rps"]["mean"] for c in complete}
     proxy = {}

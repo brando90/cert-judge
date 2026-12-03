@@ -221,4 +221,5 @@ def main():
 
 
 if __name__ == "__main__":
+    assert not (EXP / "results/frozen_forecasts.json").exists(), "Forecasts frozen; inference closed"
     main()

@@ -9,6 +9,7 @@ PW       : the LAST JSON object with p_mostly, p_partial in [0,1]; if p_mostly >
 from __future__ import annotations
 
 import json
+import math
 
 
 def _objects(raw: str):
@@ -33,7 +34,7 @@ def _int05(v):
         f = float(v)
     except (TypeError, ValueError):
         return None
-    return int(f) if f == int(f) and 0 <= f <= 5 else None
+    return int(f) if math.isfinite(f) and f == int(f) and 0 <= f <= 5 else None
 
 
 def parse(style: str, raw: str):
@@ -44,7 +45,7 @@ def parse(style: str, raw: str):
                 if s is None or not isinstance(dist, dict):
                     continue
                 probs = [float(dist[str(k)]) for k in range(6)]; tot = sum(probs)
-                if any(p < 0 for p in probs) or abs(tot - 1.0) > 0.05:
+                if any(not math.isfinite(p) or p < 0 for p in probs) or abs(tot - 1.0) > 0.05:
                     continue
                 probs = [p / tot for p in probs]
                 return {"final_score_0_5": s, "probs": probs, "expected_score": sum(k * p for k, p in enumerate(probs))}

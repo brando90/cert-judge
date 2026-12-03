@@ -16,7 +16,11 @@ for cfg, (model, harness, style) in CONFIGS.items():
         continue
     rows = [json.loads(l) for l in p.read_text().splitlines()]
     want = {r["item_id"]: r["prompt_sha256"] for r in allp[style]}
-    ok = {r["item_id"] for r in rows if r["status"] == "ok" and want.get(r["item_id"]) == r["prompt_sha256"]}
+    ok = {r["item_id"] for r in rows if r["status"] == "ok" and r.get("seed") == 86 and want.get(r["item_id"]) == r["prompt_sha256"]}
+    from parse86 import parse
+    for r in rows:
+        if r["status"] == "ok":
+            assert parse(style, r["raw_response"]) == r["parsed"], (cfg, r["item_id"], "raw parser mismatch")
     u = Counter()
     for r in rows:
         us = r.get("usage") or {}
@@ -26,7 +30,7 @@ for cfg, (model, harness, style) in CONFIGS.items():
         if isinstance(us.get("input_tokens"), (int, float)) is False and isinstance(us.get("prompt_tokens"), (int, float)) is False:
             u["calls_without_token_counts"] += 1
     out["files"][cfg] = {"model": model, "harness": harness, "style": style, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
-                         "rows": len(rows), "status_counts": dict(Counter(r["status"] for r in rows)), "valid_files": len(ok),
+                         "harness_counts": dict(Counter(r["harness"] for r in rows if r["status"] == "ok")), "missing_item_ids": sorted(set(want) - ok), "rows": len(rows), "status_counts": dict(Counter(r["status"] for r in rows)), "valid_files": len(ok),
                          "complete_100": len(ok) == 100, "usage_sums": dict(u)}
 (EXP / "results/frozen_forecasts.json").write_text(json.dumps(out, indent=1) + "\n")
 print(json.dumps({k: (v["valid_files"], v["status_counts"]) for k, v in out["files"].items()}, indent=0))

@@ -33,6 +33,33 @@ def test_parsers():
     assert parse("PW", '{"p_mostly": 1.2, "p_partial": 0.7}') is None
 
 
+def test_invalid_nonfinite():
+    assert parse("RS", '{"final_score_0_5": Infinity}') is None
+    assert parse("PF", '{"final_score_0_5": 4,"score_distribution":{"0":NaN,"1":0,"2":0,"3":0,"4":1,"5":0}}') is None
+
+
+def test_oracle_metrics():
+    cnt = np.array([[0, 1, 0, 0, 0, 1], [0, 0, 0, 0, 0, 3]])
+    prob = cnt / cnt.sum(1, keepdims=True)
+    loss = S.losses(prob, cnt)
+    assert np.allclose(loss["tvd"], 0)
+    assert np.allclose(loss["rps"], [0.2, 0])
+    assert np.allclose(loss["ce"], [np.log(2), 0])
+
+
+def test_gate_boundary():
+    class FakeFrame:
+        def task_losses(self, values):
+            return {k: np.full(3, values[i]) for i,k in enumerate(("rps","ce","tvd"))}
+        def boot(self, v):
+            return {"mean":float(v.mean()), "lo":float(v.mean() - 0.125), "hi":float(v.mean() + 0.125)}
+    fr = FakeFrame()
+    assert S.gate(fr, [-0.2,-0.1,-0.1], [0,0,0])["pass"]
+    assert not S.gate(fr, [-0.125,-0.125,-0.125], [0,0,0])["pass"]
+    assert not S.gate(fr, [-0.2,0,-0.1], [0,0,0])["pass"]
+    assert not S.gate(fr, [-0.2,-0.1,0], [0,0,0])["pass"]
+
+
 def test_pool_is_mean_and_gate_logic():
     a = np.full((4, 6), 1 / 6); b = np.eye(6)[[0, 1, 2, 3]]
     assert np.allclose(np.mean([a, b], 0).sum(1), 1)

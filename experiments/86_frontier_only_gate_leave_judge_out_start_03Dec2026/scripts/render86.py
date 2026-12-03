@@ -19,9 +19,9 @@ D = R["decision"]
 L.append(f"Decision: **{D['verdict']}**. G86 full panel pass: {D['G86_full_pass']} (sealed {D['sealed_pass']}, LOTO {D['loto_pass']}). "
          f"Single drops keeping the pass in both frames: {D['single_drops_keeping_pass']}; model drops: {D['model_drops_keeping_pass']}; "
          f"pairs: {D['pairs_keeping_pass_both_frames']} (sealed {D['pairs_keeping_pass_by_frame']['sealed']}, LOTO {D['pairs_keeping_pass_by_frame']['loto']}). F1 fires: {D['F1_fires']}.\n")
-order = ["AGG (13-config linear pool)", "AGG logit pool [sensitivity]", "AGG PF/COT-only pool [sensitivity]", "best single frontier config (selected)",
+order = [f"AGG ({len(R['complete_configs'])}-config linear pool)", "AGG logit pool [sensitivity]", "AGG PF/COT-only pool [sensitivity]", "best single frontier config (selected)",
          "X_fable_PF [EXTRA, gateway, not in gate]", "CONST", "length_ratio_baseline", "ref_gpt41_cemap [EXTRA]",
-         "older_ensemble7 [EXTRA, E81 inputs]", "old_frontier_H4_pool [old outputs]"]
+         "older_ensemble7 [EXTRA, E81 inputs]", "old_frontier_H4_pool [old outputs]", "ORACLE histogram [diagnostic]", "UNIFORM [diagnostic]", "SHUFFLED aggregate [diagnostic]"]
 for fr, title in (("sealed", "Sealed 10 test tasks (40 files)"), ("loto", "25-task leave-one-task-out (100 files)")):
     F = R["frames"][fr]; m = F["methods"]
     L.append(f"\n### {title}: aggregate, baselines and comparison arms\n")
@@ -32,6 +32,10 @@ for fr, title in (("sealed", "Sealed 10 test tasks (40 files)"), ("loto", "25-ta
             v = m[k]; dc = v["d_const"]
             L.append(f"| {k} | {f(v['abs']['rps'])} | {f(v['abs']['ce'],3)} | {f(v['abs']['tvd'])} | {sg(dc['rps'])} | {sg(dc['ce'],3)} | {sg(dc['tvd'])} | "
                      f"{v['corr']['spearman']['mean']:.3f} [{v['corr']['spearman']['lo']:.3f}, {v['corr']['spearman']['hi']:.3f}] | {v['corr']['pearson']['mean']:.3f} |")
+    L.append("\n| Method | Mean judge score (0–5) | Mean human score (0–5) | Bias judge minus human [95% task interval] |\n|---|---|---|---|")
+    for k in [order[0], "best single frontier config (selected)", "CONST", "length_ratio_baseline"]:
+        v = m[k]
+        L.append(f"| {k} | {v['judge_mean']:.4f} | {v['human_mean']:.4f} | {sg(v['bias'])} |")
     L.append(f"\nSelected best single configuration ({fr}): " + (F["selection"]["picked"] if fr == "sealed" else
              ", ".join(sorted(set(F["selection"]["picked"].values()))) + " (per held-out task, chosen on the other 24)"))
     L.append(f"\n### {title}: paired differences, AGG minus comparator (negative favours AGG)\n")
@@ -39,9 +43,9 @@ for fr, title in (("sealed", "Sealed 10 test tasks (40 files)"), ("loto", "25-ta
     for k in order[1:]:
         if k in F["paired_agg_minus"]:
             p = F["paired_agg_minus"][k]; L.append(f"| {k} | {sg(p['rps'])} | {sg(p['ce'],3)} | {sg(p['tvd'])} |")
-    L.append(f"\n### {title}: each of the 13 configurations\n")
+    L.append(f"\n### {title}: each complete configuration\n")
     L.append("| Config | RPS [95% CI] | CE [95% CI] | TVD [95% CI] | dRPS vs CONST [95% CI] | Spearman (secondary) |\n|---|---|---|---|---|---|")
-    for c in R["complete_configs"]:
+    for c in R["complete_configs"] + ["CONST", "length_ratio_baseline"]:
         v = m[c]; L.append(f"| {c} | {f(v['abs']['rps'])} | {f(v['abs']['ce'],3)} | {f(v['abs']['tvd'])} | {sg(v['d_const']['rps'])} | {v['corr']['spearman']['mean']:.3f} |")
 L.append("\n### Gate under drops (G86 pass needs dRPS CI upper bound < 0 and dCE, dTVD point < 0; both frames)\n")
 L.append("| Dropped | sealed dRPS [95% CI] | sealed dCE | sealed dTVD | sealed pass | LOTO dRPS [95% CI] | LOTO dCE | LOTO dTVD | LOTO pass | both | sealed Spearman (secondary) |")
@@ -52,7 +56,7 @@ for name, a, b in rows:
     L.append(f"| {name} | {sg(a['d']['rps'])} | {a['d']['ce']['mean']:+.3f} | {a['d']['tvd']['mean']:+.4f} | {a['pass']} | {sg(b['d']['rps'])} | {b['d']['ce']['mean']:+.3f} | "
              f"{b['d']['tvd']['mean']:+.4f} | {b['pass']} | {a['pass'] and b['pass']} | {a['spearman']['mean']:.3f} [{a['spearman']['lo']:.3f}, {a['spearman']['hi']:.3f}] |")
 pairs = list(csv.DictReader((RES / "pairs.csv").open()))
-L.append("\n### Leave-two-out (78 pairs) and random subsets\n")
+L.append("\n### Leave-two-out (all complete-configuration pairs) and random subsets\n")
 for fr in ("sealed", "loto"):
     pr = [p for p in pairs if p["frame"] == fr]; d = np.array([float(p["drps_mean"]) for p in pr]); hi = np.array([float(p["drps_hi"]) for p in pr])
     L.append(f"- {fr}: {sum(p['pass'] == 'True' for p in pr)}/{len(pr)} pairs pass; dRPS point range [{d.min():+.4f}, {d.max():+.4f}]; largest CI upper bound {hi.max():+.4f}.")
@@ -61,10 +65,11 @@ for fr in ("sealed", "loto"):
     for k, v in R["frames"][fr]["subsets"].items():
         q = v["drps_mean_quantiles_2.5_50_97.5"]; h = v["drps_hi_quantiles_2.5_50_97.5"]
         L.append(f"| {k} | {fr} | {v['n_subsets']} | {v['pass_fraction']:.3f} | {q[0]:+.4f} / {q[1]:+.4f} / {q[2]:+.4f} | {h[0]:+.4f} / {h[1]:+.4f} / {h[2]:+.4f} |")
+L.append("\nJoint G86 subset pass fractions (both frames): " + json.dumps(R["joint_subsets"]))
 pm = R["peer_agreement_meta"]
 L.append(f"\nSecondary, E58-shaped label-free meta-correlation across {len(R['complete_configs'])} configurations: Spearman(peer agreement, -sealed RPS) = {pm['spearman']:.3f}, "
          f"configuration-permutation one-sided p = {pm['perm_p_one_sided']:.4f}; passes the old 0.45 bar with p < 0.05: {pm['passes_old_bar']}.")
-(RES / "tables86.md").write_text("\n".join(L) + "\n")
+(RES / "tables86.md").write_text(("\n".join(L) + "\n").replace("nan", "undefined"))
 # figures
 fig, axes = plt.subplots(1, 2, figsize=(13, 7), sharey=True)
 for ax, fr in zip(axes, ("sealed", "loto")):

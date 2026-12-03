@@ -1,10 +1,11 @@
 #!/bin/bash
-# 12-03-2026 Exp 86 launcher: one detached process per configuration; logs in ../logs/run_<cfg>.log
+# 12-03-2026 E86 recovery launcher; bounded calls; no Antigravity or new Fable calls.
+set -euo pipefail
 cd "$(dirname "$0")"
-for c in C01_astra_PF C02_astra_RS C03_astra_COT C04_opus_PF C05_opus_RS C06_opus_PW C12_grok_PF; do
-  setsid nohup python3 run86.py --configs $c --workers 8 >> ../logs/run_$c.log 2>&1 < /dev/null &
-done
-for c in C07_carbon_PF C08_carbon_COT C09_neon_PF C10_neon_PW C11_sonnet_PF C13_sonnet_RS; do
-  setsid nohup python3 run86.py --configs $c --workers 6 >> ../logs/run_$c.log 2>&1 < /dev/null &
-done
-setsid nohup python3 run86.py --configs X_fable_PF --splits test --workers 8 --cap-usd 12 >> ../logs/run_X_fable_PF.log 2>&1 < /dev/null &
+if [ -f ../results/frozen_forecasts.json ]; then
+  echo 'Forecasts frozen: inference is closed. Run score86.py to reproduce.'
+  exit 1
+fi
+export TMPDIR=/lfs/skampere1/0/brando9/at3866/work_E86/tmp
+setsid nohup python3 -u run86.py --configs C01_astra_PF,C02_astra_RS,C03_astra_COT --workers 8 --retries 1 --timeout 600 >> ../logs/recovery_astra_12-03-2026.log 2>&1 < /dev/null &
+setsid nohup python3 -u gateway86.py >> ../logs/recovery_opus_gateway_12-03-2026.log 2>&1 < /dev/null &
