@@ -47,6 +47,8 @@ def invoke(lane,model,txt):
    if typ=='item.completed':
     it=o.get('item',{})
     if it.get('type')=='agent_message':raw=it.get('text','');events.append(o)
+    elif it.get('type')=='error' and it.get('message','').startswith('Skill descriptions were shortened to fit the skills context budget.'):
+     meta.setdefault('presentation_warnings',[]).append(it['message']);events.append(o)
     elif it.get('type')!='reasoning':
      tools=True;meta.setdefault('rejected_item_types',[]).append(it.get('type'));events.append(o)
    if typ=='turn.completed':meta['usage']=o.get('usage',{});events.append(o)
