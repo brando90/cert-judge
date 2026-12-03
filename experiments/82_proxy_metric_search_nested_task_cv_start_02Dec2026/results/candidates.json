@@ -1,0 +1,1678 @@
+{
+  "date": "12-02-2026",
+  "n_candidates_total": 139,
+  "n_primary": 131,
+  "n_leak_risk_only": 8,
+  "judges": [
+    "api_gpt_4_1",
+    "api_gpt_4_1_mini",
+    "api_gpt_5_4",
+    "api_gpt_5_4_mini",
+    "snap_qwen3_8b",
+    "api_gpt_4_1_cot",
+    "api_gpt_5_4_cot",
+    "H2_astra",
+    "H2_opus",
+    "h4_codex_astra",
+    "h4_agy_opus",
+    "h4_agy_argon",
+    "qwen3_4b_zs",
+    "qwen3_8b_zs",
+    "H3_astra_native_probs"
+  ],
+  "heuristics": [
+    "struct_n_gold_theorems",
+    "struct_n_cand_theorems",
+    "struct_thm_ratio",
+    "struct_excess_thm_log",
+    "struct_cand_sorry_count",
+    "struct_cand_lines",
+    "struct_gold_lines",
+    "struct_ident_jaccard",
+    "struct_stmt_seq_sim",
+    "struct_edit_similarity",
+    "edit_similarity_seqmatcher",
+    "edit_similarity_levenshtein",
+    "length_ratio_capped",
+    "n_examples",
+    "compile_ok",
+    "test_pass_frac"
+  ],
+  "multi_heur_cols": [
+    "struct_thm_ratio",
+    "struct_cand_sorry_count",
+    "compile_ok",
+    "test_pass_frac",
+    "struct_edit_similarity",
+    "cand_over_gold_lines"
+  ],
+  "candidates": [
+    {
+      "name": "api_gpt_4_1|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_mini|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1_mini"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_mini|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1_mini"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_mini|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1_mini"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_mini|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4_mini"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_mini|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4_mini"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_mini|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4_mini"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "snap_qwen3_8b|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "snap_qwen3_8b"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "snap_qwen3_8b|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "snap_qwen3_8b"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "snap_qwen3_8b|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "snap_qwen3_8b"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_cot|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1_cot"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_cot|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1_cot"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_cot|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1_cot"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_cot|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4_cot"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_cot|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4_cot"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_cot|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_5_4_cot"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_astra|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_astra"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_astra|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_astra"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_astra|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_astra"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_opus|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_opus"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_opus|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_opus"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_opus|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_opus"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "h4_codex_astra|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_codex_astra"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_codex_astra|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_codex_astra"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_codex_astra|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_codex_astra"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_opus|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_agy_opus"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_opus|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_agy_opus"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_opus|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_agy_opus"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_argon|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_agy_argon"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_argon|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_agy_argon"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_argon|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "h4_agy_argon"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "qwen3_4b_zs|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "qwen3_4b_zs"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "qwen3_4b_zs|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "qwen3_4b_zs"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "qwen3_4b_zs|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "qwen3_4b_zs"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "qwen3_8b_zs|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "qwen3_8b_zs"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "qwen3_8b_zs|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "qwen3_8b_zs"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "qwen3_8b_zs|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "qwen3_8b_zs"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H3_astra_native_probs|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "H3_astra_native_probs"
+      ],
+      "map": "ce_map",
+      "leak_risk": true,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H3_astra_native_probs|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "H3_astra_native_probs"
+      ],
+      "map": "pearson_map",
+      "leak_risk": true,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H3_astra_native_probs|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "H3_astra_native_probs"
+      ],
+      "map": "iso_map",
+      "leak_risk": true,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "AGG13|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1",
+        "api_gpt_4_1_mini",
+        "api_gpt_5_4",
+        "api_gpt_5_4_mini",
+        "snap_qwen3_8b",
+        "api_gpt_4_1_cot",
+        "api_gpt_5_4_cot",
+        "H2_astra",
+        "H2_opus",
+        "H3_astra_native_probs",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "ce_map",
+      "leak_risk": true,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "AGG13|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1",
+        "api_gpt_4_1_mini",
+        "api_gpt_5_4",
+        "api_gpt_5_4_mini",
+        "snap_qwen3_8b",
+        "api_gpt_4_1_cot",
+        "api_gpt_5_4_cot",
+        "H2_astra",
+        "H2_opus",
+        "H3_astra_native_probs",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "pearson_map",
+      "leak_risk": true,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "AGG13|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1",
+        "api_gpt_4_1_mini",
+        "api_gpt_5_4",
+        "api_gpt_5_4_mini",
+        "snap_qwen3_8b",
+        "api_gpt_4_1_cot",
+        "api_gpt_5_4_cot",
+        "H2_astra",
+        "H2_opus",
+        "H3_astra_native_probs",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "iso_map",
+      "leak_risk": true,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "AGG12|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1",
+        "api_gpt_4_1_mini",
+        "api_gpt_5_4",
+        "api_gpt_5_4_mini",
+        "snap_qwen3_8b",
+        "api_gpt_4_1_cot",
+        "api_gpt_5_4_cot",
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "AGG12|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1",
+        "api_gpt_4_1_mini",
+        "api_gpt_5_4",
+        "api_gpt_5_4_mini",
+        "snap_qwen3_8b",
+        "api_gpt_4_1_cot",
+        "api_gpt_5_4_cot",
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "AGG12|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "api_gpt_4_1",
+        "api_gpt_4_1_mini",
+        "api_gpt_5_4",
+        "api_gpt_5_4_mini",
+        "snap_qwen3_8b",
+        "api_gpt_4_1_cot",
+        "api_gpt_5_4_cot",
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "AGG_FRONTIER5|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "AGG_FRONTIER5|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "AGG_FRONTIER5|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "struct_n_gold_theorems|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_n_gold_theorems"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_n_gold_theorems|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_n_gold_theorems"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_n_gold_theorems|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_n_gold_theorems"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_n_cand_theorems|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_n_cand_theorems"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_n_cand_theorems|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_n_cand_theorems"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_n_cand_theorems|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_n_cand_theorems"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_thm_ratio|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_thm_ratio"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_thm_ratio|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_thm_ratio"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_thm_ratio|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_thm_ratio"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_excess_thm_log|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_excess_thm_log"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_excess_thm_log|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_excess_thm_log"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_excess_thm_log|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_excess_thm_log"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_cand_sorry_count|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_cand_sorry_count"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_cand_sorry_count|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_cand_sorry_count"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_cand_sorry_count|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_cand_sorry_count"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_cand_lines|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_cand_lines"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_cand_lines|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_cand_lines"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_cand_lines|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_cand_lines"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_gold_lines|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_gold_lines"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_gold_lines|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_gold_lines"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_gold_lines|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_gold_lines"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_ident_jaccard|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_ident_jaccard"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_ident_jaccard|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_ident_jaccard"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_ident_jaccard|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_ident_jaccard"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_stmt_seq_sim|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_stmt_seq_sim"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_stmt_seq_sim|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_stmt_seq_sim"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_stmt_seq_sim|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_stmt_seq_sim"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_edit_similarity|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_edit_similarity"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_edit_similarity|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_edit_similarity"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "struct_edit_similarity|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "struct_edit_similarity"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "edit_similarity_seqmatcher|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "edit_similarity_seqmatcher"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "edit_similarity_seqmatcher|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "edit_similarity_seqmatcher"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "edit_similarity_seqmatcher|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "edit_similarity_seqmatcher"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "edit_similarity_levenshtein|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "edit_similarity_levenshtein"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "edit_similarity_levenshtein|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "edit_similarity_levenshtein"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "edit_similarity_levenshtein|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "edit_similarity_levenshtein"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "length_ratio_capped|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "length_ratio_capped"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "length_ratio_capped|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "length_ratio_capped"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "length_ratio_capped|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "length_ratio_capped"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "n_examples|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "n_examples"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "n_examples|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "n_examples"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "n_examples|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "n_examples"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "compile_ok|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "compile_ok"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "compile_ok|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "compile_ok"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "compile_ok|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "compile_ok"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "test_pass_frac|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "test_pass_frac"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "test_pass_frac|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "test_pass_frac"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "test_pass_frac|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "test_pass_frac"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "seeded_random_uniform|ce_map",
+      "kind": "scalar",
+      "inputs": [
+        "seeded_random_uniform"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "seeded_random_uniform|pearson_map",
+      "kind": "scalar",
+      "inputs": [
+        "seeded_random_uniform"
+      ],
+      "map": "pearson_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "seeded_random_uniform|iso_map",
+      "kind": "scalar",
+      "inputs": [
+        "seeded_random_uniform"
+      ],
+      "map": "iso_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1|raw",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_4_1"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_4_1"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_mini|raw",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_4_1_mini"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_mini|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_4_1_mini"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4|raw",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_5_4"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_5_4"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_mini|raw",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_5_4_mini"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_mini|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_5_4_mini"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "snap_qwen3_8b|raw",
+      "kind": "probs",
+      "inputs": [
+        "snap_qwen3_8b"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "snap_qwen3_8b|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "snap_qwen3_8b"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_cot|raw",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_4_1_cot"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_4_1_cot|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_4_1_cot"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_cot|raw",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_5_4_cot"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "api_gpt_5_4_cot|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "api_gpt_5_4_cot"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_astra|raw",
+      "kind": "probs",
+      "inputs": [
+        "H2_astra"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_astra|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "H2_astra"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_opus|raw",
+      "kind": "probs",
+      "inputs": [
+        "H2_opus"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H2_opus|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "H2_opus"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "h4_codex_astra|raw",
+      "kind": "probs",
+      "inputs": [
+        "h4_codex_astra"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_codex_astra|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "h4_codex_astra"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_opus|raw",
+      "kind": "probs",
+      "inputs": [
+        "h4_agy_opus"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_opus|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "h4_agy_opus"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_argon|raw",
+      "kind": "probs",
+      "inputs": [
+        "h4_agy_argon"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "h4_agy_argon|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "h4_agy_argon"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "qwen3_4b_zs|raw",
+      "kind": "probs",
+      "inputs": [
+        "qwen3_4b_zs"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "qwen3_4b_zs|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "qwen3_4b_zs"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "qwen3_8b_zs|raw",
+      "kind": "probs",
+      "inputs": [
+        "qwen3_8b_zs"
+      ],
+      "map": "raw",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "qwen3_8b_zs|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "qwen3_8b_zs"
+      ],
+      "map": "temp_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H3_astra_native_probs|raw",
+      "kind": "probs",
+      "inputs": [
+        "H3_astra_native_probs"
+      ],
+      "map": "raw",
+      "leak_risk": true,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "H3_astra_native_probs|temp_map",
+      "kind": "probs",
+      "inputs": [
+        "H3_astra_native_probs"
+      ],
+      "map": "temp_map",
+      "leak_risk": true,
+      "judge_free": false,
+      "has_h4": false
+    },
+    {
+      "name": "MULTI_JUDGE5|ce_multi",
+      "kind": "multi",
+      "inputs": [
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "ce_multi",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "MULTI_HEUR|ce_multi",
+      "kind": "multi",
+      "inputs": [
+        "struct_thm_ratio",
+        "struct_cand_sorry_count",
+        "compile_ok",
+        "test_pass_frac",
+        "struct_edit_similarity",
+        "cand_over_gold_lines"
+      ],
+      "map": "ce_multi",
+      "leak_risk": false,
+      "judge_free": true,
+      "has_h4": false
+    },
+    {
+      "name": "ENS_UNIFORM_F5|ce_map",
+      "kind": "ens_uniform",
+      "inputs": [
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    },
+    {
+      "name": "ENS_SIMPLEX_F5|ce_map",
+      "kind": "ens_simplex",
+      "inputs": [
+        "H2_astra",
+        "H2_opus",
+        "h4_codex_astra",
+        "h4_agy_opus",
+        "h4_agy_argon"
+      ],
+      "map": "ce_map",
+      "leak_risk": false,
+      "judge_free": false,
+      "has_h4": true
+    }
+  ]
+}

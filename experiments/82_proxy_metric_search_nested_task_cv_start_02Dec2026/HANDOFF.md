@@ -1,6 +1,6 @@
 # Experiment 82 handoff — 12-02-2026
 
-As of 12-02-2026. This file is finalized with results.md after verification.
+As of 12-02-2026 22:31 PST. Full fresh reproduction PASS with maximum numerical difference 0.0; five unit tests pass. Registered verdict SUPPORTED; certified-index H2 fails and F2 holds.
 
 ## What ran
 
