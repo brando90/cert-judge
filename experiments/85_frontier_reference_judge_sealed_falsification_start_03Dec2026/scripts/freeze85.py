@@ -41,6 +41,7 @@ for p in (E/'forecasts').glob('*.json'):
   u['reasoning_tokens']+=int(v.get('output_tokens_details',{}).get('thinking_tokens',0) or 0)
   u['reasoning_tokens']+=int(v.get('completion_tokens_details',{}).get('reasoning_tokens',0) or 0)
   if 'prompt_tokens' in v and not any(v.get(k) for k in ['cached_input_tokens','cache_read_input_tokens','cache_read_tokens']):u['cached_input_tokens']+=int(v.get('prompt_tokens_details',{}).get('cached_tokens',0) or 0)
+  if 'prompt_tokens' in v and not any(v.get(k) for k in ['cache_creation_input_tokens','cache_write_input_tokens']):u['cache_creation_input_tokens']+=int(v.get('prompt_tokens_details',{}).get('cache_creation_tokens',v.get('prompt_tokens_details',{}).get('cache_write_tokens',0)) or 0)
   u['list_price_usd_not_billed']+=float(a.get('metadata',{}).get('list_price_usd') or 0)
 # All reused code/forecasts also pinned under repo-relative paths.
 external={}
