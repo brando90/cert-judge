@@ -21,6 +21,10 @@ def parse(raw):
  if not isinstance(x.get('assessment_class'),str) or not isinstance(x.get('rationale'),str):raise ValueError('missing explanation')
  return x
 
+class InvocationError(RuntimeError):
+ def __init__(self,message,raw,meta,events):
+  super().__init__(message);self.raw=raw;self.meta=meta;self.events=events
+
 def invoke(lane,model,txt):
  env={k:v for k,v in os.environ.items() if k not in ['OPENAI_API_KEY','ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN','ANTHROPIC_BASE_URL','GEMINI_API_KEY','GOOGLE_API_KEY','XAI_API_KEY','CLAUDE_CODE_OAUTH_TOKEN']}
  if lane=='codex':
@@ -43,7 +47,8 @@ def invoke(lane,model,txt):
    if typ=='item.completed':
     it=o.get('item',{})
     if it.get('type')=='agent_message':raw=it.get('text','');events.append(o)
-    elif it.get('type')!='reasoning':tools=True
+    elif it.get('type')!='reasoning':
+     tools=True;meta.setdefault('rejected_item_types',[]).append(it.get('type'));events.append(o)
    if typ=='turn.completed':meta['usage']=o.get('usage',{});events.append(o)
    if typ in ['error','turn.failed']:meta['error']=str(o)[:500];events.append(o)
  else:
@@ -61,7 +66,7 @@ def invoke(lane,model,txt):
  if proc.returncode or not raw or tools or meta.get('error'):
   msg=json.dumps(meta)
   if any(k in msg.lower() for k in ['quota','usage limit','resource_exhausted','rate limit','credit']):STOP.set()
-  raise RuntimeError(msg)
+  raise InvocationError(msg,raw,meta,events)
  return raw,meta,events
 
 def one(job):
@@ -76,6 +81,7 @@ def one(job):
   try:
    raw,meta,events=invoke(lane,model,txt);a.update(raw_response=raw,metadata=meta,transcript=events);rec['parsed']=parse(raw);rec['status']='ok'
   except Exception as ex:
+   if isinstance(ex,InvocationError):a.update(raw_response=ex.raw,metadata=ex.meta,transcript=ex.events)
    rec['status']='error';a['error_type']=type(ex).__name__;a['error']=str(ex)[:700] if isinstance(ex,(ValueError,RuntimeError)) else 'timeout_or_execution_error'
   a['seconds']=round(time.time()-t,3);rec['attempts'].append(a);tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(rec,ensure_ascii=False,indent=2)+'\n');tmp.replace(path)
   with LOCK:print(now(),modelkey,mode,row['id'],rec['status'],'attempt',attempt+1,flush=True)
