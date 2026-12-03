@@ -4,7 +4,7 @@ import argparse,concurrent.futures,datetime,hashlib,json,math,os,subprocess,temp
 from pathlib import Path
 from zoneinfo import ZoneInfo
 E=Path(__file__).resolve().parents[1]; E90=next(E.parent.glob('90_*'));TZ=ZoneInfo('America/Los_Angeles')
-MODELS={'astra':('codex','gpt-6-astra'),'opus':('agy','claude-opus-5-5-high'),'carbon':('agy','gemini-4-carbon-high')}
+MODELS={'astra':('codex','gpt-6-astra'),'opus':('agy','claude-opus-5-5-high'),'carbon':('agy','gemini-4-carbon-high'),'opus_cc':('claude_code','claude-opus-5-5')}
 STOP=threading.Event();LOCK=threading.Lock()
 SYSTEM='''Assess how accurately and sufficiently the candidate formal specification describes the intended behavior of the supplied Python source. In comparisons that include a gold specification, use the gold as the intended contract. Read specification definitions, helpers, assumptions and theorem statements together. The displayed proof placeholders are uniform presentation choices; do not evaluate proof completion. Distinguish a false assertion from contradictory trusted assumptions and from an implication with unreachable premises. A specification should distinguish intended behavior from incorrect implementations while allowing behavior permitted by the intended contract.
 For each scored claim, identify the intended source behavior and the exact Lean declaration expressing it; follow dependent definitions. Explain a reachable input and a concrete discriminating result when relevant. Use only the supplied text; do not use tools, browse, read files, or perform external actions. This is a single assessment, not an instruction to edit or execute the source.
@@ -29,8 +29,10 @@ def invoke(lane,model,txt):
  env={k:v for k,v in os.environ.items() if k not in ['OPENAI_API_KEY','ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN','ANTHROPIC_BASE_URL','GEMINI_API_KEY','GOOGLE_API_KEY','XAI_API_KEY','CLAUDE_CODE_OAUTH_TOKEN']}
  if lane=='codex':
   cmd=['codex','--ask-for-approval','never','exec','--json','--ephemeral','--skip-git-repo-check','--sandbox','danger-full-access','--model',model,'--ignore-user-config','-c','forced_login_method="chatgpt"','-c','model_reasoning_effort="high"','-c','project_doc_max_bytes=0','-']
- else:
+ elif lane=='agy':
   cmd=['agy','--model',model,'--dangerously-skip-permissions','--disable-slash-commands','--output-format','json','--print-timeout','300s','-p='+txt]
+ else:
+  cmd=['clauded','--model',model,'--effort','high','--safe-mode','--tools','','--dangerously-skip-permissions','--no-session-persistence','--output-format','json','-p',txt]
  (E/'runtime').mkdir(exist_ok=True)
  with tempfile.TemporaryDirectory(prefix='call_',dir=E/'runtime') as d:
   child=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=env,cwd=d,start_new_session=True)
@@ -67,7 +69,7 @@ def invoke(lane,model,txt):
  # No stderr is published: it can include unrelated account metadata. Fixed error categories only.
  if proc.returncode or not raw or tools or meta.get('error'):
   msg=json.dumps(meta)
-  if any(k in msg.lower() for k in ['quota','usage limit','resource_exhausted','rate limit','credit']):STOP.set()
+  if any(k in msg.lower() for k in ['quota','usage limit','resource_exhausted','rate limit','credit','hit your limit','rate_limit','usage_limit']):STOP.set()
   raise InvocationError(msg,raw,meta,events)
  return raw,meta,events
 

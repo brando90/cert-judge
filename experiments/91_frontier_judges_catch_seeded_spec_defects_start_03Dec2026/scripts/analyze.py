@@ -114,7 +114,7 @@ def baselines(rows,base):
 
 def main():
  a=argparse.ArgumentParser();a.add_argument('--output',default='results/analysis.json');a.add_argument('--skip-baselines',action='store_true');args=a.parse_args()
- bank=json.loads((E90/'results/defect_manifest.json').read_text());rows=[r for r in bank['items'] if r['admitted']];item_prevalence=float(np.mean([r['label'] for r in rows]));base=float(np.mean([np.mean([r['label'] for r in rows if r['task']==t]) for t in sorted(set(r['task'] for r in rows))]));scores={(m,mode):{} for m in ['astra','opus','carbon'] for mode in ['M2','M1']};attempts={}
+ bank=json.loads((E90/'results/defect_manifest.json').read_text());rows=[r for r in bank['items'] if r['admitted']];item_prevalence=float(np.mean([r['label'] for r in rows]));base=float(np.mean([np.mean([r['label'] for r in rows if r['task']==t]) for t in sorted(set(r['task'] for r in rows))]));scores={(m,mode):{} for m in ['astra','opus','carbon','opus_cc'] for mode in ['M2','M1']};attempts={}
  for p in sorted((E/'forecasts').glob('*.json')):
   r=json.loads(p.read_text());key=(r['model_key'],r['mode']);attempts.setdefault('|'.join(key),[]).append({'id':r['id'],'attempts':len(r['attempts']),'status':r['status']})
   if r['status']=='ok':scores[key][r['id']]=r['parsed']['p_defective']
