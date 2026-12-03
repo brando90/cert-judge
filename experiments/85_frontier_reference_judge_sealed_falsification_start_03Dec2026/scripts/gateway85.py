@@ -10,7 +10,7 @@ class Runner:
   else:
    probes=json.loads((E/'logs/gateway_probes_12-03-2026.json').read_text());self.ledger={'date':'12-03-2026','cap_usd':25.,'spent_or_reserved_unknown_usd':sum(r['cost_usd'] for r in probes),'probe_receipts':probes,'calls':[]}
  def call(self,ref,row,probe=False):
-  model={'R2':'claude-opus-5-5','R4':'gpt-6.1-sol','R5':'claude-fable-5-1'}[ref];ir,orr={'R2':(2e-6,5e-6),'R4':(1e-6,5e-6),'R5':(5e-6,25e-6)}[ref]
+  model={'R1':'gpt-6-astra','R2':'claude-opus-5-5','R4':'gpt-6.1-sol','R5':'claude-fable-5-1'}[ref];ir,orr={'R1':(5e-6,25e-6),'R2':(2e-6,5e-6),'R4':(1e-6,5e-6),'R5':(5e-6,25e-6)}[ref]
   cap=1 if probe else 4096;system='' if probe else row['system'];user='Reply OK.' if probe else row['user'];reserve=1.1*((len(system.encode())+len(user.encode())+2048)*ir+cap*orr)
   key=hashlib.sha256(f"{model}|{row['prompt_sha256']}|{row['seed']}".encode()).hexdigest();path=E/'forecasts'/f'{key}.json'
   if path.exists():

@@ -13,4 +13,14 @@ def one(p):
 if __name__=='__main__':
  print(now(),'START cooldown 60 seconds; at most one extra request per exhausted 429',flush=True);time.sleep(60)
  with concurrent.futures.ThreadPoolExecutor(8) as pool:list(pool.map(one,list((E/'forecasts').glob('*.json'))))
+ # Only exhausted infrastructure entries, still before any outcome scoring.
+ failed=[]
+ for p in (E/'forecasts').glob('*.json'):
+  d=json.loads(p.read_text())
+  if d['ref']=='R1' and d['status']!='ok' and any('429' in a.get('error','') for a in d['attempts']):failed.append(rows[d['id'],d['seed']])
+ if failed:
+  from gateway85 import Runner
+  runner=Runner();status=runner.call('R1',{'id':'availability_probe','task':'none','set':'probe','seed':85,'prompt_sha256':'probe'},True)
+  if status in ['ok','empty_probe'] and not runner.stop:
+   with concurrent.futures.ThreadPoolExecutor(8) as pool:list(pool.map(runner.one,[('R1',r) for r in failed]))
  print(now(),'DONE',flush=True)

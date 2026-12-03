@@ -42,6 +42,15 @@ class Checks(unittest.TestCase):
    P,_,fits=X.predict(data,loto=True)
   self.assertEqual(seen,[[[4],[5]],[[4],[5]],[[0],[1]],[[0],[1]]])
   self.assertTrue(all(f['fold'] not in f['train_tasks'] for f in fits))
+ def test_control_decision_integration(self):
+  # Synthetic tasks with perfect between-task prediction but no file discrimination.
+  data=SimpleNamespace(ids=[str(i) for i in range(12)],tasks=[f't{i//3}' for i in range(12)],rl=[[i//3] for i in range(12)])
+  S=X.A.Scored(data,np.arange(12));F=S.P*.99+.01/6;Fc=np.tile(np.ones(6)/6,(12,1));N=X.A.Nulls(S)
+  r,_=X.report(F,Fc,S,N)
+  self.assertLess(r['drps']['hi'],0)
+  self.assertEqual(r['controls']['C1_within_task_label_shuffle']['rps']['p_one_sided'],1)
+  self.assertEqual(X.decide(r),'NOT SUPPORTED')
+  self.assertEqual(X.decide(r,{'rps':.001,'C1':1.,'C3':1.}),'NOT SUPPORTED')
  def test_oracle(self):
   p=np.asarray([[.2,.3,.1,.2,.1,.1]]);q=X.A.item_losses(p,p)
   self.assertEqual(q['tvd'][0],0);self.assertAlmostEqual(q['ce'][0],float(-(p*np.log(p)).sum()))
