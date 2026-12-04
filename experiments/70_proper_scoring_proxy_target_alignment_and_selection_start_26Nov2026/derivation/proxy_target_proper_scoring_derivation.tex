@@ -32,7 +32,7 @@ Let $i \in \{1,\dots,N\}$ index candidate Lean artifacts, each paired with a sou
 \toprule
 Symbol / Metric & Domain / Range & Optimal Value & Key Limit / Caveat \\
 \midrule
-$q_i \in \Delta^5$ & Simplex over $\{0..5\}$ & $p^*(r \mid x_i)$ & Binned repeats need $\alpha$-smoothing, or a fitted score-to-rating map on the median repeat score \\
+$q_i \in \Delta^5$ & Simplex over $\{0..5\}$ & $p^*(r \mid x_i)$ & Smooth the binned repeats with $\alpha$, or apply a fitted score-to-rating map to the median repeat score \\
 $\mathrm{RPS}_i(q_i)$ & $[0, 1]$, lower better & Rater noise floor & Cumulative mass distance; ignores tail log-blowup \\
 $\mathrm{CE}_i(q_i)$ & $[0, \infty)$ nats, lower better & $H(p^*_i)$ & Sensitive to small $q_i(r)$ ($10^{-12}$ floor) \\
 $\mathrm{Brier}_i(q_i)$ & $[0, 2]$, lower better & $1 - \|p^*_i\|_2^2$ & Proper for full 6-class distribution, unordered \\

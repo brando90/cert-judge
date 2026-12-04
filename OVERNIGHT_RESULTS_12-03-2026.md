@@ -56,7 +56,7 @@ All comparisons are against the leave-one-task-out constant (CONST); intervals a
 ## Next steps
 
 1. Preregister and collect a **new set of tasks rated by the same pool as `native_main`**, and, if possible, a small second pool. That separates task shift from rater shift. E83 suggests the frontier effect is detectable at roughly 17 to 24 tasks.
-2. Test whether refitting the ordinal map on a small slice of `old` ratings removes the `old` failure: score on the rest, with a task-clustered design.
+2. Test whether refitting the ordinal map on a few whole `old` tasks removes the `old` failure, scoring only on the remaining `old` tasks.
 3. Rerun the gpt-5.4 native vs verbalized comparison at **matched reasoning effort** to settle H77d.
 4. Finish the grok-4.7 lane, and run Kimi K3 and GLM 5.3 on a host without the 240 s cutoff.
 5. Paper: scope every claim to the ratings we have. The LaTeX update, including the Exp 78 Spearman wording, is the next chunk.
