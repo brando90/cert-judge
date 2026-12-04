@@ -13,7 +13,7 @@ Same content as the doc. Per-experiment detail is in each folder's `results.md` 
    - The 13-judge correlation gate is **fragile**. Dropping any one of 4 of the 13 judges makes it fail (0.393 to 0.437 against a 0.45 bar), and 36 of 78 pair drops fail too. My Exp 76 and ub9sc's E81 give identical counts.
    - Frontier judges that output a rating distribution (gpt-6-astra, gemini-4-argon, claude-opus-5-5 with the H4 prompt) **do** beat the constant on the 25 `native_main` tasks and rank files within a task (shuffle p = 0.0005). They do **not** show a win on 25 task-disjoint tasks (`old`). That is a negative result for transfer, with a rater-pool confound described below.
 2. **Is there a good proxy metric for p*(y|x)? Not under the preregistered rule.** The best-on-validation proxy (claude-opus-5-5-high, raw verbalized H4) passes the sealed `native_main` test (dRPS -0.0219 [-0.0501, -0.0055], normalized RPS 0.608) and fails the fresh-task clause (dRPS -0.0517 [-0.1031, +0.0045] on `old`). ub9sc's E82 reports the same rule SUPPORTED, but without a fresh-task clause. Both are right: a good proxy exists inside the `native_main` packet, and its transfer to new tasks and raters is not shown.
-3. **RPS is the primary score everywhere; CE and TVD agree where reported.** Correlations (Spearman, Pearson) are diagnostic only. They cannot even choose the fitted map: the best validation Spearman (0.826) is a tie between `H2_astra:raw` and `H2_astra:ce_map`, which have the same ranks, yet on the sealed test the raw version loses to the constant (+0.0304 [+0.0032, +0.0499]) and the mapped version wins (-0.0201 [-0.0293, -0.0107]).
+3. **RPS is the primary score everywhere; CE and TVD agree where reported.** Correlations (Spearman, Pearson) are diagnostic only. Spearman cannot even choose whether to apply the fitted map: the best validation Spearman (0.826) is a tie between `H2_astra:raw` and `H2_astra:ce_map`, which have the same ranks, yet on the sealed test the raw version loses to the constant (+0.0304 [+0.0032, +0.0499]) and the mapped version wins (-0.0201 [-0.0293, -0.0107]).
 4. **More data:** tasks help, extra ratings of the same files barely do (Exp 79 and E83). Everything here is scoped to the ratings we have: 316 VB-team ratings on 100 files in 25 tasks (`native_main`) and 195 expert ratings on 75 files in 25 other tasks (`old`).
 
 ## What I ran (Exp 75 to 79, cert-judge main)
@@ -43,7 +43,7 @@ All comparisons are against the leave-one-task-out constant (CONST); intervals a
 - No judge beats CONST with an interval excluding 0 on the 25 `old` tasks, in Exps 75, 77 and 78. The best frontier point estimates are about -0.05 dRPS with intervals that cross 0 (for example claude-opus-5-5-high, Exp 78: -0.0517 [-0.1031, +0.0045]).
 - **This is not a demonstrated loss.** It is a failure to demonstrate transfer, and it cannot be blamed on the judge alone.
 - **The two sets have different rater pools and different rating scales in practice.** On `native_main`, 73.1% of the ratings are 5 and the human mean is 4.552; on `old`, 11.3% are 5 and the mean is 2.627. Frontier judges are lenient on `old` (signed bias +0.30 to +0.40 on the 0-5 scale). Task shift and rater shift are confounded, so I cannot say which one breaks the transfer.
-- The oracle task marginal beats every judge on `old` (oracle RPS 0.0959), which fits a task-level offset between the judges' forecasts and the observed rating distributions.
+- The oracle task marginal beats every judge on `old` (oracle RPS 0.0959), which shows that ratings of other files in the same task help predict the rating distribution.
 - "Fresh" here means task-disjoint from `native_main`. The `old` tasks had been seen in earlier TTJ analyses, and the 10 sealed test tasks have appeared in many earlier experiments, so "sealed" means sealed for one selection, not never inspected.
 
 ## Other caveats
@@ -56,7 +56,7 @@ All comparisons are against the leave-one-task-out constant (CONST); intervals a
 ## Next steps
 
 1. Preregister and collect a **new set of tasks rated by the same pool as `native_main`**, and, if possible, a small second pool. That separates task shift from rater shift. E83 suggests the frontier effect is detectable at roughly 17 to 24 tasks.
-2. Test whether the `old` failure is only an offset in the fitted map: refit the ordinal map on a small slice of `old` ratings and score on the rest, with a task-clustered design.
+2. Test whether refitting the ordinal map on a small slice of `old` ratings removes the `old` failure: score on the rest, with a task-clustered design.
 3. Rerun the gpt-5.4 native vs verbalized comparison at **matched reasoning effort** to settle H77d.
 4. Finish the grok-4.7 lane, and run Kimi K3 and GLM 5.3 on a host without the 240 s cutoff.
 5. Paper: scope every claim to the ratings we have. The LaTeX update, including the Exp 78 Spearman wording, is the next chunk.

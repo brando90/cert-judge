@@ -32,7 +32,7 @@ Let $i \in \{1,\dots,N\}$ index candidate Lean artifacts, each paired with a sou
 \toprule
 Symbol / Metric & Domain / Range & Optimal Value & Key Limit / Caveat \\
 \midrule
-$q_i \in \Delta^5$ & Simplex over $\{0..5\}$ & $p^*(r \mid x_i)$ & Binned repeats need $\alpha$-smoothing or a fitted map \\
+$q_i \in \Delta^5$ & Simplex over $\{0..5\}$ & $p^*(r \mid x_i)$ & Binned repeats need $\alpha$-smoothing, or a fitted score-to-rating map on the median repeat score \\
 $\mathrm{RPS}_i(q_i)$ & $[0, 1]$, lower better & Rater noise floor & Cumulative mass distance; ignores tail log-blowup \\
 $\mathrm{CE}_i(q_i)$ & $[0, \infty)$ nats, lower better & $H(p^*_i)$ & Sensitive to small $q_i(r)$ ($10^{-12}$ floor) \\
 $\mathrm{Brier}_i(q_i)$ & $[0, 2]$, lower better & $1 - \|p^*_i\|_2^2$ & Proper for full 6-class distribution, unordered \\
@@ -56,7 +56,7 @@ Let $T_j: \mathbb{R} \to \mathbb{R}$ be any strictly increasing transformation a
 \item Item-level rank order is invariant: $\rho_s(T_j \circ s_j, \bar r) = \rho_s(s_j, \bar r)$ for every $j$.
 \item Meta-level rank order is invariant: $\rho_s(\Phi \circ P, \rho_s(T_j \circ s_j, \bar r)) = \rho_s(P, \rho_s(s_j, \bar r))$.
 \end{enumerate}
-Consequently, replacing a judge distribution $q_j$ fitted to human ratings by a harshly shifted scalar $0.1\,s_j$, a two-point collapse, or an overconfident forecast with catastrophic cross-entropy ($\mathrm{CE} \gg \mathrm{CE}_{\mathrm{const}}$) leaves $\rho_s(s_j, \bar r)$ and the meta-Spearman unchanged while raw $\mathrm{RPS}$, $\mathrm{CE}$, $\mathrm{Brier}$, and $\mathrm{ICC}(A,1)$ degrade arbitrarily.
+Consequently, replacing a judge distribution $q_j$ whose predicted class probabilities match outcome frequencies among cases with the same forecast by a harshly shifted scalar $0.1\,s_j$, a two-point collapse, or an overconfident forecast with catastrophic cross-entropy ($\mathrm{CE} \gg \mathrm{CE}_{\mathrm{const}}$) leaves $\rho_s(s_j, \bar r)$ and the meta-Spearman unchanged while raw $\mathrm{RPS}$, $\mathrm{CE}$, $\mathrm{Brier}$, and $\mathrm{ICC}(A,1)$ degrade arbitrarily.
 \end{proposition}
 
 \begin{proof}

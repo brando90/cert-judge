@@ -74,7 +74,7 @@ Kendall correlations on the same scores, from Experiment 68, are $-0.191$, $-0.1
 
 On the same $59$ artifacts, the paper labels and the corrected ratings have Spearman correlation $-0.0423$ (`results/old_summary.json`, key `paper_vs_vb_spearman`, $n=59$). A high Spearman correlation with the paper labels says little about the corrected ratings.
 
-Leave-one-task-out refit (the experiment files name this LOTO calibration: a map from the scalar judge score to a distribution on $\{0,1,2,3,4,5\}$, fit on the other tasks, scored on the held-out task):
+Leave-one-task-out refit (for each held-out task, a map from the scalar judge score to a distribution on $\{0,1,2,3,4,5\}$, fitted on the other tasks, scored on the held-out task):
 
 - Constant-forecast RPS is $0.173727$ on every configuration (`results/old_A2_calibrated_loto.csv`, row `heldout level CONST`).
 - Mean over all $24$ configurations: CE-fit RPS $0.172502$, Pearson-fit RPS $0.172377$ (`study_c_paper_decomposition.json`, which Experiment 68 recomputed; Experiment 67 prints $0.1725$ and $0.1724$).

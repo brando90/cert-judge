@@ -88,7 +88,9 @@ bash main_overall_judge_score.sh
 
 ## Terminology
 
-In this repo's prose, "calibrated" means predicted probabilities checked against observed frequencies with a reported calibration metric. Glossary: legacy file, folder and code names that contain `calibration`, `calibrated` or `cal` (for example `ce_map`, `old_A2_calibrated_loto.csv`, `results_exp31_stacked_calibration/`, `split_calibration/`, `exp12_split_calibration.py`, `CALIBRATION_STATUS.md`, `23_reanchored_calibration/`) refer to maps or thresholds fitted to human ratings, not to calibration in the probability sense; they keep their names so links do not break.
+In this repo's prose, predicted probabilities are "calibrated" only when they agree with observed frequencies at the forecast values, with the diagnostic (a reliability diagram or a calibration-error value) reported beside the claim. Otherwise the prose says fitted, learned or validated against human ratings.
+
+Glossary of legacy names that keep the old word (kept so links do not break): `ce_map` is a cumulative-logit ordinal map fitted from a scalar judge score to the human rating distribution; `old_A2_calibrated_loto.csv` holds leave-one-task-out fits of that map; `results_exp31_stacked_calibration/` holds stacked score maps fitted to human ratings; `experiments/archive/23_reanchored_calibration/` and `experiments/archive/04_veribench_validation/CALIBRATION_STATUS.md` are archived studies of judge--human association and judge selection; `split_calibration/` and `exp12_split_calibration.py` name per-split analyses proposed in `FUTURE_STEPS.md`.
 
 ## Repo Structure
 
