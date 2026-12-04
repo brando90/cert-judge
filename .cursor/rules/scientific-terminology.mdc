@@ -1,0 +1,19 @@
+---
+description: Never misuse scientific terms; "calibrated" only with a reported calibration metric, otherwise fitted, learned or validated.
+alwaysApply: true
+---
+
+# Scientific terminology
+
+**Doc link:** <https://github.com/brando90/cert-judge/blob/main/.cursor/rules/scientific-terminology.mdc>
+
+**TLDR:** In ML, "calibrated" means predicted probabilities match observed frequencies. Use the word only when that is checked and a calibration metric is reported.
+
+- "Calibrated" / "calibration": only when predicted probabilities are checked against observed frequencies, with the metric named beside the word (reliability diagram, ECE, or another calibration error).
+- A map or judge fitted to human ratings: "fitted" ("fitted map", "fitted to human ratings").
+- A judge checked against human ratings: "validated against human ratings".
+- A trained judge: "learned judge".
+- One term per concept; no stylistic synonyms. Check a term of art's standard definition before using it.
+- Do not rename numbered experiment folders, files or code identifiers (such as `ce_map`) that keep the old word; the README Terminology section explains them.
+
+`AGENTS.md` and `CLAUDE.md` section "Terminology for Scientific Prose" state the same rule.

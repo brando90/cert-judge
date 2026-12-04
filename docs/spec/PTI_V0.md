@@ -12,7 +12,7 @@
 - `TI_m(aj; C)` is an expensive human-grounded criterion. The primary criterion here is `TI_m1`, Spearman rank agreement between median judge scores and the paired average human view.
 - `PTI_v0(aj)` is a label-free behavioral proxy. Passing it is not proof of trustworthiness; failing a property is a pre-specified behavioral diagnostic under the stated probe assumptions.
 
-The outer bridge is the association across judge configurations between `PTI_v0` and `TI_m1`. The two axes are not calibrated level measurements, so the analysis must not use an identity line or a PTI-versus-TI level error.
+The outer bridge is the association across judge configurations between `PTI_v0` and `TI_m1`. The two axes are not level measurements on a shared anchored scale, so the analysis must not use an identity line or a PTI-versus-TI level error.
 
 ## Typed indices
 

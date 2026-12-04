@@ -105,6 +105,8 @@ The older P1–P7/JTI and TIvar pipelines remain historical compatibility code. 
 
 Name the operation precisely rather than using "calibration" as a catchall: distinguish validation-set association, a fitted score mapping, threshold selection, and score--outcome reliability. Preserve external titles and citations, literal paths and code identifiers, and frozen evidence; wording cleanup also applies to stored archived manuscript prose, whose corresponding PDF artifacts must be rebuilt.
 
+**Never misuse scientific terms (Brando, 12-03-2026).** Write "calibrated" or "calibration" only when predicted probabilities are checked against observed frequencies and a calibration metric is reported next to the word (reliability diagram, expected calibration error (ECE), or another named calibration error). Otherwise name the operation: a map or judge fitted to human ratings is "fitted" ("fitted map", "fitted to human ratings"); a judge checked against human ratings is "validated against human ratings"; a trained judge is a "learned judge". Use one term per concept throughout a document, with no stylistic synonyms. Before using any term of art, check its standard definition. Literal file and folder names and code identifiers (for example `ce_map`, `old_A2_calibrated_loto.csv`, `results_exp31_stacked_calibration/`) keep their names; the README Terminology section explains them.
+
 ### Data splits: train / validation / test only
 
 Brando's rule (09-22-2026; `~/agents-config/writing/ml_research/ml_research_writing.md` § Data-Split Names): call data splits train, validation (val), and test. Never write "development set", "dev set", or "development panel".
