@@ -1,0 +1,50 @@
+# Terminology cleanup: "calibrated" / "calibration" (12-04-2026)
+
+**Bottom line:** every manuscript in this repo now uses "calibrated" only in the probability sense with a reported diagnostic; there were no such uses, so all 20 loose uses were rewritten (16 as "fitted", 4 rephrased without the term). Words only: every rebuilt PDF keeps its page count and numeric tokens. Vals Codex QA passed on round 3.
+
+- Scope: all manuscripts in brando90/cert-judge (paper_latex, latex, paper, docs prose, README, OVERNIGHT/STATUS-style notes, the Exp70 derivation). Experiment records under `experiments/` (results.md, REPORT.md, QA reports) are historical records and were left unchanged.
+- Editor: Grok Bot (Cursor-hosted Grok Bot executor) applying scripted exact-string replacements; the Cursor CLI on the Mac was not signed in, so no Cursor CLI model was used.
+- Reviewer: Vals Codex, `gpt-6.2-astra`, Codex CLI 0.174.0, reasoning effort ultra. Round 1 FAIL (13 items) -> fixed in caf90593; round 2 FAIL (4 items) -> fixed in 15de0773; round 3 PASS.
+- Commits: 764c37f8, caf90593, 15de0773.
+
+## Change table
+
+| # | file | line (HEAD) | old phrase | new phrase | category | reason |
+|---|---|---|---|---|---|---|
+| 1 | README.md | 135 | The judges emit uncalibrated scalar scores on a 0-1 scale, not forecasts | The judges emit raw scalar scores on a 0-1 scale with no map fitted to human ratings, not forecasts | b | 'uncalibrated' meant no fitted score-to-rating map; no calibration metric |
+| 2 | OVERNIGHT_RESULTS_12-03-2026.md | 16 | They cannot even choose the calibration: | diagnostic only. Spearman cannot even choose whether to apply the fitted map: the best validation Spearman | b | raw vs ce_map is a choice of fitted map; QA r1: the tie is Spearman-only; the choice is whether to apply one fitted map |
+| 3 | OVERNIGHT_RESULTS_12-03-2026.md | 37 | with temperature calibration. | with temperature scaling fitted to human ratings. | b | temperature is fitted to ratings; no calibration metric |
+| 4 | OVERNIGHT_RESULTS_12-03-2026.md | 46 | which fits a task-level calibration gap. | which shows that ratings of other files in the same task help predict the rating distribution. | rephrased | probability-sense idea but no calibration metric reported; described directly; QA r1: the oracle comparison estimated no offset |
+| 5 | OVERNIGHT_RESULTS_12-03-2026.md | 59 | is only a calibration offset: refit the ordinal map | 2. Test whether refitting the ordinal map on a few whole `old` tasks removes the `old` failure, scoring only on the remaining `old` tasks. | b | the test refits the ordinal map; QA r1: a refit changes slope and thresholds, so it cannot isolate an offset; QA r2: fit and score must be task-disjoint |
+| 6 | docs/spec/PTI_V0.md | 15 | are not calibrated level measurements | are not level measurements on a shared anchored scale | rephrased | metrology sense (common scale), not probability calibration |
+| 7 | latex/results/70_proper_scoring_proxy_target_alignment.tex | 48 | supervised meta-calibrators fit strictly on | supervised maps from proxy scores to target outcomes, fitted strictly on eligible configurations among the $38$ \texttt{train+val} LLMs | b | supervised maps fitted on train+val LLMs; QA r1: 38 is the pool size; some fits used 33 eligible configurations |
+| 8 | latex/results/82_proxy_metric_search_nested_task_cv.tex | 9 | All calibration and candidate selection is nested | All map fitting and candidate selection are nested within training tasks; | b | nested fitting of score maps; QA r1: grammar |
+| 9 | latex/results/83_more_data_help_tasks_vs_raters_power.tex | 5 | C2 fails on calibrated GPT-4.1 b=-0.2322 | C2 fails on fitted-map GPT-4.1 b=-0.2322 | b | ref_gpt41_cemap = GPT-4.1 + fitted ce_map |
+| 10 | latex/mega_results.tex | 9 | C2 fails on calibrated GPT-4.1 b=-0.2322 | C2 fails on fitted-map GPT-4.1 b=-0.2322 | b | same headline, generated copy of 83 |
+| 11 | paper_latex/ICLR_2027_submission/01_introduction.tex | 58 | calibrated rating forecasts are not shown to transfer | the judges' rating forecasts are not shown to transfer | rephrased | forecasts are judge scores passed through fitted maps; QA r1: Exp 75/78 transfer tests used raw forecasts as primary, so 'fitted' narrowed the claim |
+| 12 | paper_latex/ICLR_2027_submission/06_limitations.tex | 20 | cannot pick the calibration: a forecast and its monotone recalibration share ranks, yet only the recalibrated one beat the constant. | cannot choose whether to apply a fitted map: the raw and mapped H2 Astra forecasts share validation ranks, yet only the mapped forecast beat the constant on the test tasks. | b | monotone map fitted to ratings; no calibration metric; QA r1: name the comparison and the split |
+| 13 | paper_latex/ICLR_2027_submission/993_appendix_proper_score_tests.tex | 39 | does not say how much of the judges' error is calibration. | does not say how much of the judges' error a refitted score-to-rating map would remove. | b | no calibration term or metric is reported |
+| 14 | paper_latex/ICLR_2027_submission/993_appendix_proper_score_tests.tex | 45 | its split-based choice was a recalibrated Opus forecast, | its split-based choice was an Opus forecast with temperature scaling fitted to human ratings, | b | Exp 82 pick h4_agy_opus with fitted temperature |
+| 15 | paper_latex/ICLR_2027_submission/993_appendix_proper_score_tests.tex | 47 | Spearman correlation cannot pick the calibration: the best validation Spearman ($0.826$) is shared by the H2 Astra forecast and its fitted monotone recalibration, which have | Spearman correlation cannot choose whether to apply a fitted map: the best validation Spearman ($0.826$) is shared by the raw H2 Astra forecast and the forecast obtained by applying the fitted ordinal map to its mean score, which have | b | H2_astra:raw vs H2_astra:ce_map; QA r1: ce_map takes the forecast's mean score as input |
+| 16 | paper_latex/ICLR_2027_submission/993_appendix_proper_score_tests.tex | 47 | and the recalibrated one beat it ( | and the mapped forecast beat it ( | b | same fitted ce_map; QA r1: keep 'fitted' on the map and 'mapped' on the forecast |
+| 17 | experiments/70_proper_scoring_proxy_target_alignment_and_selection_start_26Nov2026/derivation/proxy_target_proper_scoring_derivation.tex | 35 | Binned repeats need $\alpha$-smoothing or calibration \\ | Smooth the binned repeats with $\alpha$, or apply a fitted score-to-rating map to the median repeat score \\ | b | smoothing or fitting a map to repeats; QA r1: two separate constructions with different inputs; QA r2: the map's input is the median repeat score |
+| 18 | experiments/70_proper_scoring_proxy_target_alignment_and_selection_start_26Nov2026/derivation/proxy_target_proper_scoring_derivation.tex | 59 | replacing a calibrated judge distribution $q_j$ by | replacing a judge distribution $q_j$ whose predicted class probabilities match outcome frequencies among cases with the same forecast by | a-sense, defined without the word | no calibration metric in the proposition; listed as unsure; QA r1: preserve the hypothetical probability property; a fitted forecast can violate it |
+| 19 | docs/NOTE_old_corr_vs_proper_scoring_11-25-2026.md | 77 | Leave-one-task-out refit (the experiment files name this LOTO calibration: a map from | Leave-one-task-out refit (for each held-out task, a map from | b: fitted map | QA r1: drop the legacy prose label; CSV filename kept |
+| 20 | docs/NOTE_old_corr_vs_proper_scoring_11-25-2026.md | 77 | $\{0,1,2,3,4,5\}$, fit on the other tasks, scored | $\{0,1,2,3,4,5\}$, fitted on the other tasks, scored | b: fitted map | one term per concept |
+| 21 | experiments/82_proxy_metric_search_nested_task_cv_start_02Dec2026/scripts/generate_tex.py | 7 | All calibration and candidate selection is nested within training tasks; | All map fitting and candidate selection are nested within training tasks; | b: fitted map | QA r1: generator emits the manuscript fragment; keep it in sync (string literal only) |
+| 22 | paper_latex/ICML_2026_DL4C/main.tex | 110 | on that development suite | on that validation set | split name | QA r2: Sept 13 cleanup had replaced 'calibration' with 'development'; Brando's split rule is train/validation/test |
+| 23 | paper_latex/ICML_2026_DL4C/main.tex | 110 | development-set human agreement | validation-set human agreement | split name | same |
+| 24 | paper_latex/ICML_2026_DL4C/main.tex | 141 | the pooled development corpus | the pooled validation corpus | split name | same |
+| 25 | paper_latex/ICML_2026_DL4C/main.tex | 549 | development-panel | validation-panel | split name (x8) | same |
+| 26 | paper_latex/ICML_2026_DL4C/main.tex | 139 | development panel | validation panel | split name (x4) | same |
+| 27 | paper_latex/ICML_2026_DL4C/main.tex | 108 | assessed against human ratings of these diagnostics. | assessed against human ratings of candidate--gold pairs. | claim object | QA r2: humans rated candidate-gold pairs, not the diagnostics |
+| 28 | paper_latex/archive/ICML_2026_Poster_Final/main.tex | 270 | development-set evidence, not universal reliability | validation-set evidence, not universal reliability | split name | QA r2: sync top-level poster from corrected Final source |
+| 29 | paper_latex/ICML_2026_DL4C/main.tex | 108 | human-labeled development pairs | human-labeled validation pairs | split name | same |
+
+Unchanged on purpose (26 lines in 11 files): literal paths and file names, code identifiers, the terminology rules themselves, and records of the 09-13-2026 cleanup. See the README Terminology glossary.
+
+## Caveats
+
+- `paper_latex/ICML_2026_DL4C/main_repaired.pdf` and its byte-identical archive copy still show the old wording; they are a 16-page line-numbered variant with no build recipe in the repo.
+- Archived exp32 figure PDFs/PNGs and the poster preview PNGs keep plot titles with the old word (raster outputs; not referenced by current manuscripts).
+- About 70 "development panel/set" split names remain in older archived manuscripts (left by the 09-13 cleanup); a separate split-naming sweep.
