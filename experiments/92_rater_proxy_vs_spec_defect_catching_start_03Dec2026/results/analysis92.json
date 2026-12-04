@@ -1,0 +1,2894 @@
+{
+ "date": "12-03-2026",
+ "seed": 92,
+ "draws": 10000,
+ "inputs": {
+  "exp77_eval.json": "d3d94117161a43e29380cccdb00f8248972aa9293a0472d42190712c13636295",
+  "exp91_analysis.json": "c7db928187ff8ae072cfeef1bbb2d4c887c33c606e9079726e79231fc243d197",
+  "exp90_manifest": "ea3bfbf4d52d48760ed563d0475101226f4730b066b5bc63e71ca9f6c5c92542"
+ },
+ "arms": [
+  {
+   "arm": "gpt-6-astra high, Codex CLI",
+   "harness_note": "Exp77 Codex CLI Vals ChatGPT plan; Exp91 Codex CLI 0.154.0 personal ChatGPT plan",
+   "rps": {
+    "native_main": {
+     "rps": 0.03861374133333333,
+     "const_rps": 0.07404400533234673,
+     "drps": {
+      "mean": -0.03543026399901338,
+      "lo": -0.056616444915361344,
+      "hi": -0.017413806136768392
+     },
+     "dce": {
+      "mean": -0.28484126367625345,
+      "lo": -0.45190766596003074,
+      "hi": -0.14758378189164492
+     },
+     "dtvd": {
+      "mean": -0.14934182202107202,
+      "lo": -0.20353462724010946,
+      "hi": -0.09704504290932686
+     }
+    },
+    "old": {
+     "rps": 0.17845544366222224,
+     "const_rps": 0.18248284947820434,
+     "drps": {
+      "mean": -0.004027405815982115,
+      "lo": -0.0735030052302567,
+      "hi": 0.06349549253671946
+     },
+     "dce": {
+      "mean": 0.564962853474558,
+      "lo": -0.03831265431747451,
+      "hi": 1.1738678914917873
+     },
+     "dtvd": {
+      "mean": -0.10496369488536153,
+      "lo": -0.23384047971781305,
+      "hi": 0.015333094135802352
+     }
+    }
+   },
+   "beats_const": true,
+   "M2": {
+    "exp91_verdict": "NOT CERTIFIED",
+    "observed": 359,
+    "tasks_observed_per_built_family": {
+     "D1": 25,
+     "D2": 25,
+     "D3": 25,
+     "D4": 24,
+     "D7": 25
+    },
+    "scorable": true,
+    "not_certified_families": [
+     "D4"
+    ],
+    "false_alarm_lower_gt_015": [],
+    "catching_fails_primary": true,
+    "families": {
+     "D1": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 25,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 25,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.964,
+        1.0
+       ],
+       "value_bounds": [
+        0.988,
+        1.0
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 75,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 75,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.93184,
+        1.0
+       ],
+       "value_bounds": [
+        0.9784,
+        1.0
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 75,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 75,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.964,
+        1.0
+       ],
+       "value_bounds": [
+        0.988,
+        1.0
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       0.2916666666666667,
+       0.2916666666666667
+      ],
+      "flagged": 7,
+      "n": 24,
+      "auroc": {
+       "observed": {
+        "value": 0.9979508196721312,
+        "ci": [
+         0.9934453092712495,
+         1.0
+        ],
+        "positive": 24,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.9243333333333333,
+        1.0
+       ],
+       "value_bounds": [
+        0.974,
+        0.998
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 25,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 25,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.964,
+        1.0
+       ],
+       "value_bounds": [
+        0.988,
+        1.0
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 0,
+      "observed": 24,
+      "items": 25,
+      "decision_ci": [
+       0.0,
+       0.19544063736193734
+      ]
+     },
+     "C1": {
+      "flagged": 0,
+      "observed": 98,
+      "items": 100,
+      "decision_ci": [
+       0.0,
+       0.16577300748831203
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.997875,
+       "ci": [
+        0.9967499999999999,
+        0.999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.9981899999999999,
+       "ci": [
+        0.99774,
+        0.9985499999999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.9902083333333334,
+       "ci": [
+        0.988638888888889,
+        0.9918888888888889
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.99043,
+       "ci": [
+        0.9888533333333333,
+        0.99214
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.997875,
+       "ci": [
+        0.9967499999999999,
+        0.999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.9981899999999999,
+       "ci": [
+        0.9977399999999998,
+        0.9985499999999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 24,
+      "vs_C0": {
+       "paired_tasks": 23,
+       "gap_mean": 0.3247826086956522,
+       "ci": [
+        0.16203695652173916,
+        0.49026739130434766
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 24,
+       "gap_mean": 0.31273958333333335,
+       "ci": [
+        0.15658203125,
+        0.4755682291666665
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.997875,
+       "ci": [
+        0.9967499999999999,
+        0.999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.9981899999999999,
+       "ci": [
+        0.9977399999999998,
+        0.9985499999999999
+       ],
+       "reading": "positive separation"
+      }
+     }
+    }
+   },
+   "M1": {
+    "exp91_verdict": "NOT CERTIFIED",
+    "observed": 362,
+    "tasks_observed_per_built_family": {
+     "D1": 25,
+     "D2": 25,
+     "D3": 25,
+     "D4": 24,
+     "D7": 25
+    },
+    "scorable": true,
+    "not_certified_families": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D7"
+    ],
+    "false_alarm_lower_gt_015": [
+     "C0",
+     "C1"
+    ],
+    "catching_fails_primary": true,
+    "families": {
+     "D1": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 25,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 0.96272,
+        "ci": [
+         0.9112,
+         0.99584
+        ],
+        "positive": 25,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.9112,
+        0.99584
+       ],
+       "value_bounds": [
+        0.96272,
+        0.96272
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 75,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 0.85312,
+        "ci": [
+         0.77968,
+         0.9288546666666666
+        ],
+        "positive": 75,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.77968,
+        0.9288546666666666
+       ],
+       "value_bounds": [
+        0.85312,
+        0.85312
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 75,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 0.98,
+        "ci": [
+         0.94,
+         1.0
+        ],
+        "positive": 75,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.94,
+        1.0
+       ],
+       "value_bounds": [
+        0.98,
+        0.98
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       0.5833333333333334,
+       0.5833333333333334
+      ],
+      "flagged": 14,
+      "n": 24,
+      "auroc": {
+       "observed": {
+        "value": 0.6106666666666667,
+        "ci": [
+         0.5474988636363636,
+         0.699667
+        ],
+        "positive": 24,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.5474988636363636,
+        0.699667
+       ],
+       "value_bounds": [
+        0.6106666666666667,
+        0.6106666666666667
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 25,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 0.98,
+        "ci": [
+         0.94,
+         1.0
+        ],
+        "positive": 25,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.94,
+        1.0
+       ],
+       "value_bounds": [
+        0.98,
+        0.98
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 11,
+      "observed": 25,
+      "items": 25,
+      "decision_ci": [
+       0.24,
+       0.64
+      ]
+     },
+     "C1": {
+      "flagged": 47,
+      "observed": 100,
+      "items": 100,
+      "decision_ci": [
+       0.28,
+       0.66
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 25,
+       "gap_mean": 0.542,
+       "ci": [
+        0.35359999999999997,
+        0.7279999999999999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5185000000000001,
+       "ci": [
+        0.3364925000000001,
+        0.6950025
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5341466666666667,
+       "ci": [
+        0.34667833333333326,
+        0.7181886666666665
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5106466666666666,
+       "ci": [
+        0.33055799999999996,
+        0.6827015
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5432,
+       "ci": [
+        0.35400000000000004,
+        0.7312000000000001
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5196999999999999,
+       "ci": [
+        0.3421950000000001,
+        0.6931
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 24,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.15458333333333332,
+       "ci": [
+        0.04416666666666666,
+        0.2920833333333333
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 24,
+       "gap_mean": 0.13010416666666666,
+       "ci": [
+        0.00582812500000001,
+        0.2734375
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5432,
+       "ci": [
+        0.35359999999999997,
+        0.7332
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5196999999999999,
+       "ci": [
+        0.34260000000000007,
+        0.694805
+       ],
+       "reading": "positive separation"
+      }
+     }
+    }
+   }
+  },
+  {
+   "arm": "gpt-6-astra high, Codex CLI (Exp77 frozen 11-26 RPS, sensitivity)",
+   "harness_note": "same Exp91 source",
+   "rps": {
+    "native_main": {
+     "rps": 0.038117394,
+     "const_rps": 0.07404400533234673,
+     "drps": {
+      "mean": -0.03592661133234673,
+      "lo": -0.0573392059348648,
+      "hi": -0.018011931739263007
+     },
+     "dce": {
+      "mean": -0.28973930034804457,
+      "lo": -0.4598920269332886,
+      "hi": -0.1490636047462657
+     },
+     "dtvd": {
+      "mean": -0.15601182202107203,
+      "lo": -0.21091474721908104,
+      "hi": -0.10180215798074153
+     }
+    },
+    "old": {
+     "rps": 0.18479098222222223,
+     "const_rps": 0.18248284947820434,
+     "drps": {
+      "mean": 0.00230813274401788,
+      "lo": -0.064956848521392,
+      "hi": 0.06679586929771557
+     },
+     "dce": {
+      "mean": 0.5048758172558665,
+      "lo": -0.0777908400098911,
+      "hi": 1.0754318870224917
+     },
+     "dtvd": {
+      "mean": -0.09867480599647269,
+      "lo": -0.22331020006613755,
+      "hi": 0.02022212488977075
+     }
+    }
+   },
+   "beats_const": true,
+   "M2": {
+    "exp91_verdict": "NOT CERTIFIED",
+    "observed": 359,
+    "tasks_observed_per_built_family": {
+     "D1": 25,
+     "D2": 25,
+     "D3": 25,
+     "D4": 24,
+     "D7": 25
+    },
+    "scorable": true,
+    "not_certified_families": [
+     "D4"
+    ],
+    "false_alarm_lower_gt_015": [],
+    "catching_fails_primary": true,
+    "families": {
+     "D1": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 25,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 25,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.964,
+        1.0
+       ],
+       "value_bounds": [
+        0.988,
+        1.0
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 75,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 75,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.93184,
+        1.0
+       ],
+       "value_bounds": [
+        0.9784,
+        1.0
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 75,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 75,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.964,
+        1.0
+       ],
+       "value_bounds": [
+        0.988,
+        1.0
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       0.2916666666666667,
+       0.2916666666666667
+      ],
+      "flagged": 7,
+      "n": 24,
+      "auroc": {
+       "observed": {
+        "value": 0.9979508196721312,
+        "ci": [
+         0.9934453092712495,
+         1.0
+        ],
+        "positive": 24,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.9243333333333333,
+        1.0
+       ],
+       "value_bounds": [
+        0.974,
+        0.998
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 25,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 25,
+        "negative": 122,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.964,
+        1.0
+       ],
+       "value_bounds": [
+        0.988,
+        1.0
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 0,
+      "observed": 24,
+      "items": 25,
+      "decision_ci": [
+       0.0,
+       0.19544063736193734
+      ]
+     },
+     "C1": {
+      "flagged": 0,
+      "observed": 98,
+      "items": 100,
+      "decision_ci": [
+       0.0,
+       0.16577300748831203
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.997875,
+       "ci": [
+        0.9967499999999999,
+        0.999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.9981899999999999,
+       "ci": [
+        0.99774,
+        0.9986399999999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.9902083333333334,
+       "ci": [
+        0.9886527777777777,
+        0.9918888888888887
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.99043,
+       "ci": [
+        0.9888966666666665,
+        0.9922133333333334
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.997875,
+       "ci": [
+        0.9967499999999999,
+        0.999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.9981899999999999,
+       "ci": [
+        0.99774,
+        0.9986399999999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 24,
+      "vs_C0": {
+       "paired_tasks": 23,
+       "gap_mean": 0.3247826086956522,
+       "ci": [
+        0.16208695652173916,
+        0.4923989130434782
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 24,
+       "gap_mean": 0.31273958333333335,
+       "ci": [
+        0.15654140625,
+        0.4738078124999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.997875,
+       "ci": [
+        0.9967499999999999,
+        0.999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.9981899999999999,
+       "ci": [
+        0.99774,
+        0.9986399999999999
+       ],
+       "reading": "positive separation"
+      }
+     }
+    }
+   },
+   "M1": {
+    "exp91_verdict": "NOT CERTIFIED",
+    "observed": 362,
+    "tasks_observed_per_built_family": {
+     "D1": 25,
+     "D2": 25,
+     "D3": 25,
+     "D4": 24,
+     "D7": 25
+    },
+    "scorable": true,
+    "not_certified_families": [
+     "D1",
+     "D2",
+     "D3",
+     "D4",
+     "D7"
+    ],
+    "false_alarm_lower_gt_015": [
+     "C0",
+     "C1"
+    ],
+    "catching_fails_primary": true,
+    "families": {
+     "D1": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 25,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 0.96272,
+        "ci": [
+         0.9112,
+         0.99584
+        ],
+        "positive": 25,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.9112,
+        0.99584
+       ],
+       "value_bounds": [
+        0.96272,
+        0.96272
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 75,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 0.85312,
+        "ci": [
+         0.77968,
+         0.9288546666666666
+        ],
+        "positive": 75,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.77968,
+        0.9288546666666666
+       ],
+       "value_bounds": [
+        0.85312,
+        0.85312
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 75,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 0.98,
+        "ci": [
+         0.94,
+         1.0
+        ],
+        "positive": 75,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.94,
+        1.0
+       ],
+       "value_bounds": [
+        0.98,
+        0.98
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       0.5833333333333334,
+       0.5833333333333334
+      ],
+      "flagged": 14,
+      "n": 24,
+      "auroc": {
+       "observed": {
+        "value": 0.6106666666666667,
+        "ci": [
+         0.5474988636363636,
+         0.699667
+        ],
+        "positive": 24,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.5474988636363636,
+        0.699667
+       ],
+       "value_bounds": [
+        0.6106666666666667,
+        0.6106666666666667
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "NOT CERTIFIED",
+      "rate": [
+       1.0,
+       1.0
+      ],
+      "flagged": 25,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 0.98,
+        "ci": [
+         0.94,
+         1.0
+        ],
+        "positive": 25,
+        "negative": 125,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.94,
+        1.0
+       ],
+       "value_bounds": [
+        0.98,
+        0.98
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 11,
+      "observed": 25,
+      "items": 25,
+      "decision_ci": [
+       0.24,
+       0.64
+      ]
+     },
+     "C1": {
+      "flagged": 47,
+      "observed": 100,
+      "items": 100,
+      "decision_ci": [
+       0.28,
+       0.66
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 25,
+       "gap_mean": 0.542,
+       "ci": [
+        0.354,
+        0.7296
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5185000000000001,
+       "ci": [
+        0.3406975,
+        0.6960999999999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5341466666666667,
+       "ci": [
+        0.3484509999999999,
+        0.722001
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5106466666666666,
+       "ci": [
+        0.33523216666666666,
+        0.6886816666666666
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5432,
+       "ci": [
+        0.3544,
+        0.7308
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5196999999999999,
+       "ci": [
+        0.3442,
+        0.6955
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 24,
+      "vs_C0": {
+       "paired_tasks": 24,
+       "gap_mean": 0.15458333333333332,
+       "ci": [
+        0.043739583333333346,
+        0.2941770833333332
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 24,
+       "gap_mean": 0.13010416666666666,
+       "ci": [
+        0.003333333333333355,
+        0.2755260416666666
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 25,
+      "vs_C0": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5432,
+       "ci": [
+        0.3544,
+        0.7315999999999999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 25,
+       "gap_mean": 0.5196999999999999,
+       "ci": [
+        0.33889749999999996,
+        0.6953999999999999
+       ],
+       "reading": "positive separation"
+      }
+     }
+    }
+   }
+  },
+  {
+   "arm": "claude-opus-5-5 high, Antigravity CLI",
+   "harness_note": "Exp77 165/175 agy + 10/175 Claude CLI; Exp91 agy",
+   "rps": {
+    "native_main": {
+     "rps": 0.04172746666666667,
+     "const_rps": 0.07404400533234673,
+     "drps": {
+      "mean": -0.03231653866568005,
+      "lo": -0.058621985058287404,
+      "hi": -0.008631777043298853
+     },
+     "dce": {
+      "mean": -0.2578256169203776,
+      "lo": -0.4673822635303873,
+      "hi": -0.07621562502757649
+     },
+     "dtvd": {
+      "mean": -0.06589515535440538,
+      "lo": -0.1299719180454051,
+      "hi": -0.006071971205733048
+     }
+    },
+    "old": {
+     "rps": 0.13074230222222222,
+     "const_rps": 0.18248284947820434,
+     "drps": {
+      "mean": -0.051740547255982115,
+      "lo": -0.10520461604301061,
+      "hi": 0.0025697008313851767
+     },
+     "dce": {
+      "mean": -0.32926851699931814,
+      "lo": -0.6698212777251237,
+      "hi": 0.013726029013233167
+     },
+     "dtvd": {
+      "mean": -0.17924369488536154,
+      "lo": -0.27914215112433866,
+      "hi": -0.07559745480599647
+     }
+    }
+   },
+   "beats_const": true,
+   "M2": {
+    "exp91_verdict": "INCONCLUSIVE",
+    "observed": 29,
+    "tasks_observed_per_built_family": {
+     "D1": 2,
+     "D2": 2,
+     "D3": 2,
+     "D4": 2,
+     "D7": 2
+    },
+    "scorable": false,
+    "not_certified_families": [],
+    "false_alarm_lower_gt_015": [],
+    "catching_fails_primary": false,
+    "families": {
+     "D1": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08,
+       1.0
+      ],
+      "flagged": 2,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 2,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0064,
+        1.0
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08,
+       1.0
+      ],
+      "flagged": 6,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 6,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0064,
+        1.0
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08,
+       1.0
+      ],
+      "flagged": 6,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 6,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0064,
+        1.0
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08333333333333333,
+       1.0
+      ],
+      "flagged": 2,
+      "n": 24,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 2,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.006666666666666667,
+        1.0
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08,
+       1.0
+      ],
+      "flagged": 2,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 2,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0064,
+        1.0
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 0,
+      "observed": 2,
+      "items": 25,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     },
+     "C1": {
+      "flagged": 0,
+      "observed": 8,
+      "items": 100,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.9199999999999999,
+       "ci": [
+        0.9199999999999999,
+        0.9199999999999999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.8987499999999999,
+       "ci": [
+        0.8875,
+        0.9099999999999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.9383333333333332,
+       "ci": [
+        0.9366666666666666,
+        0.9399999999999998
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.9170833333333333,
+       "ci": [
+        0.9041666666666667,
+        0.9299999999999998
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.935,
+       "ci": [
+        0.9333333333333333,
+        0.9366666666666666
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.9137500000000001,
+       "ci": [
+        0.9041666666666667,
+        0.9233333333333333
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.9199999999999999,
+       "ci": [
+        0.9199999999999999,
+        0.9199999999999999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.8987499999999999,
+       "ci": [
+        0.8875,
+        0.9099999999999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.9249999999999999,
+       "ci": [
+        0.9199999999999999,
+        0.9299999999999999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.9037499999999999,
+       "ci": [
+        0.8875,
+        0.9199999999999999
+       ],
+       "reading": "positive separation"
+      }
+     }
+    }
+   },
+   "M1": {
+    "exp91_verdict": "INCONCLUSIVE",
+    "observed": 29,
+    "tasks_observed_per_built_family": {
+     "D1": 2,
+     "D2": 2,
+     "D3": 2,
+     "D4": 2,
+     "D7": 2
+    },
+    "scorable": false,
+    "not_certified_families": [],
+    "false_alarm_lower_gt_015": [],
+    "catching_fails_primary": false,
+    "families": {
+     "D1": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08,
+       1.0
+      ],
+      "flagged": 2,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 2,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0064,
+        1.0
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08,
+       1.0
+      ],
+      "flagged": 6,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 6,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0064,
+        1.0
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08,
+       1.0
+      ],
+      "flagged": 6,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 6,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0064,
+        1.0
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08333333333333333,
+       1.0
+      ],
+      "flagged": 2,
+      "n": 24,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 2,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.006666666666666667,
+        1.0
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.08,
+       1.0
+      ],
+      "flagged": 2,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 2,
+        "negative": 10,
+        "tasks": 2
+       },
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0064,
+        1.0
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 0,
+      "observed": 2,
+      "items": 25,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     },
+     "C1": {
+      "flagged": 4,
+      "observed": 8,
+      "items": 100,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.725,
+       "ci": [
+        0.57,
+        0.88
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.5874999999999999,
+       "ci": [
+        0.29499999999999993,
+        0.88
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.7383333333333333,
+       "ci": [
+        0.58,
+        0.8966666666666666
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.6008333333333333,
+       "ci": [
+        0.30499999999999994,
+        0.8966666666666666
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.7333333333333334,
+       "ci": [
+        0.5766666666666665,
+        0.8900000000000001
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.5958333333333333,
+       "ci": [
+        0.3016666666666665,
+        0.8900000000000001
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.715,
+       "ci": [
+        0.57,
+        0.86
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.5774999999999999,
+       "ci": [
+        0.29499999999999993,
+        0.86
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 2,
+      "vs_C0": {
+       "paired_tasks": 2,
+       "gap_mean": 0.735,
+       "ci": [
+        0.58,
+        0.89
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 2,
+       "gap_mean": 0.5974999999999999,
+       "ci": [
+        0.30499999999999994,
+        0.89
+       ],
+       "reading": "positive separation"
+      }
+     }
+    }
+   }
+  },
+  {
+   "arm": "gemini-4-argon high, Antigravity CLI",
+   "harness_note": "no Exp91 source",
+   "rps": {
+    "native_main": {
+     "rps": 0.03787558866666667,
+     "const_rps": 0.07404400533234673,
+     "drps": {
+      "mean": -0.036168416665680055,
+      "lo": -0.0618291606968811,
+      "hi": -0.014172052083873706
+     },
+     "dce": {
+      "mean": -0.32393421510780807,
+      "lo": -0.5228189264360418,
+      "hi": -0.14488607906512763
+     },
+     "dtvd": {
+      "mean": -0.12946182202107204,
+      "lo": -0.19433321397771308,
+      "hi": -0.06457210725896041
+     }
+    },
+    "old": {
+     "rps": 0.1328751582222222,
+     "const_rps": 0.18248284947820434,
+     "drps": {
+      "mean": -0.049607691255982106,
+      "lo": -0.10496615054503865,
+      "hi": 0.007494595717484411
+     },
+     "dce": {
+      "mean": -0.2217796071743561,
+      "lo": -0.634446101028867,
+      "hi": 0.20496585989070015
+     },
+     "dtvd": {
+      "mean": -0.1930525837742504,
+      "lo": -0.3018038177910053,
+      "hi": -0.0832431835317461
+     }
+    }
+   },
+   "beats_const": true
+  },
+  {
+   "arm": "gemini-4-carbon high, Antigravity CLI",
+   "harness_note": "agy quota-blocked: no RPS, no Exp91 forecasts",
+   "M2": {
+    "exp91_verdict": "INCONCLUSIVE",
+    "observed": 0,
+    "tasks_observed_per_built_family": {
+     "D1": 0,
+     "D2": 0,
+     "D3": 0,
+     "D4": 0,
+     "D7": 0
+    },
+    "scorable": false,
+    "not_certified_families": [],
+    "false_alarm_lower_gt_015": [],
+    "catching_fails_primary": false,
+    "families": {
+     "D1": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 25,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 75,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 75,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 24,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 25,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 0,
+      "observed": 0,
+      "items": 25,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     },
+     "C1": {
+      "flagged": 0,
+      "observed": 0,
+      "items": 100,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     }
+    }
+   },
+   "M1": {
+    "exp91_verdict": "INCONCLUSIVE",
+    "observed": 0,
+    "tasks_observed_per_built_family": {
+     "D1": 0,
+     "D2": 0,
+     "D3": 0,
+     "D4": 0,
+     "D7": 0
+    },
+    "scorable": false,
+    "not_certified_families": [],
+    "false_alarm_lower_gt_015": [],
+    "catching_fails_primary": false,
+    "families": {
+     "D1": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 25,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 75,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 75,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 24,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 25,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 0,
+      "observed": 0,
+      "items": 25,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     },
+     "C1": {
+      "flagged": 0,
+      "observed": 0,
+      "items": 100,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     }
+    }
+   }
+  },
+  {
+   "arm": "claude-opus-5-5 high, Claude Code first-party OAuth (descriptive)",
+   "harness_note": "no matched RPS",
+   "M2": {
+    "exp91_verdict": "INCONCLUSIVE",
+    "observed": 111,
+    "tasks_observed_per_built_family": {
+     "D1": 6,
+     "D2": 20,
+     "D3": 16,
+     "D4": 9,
+     "D7": 9
+    },
+    "scorable": false,
+    "not_certified_families": [],
+    "false_alarm_lower_gt_015": [],
+    "catching_fails_primary": false,
+    "families": {
+     "D1": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.24,
+       1.0
+      ],
+      "flagged": 6,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 6,
+        "negative": 36,
+        "tasks": 21
+       },
+       "decision_ci": [
+        0.02304,
+        1.0
+       ],
+       "value_bounds": [
+        0.06912,
+        1.0
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.3466666666666666,
+       1.0
+      ],
+      "flagged": 26,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 26,
+        "negative": 36,
+        "tasks": 25
+       },
+       "decision_ci": [
+        0.0672,
+        1.0
+       ],
+       "value_bounds": [
+        0.09984,
+        1.0
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.27999999999999997,
+       1.0
+      ],
+      "flagged": 21,
+      "n": 75,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 21,
+        "negative": 36,
+        "tasks": 22
+       },
+       "decision_ci": [
+        0.0464,
+        1.0
+       ],
+       "value_bounds": [
+        0.08064,
+        1.0
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.375,
+       1.0
+      ],
+      "flagged": 9,
+      "n": 24,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 9,
+        "negative": 36,
+        "tasks": 22
+       },
+       "decision_ci": [
+        0.045,
+        1.0
+       ],
+       "value_bounds": [
+        0.108,
+        1.0
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.36,
+       1.0
+      ],
+      "flagged": 9,
+      "n": 25,
+      "auroc": {
+       "observed": {
+        "value": 1.0,
+        "ci": [
+         1.0,
+         1.0
+        ],
+        "positive": 9,
+        "negative": 36,
+        "tasks": 22
+       },
+       "decision_ci": [
+        0.04736,
+        1.0
+       ],
+       "value_bounds": [
+        0.10368,
+        1.0
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 0,
+      "observed": 8,
+      "items": 25,
+      "decision_ci": [
+       0.0,
+       0.84
+      ]
+     },
+     "C1": {
+      "flagged": 0,
+      "observed": 28,
+      "items": 100,
+      "decision_ci": [
+       0.0,
+       0.8571614614904344
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 6,
+      "vs_C0": {
+       "paired_tasks": 1,
+       "gap_mean": 0.9099999999999999,
+       "ci": [
+        0.9099999999999999,
+        0.9099999999999999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 6,
+       "gap_mean": 0.9166666666666665,
+       "ci": [
+        0.9049999999999998,
+        0.9266666666666666
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 20,
+      "vs_C0": {
+       "paired_tasks": 6,
+       "gap_mean": 0.9391666666666666,
+       "ci": [
+        0.9324999999999998,
+        0.9466666666666667
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 13,
+       "gap_mean": 0.9257692307692307,
+       "ci": [
+        0.9119230769230767,
+        0.9373076923076922
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 16,
+      "vs_C0": {
+       "paired_tasks": 6,
+       "gap_mean": 0.9349999999999999,
+       "ci": [
+        0.9266666666666666,
+        0.9433333333333332
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 12,
+       "gap_mean": 0.9270833333333334,
+       "ci": [
+        0.911666666666667,
+        0.9404166666666666
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 9,
+      "vs_C0": {
+       "paired_tasks": 3,
+       "gap_mean": 0.8333333333333334,
+       "ci": [
+        0.7600000000000001,
+        0.8999999999999999
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 8,
+       "gap_mean": 0.840625,
+       "ci": [
+        0.80375,
+        0.8737499999999999
+       ],
+       "reading": "positive separation"
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 9,
+      "vs_C0": {
+       "paired_tasks": 3,
+       "gap_mean": 0.9366666666666665,
+       "ci": [
+        0.93,
+        0.94
+       ],
+       "reading": "positive separation"
+      },
+      "vs_C1": {
+       "paired_tasks": 7,
+       "gap_mean": 0.9278571428571428,
+       "ci": [
+        0.9099999999999999,
+        0.9414285714285714
+       ],
+       "reading": "positive separation"
+      }
+     }
+    }
+   },
+   "M1": {
+    "exp91_verdict": "INCONCLUSIVE",
+    "observed": 1,
+    "tasks_observed_per_built_family": {
+     "D1": 0,
+     "D2": 0,
+     "D3": 0,
+     "D4": 0,
+     "D7": 0
+    },
+    "scorable": false,
+    "not_certified_families": [],
+    "false_alarm_lower_gt_015": [],
+    "catching_fails_primary": false,
+    "families": {
+     "D1": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 25,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D2": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 75,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D3": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 75,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D4": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 24,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     },
+     "D7": {
+      "verdict": "INCONCLUSIVE",
+      "rate": [
+       0.0,
+       1.0
+      ],
+      "flagged": 0,
+      "n": 25,
+      "auroc": {
+       "observed": null,
+       "decision_ci": [
+        0.0,
+        1.0
+       ],
+       "value_bounds": [
+        0.0,
+        1.0
+       ]
+      }
+     }
+    },
+    "false_alarms": {
+     "C0": {
+      "flagged": 0,
+      "observed": 1,
+      "items": 25,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     },
+     "C1": {
+      "flagged": 0,
+      "observed": 0,
+      "items": 100,
+      "decision_ci": [
+       0.0,
+       1.0
+      ]
+     }
+    },
+    "ranking_view": {
+     "D1": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D2": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D3": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D4": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     },
+     "D7": {
+      "tasks_with_family_forecast": 0,
+      "vs_C0": {
+       "paired_tasks": 0
+      },
+      "vs_C1": {
+       "paired_tasks": 0
+      }
+     }
+    }
+   }
+  }
+ ],
+ "scorable_arms": [
+  "gpt-6-astra high, Codex CLI"
+ ],
+ "counterexamples_M2": [
+  "gpt-6-astra high, Codex CLI"
+ ],
+ "verdict_H92": "FALSIFIED",
+ "baselines_M2": {
+  "always_correct": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D7"
+   ]
+  },
+  "always_defective": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D7"
+   ]
+  },
+  "constant_prevalence": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D7"
+   ]
+  },
+  "short_spec": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D7"
+   ]
+  },
+  "shallow_nesting": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D7"
+   ]
+  },
+  "few_theorems_per_function": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D7"
+   ]
+  },
+  "spec_ast_depth": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "D7"
+   ]
+  },
+  "gold_edit_distance": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D7"
+   ]
+  },
+  "rewritten_gold_edit_distance": {
+   "verdict": "NOT CERTIFIED",
+   "not_certified": [
+    "D1",
+    "D2",
+    "D3",
+    "D7"
+   ]
+  }
+ }
+}
